@@ -30,24 +30,24 @@ done
 # Each entry: "<name> <ver>", "<name> <ver> <org>", or
 # "<name> <ver> <org> <repo>" when the repo name differs from the app name
 APPS_LIST=(
-  "cadcraft 0.13.0"
+  "cadcraft 0.17.0"
   "anything 0.3.0 storytold craft-anything"
-  "deckcraft 0.11.1"
-  "designcraft 0.13.0"
-  "effectcraft 0.17.0"
+  "deckcraft 0.15.0"
+  "designcraft 0.17.0"
+  "effectcraft 0.21.0"
   "figcraft 0.15.0"
   "filmcraft 0.17.0"
   "firecraft 0.2.3 aliasfoxkde"
-  "gridcraft 0.12.1"
-  "lightcraft 0.14.0"
+  "gridcraft 0.16.0"
+  "lightcraft 0.18.0"
   "materialcraft 0.1.0"
-  "pdfcraft 0.14.0"
-  "photocraft 0.16.0"
-  "soundcraft 0.13.1"
+  "pdfcraft 0.18.0"
+  "photocraft 0.20.1"
+  "soundcraft 0.17.0"
   "solidcraft 0.30.1 tangency-labs"
   "texturecraft 0.3.0"
   "vectorcraft 0.21.0"
-  "wordcraft 0.11.0"
+  "wordcraft 0.15.0"
 )
 # NOTE: DeckCraft, SoundCraft and EffectCraft joined this list on 2026-10-21 —
 # upstream now publishes a web zip for each, and their source checkouts moved
@@ -57,7 +57,8 @@ APPS_LIST=(
 mkdir -p "$ZIPS" "$APPS"
 
 fetch_one() { # name version [org] [repo]
-  local name=$1 ver=$2 org=${3:-$ORG} repo=${4:-$name}
+  local name=$1 ver=$2 org=${3:-$ORG} repo=${4:-}
+  repo=${repo:-$name}
   # upstream names the asset after the REPO, which may differ from the app id;
   # we store the zip under the asset's own name
   local asset="$repo-web-$ver.zip" zip="$ZIPS/$repo-web-$ver.zip" dest="$APPS/$name"

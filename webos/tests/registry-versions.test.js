@@ -33,7 +33,7 @@ function fetchListVersions() {
   const src = readFileSync(join(PACKAGING, 'fetch-apps.sh'), 'utf8');
   const block = src.slice(src.indexOf('APPS_LIST=('));
   const versions = {};
-  for (const m of block.matchAll(/"([a-z]+)\s+([0-9][0-9.]*)\s*(?:[a-z-]+)?"/g)) {
+  for (const m of block.matchAll(/"([a-z]+)\s+([0-9][0-9.]*)\s*(?:[a-z-]+(?:\s+[a-z-]+)?)?"/g)) {
     versions[m[1]] = m[2];
   }
   return versions;
