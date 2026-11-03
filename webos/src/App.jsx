@@ -11,12 +11,12 @@ import Properties from './shell/Properties.jsx';
 import AddApp from './shell/AddApp.jsx';
 import Sidebar from './shell/Sidebar.jsx';
 import MobileDrawer from './shell/MobileDrawer.jsx';
-import Welcome from './shell/Welcome.jsx';
+import Welcome, { WelcomeApp } from './shell/Welcome.jsx';
 import useModalFocus from './shell/useModalFocus.js';
 import Screensaver from './shell/Screensaver.jsx';
 import { startMoveDrag } from './shell/winDrag.js';
 import { zoneRect } from './os/snap.js';
-import { PLUGIN_IDS } from './os/registry.js';
+import { PLUGIN_IDS, VIRTUAL_APPS } from './os/registry.js';
 import { wallpaperLayer, isFx } from './os/wallpapers.js';
 import { resolveParams } from './os/waterfx.js';
 import { resolveTheme } from './os/themes.js';
@@ -29,6 +29,7 @@ import LensFilters from './os/LensFilters.jsx';
 const VIRTUAL = {
   store: { name: 'App Store', render: () => <AppStore /> },
   settings: { name: 'Settings', render: (win) => <Settings args={win.args} /> },
+  welcome: { name: 'Welcome', render: (win) => <WelcomeApp win={win} /> },
 };
 
 // Only external, non-embeddable sites launch in a new tab.
@@ -417,7 +418,7 @@ export default function App() {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const want = params.get('open');
-    if (!want || !os.findApp(want)) return;
+    if (!want || (!os.findApp(want) && !VIRTUAL_APPS.includes(want))) return;
     const args = {};
     params.forEach((v, k) => { if (k !== 'open') args[k] = v; });
     os.launch(want, args);

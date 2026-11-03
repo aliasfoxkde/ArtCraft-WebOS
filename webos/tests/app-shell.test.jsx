@@ -66,6 +66,30 @@ describe('App — first run and deep links', () => {
     act(() => { window.dispatchEvent(new CustomEvent('webos:welcome')); });
     expect(screen.getByRole('dialog', { name: 'Welcome to WebOS' })).toBeTruthy();
   });
+
+  it('welcome is launchable as a single-instance app window', async () => {
+    mount();
+    await act(async () => { osNow().launch('welcome'); });
+    expect(osNow().windows.map((w) => w.appId)).toEqual(['welcome']);
+    expect(screen.getByRole('region', { name: 'Welcome to WebOS' })).toBeTruthy();
+    // single-instance: a second launch focuses the running window, no clone
+    await act(async () => { osNow().launch('welcome'); });
+    expect(osNow().windows.length).toBe(1);
+    // Enter WebOS closes the window
+    await act(async () => { fireEvent.click(screen.getByText('Enter WebOS →')); });
+    expect(osNow().windows.length).toBe(0);
+  });
+
+  it('?open= accepts virtual apps and ignores unknown ids', async () => {
+    history.replaceState(null, '', '/?open=welcome');
+    mount();
+    expect(osNow().windows.map((w) => w.appId)).toEqual(['welcome']);
+    cleanup();
+    history.replaceState(null, '', '/?open=no-such-app');
+    mount();
+    expect(osNow().windows.length).toBe(0);
+    history.replaceState(null, '', '/');
+  });
 });
 
 describe('App — desktop icons and windows', () => {

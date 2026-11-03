@@ -413,4 +413,4 @@ export const PLUGIN_IDS = new Set(PLUGIN_APPS.map((a) => a.id));
 // so they have no registry sheet. They are single-instance: a relaunch
 // focuses the running window, and a relaunch carrying args hands those args
 // to the running instance (Settings deep-links a section this way).
-export const VIRTUAL_APPS = Object.freeze(['store', 'settings']);
+export const VIRTUAL_APPS = Object.freeze(['store', 'settings', 'welcome']);

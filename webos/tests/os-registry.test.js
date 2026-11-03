@@ -87,8 +87,8 @@ describe('registry data integrity', () => {
     }
   });
 
-  it('virtual windows are exactly the store and settings singletons', () => {
-    expect([...VIRTUAL_APPS].sort()).toEqual(['settings', 'store']);
+  it('virtual windows are exactly the store, settings and welcome singletons', () => {
+    expect([...VIRTUAL_APPS].sort()).toEqual(['settings', 'store', 'welcome']);
   });
 });
 

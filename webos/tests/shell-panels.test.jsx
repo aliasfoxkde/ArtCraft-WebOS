@@ -298,15 +298,12 @@ describe('AppsPanel', () => {
 });
 
 describe('AboutPanel', () => {
-  it('shows the shell version + persona; Show welcome dispatches its event', () => {
+  it('shows the shell version + persona; Show welcome launches the welcome app', () => {
     const c = mount(<AboutPanel />);
     expect(c.container.textContent).toContain(`WebOS ${VERSION}`);
     expect(c.container.textContent).toContain(cur.persona);
-    const seen = vi.fn();
-    window.addEventListener('webos:welcome', seen);
     click([...c.container.querySelectorAll('button')].find((b) => b.textContent.includes('Show welcome')));
-    expect(seen).toHaveBeenCalledTimes(1);
-    window.removeEventListener('webos:welcome', seen);
+    expect(cur.windows.map((w) => w.appId)).toContain('welcome');
   });
 
   it('Reset look & layout restores the factory persona after confirm; cancel keeps it', () => {

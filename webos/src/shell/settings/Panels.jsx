@@ -434,7 +434,7 @@ export function AboutPanel() {
           <dt>Deep links</dt><dd><code>?open=&lt;app-id&gt;</code> launches any app — e.g. <code>?open=weather</code></dd>
         </dl>
         <div className="row">
-          <button className="btn" onClick={() => window.dispatchEvent(new Event('webos:welcome'))}>Show welcome screen…</button>
+          <button className="btn" onClick={() => os.launch('welcome')}>Show welcome screen…</button>
           <a className="btn" href="https://github.com/aliasfoxkde/webos-deploy" target="_blank" rel="noopener noreferrer">Source ↗</a>
           <a className="btn" href="https://getartcraft.com/" target="_blank" rel="noopener noreferrer">ArtCraft ↗</a>
         </div>
