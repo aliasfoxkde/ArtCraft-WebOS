@@ -29,7 +29,7 @@ describe('registry data integrity', () => {
       expect(a.description.length, `${a.id} description`).toBeGreaterThan(20);
       expect(a.rating === null || (a.rating >= 0 && a.rating <= 5), `${a.id} rating range`).toBe(true);
       expect(a.reviews, `${a.id} reviews`).toBeGreaterThanOrEqual(0);
-      expect(a.url, `${a.id} url`).toMatch(/^(https?:\/\/|bridge-demo\.html)/);
+      expect(a.url, `${a.id} url`).toMatch(/^(https?:\/\/|apps\/|bridge-demo\.html)/);
       expect(typeof a.embed, `${a.id} embed`).toBe('boolean');
     }
   });
@@ -64,11 +64,18 @@ describe('registry data integrity', () => {
     expect(CATEGORIES).toEqual(expected);
   });
 
-  it('embeddable defaults point at pages.dev hosts or the bridge fixture', () => {
+  it('embeddable defaults point at pages.dev hosts, same-origin app paths, or the bridge fixture', () => {
     // embed:false entries are honest launch panels — this asserts the flip
     // side: anything claiming iframe embedding has a frame-friendly URL.
+    // Same-origin 'apps/<name>/' paths are the consolidated-hosting form:
+    // the bundle ships under webos/dist/apps/ on the same Pages project
+    // (docs/planning/HOSTING-CONSOLIDATION.md).
+    const sameOriginAppPath = /^apps\/[a-z]+\/$/;
     for (const a of DEFAULT_APPS.filter((x) => x.embed)) {
-      expect(a.url.startsWith('https://') || a.url === 'bridge-demo.html', a.id).toBe(true);
+      expect(
+        a.url.startsWith('https://') || sameOriginAppPath.test(a.url) || a.url === 'bridge-demo.html',
+        a.id,
+      ).toBe(true);
     }
   });
 

@@ -162,7 +162,7 @@ inject_app photocraft  "PhotoCraft"  "Image editing"                          "#
     <circle cx="256" cy="256" r="56"/>
     <path d="M256 112v88M370 190l-74 44M370 322l-74-44M256 400v-88M142 322l74-44M142 190l74 44"/>'
 
-inject_app vectorcraft "VectorCraft" "Vector illustration"                    "#a78bfa" "0.17.0" '
+inject_app vectorcraft "VectorCraft" "Vector illustration"                    "#a78bfa" "0.21.0" '
     <path d="M144 368C144 240 240 240 256 176 268 128 320 112 368 144"/>
     <rect x="120" y="344" width="48" height="48" rx="8" fill="#a78bfa" stroke="none"/>
     <rect x="344" y="120" width="48" height="48" rx="8" fill="#a78bfa" stroke="none"/>'
@@ -187,5 +187,24 @@ inject_app solidcraft  "SolidCraft"  "Physics sandbox and rigid-body experiments
 inject_app firecraft   "FireCraft"   "Web & screen design"                     "#f97316" "0.2.3" '
     <path d="M256 80 C320 160 400 200 400 280 C400 360 320 400 256 440 C192 400 112 360 112 280 C112 200 192 160 256 80 Z"/>
     <path d="M256 160 C288 200 320 220 320 268 C320 316 288 336 256 356 C224 336 192 316 192 268 C192 220 224 200 256 160 Z" fill="#f97316" stroke="none"/>'
+inject_app filmcraft   "FilmCraft"   "Film production and editing"             "#f43f5e" "0.17.0" '
+    <rect x="96" y="136" width="320" height="240" rx="24"/>
+    <path d="M160 136 L160 376 M352 136 L352 376"/>
+    <path d="M96 200 L160 200 M96 256 L160 256 M96 312 L160 312 M352 200 L416 200 M352 256 L416 256 M352 312 L416 312"/>'
+inject_app figcraft    "FigCraft"    "Interface design and prototyping"        "#0ea5e9" "0.15.0" '
+    <circle cx="206" cy="166" r="46"/>
+    <circle cx="306" cy="166" r="46"/>
+    <circle cx="206" cy="266" r="46"/>
+    <path d="M306 220 A46 46 0 1 1 306 312 L306 220 Z"/>
+    <rect x="160" y="346" width="92" height="46" rx="23"/>'
+inject_app texturecraft "TextureCraft" "Texture painting and material authoring" "#d97706" "0.3.0" '
+    <circle cx="256" cy="256" r="130"/>
+    <path d="M170 210 C210 170 300 170 342 212"/>
+    <path d="M158 268 C210 240 300 240 354 270"/>
+    <path d="M186 322 C226 296 292 296 328 322"/>'
+inject_app materialcraft "MaterialCraft" "Material design system playground"   "#10b981" "0.1.0" '
+    <rect x="116" y="116" width="130" height="130" rx="12"/>
+    <rect x="266" y="116" width="130" height="130" rx="65"/>
+    <rect x="116" y="266" width="280" height="130" rx="12"/>'
 
 echo "done"

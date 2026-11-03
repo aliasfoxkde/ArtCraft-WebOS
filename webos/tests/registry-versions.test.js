@@ -21,9 +21,10 @@ const PACKAGING = join(process.cwd(), '..', 'packaging');
 
 // Every craft app rides the fetch-apps.sh pipeline: upstream publishes a
 // web release zip for each of them.
-const FETCHED = ['cadcraft', 'deckcraft', 'designcraft', 'effectcraft', 'firecraft',
-  'gridcraft', 'lightcraft', 'pdfcraft', 'photocraft', 'solidcraft', 'soundcraft',
-  'vectorcraft', 'wordcraft'];
+const FETCHED = ['cadcraft', 'deckcraft', 'designcraft', 'effectcraft', 'filmcraft',
+  'figcraft', 'firecraft', 'gridcraft', 'lightcraft', 'materialcraft', 'pdfcraft',
+  'photocraft', 'solidcraft', 'soundcraft', 'texturecraft', 'vectorcraft',
+  'wordcraft'];
 
 // Apps whose bundle gets the deployment's PWA wiring injected.
 const INJECTED = FETCHED.filter((id) => id !== 'effectcraft');
@@ -83,7 +84,9 @@ describe('craft app version rows stay in sync across the pipeline', () => {
     for (const id of FETCHED) {
       const row = APP_INDEX.find((a) => a.id === id);
       expect(row, `${id} missing from the registry`).toBeDefined();
-      expect(row.url, `${id} registry url`).toMatch(/^https:\/\//);
+      // Consolidated apps ship on the same origin under apps/<name>/;
+      // the rest embed from their own pages.dev host.
+      expect(row.url, `${id} registry url`).toMatch(/^(https:\/\/|apps\/[a-z]+\/$)/);
     }
   });
 });

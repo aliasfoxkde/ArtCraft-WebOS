@@ -20,28 +20,39 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PORT = Number(process.env.SWEEP_PORT || 4219);
+// SWEEP_BASE drives a deployed target (e.g. https://artcraft-webos.pages.dev)
+// instead of the local vite preview. Required for the consolidated hosting:
+// vite preview SPA-fallbacks every path, so /apps/<name>/ iframes would load
+// the shell instead of the app bundle — only real static serving (Pages)
+// exercises the sub-path embeds.
+const BASE = process.env.SWEEP_BASE || `http://127.0.0.1:${PORT}`;
 const SHOTS = process.env.SWEEP_SHOTS || '/var/tmp/sweep-shots';
 mkdirSync(SHOTS, { recursive: true });
 
-/* ---- serve dist/ ---- */
+/* ---- serve dist/ (skipped when SWEEP_BASE points at a deployment) ---- */
 // WEBOS_DIR defaults to the webos/ checkout that ships next to this script,
 // so the sweep runs in CI (where the checkout path is unknown) as well as
 // locally. Override with WEBOS_DIR=... when pointing at a different tree.
 const REPO_ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const WEBOS_DIR = process.env.WEBOS_DIR || join(REPO_ROOT, 'webos');
-if (!existsSync(join(WEBOS_DIR, 'dist', 'index.html'))) {
+if (!process.env.SWEEP_BASE && !existsSync(join(WEBOS_DIR, 'dist', 'index.html'))) {
   console.error(`sweep: no build at ${join(WEBOS_DIR, 'dist', 'index.html')} — run "npm run build" in webos/ first`);
   process.exit(2);
 }
 
-const srv = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1',
-  '--port', String(PORT), '--strictPort'],
-  { cwd: WEBOS_DIR, detached: true, stdio: 'pipe' });
+let srv = null;
+if (!process.env.SWEEP_BASE) {
+  srv = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1',
+    '--port', String(PORT), '--strictPort'],
+    { cwd: WEBOS_DIR, detached: true, stdio: 'pipe' });
+}
 let srvOut = '';
-srv.stdout.on('data', (d) => { srvOut += d; });
-srv.stderr.on('data', (d) => { srvOut += d; });
-for (let i = 0; i < 40; i++) {
-  try { await fetch(`http://127.0.0.1:${PORT}/`); break; } catch { await new Promise((r) => setTimeout(r, 500)); }
+srv?.stdout.on('data', (d) => { srvOut += d; });
+srv?.stderr.on('data', (d) => { srvOut += d; });
+if (!process.env.SWEEP_BASE) {
+  for (let i = 0; i < 40; i++) {
+    try { await fetch(`http://127.0.0.1:${PORT}/`); break; } catch { await new Promise((r) => setTimeout(r, 500)); }
+  }
 }
 
 /* ---- chromium ---- */
@@ -183,7 +194,7 @@ try {
 console.log(`firecraft-web.pages.dev reachable: ${firecraftReachable}`);
 
 await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
-await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+await send('Page.navigate', { url: `${BASE}/` });
 await poll(`!!document.querySelector('#start-btn')`, 60000);
 await settleAnim();
 
@@ -356,8 +367,18 @@ const PLUGIN_CHECKS = {
     await wait(1200);
     await assertPoll(`(document.querySelector('.win')?.textContent || '').trim().length > 0`, 'chat window empty');
   },
+  snippet: async () => {
+    await poll(`!!document.querySelector('.snip-toolbar')`, 8000);
+    // the annotation stage must mount its empty state, not just a titlebar
+    await assertPoll(`/No capture yet/i.test((document.querySelector('.snip')?.textContent) || '')`, 'snippet stage shows no empty state');
+  },
+  cast: async () => {
+    await poll(`!!document.querySelector('.cast-toolbar')`, 8000);
+    // the scene canvas and the no-sources state both render without a screen share
+    await assertPoll(`!!document.querySelector('.cast-stage') && /No sources/i.test((document.querySelector('.cast')?.textContent) || '')`, 'cast scene stage missing');
+  },
 };
-const PLUGIN_ORDER = ['terminal', 'calc', 'notepad', 'editor', 'files', 'browser', 'taskmgr', 'photos', 'video', 'weather', 'chat'];
+const PLUGIN_ORDER = ['terminal', 'calc', 'notepad', 'editor', 'files', 'browser', 'taskmgr', 'photos', 'video', 'weather', 'chat', 'snippet', 'cast'];
 for (const appId of PLUGIN_ORDER) {
   await phase(`app-${appId}`, async () => {
     const opened = await evalJs(`(() => { __os.launch(${JSON.stringify(appId)}); return true; })()`);
@@ -428,7 +449,7 @@ await phase('store-install', async () => {
 });
 
 /* ================ F. external embeds + FireCraft bridge ================ */
-for (const [id, waitMs] of [['cadcraft', 12000], ['photocraft', 12000], ['firecraft', 15000], ['youtube', 5000]]) {
+for (const [id, waitMs] of [['cadcraft', 12000], ['photocraft', 12000], ['firecraft', 15000], ['filmcraft', 20000], ['figcraft', 20000], ['texturecraft', 20000], ['materialcraft', 20000], ['youtube', 5000]]) {
   await phase(`embed-${id}`, async () => {
     await evalJs(`__os.launch(${JSON.stringify(id)})`);
     await poll(`document.querySelectorAll('.win').length >= 1`, 8000);
@@ -656,7 +677,7 @@ await phase('taskbar-groups', async () => {
 await phase('persistence', async () => {
   await evalJs(`__os.setTheme({ accent: '#ff5a5a' })`);
   await wait(500);
-  await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+  await send('Page.navigate', { url: `${BASE}/` });
   await poll(`!!document.querySelector('#start-btn')`, 60000);
   await wait(800);
   const accent = await evalJs(`getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()`);

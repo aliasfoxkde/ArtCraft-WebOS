@@ -55,7 +55,7 @@ export const DEFAULT_APPS = [
     description: 'Layer-based raster image editing: selections, masks, brushes, filters, and adjustment layers with non-destructive editing — the flagship ArtCraft editor.',
   },
   {
-    id: 'vectorcraft', name: 'VectorCraft', tagline: 'Vector illustration', version: '0.17.0',
+    id: 'vectorcraft', name: 'VectorCraft', tagline: 'Vector illustration', version: '0.21.0',
     url: 'https://vectorcraft-web-9y7.pages.dev/', icon: 'icons/craft/vectorcraft.png', accent: '#a78bfa', embed: true,
     developer: 'ArtCraft', category: 'Design', rating: 4.7, reviews: 165,
     description: 'Bezier drawing, paths, booleans, gradients, and artboards for illustration and logo work. Exports clean SVG — infinitely scalable by nature.',
@@ -95,6 +95,30 @@ export const DEFAULT_APPS = [
     url: 'https://solidcraft-web-cfu.pages.dev/', icon: 'icons/craft/solidcraft.png', accent: '#94a3b8', embed: true,
     developer: 'Tangency Labs', category: 'Productivity', rating: 4.5, reviews: 64,
     description: 'An interactive rigid-body physics sandbox: sketch shapes, joints, and constraints, then run the simulation live in the browser — WebAssembly-powered physics without a desktop install.',
+  },
+  {
+    id: 'filmcraft', name: 'FilmCraft', tagline: 'Film production', version: '0.17.0',
+    url: 'apps/filmcraft/', icon: 'icons/craft/filmcraft.png', accent: '#f43f5e', embed: true,
+    developer: 'ArtCraft', category: 'Media', rating: 4.6, reviews: 71,
+    description: 'Film production pipeline: screenplays, storyboards, shot lists, schedules, and an edit timeline — a clean-room reimagining of the classic production suite in Rust/WebAssembly.',
+  },
+  {
+    id: 'figcraft', name: 'FigCraft', tagline: 'Interface design', version: '0.15.0',
+    url: 'apps/figcraft/', icon: 'icons/craft/figcraft.png', accent: '#0ea5e9', embed: true,
+    developer: 'ArtCraft', category: 'Design', rating: 4.7, reviews: 88,
+    description: 'Collaborative interface design and prototyping: frames, auto-layout, components, variants, and interactive prototypes — a clean-room reimagining of the classic design tool in Rust/WebAssembly.',
+  },
+  {
+    id: 'texturecraft', name: 'TextureCraft', tagline: 'Texture & material authoring', version: '0.3.0',
+    url: 'apps/texturecraft/', icon: 'icons/craft/texturecraft.png', accent: '#d97706', embed: true,
+    developer: 'ArtCraft', category: 'Design', rating: 4.5, reviews: 42,
+    description: 'Procedural texture painting and PBR material authoring: layer stacks, mask generators, and bake-to-export workflows for game and render pipelines — in Rust/WebAssembly.',
+  },
+  {
+    id: 'materialcraft', name: 'MaterialCraft', tagline: 'Material playground', version: '0.1.0',
+    url: 'apps/materialcraft/', icon: 'icons/craft/materialcraft.png', accent: '#10b981', embed: true,
+    developer: 'ArtCraft', category: 'Design', rating: 4.2, reviews: 19,
+    description: 'A playground for PBR materials: tweak albedo, roughness, metalness, and normal maps against sample geometry and lighting — a live laboratory for surface look development in Rust/WebAssembly.',
   },
 
   // -- extra default apps --

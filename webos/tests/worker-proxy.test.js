@@ -8,7 +8,14 @@ import { describe, it, expect, vi } from 'vitest';
 import worker from '../public/_worker.js';
 
 const SITE = 'https://artcraft-webos.pages.dev';
-const call = (path, init = {}) => worker.fetch(new Request(`${SITE}${path}`, init));
+// Minimal Pages env: the worker's non-proxy paths fall through to the asset
+// store. The stub records what the store saw instead of serving anything.
+const calls = [];
+const env = {
+  ASSETS: { fetch: (req) => { calls.push(req.url); return new Response('stub'); } },
+  CRAFTWEB: { get: async () => null },
+};
+const call = (path, init = {}) => worker.fetch(new Request(`${SITE}${path}`, init), env);
 
 describe('fail-closed endpoint', () => {
   it('answers 410 on every proxied path, with a JSON error and no fetch', async () => {
@@ -16,7 +23,6 @@ describe('fail-closed endpoint', () => {
       '/proxy?url=https%3A%2F%2Fa.b%2F',
       '/proxy/form?url=https%3A%2F%2Fa.b%2F&q=cats',
       '/proxy',
-      '/elsewhere',
     ]) {
       const resp = await call(path);
       expect(resp.status).toBe(410);
@@ -42,6 +48,32 @@ describe('fail-closed endpoint', () => {
     expect(resp.headers.get('cache-control')).toBe('no-store');
     expect(resp.headers.get('x-content-type-options')).toBe('nosniff');
     expect(resp.headers.get('content-type')).toContain('application/json');
+  });
+
+  it('non-wasm asset paths fall through to the asset store', async () => {
+    await call('/apps/filmcraft/index.html');
+    expect(calls).toEqual([`${SITE}/apps/filmcraft/index.html`]);
+  });
+
+  it('wasm under /apps/ streams from R2 with immutable caching', async () => {
+    const obj = {
+      body: new ReadableStream({ start: (c) => { c.enqueue(new Uint8Array([0, 0x61, 0x73, 0x6d])); c.close(); } }),
+      writeHttpMetadata: (h) => h.set('Content-Type', 'application/wasm'),
+      httpEtag: '"abc123"',
+    };
+    env.CRAFTWEB = { get: async () => obj };
+    const resp = await call('/apps/filmcraft/filmcraft_web_bg.wasm?v=839d474d4dd2dedc');
+    expect(resp.status).toBe(200);
+    expect(resp.headers.get('content-type')).toBe('application/wasm');
+    expect(resp.headers.get('cache-control')).toContain('immutable');
+    expect(resp.headers.get('etag')).toBe('"abc123"');
+    env.CRAFTWEB = { get: async () => null };
+  });
+
+  it('a wasm R2 miss falls through to the asset store, not a bare 404', async () => {
+    const resp = await call('/apps/figcraft/missing_bg.wasm');
+    expect(calls[calls.length - 1]).toContain('/apps/figcraft/missing_bg.wasm');
+    expect(resp.status).toBe(200); // stub asset store answer
   });
 
   it('does not reflect the target URL or honor caller-supplied headers', async () => {

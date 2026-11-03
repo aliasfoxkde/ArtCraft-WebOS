@@ -57,11 +57,16 @@ afterEach(() => {
 });
 
 // Lazy chunk resolution races the macro-task queue — drain until every
-// window has left its "Starting …" Suspense fallback (bounded, then asserted).
+// window has left its "Starting …" Suspense fallback. The loop condition
+// is the progress signal (absence of fallbacks), not a fixed drain count;
+// the budget is generous because a loaded scheduler (concurrent workers,
+// CI) stretches each 10 ms tick well past its nominal delay. Bounded,
+// then asserted: a stuck fallback fails right here, not implicitly later.
 const settle = async () => {
-  for (let i = 0; i < 100 && document.body.textContent.includes('Starting '); i += 1) {
+  for (let i = 0; i < 600 && document.body.textContent.includes('Starting '); i += 1) {
     await act(async () => { await new Promise((r) => setTimeout(r, 10)); });
   }
+  expect(document.body.textContent.includes('Starting '), 'windows still stuck on Suspense fallback after settle').toBe(false);
 };
 
 const LAZY_APPS = ['browser', 'video', 'weather', 'files', 'chat', 'notepad', 'taskmgr'];
@@ -92,6 +97,14 @@ describe('lazy plugin chunks', () => {
     const { APP_INDEX } = await import('../src/os/registry.js');
     for (const id of Object.keys(APP_COMPONENTS)) {
       expect(APP_INDEX.some((a) => a.id === id), `registry is missing component key "${id}"`).toBe(true);
+    }
+    // The reverse direction is the one that bit Snippet and CastCraft: a
+    // manifest registered without a component key renders a window that
+    // never loads (Window.jsx finds no APP_COMPONENTS entry and no embed
+    // URL). Every bundled plugin manifest must have a component.
+    const { PLUGIN_APPS } = await import('../src/apps/manifests.js');
+    for (const app of PLUGIN_APPS) {
+      expect(APP_COMPONENTS[app.id], `plugin "${app.id}" has a manifest but no component in APP_COMPONENTS`).toBeDefined();
     }
   });
 });

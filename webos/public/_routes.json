@@ -1,5 +1,20 @@
 {
   "version": 1,
-  "include": ["/proxy", "/proxy/*"],
-  "exclude": []
+  "include": ["/proxy", "/proxy/*", "/apps/*"],
+  "exclude": [
+    "/apps/*/index.html",
+    "/apps/*/*.js",
+    "/apps/*/*.css",
+    "/apps/*/*.png",
+    "/apps/*/*.svg",
+    "/apps/*/*.webmanifest",
+    "/apps/*/*.txt",
+    "/apps/*/*.md",
+    "/apps/*/*.html",
+    "/apps/*/icons/*",
+    "/apps/*/snippets/*",
+    "/apps/*/fonts/*",
+    "/apps/*/assets/*",
+    "/apps/*/licenses/*"
+  ]
 }

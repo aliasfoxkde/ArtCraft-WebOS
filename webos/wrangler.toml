@@ -1,0 +1,7 @@
+name = "artcraft-webos"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-09"
+
+[[r2_buckets]]
+binding = "CRAFTWEB"
+bucket_name = "craftweb"

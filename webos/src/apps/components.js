@@ -19,4 +19,6 @@ export const APP_COMPONENTS = {
   photos: lazy(() => import('./photos/Photos.jsx')),
   notepad: lazy(() => import('./notepad/Notepad.jsx')),
   taskmgr: lazy(() => import('./taskmgr/TaskManager.jsx')),
+  snippet: lazy(() => import('./snippet/SnippetApp.jsx')),
+  cast: lazy(() => import('./cast/CastApp.jsx')),
 };
