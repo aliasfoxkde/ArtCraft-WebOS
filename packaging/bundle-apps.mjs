@@ -15,7 +15,7 @@ const CAP = 25 * 1024 * 1024;
 
 const src = await import('node:fs').then((fs) => fs.readFileSync(join(root, 'packaging', 'fetch-apps.sh'), 'utf8'));
 const block = src.slice(src.indexOf('APPS_LIST=('), src.indexOf(')', src.indexOf('APPS_LIST=(')));
-const names = [...block.matchAll(/"([a-z]+) [0-9][0-9.]*[a-z ]*"/g)].map((m) => m[1]).sort();
+const names = [...block.matchAll(/"([a-z]+) [0-9][0-9.]*[a-z0-9 -]*"/g)].map((m) => m[1]).sort();
 if (!names.length) throw new Error('no apps parsed from fetch-apps.sh APPS_LIST');
 
 rmSync(dist, { recursive: true, force: true });

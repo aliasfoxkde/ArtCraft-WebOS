@@ -21,7 +21,7 @@ const PACKAGING = join(process.cwd(), '..', 'packaging');
 
 // Every craft app rides the fetch-apps.sh pipeline: upstream publishes a
 // web release zip for each of them.
-const FETCHED = ['cadcraft', 'deckcraft', 'designcraft', 'effectcraft', 'filmcraft',
+const FETCHED = ['anything', 'cadcraft', 'deckcraft', 'designcraft', 'effectcraft', 'filmcraft',
   'figcraft', 'firecraft', 'gridcraft', 'lightcraft', 'materialcraft', 'pdfcraft',
   'photocraft', 'solidcraft', 'soundcraft', 'texturecraft', 'vectorcraft',
   'wordcraft'];

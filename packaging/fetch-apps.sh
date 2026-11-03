@@ -27,9 +27,11 @@ while [ $# -gt 0 ]; do
 done
 
 # app version pairs — keep in sync with webos/src/os/registry.js
-# Each entry: "<name> <ver>" or "<name> <ver> <org>" (default org = storytold)
+# Each entry: "<name> <ver>", "<name> <ver> <org>", or
+# "<name> <ver> <org> <repo>" when the repo name differs from the app name
 APPS_LIST=(
   "cadcraft 0.13.0"
+  "anything 0.3.0 storytold craft-anything"
   "deckcraft 0.11.1"
   "designcraft 0.13.0"
   "effectcraft 0.17.0"
@@ -54,20 +56,22 @@ APPS_LIST=(
 
 mkdir -p "$ZIPS" "$APPS"
 
-fetch_one() { # name version [org]
-  local name=$1 ver=$2 org=${3:-$ORG}
-  local zip="$ZIPS/$name-web-$ver.zip" dest="$APPS/$name"
+fetch_one() { # name version [org] [repo]
+  local name=$1 ver=$2 org=${3:-$ORG} repo=${4:-$name}
+  # upstream names the asset after the REPO, which may differ from the app id;
+  # we store the zip under the asset's own name
+  local asset="$repo-web-$ver.zip" zip="$ZIPS/$repo-web-$ver.zip" dest="$APPS/$name"
   if [ -d "$dest" ] && [ "$FORCE" -eq 0 ]; then
     echo "== $name $ver: already present (use --force to refetch)"
     return 0
   fi
   if [ ! -f "$zip" ]; then
     echo "== $name $ver: downloading release zip"
-    gh release download "v$ver" -R "$org/$name" -p "$name-web-$ver.zip" -D "$ZIPS" --clobber
+    gh release download "v$ver" -R "$org/$repo" -p "$asset" -D "$ZIPS" --clobber
   fi
   # verify against the release's checksums when published
-  if gh release download "v$ver" -R "$org/$name" -p 'SHA256SUMS.txt' -O "$zip.sums" --clobber 2>/dev/null; then
-    (cd "$ZIPS" && grep "$name-web-$ver.zip" "$zip.sums" | sed 's|  \*|  |' | sha256sum -c -) \
+  if gh release download "v$ver" -R "$org/$repo" -p 'SHA256SUMS.txt' -O "$zip.sums" --clobber 2>/dev/null; then
+    (cd "$ZIPS" && grep "$asset" "$zip.sums" | sed 's|  \*|  |' | sha256sum -c -) \
       || { echo "checksum mismatch for $zip" >&2; exit 1; }
   else
     echo "   (no SHA256SUMS.txt published for $name v$ver — skipping verify)"
@@ -90,6 +94,6 @@ for entry in "${APPS_LIST[@]}"; do
   [ -n "$APP" ] && [ "$1" != "$APP" ] && continue
   # "${3:-$ORG}" — a two-field entry has no org field, and `set -u` would
   # abort on an unbound $3.
-  fetch_one "$1" "$2" "${3:-$ORG}"
+  fetch_one "$1" "$2" "${3:-$ORG}" "${4:-}"
 done
 echo "done. builds in apps/ (gitignored — deployed via wrangler, see README)."

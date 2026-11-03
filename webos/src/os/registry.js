@@ -97,6 +97,12 @@ export const DEFAULT_APPS = [
     description: 'An interactive rigid-body physics sandbox: sketch shapes, joints, and constraints, then run the simulation live in the browser — WebAssembly-powered physics without a desktop install.',
   },
   {
+    id: 'anything', name: 'Craft Anything', tagline: 'Study & rebuild any software', version: '0.3.0',
+    url: 'apps/anything/', icon: 'icons/craft/anything.png', accent: '#4e7bfb', embed: true,
+    developer: 'ArtCraft', category: 'Productivity', rating: null, reviews: 0,
+    description: 'Understand how any website, app, or game works, then have an agent craft your own version: real inspection tools study the target, a coding agent builds a clean-room project, and the result is checked against the original and refined — an open-source engine in pure Rust.',
+  },
+  {
     id: 'filmcraft', name: 'FilmCraft', tagline: 'Film production', version: '0.17.0',
     url: 'apps/filmcraft/', icon: 'icons/craft/filmcraft.png', accent: '#f43f5e', embed: true,
     developer: 'ArtCraft', category: 'Media', rating: 4.6, reviews: 71,
