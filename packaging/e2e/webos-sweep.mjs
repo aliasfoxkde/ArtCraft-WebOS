@@ -168,6 +168,19 @@ const centerOf = async (sel) => evalJs(`(() => {
   return b ? [b.x + b.width / 2, b.y + b.height / 2] : null;
 })()`);
 const typeText = async (text) => { await send('Input.insertText', { text }); };
+const downloadFromFiles = async (filename) => {
+  const downloadDir = join(profile, 'downloads');
+  mkdirSync(downloadDir, { recursive: true });
+  await send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir });
+  await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^=${JSON.stringify(filename)}]')`, `Files did not show ${filename}`);
+  await evalJs(`document.querySelector('.f-grid .f-tile[title^=${JSON.stringify(filename)}] [title="Download"]')?.click()`);
+  const downloadedPath = join(downloadDir, filename);
+  for (let attempt = 0; attempt < 80 && !existsSync(downloadedPath); attempt++) await wait(100);
+  if (!existsSync(downloadedPath)) throw new Error(`Files download did not produce ${filename}`);
+  const bytes = readFileSync(downloadedPath);
+  rmSync(downloadDir, { recursive: true, force: true });
+  return bytes;
+};
 const installBackupDbHarness = () => evalJs(`window.__sweepBackupDb = (() => {
   let connection;
   const open = () => connection || (connection = new Promise((resolve, reject) => {
@@ -375,20 +388,10 @@ const PLUGIN_CHECKS = {
     await assertPoll(`JSON.stringify(localStorage).includes(${JSON.stringify(noteText)})`, 'notepad autosave missing from localStorage', 4000);
     await evalJs(`document.querySelector('.np-btn[title^="Copy this note"]')?.click()`);
     await assertPoll(`document.querySelector('.np-msg')?.textContent.includes('saved ${noteTitle} → Files')`, 'notepad export did not report success');
-    const exported = await evalJs(`(async () => {
-      const db = await new Promise((resolve, reject) => {
-        const request = indexedDB.open('webos', 1);
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-      });
-      const record = await new Promise((resolve, reject) => {
-        const request = db.transaction('files', 'readonly').objectStore('files').get('/Home/${noteTitle}');
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-      });
-      return record ? await record.blob.text() : null;
-    })()`);
-    if (exported !== noteText) throw new Error(`notepad export bytes differ: ${JSON.stringify(exported)}`);
+    await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); __os.launch('files'); return true; })()`);
+    await assertPoll(`!!document.querySelector('.f-grid')`, 'Files did not open for the exported note');
+    const exported = await downloadFromFiles(noteTitle);
+    if (!exported.equals(Buffer.from(noteText))) throw new Error('Notepad export bytes differ from the note text');
     await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); __os.launch('notepad'); return true; })()`);
     await assertPoll(`document.querySelector('.np-title')?.value === ${JSON.stringify(noteTitle)} && document.querySelector('.np-text')?.value === ${JSON.stringify(noteText)}`, 'notepad note did not persist after close and reopen');
   },
@@ -431,30 +434,9 @@ const PLUGIN_CHECKS = {
       return true;
     })()`);
     await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^="sweep-import.txt"]')`, 'Files did not import the selected text file');
-    const imported = await evalJs(`(async () => {
-      const db = await new Promise((resolve, reject) => {
-        const request = indexedDB.open('webos', 1);
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-      });
-      const record = await new Promise((resolve, reject) => {
-        const request = db.transaction('files', 'readonly').objectStore('files').get('/Home/sweep-dir/sweep-import.txt');
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-      });
-      return record ? await record.blob.text() : null;
-    })()`);
-    if (imported !== importText) throw new Error(`Files import bytes differ: ${JSON.stringify(imported)}`);
     await shot('files-imported-organized');
-    const downloadDir = join(profile, 'files-download');
-    mkdirSync(downloadDir, { recursive: true });
-    await send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir });
-    await evalJs(`document.querySelector('.f-grid .f-tile[title^="sweep-import.txt"] [title="Download"]')?.click()`);
-    const downloadedPath = join(downloadDir, 'sweep-import.txt');
-    for (let attempt = 0; attempt < 80 && !existsSync(downloadedPath); attempt++) await wait(100);
-    if (!existsSync(downloadedPath)) throw new Error('Files download did not produce sweep-import.txt');
-    if (!readFileSync(downloadedPath).equals(Buffer.from(importText))) throw new Error('Files downloaded bytes differ from the imported file');
-    rmSync(downloadDir, { recursive: true, force: true });
+    const downloaded = await downloadFromFiles('sweep-import.txt');
+    if (!downloaded.equals(Buffer.from(importText))) throw new Error('Files downloaded bytes differ from the imported file');
   },
   browser: async () => {
     await poll(`!!document.querySelector('[aria-label="Address and search bar"]')`, 8000);
