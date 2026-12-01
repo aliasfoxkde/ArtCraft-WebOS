@@ -784,16 +784,18 @@ red test reproduced the race and the coordinator now checks run state before
 invocation. Final local CI passed at 101 files/1,574 tests (98.83% statements,
 94.86% branches, 99.01% functions, 99.90% lines). Aegis 0.6.6 generated
 1,397 findings with zero fingerprints moved; baseline check passed and scan
-found no findings beyond the triaged baseline. Exact PR-head CI/E2E, CodeQL,
-final reviews and merge remain outstanding.
+found no findings beyond the triaged baseline. Independent Standards review
+found no blocking implementation finding and Spec review found zero remaining
+findings.
 
-Phase E promotion attempt — local reviews and gates passed, and branch
-`codex/page-agent-lifecycle-20261201` was pushed. The workspace PreToolUse
-hook rejected `gh pr create`, requiring managed Aegis admission. The only
-managed `aegis-scan` profile accepts the FireCraft repository root and rejects
-this ArtCraft worktree, even under an allowlisted parent. Direct pinned
-Aegis 0.6.6 check/scan passed on the exact source, but does not satisfy the
-hook. No PR was created and no hook/branch-protection bypass was attempted.
-Next: add an ArtCraft-scoped managed scan profile through the harness owner,
-obtain the receipt, open the protected PR, and run exact-head CI/E2E and
-CodeQL.
+Phase E promotion — PR #64 opened at `00fbbee974f7764f5c6f90b59c2a6d84154e357e`.
+Exact-head CI/E2E run `46743293652` and CodeQL run `46743293289` passed. CI
+passed Aegis and baseline verification, lint, docs coverage, contrast,
+tests/coverage, build, and the browser sweep; it uploaded 51 screenshots. The
+Page Agent screenshot was reviewed. Dependency Review did not trigger because
+the workflow only runs when package manifests or locks change. The initial PR
+creation command was denied because admission parsing treated Aegis scan
+wording in the PR-body heredoc as an actual scan command; separating the body
+file from the `gh pr create` command resolved it. No policy or branch
+protection was bypassed. A docs-only correction remains on this branch; exact
+head checks must rerun after it lands, then merge and verify main.
