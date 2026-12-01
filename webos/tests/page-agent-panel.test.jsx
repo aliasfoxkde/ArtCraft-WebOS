@@ -252,10 +252,11 @@ describe('Page Agent panel', () => {
     expect(container.querySelector('[role="alert"]').textContent).toBe('The browser task failed.');
   });
 
-  it('allows the user to stop an active task even when the extension stop call throws', async () => {
+  it('keeps task controls locked until a stopped task has actually settled', async () => {
+    let resolveTask;
     bridge.pageAgentExtensionStatus.mockReturnValue({ available: true, version: '2.0' });
     bridge.hasPageAgentToken.mockReturnValue(true);
-    bridge.executePageAgentTask.mockImplementation(() => new Promise(() => {}));
+    bridge.executePageAgentTask.mockImplementation(() => new Promise((resolve) => { resolveTask = resolve; }));
     bridge.stopPageAgentTask.mockImplementationOnce(() => { throw new Error('extension disconnected'); });
     const { container } = render(<PageAgentPanel />);
 
@@ -264,9 +265,17 @@ describe('Page Agent panel', () => {
     await act(async () => { fireEvent.click(button(container, 'Run browser task')); });
     expect(button(container, 'Stop task')).not.toBeUndefined();
 
-    fireEvent.click(button(container, 'Stop task'));
+    const stopButton = button(container, 'Stop task');
+    fireEvent.click(stopButton);
     expect(bridge.stopPageAgentTask).toHaveBeenCalledOnce();
+    expect(container.textContent).toContain('Result · stopping');
+    expect(stopButton.disabled).toBe(true);
+    expect(button(container, 'Run browser task')).toBeUndefined();
+
+    await act(async () => { resolveTask({ success: true, data: 'late result' }); });
     expect(container.textContent).toContain('Result · stopped');
+    expect(container.textContent).not.toContain('late result');
+    expect(button(container, 'Run browser task')).toBeDefined();
   });
 
   it('keeps a stopped state when the extension resolves the task later', async () => {
