@@ -41,8 +41,8 @@ export async function firecraftRestore(frame, path) {
 
    Embeds also get the file-storage bridge: a window 'message' listener that
    serves webos:file-* requests from this app's private /Apps/<id>/ folder.
-   handleBridge checks the message itself; here we additionally pin the event
-   to THIS iframe's window so sibling frames can't impersonate each other. */
+   handleBridge checks the message itself; this listener also pins the event
+   to this iframe's window and configured app origin. */
 export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportRequest }) {
   // NB: no onError/failed fallback here — React never dispatches `error` for
   // iframes (it traps only `load`), so such a handler would be dead code.
@@ -53,7 +53,7 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
   useEffect(() => {
     if (!embed) return undefined;
     const onMsg = async (event) => {
-      if (event.source !== frame.current?.contentWindow) return;
+      if (event.source !== frame.current?.contentWindow || event.origin !== appOrigin(app.url)) return;
       const fd = event.data;
       // FireCraft: autosave on 'applied', restore on 'ready'.
       if (fd?.source === 'firecraft') {
