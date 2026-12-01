@@ -48,6 +48,15 @@ describe('useModalFocus', () => {
     expect(document.activeElement).toBe(dialog);
   });
 
+  it('wraps Shift+Tab from the initial dialog focus to the last control', () => {
+    render(<Trap />);
+    const dialog = screen.getByRole('dialog');
+    const last = screen.getByTestId('last');
+    expect(document.activeElement).toBe(dialog);
+    fireEvent.keyDown(dialog, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement).toBe(last);
+  });
+
   it('wraps Tab from the last focusable back to the first', () => {
     render(<Trap />);
     const first = screen.getByTestId('first');
