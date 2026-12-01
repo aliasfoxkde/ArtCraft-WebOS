@@ -56,10 +56,12 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 - Authenticated alert inventory: 0 open CodeQL, Dependabot and secret-scanning alerts at baseline time.
 - Current main CI artifact uses `index-qu_aG5tX.js` / `index-BkezM_LH.css`; production serves `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css`. Deployment is therefore outstanding.
 - The #37 scenario map identifies first-run disclosures, full browser Notes/Files/Editor workflows, offline/reconnect, complete keyboard/screen-reader acceptance and exact-release deployment as gaps; see the plan's evidence table.
-- Welcome disclosures and keyboard focus behavior are now covered by focused component tests and a browser-sweep assertion. Notepad sweep coverage now includes edited content, persisted note state, exported Blob bytes, close/reopen and reload persistence. The local Chromium sweep remains inconclusive before first screenshot; see the plan completion record.
+- Welcome disclosures, keyboard focus and Enter activation passed the exact PR #62 browser sweep. Notepad and Files flows passed end-to-end, including Files UI downloads compared byte-for-byte, close/reopen and reload persistence. E2E screenshot artifact was reviewed; see CI run `46722868835` and the plan completion record.
 - The user directed completion of all recommendations after the roadmap listed these seams. I interpret that broad authorization to cover the user-facing browser, public bridge and Page Agent coordinator seams, without claiming a separate explicit selection. The latest Standards review found the direct IndexedDB assertions implementation-coupled; those were replaced with Files UI download and byte comparisons.
 - Focused documentation validation: docs coverage and references, 4 tests passed on this branch after the index and quality updates.
 
 ## Completion record
+
+2026-12-01 — PR #62 head `a1741ccd786496c215d3defdcdf42ddb9376bf51`: CI/E2E run `46722868835` passed (32/32 phases; 51 screenshots); CodeQL run `46722868831` passed. Independent Standards and Spec reviews completed. The first review exposed a false-green keyboard fallback; the current head now asserts Enter activation without a programmatic click and resets file-picker interception in `finally`. PR merge/release/deployment have not happened. Remaining #37 acceptance gaps are in the plan table; do not close #37 until those and exact deployed-bundle acceptance are resolved.
 
 Append dated implementation, review, test, merge, deployment and issue receipts here. Do not close this task or issue #37 while any P0 workflow or release criterion remains unverified.

@@ -680,3 +680,32 @@ Validation: `npm run ci` green — lint zero warnings, coverage
 Sweep PASS 31/31, 0 page errors. Docs gates green. Remaining: push branch,
 open PR, close #12 on merge; release + deploy is a separate user-facing
 step (v3.25.0).
+
+## 2026-12-01 — system improvement PR #62 exact-head verification
+
+Continued in isolated worktree `/var/tmp/artcraft-system-improvement`; the
+original checkout and its existing dirty state were not changed. Refreshed
+authenticated GitHub state: PR #62 is open; six product issues remain open;
+CodeQL, Dependabot and secret-scanning each report zero open alerts. The
+`Safeguards` ruleset remains active with required CI and security/quality
+checks.
+
+The earlier exact-head CI run `46719811657` failed in E2E on the Welcome,
+Files-import and Notes-persistence phases. Corrected the welcome overlay
+assertion, used the actual Files picker through CDP, compared import/export
+bytes via Files UI downloads, and moved note reload verification before the
+backup phase mutates state. A first candidate E2E pass (`46721885118`, 32/32)
+revealed a false-green keyboard fallback during independent review. Removed
+that click fallback, sent rawKeyDown/char/keyUp and required Enter to dismiss
+Welcome; file chooser interception now resets in `finally` on failure.
+
+Latest code head `a1741ccd786496c215d3defdcdf42ddb9376bf51` passed CI run
+`46722868835` (Aegis, lint, docs, contrast, tests/coverage, build, E2E 32/32;
+51 screenshots) and CodeQL run `46722868831`. Downloaded and visually reviewed
+Welcome, desktop, Notes-after-reload, Files-import, FireCraft open-with,
+backup/restore and mobile screenshots. Independent Standards review found no
+remaining findings; Spec review confirmed Enter activation and listed the
+remaining acceptance gaps. Docs now record these receipts; they are a new
+candidate head and require fresh checks before merge. PR has not been merged;
+deployment, issue #37 closure, bridge/Page Agent architecture phases and
+remaining branch reconciliation are still pending.
