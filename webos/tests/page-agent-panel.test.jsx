@@ -78,6 +78,25 @@ describe('Page Agent panel', () => {
     expect(container.textContent).toContain('https://provider.example/v1');
   });
 
+  it('requires fresh consent after the task or provider destination changes', () => {
+    bridge.pageAgentExtensionStatus.mockReturnValue({ available: true, version: '2.0' });
+    bridge.hasPageAgentToken.mockReturnValue(true);
+    const { container } = render(<PageAgentPanel />);
+    const consent = byId(container, 'pa-agent-consent');
+
+    fireEvent.change(byId(container, 'pa-task'), { target: { value: 'Read the first page' } });
+    fireEvent.click(consent);
+    expect(consent.checked).toBe(true);
+
+    fireEvent.change(byId(container, 'pa-task'), { target: { value: 'Read a different page' } });
+    expect(consent.checked).toBe(false);
+
+    fireEvent.click(consent);
+    fireEvent.change(byId(container, 'pa-provider-url'), { target: { value: 'https://second-provider.example/v1' } });
+    expect(consent.checked).toBe(false);
+    expect(container.textContent).toContain('https://second-provider.example/v1');
+  });
+
   it('explains the optional extension boundary when no extension is installed', () => {
     const { container } = render(<PageAgentPanel />);
     expect(container.querySelector('.pa-panel')).not.toBeNull();
