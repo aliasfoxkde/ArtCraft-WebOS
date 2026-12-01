@@ -181,6 +181,36 @@ diff <(jq -r '.findings[] | [.pattern,.category,.severity,.location.file,.descri
      <(jq -r '.findings[] | [.pattern,.category,.severity,.location.file,.description] | @tsv' /var/tmp/aegis-new-baseline.json | sort)
 ```
 
+### Aegis v0.6.6 migration (2026-12-01)
+
+The scanner pin is now v0.6.6 with the release asset SHA-256
+`407baf725069f7075f3ed6e05538a8b17f6033286d6bce90302136669929d65d`.
+The installer rechecks the cached archive against this digest and extracts it
+on each invocation; a cached executable alone is never trusted. The release
+metadata and downloaded archive were independently checked, and the binary
+reports `aegis 0.6.6`.
+
+The normalized candidate from CI run
+[46555579998](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46555579998)
+contains 1,391 findings. Its semantic comparison with the v0.6.4 baseline
+removes 1,009 high-severity `pii-output-marker` matches. Upstream Aegis
+[issue #186](https://github.com/aliasfoxkde/aegis/issues/186) and
+[PR #189](https://github.com/aliasfoxkde/aegis/pull/189) document and test
+the fix: the old unbounded `ssn` alternative matched the `ssN` in React's
+`className`; the revised rule retains real SSN markers while requiring a
+valid token start. The upstream regression test and negative JSX fixture
+cover both positive and negative cases.
+
+The same candidate adds 507 informational findings: 79
+`slop-ellipsis-character`, 394 `slop-em-dash`, and 34
+`slop-typographic-quote`. These are the three source-tree punctuation rules
+from upstream [PR #160](https://github.com/aliasfoxkde/aegis/pull/160), which
+introduced the `ai-slop` category at info severity. The rules do not fail the
+scanner gate. No other semantic findings changed, and no medium- or
+high-severity findings were added. The committed baseline was copied from
+the normalized CI candidate artifact, not edited by hand; CI continues to
+fail on any later semantic or normalized-output drift.
+
 ### The raw scanner output is not reproducible — it is normalized on the way in
 
 The scanner's JSON is not byte-stable across runs of *unchanged* source, so
