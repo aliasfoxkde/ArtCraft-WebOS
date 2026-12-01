@@ -797,5 +797,5 @@ the workflow only runs when package manifests or locks change. The initial PR
 creation command was denied because admission parsing treated Aegis scan
 wording in the PR-body heredoc as an actual scan command; separating the body
 file from the `gh pr create` command resolved it. No policy or branch
-protection was bypassed. A docs-only correction remains on this branch; exact
-head checks must rerun after it lands, then merge and verify main.
+protection was bypassed. Commit `e963893` corrects the status records; exact-
+head checks must pass on that commit before merge and main verification.
