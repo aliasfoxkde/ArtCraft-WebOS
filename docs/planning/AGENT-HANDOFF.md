@@ -9,7 +9,7 @@ Primary plan: REMEDIATION-HILLCLIMB.md
 
 Systematically resolve the current open PR backlog, open issues and GitHub Security/Quality work; recover useful unique branch changes; merge safe changes; close superseded work; delete only branches proven redundant; and leave a compact, navigable documentation system.
 
-The audited PR/security remediation and issue #17 acceptance are complete. Before taking further action, read the [2026-12-01 closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md). Remaining work is limited to safe branch reconciliation, publishing the prepared Wiki landing/navigation, FireCraft/runtime branch remediation, and production deployment verification. Product issues remain owned by their GitHub issues.
+The audited PR/security remediation, issue #17 acceptance and Wiki publication are complete. Before taking further action, read the [2026-12-01 closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md). Remaining work is limited to safe branch reconciliation, FireCraft/runtime branch remediation, and production deployment verification. Product issues remain owned by their GitHub issues.
 
 The audit branch itself is documentation/planning only. It does not change application runtime, packaging, dependencies, alerts, issues, PR states or branch refs.
 
@@ -61,11 +61,12 @@ Record findings with file/line and severity. Fix blockers; record approved defer
 
 ## Remaining execution order
 
-1. Publish the prepared Wiki Home and Sidebar and check the rendered links.
-2. Compare every remaining remote branch with main. Preserve FireCraft, Page Agent architecture, plan, sweep-hardening and MVP work until unique content has a recorded merged, migrated, or deferred disposition.
-3. Resolve the FireCraft/runtime branch's clean-checkout app-bundle provisioning, stale dependency lockfile and documentation findings; rerun full checks before proposing a PR.
-4. Verify the production site against the current main artifact after a production release is authorized; record the served bundle and service-worker version.
-5. Keep issues #13, #16, #18, #19, #21 and #37 open for their own product acceptance.
+1. Compare every remaining remote branch with main. Preserve FireCraft, Page Agent architecture, plan, sweep-hardening and MVP work until unique content has a recorded merged, migrated, or deferred disposition.
+2. Resolve the FireCraft/runtime branch's clean-checkout app-bundle provisioning, stale dependency lockfile and documentation findings; rerun full checks before proposing a PR.
+3. Verify the production site against the current main artifact after a production release is authorized; record the served bundle and service-worker version.
+4. Keep issues #13, #16, #18, #19, #21 and #37 open for their own product acceptance.
+
+Wiki Home and Sidebar were published at Wiki commit `48b5bae6a1f47d08762fc7dc6c1f8d805e112a8c` after PR #58 merged. PR #58 exact-head CI/E2E and CodeQL passed (runs `46639946614` and `46639946759`).
 
 The preceding remediation phases are complete; their checks and receipts are in the [dated closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md). The detailed hill climb is retained as the original execution plan, not as a request to rerun completed phases.
 
@@ -94,4 +95,4 @@ Report final main SHA; merged/closed PRs; issues closed/remaining; alert counts 
 
 ## Copy/paste instructions
 
-Start from current main in aliasfoxkde/ArtCraft-WebOS. Read AGENTS.md and [the closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md) before acting; refresh live GitHub state because it can change. Remaining follow-ups are: publish the prepared Wiki Home/Sidebar after the docs PR merges; compare and disposition the preserved sweep-hardening, MVP, Page Agent architecture and plan branches without deleting unique work; fix and revalidate the FireCraft/runtime branch before proposing a PR; and verify a production deployment after it is authorized. Keep issues #13/#16/#18/#19/#21/#37 open for their product acceptance. Use TDD for behavior changes, review code changes on Standards and Spec axes, preserve required checks, and record exact evidence in the task/audit docs. Do not rerun completed phases unless new evidence requires it.
+Start from current main in aliasfoxkde/ArtCraft-WebOS. Read AGENTS.md and [the closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md) before acting; refresh live GitHub state because it can change. Remaining follow-ups are: compare and disposition the preserved sweep-hardening, MVP, Page Agent architecture and plan branches without deleting unique work; fix and revalidate the FireCraft/runtime branch before proposing a PR; and verify a production deployment after it is authorized. Keep issues #13/#16/#18/#19/#21/#37 open for their product acceptance. Use TDD for behavior changes, review code changes on Standards and Spec axes, preserve required checks, and record exact evidence in the task/audit docs. Do not rerun completed phases unless new evidence requires it.
