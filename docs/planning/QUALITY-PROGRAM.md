@@ -224,6 +224,7 @@ review. `packaging/aegis-baseline.mjs` removes exactly the volatile parts:
 | `stats.scan_time_ms`, `stats.io_time_ms` | wall clock cost of the scan | dropped |
 | `stats.workers_used` | the CPU count the scan happened to use (2 under `taskset -c 0,1`, 16 otherwise) | dropped |
 | `stats.findings_by_severity`, `stats.findings_by_category` | hash-map iteration order | sorted by key |
+| `stats.inspection_ledger.units` | scanner traversal order differs between runners | sorted by `unit_id` |
 
 Everything else — including `stable_id` and `fingerprint`, which are
 content-derived — is preserved verbatim. Three independent scans of unchanged

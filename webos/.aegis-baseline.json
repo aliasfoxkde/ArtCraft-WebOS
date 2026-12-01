@@ -22614,281 +22614,6 @@
       "schema_version": 1,
       "units": [
         {
-          "unit_id": "src/shell/useModalFocus.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/useModalFocus.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/shell/Taskbar.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/Taskbar.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/AddApp.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/AddApp.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/MobileDrawer.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/MobileDrawer.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/Settings.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/Settings.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/ErrorBoundary.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/ErrorBoundary.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/SaverPreview.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/SaverPreview.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/Window.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/Window.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/EmbedFrame.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/EmbedFrame.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/watergl.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/watergl.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/shell/Welcome.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/Welcome.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/ContextMenu.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/ContextMenu.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/winDrag.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/winDrag.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/shell/Sidebar.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/Sidebar.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/WaterWallpaper.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/WaterWallpaper.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/FxWallpaper.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/FxWallpaper.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/settings/Appearance.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/settings/Appearance.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/settings/Panels.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/settings/Panels.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/CompositeWallpaper.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/CompositeWallpaper.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/Screensaver.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/Screensaver.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/AppStore.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/AppStore.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/SaveDialog.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/SaveDialog.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/Properties.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/Properties.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/Calendar.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/Calendar.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/shell/StartMenu.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/shell/StartMenu.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
           "unit_id": "src/App.jsx",
           "status": "analyzed",
           "required": true
@@ -22898,50 +22623,6 @@
           "status": "unsupported",
           "required": false,
           "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/version.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/version.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/main.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/main.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/browser/urls.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/browser/urls.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/browser/manifest.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/browser/manifest.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
         },
         {
           "unit_id": "src/apps/browser/BrowserApp.jsx",
@@ -22955,6 +22636,17 @@
           "reason": "unsupported_extension"
         },
         {
+          "unit_id": "src/apps/browser/manifest.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/browser/manifest.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
           "unit_id": "src/apps/browser/tabs.js",
           "status": "analyzed",
           "required": true
@@ -22966,254 +22658,386 @@
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/apps/terminal/coreutils-commands.js",
+          "unit_id": "src/apps/browser/urls.js",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/terminal/coreutils-commands.js#ast",
+          "unit_id": "src/apps/browser/urls.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/apps/terminal/coreutils.js",
+          "unit_id": "src/apps/calculator/BasicKeys.jsx",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/terminal/coreutils.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/terminal/paths.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/terminal/paths.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/terminal/Terminal.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/terminal/Terminal.jsx#ast",
+          "unit_id": "src/apps/calculator/BasicKeys.jsx#ast",
           "status": "unsupported",
           "required": false,
           "reason": "unsupported_extension"
         },
         {
-          "unit_id": "src/apps/terminal/manifest.js",
+          "unit_id": "src/apps/calculator/Calculator.jsx",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/terminal/manifest.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/terminal/lineedit.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/terminal/lineedit.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/terminal/pipes.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/terminal/pipes.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/terminal/wasi.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/terminal/wasi.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/weather/api.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/weather/api.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/weather/WeatherApp.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/weather/WeatherApp.jsx#ast",
+          "unit_id": "src/apps/calculator/Calculator.jsx#ast",
           "status": "unsupported",
           "required": false,
           "reason": "unsupported_extension"
         },
         {
-          "unit_id": "src/apps/weather/WxIcon.jsx",
+          "unit_id": "src/apps/calculator/Display.jsx",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/weather/WxIcon.jsx#ast",
+          "unit_id": "src/apps/calculator/Display.jsx#ast",
           "status": "unsupported",
           "required": false,
           "reason": "unsupported_extension"
         },
         {
-          "unit_id": "src/apps/weather/manifest.js",
+          "unit_id": "src/apps/calculator/Keypad.jsx",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/weather/manifest.js#ast",
+          "unit_id": "src/apps/calculator/Keypad.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/calculator/calcState.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/calculator/calcState.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/calculator/calculator.css",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/calculator/calculator.css#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/calculator/engine/errors.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/calculator/engine/errors.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/apps/weather/weather.css",
+          "unit_id": "src/apps/calculator/engine/evaluate.js",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/weather/weather.css#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/photos/imops.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/photos/imops.js#ast",
+          "unit_id": "src/apps/calculator/engine/evaluate.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/apps/photos/photos.css",
+          "unit_id": "src/apps/calculator/engine/format.js",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/photos/photos.css#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/photos/manifest.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/photos/manifest.js#ast",
+          "unit_id": "src/apps/calculator/engine/format.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/apps/photos/Photos.jsx",
+          "unit_id": "src/apps/calculator/engine/functions.js",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/photos/Photos.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/snippet/CaptureOverlay.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/snippet/CaptureOverlay.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/snippet/SnippetApp.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/snippet/SnippetApp.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/snippet/manifest.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/snippet/manifest.js#ast",
+          "unit_id": "src/apps/calculator/engine/functions.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/apps/snippet/snippet.css",
+          "unit_id": "src/apps/calculator/engine/index.js",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/snippet/snippet.css#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/snippet/capture.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/snippet/capture.js#ast",
+          "unit_id": "src/apps/calculator/engine/index.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/apps/editor/editor.css",
+          "unit_id": "src/apps/calculator/engine/lexer.js",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/editor/editor.css#ast",
+          "unit_id": "src/apps/calculator/engine/lexer.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/calculator/engine/parser.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/calculator/engine/parser.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/calculator/engine/programmer.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/calculator/engine/programmer.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/calculator/graph/PlotCanvas.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/calculator/graph/PlotCanvas.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/calculator/manifest.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/calculator/manifest.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/calculator/modes/Converter.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/calculator/modes/Converter.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/calculator/modes/Graphing.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/calculator/modes/Graphing.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/calculator/modes/History.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/calculator/modes/History.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/calculator/modes/Programmer.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/calculator/modes/Programmer.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/calculator/modes/Scientific.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/calculator/modes/Scientific.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/calculator/modes/Standard.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/calculator/modes/Standard.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/cast/CastApp.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/cast/CastApp.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/cast/cast.css",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/cast/cast.css#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/cast/manifest.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/cast/manifest.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/cast/scene.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/cast/scene.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/chat/Chat.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/chat/Chat.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/chat/adapters.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/chat/adapters.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/chat/chat.css",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/chat/chat.css#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/chat/manifest.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/chat/manifest.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/chat/store.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/chat/store.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/components.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/components.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/editor/Editor.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/editor/Editor.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/editor/MarkdownView.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/editor/MarkdownView.jsx#ast",
           "status": "unsupported",
           "required": false,
           "reason": "unsupported_extension"
@@ -23228,6 +23052,17 @@
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/editor/editor.css",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/editor/editor.css#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
         },
         {
           "unit_id": "src/apps/editor/language.js",
@@ -23263,50 +23098,6 @@
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/apps/editor/Editor.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/editor/Editor.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/editor/MarkdownView.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/editor/MarkdownView.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/manifests.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/manifests.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/files/manifest.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/files/manifest.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
           "unit_id": "src/apps/files/Files.jsx",
           "status": "analyzed",
           "required": true
@@ -23329,301 +23120,26 @@
           "reason": "unsupported_extension"
         },
         {
-          "unit_id": "src/apps/cast/scene.js",
+          "unit_id": "src/apps/files/manifest.js",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/cast/scene.js#ast",
+          "unit_id": "src/apps/files/manifest.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/apps/cast/cast.css",
+          "unit_id": "src/apps/manifests.js",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/cast/cast.css#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/cast/manifest.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/cast/manifest.js#ast",
+          "unit_id": "src/apps/manifests.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/cast/CastApp.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/cast/CastApp.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/components.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/components.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/calculator/Keypad.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/Keypad.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/calculator/graph/PlotCanvas.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/graph/PlotCanvas.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/calculator/modes/Converter.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/modes/Converter.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/calculator/modes/History.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/modes/History.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/calculator/modes/Programmer.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/modes/Programmer.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/calculator/modes/Graphing.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/modes/Graphing.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/calculator/modes/Scientific.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/modes/Scientific.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/calculator/modes/Standard.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/modes/Standard.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/calculator/manifest.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/manifest.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/calculator/Display.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/Display.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/calculator/Calculator.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/Calculator.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/lexer.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/lexer.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/errors.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/errors.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/parser.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/parser.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/format.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/format.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/functions.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/functions.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/programmer.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/programmer.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/index.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/index.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/evaluate.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/engine/evaluate.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/calculator/calcState.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/calcState.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/calculator/calculator.css",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/calculator.css#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/apps/calculator/BasicKeys.jsx",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/calculator/BasicKeys.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
         },
         {
           "unit_id": "src/apps/notepad/Notepad.jsx",
@@ -23670,6 +23186,237 @@
           "reason": "tree_sitter_feature_disabled"
         },
         {
+          "unit_id": "src/apps/photos/Photos.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/photos/Photos.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/photos/imops.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/photos/imops.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/photos/manifest.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/photos/manifest.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/photos/photos.css",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/photos/photos.css#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/snippet/CaptureOverlay.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/snippet/CaptureOverlay.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/snippet/SnippetApp.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/snippet/SnippetApp.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/snippet/capture.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/snippet/capture.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/snippet/manifest.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/snippet/manifest.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/snippet/snippet.css",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/snippet/snippet.css#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/taskmgr/TaskManager.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/taskmgr/TaskManager.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/taskmgr/manifest.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/taskmgr/manifest.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/taskmgr/sysmon.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/taskmgr/sysmon.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/taskmgr/taskmgr.css",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/taskmgr/taskmgr.css#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/terminal/Terminal.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/terminal/Terminal.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/apps/terminal/coreutils-commands.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/terminal/coreutils-commands.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/terminal/coreutils.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/terminal/coreutils.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/terminal/lineedit.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/terminal/lineedit.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/terminal/manifest.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/terminal/manifest.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/terminal/paths.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/terminal/paths.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/terminal/pipes.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/terminal/pipes.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/terminal/wasi.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/terminal/wasi.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
           "unit_id": "src/apps/video/VideoApp.jsx",
           "status": "analyzed",
           "required": true
@@ -23692,169 +23439,81 @@
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/apps/taskmgr/sysmon.js",
+          "unit_id": "src/apps/weather/WeatherApp.jsx",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/taskmgr/sysmon.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/taskmgr/manifest.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/taskmgr/manifest.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/taskmgr/taskmgr.css",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/taskmgr/taskmgr.css#ast",
+          "unit_id": "src/apps/weather/WeatherApp.jsx#ast",
           "status": "unsupported",
           "required": false,
           "reason": "unsupported_extension"
         },
         {
-          "unit_id": "src/apps/taskmgr/TaskManager.jsx",
+          "unit_id": "src/apps/weather/WxIcon.jsx",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/taskmgr/TaskManager.jsx#ast",
+          "unit_id": "src/apps/weather/WxIcon.jsx#ast",
           "status": "unsupported",
           "required": false,
           "reason": "unsupported_extension"
         },
         {
-          "unit_id": "src/apps/chat/manifest.js",
+          "unit_id": "src/apps/weather/api.js",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/chat/manifest.js#ast",
+          "unit_id": "src/apps/weather/api.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/apps/chat/adapters.js",
+          "unit_id": "src/apps/weather/manifest.js",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/chat/adapters.js#ast",
+          "unit_id": "src/apps/weather/manifest.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/apps/chat/store.js",
+          "unit_id": "src/apps/weather/weather.css",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/chat/store.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/apps/chat/chat.css",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/apps/chat/chat.css#ast",
+          "unit_id": "src/apps/weather/weather.css#ast",
           "status": "unsupported",
           "required": false,
           "reason": "unsupported_extension"
         },
         {
-          "unit_id": "src/apps/chat/Chat.jsx",
+          "unit_id": "src/main.jsx",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/apps/chat/Chat.jsx#ast",
+          "unit_id": "src/main.jsx#ast",
           "status": "unsupported",
           "required": false,
           "reason": "unsupported_extension"
         },
         {
-          "unit_id": "src/styles.css",
+          "unit_id": "src/os/LensFilters.jsx",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/styles.css#ast",
+          "unit_id": "src/os/LensFilters.jsx#ast",
           "status": "unsupported",
           "required": false,
           "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/os/wallpapers.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/os/wallpapers.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/os/personas.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/os/personas.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/os/waterfx.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/os/waterfx.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/os/lens.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/os/lens.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
-        },
-        {
-          "unit_id": "src/os/themes.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/os/themes.js#ast",
-          "status": "analyzed",
-          "required": false,
-          "reason": "tree_sitter_feature_disabled"
         },
         {
           "unit_id": "src/os/bridge.js",
@@ -23868,23 +23527,12 @@
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/os/state.jsx",
+          "unit_id": "src/os/db.js",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/os/state.jsx#ast",
-          "status": "unsupported",
-          "required": false,
-          "reason": "unsupported_extension"
-        },
-        {
-          "unit_id": "src/os/registry.js",
-          "status": "analyzed",
-          "required": true
-        },
-        {
-          "unit_id": "src/os/registry.js#ast",
+          "unit_id": "src/os/db.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
@@ -23901,12 +23549,34 @@
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/os/wpcompose.js",
+          "unit_id": "src/os/lens.js",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/os/wpcompose.js#ast",
+          "unit_id": "src/os/lens.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/os/personas.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/os/personas.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/os/registry.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/os/registry.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
@@ -23923,23 +23593,353 @@
           "reason": "tree_sitter_feature_disabled"
         },
         {
-          "unit_id": "src/os/LensFilters.jsx",
+          "unit_id": "src/os/state.jsx",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/os/LensFilters.jsx#ast",
+          "unit_id": "src/os/state.jsx#ast",
           "status": "unsupported",
           "required": false,
           "reason": "unsupported_extension"
         },
         {
-          "unit_id": "src/os/db.js",
+          "unit_id": "src/os/themes.js",
           "status": "analyzed",
           "required": true
         },
         {
-          "unit_id": "src/os/db.js#ast",
+          "unit_id": "src/os/themes.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/os/wallpapers.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/os/wallpapers.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/os/waterfx.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/os/waterfx.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/os/wpcompose.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/os/wpcompose.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/shell/AddApp.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/AddApp.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/AppStore.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/AppStore.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/Calendar.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/Calendar.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/CompositeWallpaper.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/CompositeWallpaper.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/ContextMenu.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/ContextMenu.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/EmbedFrame.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/EmbedFrame.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/ErrorBoundary.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/ErrorBoundary.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/FxWallpaper.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/FxWallpaper.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/MobileDrawer.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/MobileDrawer.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/Properties.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/Properties.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/SaveDialog.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/SaveDialog.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/SaverPreview.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/SaverPreview.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/Screensaver.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/Screensaver.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/Settings.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/Settings.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/Sidebar.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/Sidebar.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/StartMenu.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/StartMenu.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/Taskbar.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/Taskbar.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/WaterWallpaper.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/WaterWallpaper.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/Welcome.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/Welcome.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/Window.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/Window.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/settings/Appearance.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/settings/Appearance.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/settings/Panels.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/settings/Panels.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/shell/useModalFocus.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/useModalFocus.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/shell/watergl.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/watergl.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/shell/winDrag.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/shell/winDrag.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/styles.css",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/styles.css#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/version.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/version.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
