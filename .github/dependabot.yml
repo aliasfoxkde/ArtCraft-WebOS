@@ -20,4 +20,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      codeql-action:
+        patterns:
+          - github/codeql-action/init
+          - github/codeql-action/analyze
     open-pull-requests-limit: 5
