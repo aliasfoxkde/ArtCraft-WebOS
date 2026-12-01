@@ -17,6 +17,7 @@ Last reviewed: 2026-11-30
 - [Quality program](planning/QUALITY-PROGRAM.md) — scanner/coverage history and accepted residuals; reconcile stale tool versions against current workflows.
 - [Security and Quality runbook](planning/SECURITY-QUALITY-RUNBOOK.md) — GitHub alerts and required checks.
 - [Pull request and branch reconciliation](planning/PR-AND-BRANCH-RECONCILIATION.md) — dated PR/branch inventory and safe cleanup rules.
+- [Documentation and handoff review](planning/DOCUMENTATION-REVIEW-2026-11-30.md) — navigation contract and Standards/Spec review.
 
 ## Planning lifecycle
 
