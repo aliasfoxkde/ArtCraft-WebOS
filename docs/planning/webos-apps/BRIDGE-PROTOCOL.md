@@ -26,7 +26,9 @@ A request is served only when **all** hold:
 3. The event's `source` window is the iframe WebOS created for that app
    (checked by EmbedFrame — sibling frames can't impersonate each other).
 
-Replies are posted back **targeted** at the app origin only.
+Replies are posted back **targeted** at the app origin only, and outbound
+requests are pinned to the host origin — no data-bearing postMessage ever uses
+`'*'`; an unknown origin refuses the send and surfaces an error.
 
 ## Wire format
 
@@ -73,10 +75,12 @@ structured-cloned, so any Cloneable payload works; text apps typically use
 ## Minimal client
 
 ```js
-function bridgeRequest(type, payload = {}) {
+function bridgeRequest(type, payload = {}, hostOrigin) {
+  if (!hostOrigin) return Promise.reject(new Error('hostOrigin required — refusing to send'));
   const requestId = crypto.randomUUID();
   return new Promise((resolve, reject) => {
     const onMsg = (e) => {
+      if (e.origin !== hostOrigin) return; // reply must come from the host
       const r = e.data;
       if (r?.source === 'webos-host' && r.requestId === requestId) {
         window.removeEventListener('message', onMsg);
@@ -84,12 +88,13 @@ function bridgeRequest(type, payload = {}) {
       }
     };
     window.addEventListener('message', onMsg);
-    window.parent.postMessage({ source: 'webos-app', requestId, type, ...payload }, '*');
+    // Never '*': the request carries data, so it is pinned to the host origin.
+    window.parent.postMessage({ source: 'webos-app', requestId, type, ...payload }, hostOrigin);
   });
 }
 
-await bridgeRequest('webos:file-save', { path: 'state.json', blob: new Blob([s]) });
-const { blob } = await bridgeRequest('webos:file-open', { path: 'state.json' });
+await bridgeRequest('webos:file-save', { path: 'state.json', blob: new Blob([s]) }, hostOrigin);
+const { blob } = await bridgeRequest('webos:file-open', { path: 'state.json' }, hostOrigin);
 ```
 
 ## Same-origin fixture

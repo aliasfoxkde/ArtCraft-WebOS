@@ -119,6 +119,24 @@ describe('Notepad', () => {
     expect(h.files.has('/Home/Welcome.md')).toBe(true);
   });
 
+  it('Cmd+S exports (macOS meta key) and a fresh note lists as "just now"', async () => {
+    render(<Notepad />);
+    fireEvent.keyDown(screen.getByLabelText('Note text'), { key: 's', metaKey: true });
+    await act(async () => {});
+    expect(h.files.has('/Home/Welcome.md')).toBe(true);
+    expect(screen.getByText('just now')).toBeTruthy();
+  });
+
+  it('export skips taken names by probing the disk (-3 sequence)', async () => {
+    h.files.set('/Home/Welcome.md', new Blob(['x']));
+    h.files.set('/Home/Welcome-2.md', new Blob(['x']));
+    render(<Notepad />);
+    fireEvent.click(screen.getByText('Save to Files'));
+    await act(async () => {});
+    expect(h.files.has('/Home/Welcome-3.md')).toBe(true);
+    expect(screen.getByText('saved Welcome-3.md → Files')).toBeTruthy();
+  });
+
   it('list snippets show the first non-empty line or empty note', () => {
     render(<Notepad />);
     // the snippet mirrors the note body (it lives in the textarea too)

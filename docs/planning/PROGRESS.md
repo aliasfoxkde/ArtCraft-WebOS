@@ -12,8 +12,8 @@ of every working session. Plan-of-record for open work:
 | Production | https://artcraft-webos.pages.dev — served bundle hash matches local `webos/dist`, `sw.js` cache `webos-v3.25.0` |
 | Craft apps | all thirteen on their current upstream web release (2026-11-02): cadcraft 0.13.0, deckcraft 0.11.1, designcraft 0.13.0, effectcraft 0.17.0, firecraft 0.2.3, gridcraft 0.12.1, lightcraft 0.14.0, pdfcraft 0.14.0, photocraft 0.16.0, **solidcraft 0.30.1** (tangency-labs), soundcraft 0.13.1, vectorcraft 0.17.0, wordcraft 0.11.0 — eight of them served from the R2 `craftweb` route |
 | FireCraft | https://firecraft-web.pages.dev — **v0.2.3**, served from the upstream release zip (wasm `firecraft-web-d13f1a83e8a1a76f`) on the standard `fetch-apps.sh` pipeline; bridge autosave/open-with/exportPng→Photos + export-to-Files (2026-10-21) |
-| Tests | 1475 specs / 95 files, `npm run ci` green |
-| Coverage | 98.88% stmts / 94.86% branches / 98.95% funcs / **99.91% lines**; floors 98.6/94.6/98.8/99.85 in `webos/vitest.config.js` (95 files, measured − tolerance) |
+| Tests | 1516 specs / 96 files, `npm run lint` + `npm run coverage` green (2026-11-30, origin-security pass) |
+| Coverage | 99.01% stmts (7549/7624) / 95.26% branches (4671/4903) / 99.00% funcs (1992/2012) / **99.91% lines** (5904/5909); floors 98.9/95.0/98.9/99.85 in `webos/vitest.config.js` (96 files, measured 2026-11-03) |
 | Lint | strictest ruleset, zero warnings |
 | Accessibility | WCAG 2.1 AAA token gates incl. wallpaper-extreme flattening + desktop scrim pills |
 | Docs coverage | ARCHITECTURE.md Module index ⇄ src/ enforced by `tests/docs-coverage.test.js` — now in GitForge CI pipeline |
@@ -28,6 +28,7 @@ of every working session. Plan-of-record for open work:
 - [x] FireCraft deployed + integrated as twelfth craft app — complete at
       v3.15.0.
 - [x] E2E tooling committed to `packaging/e2e/`.
+- [x] Iframe-origin security pass (2026-11-30) — uncommitted fix in `webos/src/os/bridge.js` + `webos/src/shell/EmbedFrame.jsx` completed and verified: `handleBridge` serves only `source==='webos-app'` messages whose `event.origin` matches the app's own origin (derived from `app.url`); EmbedFrame additionally pins the event to THIS iframe's `contentWindow` and the app origin before calling in; firecraft-style correlates (`postToApp`/`bridgeRequest`) send only to the pinned origin (unknown origin → refused send, no `'*'`), and replies are validated on origin + `source` + `requestId` before being trusted; 12 new regression specs in `webos/tests/embed-frame-origin-security.test.jsx`. Full suite 1516/1516 green; lint clean; coverage gate green. E2E probe NOT run (needs network to the live FireCraft origin + a local build; not deployed).
 - [x] Docs-reference gate (`tests/docs-references.test.js`) + full-docs
       staleness pass — 18+ stale references fixed, superseded plans
       (PROGRAM-3, QUALITY-PLAN) bannered (2026-10-15).

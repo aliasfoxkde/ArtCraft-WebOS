@@ -53,6 +53,32 @@ describe('edgeNormal short-circuit branches', () => {
     expect(nx).toBe(0);
     expect(ny).toBe(1);
   });
+
+  it('corner sector: qx>0 and qy>0 normal points away from the corner-circle centre', async () => {
+    const { edgeNormal } = await import('../src/os/lens.js');
+    // w=100, h=30, r=10 → hx=40, hy=5, rr=10
+    // x=95, y=28: qx=|45|-40=5>0, qy=|13|-5=8>0 → corner branch
+    // len = hypot(5,8); normal points toward (x,y) from (50,15): sign(+45), sign(+13)
+    const [nx, ny] = edgeNormal(95, 28, 100, 30, 10);
+    expect(nx).toBeCloseTo(5 / Math.hypot(5, 8));
+    expect(ny).toBeCloseTo(8 / Math.hypot(5, 8));
+  });
+
+  it('straight right edge: qx>0, qy<=0 gives a horizontal normal', async () => {
+    const { edgeNormal } = await import('../src/os/lens.js');
+    // x=95, y=15: qx=5>0, qy=|0|-5=-5<=0 → edge branch: nx=sign(45)=1, ny=0
+    const [nx, ny] = edgeNormal(95, 15, 100, 30, 10);
+    expect(nx).toBe(1);
+    expect(ny).toBe(0);
+  });
+
+  it('straight left edge: qx>0 with x left of centre flips the normal', async () => {
+    const { edgeNormal } = await import('../src/os/lens.js');
+    // x=5, y=15: qx=|−45|−40=5>0, qy=−5 → edge branch: nx=sign(−45)=−1, ny=0
+    const [nx, ny] = edgeNormal(5, 15, 100, 30, 10);
+    expect(nx).toBe(-1);
+    expect(ny).toBe(0);
+  });
 });
 
 // --- LensFilters: if(surfaceEl(LENS_MENU_ID)) guard is false on first mount ---

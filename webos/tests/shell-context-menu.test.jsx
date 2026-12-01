@@ -150,4 +150,56 @@ describe('useContextMenu', () => {
     // Menu stays open; the key was ignored by the menu handler.
     expect(document.querySelector('.ctx-menu')).toBeTruthy();
   });
+
+  it('a menu opened near the right/bottom edges flips inside the viewport', () => {
+    const W = 800; const H = 600;
+    vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(W);
+    vi.spyOn(document.documentElement, 'clientHeight', 'get').mockReturnValue(H);
+    window.innerWidth = W;
+    window.innerHeight = H;
+    // happy-dom's getBoundingClientRect: stub so the menu measures tall+wide
+    const _el = document.querySelector('.ctx-menu');
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function () {
+      return this.classList.contains('ctx-menu')
+        ? { width: 200, height: 300, left: 0, top: 0, right: 200, bottom: 300 }
+        : { width: 10, height: 10, left: 0, top: 0, right: 10, bottom: 10 };
+    });
+    function Corner() {
+      const { menu } = useContextMenu(() => [{ label: 'a', run: () => {} }, { label: 'b', run: () => {} }]);
+      return <div><span data-cm="corner:z" />{menu}</div>;
+    }
+    render(<Corner />);
+    // open at 790,590 — both coords overflow the 8px margins once measured
+    fireEvent.contextMenu(document.querySelector('[data-cm="corner:z"]'), { clientX: 790, clientY: 590 });
+    const menuEl = document.querySelector('.ctx-menu');
+    expect(menuEl).toBeTruthy();
+    const left = parseInt(menuEl.style.left, 10);
+    const top = parseInt(menuEl.style.top, 10);
+    expect(left).toBeLessThanOrEqual(W - 200 - 8); // x flipped: W - width - 8
+    expect(top).toBeLessThanOrEqual(590 - 300); // y flipped: y - height
+    vi.restoreAllMocks();
+  });
+
+  it('Enter/Space on a non-item element and arrows with no items are no-ops', () => {
+    render(<Probe />);
+    openMenu();
+    // focus is the menu itself, not an .ctx-item — Enter must be ignored
+    fireEvent.keyDown(document.querySelector('.ctx-menu'), { key: 'Enter' });
+    expect(document.querySelector('.ctx-menu')).toBeTruthy();
+    expect(screen.queryByText('ran')).toBeNull();
+  });
+
+  it('a disabled item is skipped by the arrow walker (no crash, stays put)', () => {
+    function Dis() {
+      const { menu } = useContextMenu(() => [{ label: 'a', run: () => {}, disabled: true }]);
+      return <div><span data-cm="dis:z" />{menu}</div>;
+    }
+    render(<Dis />);
+    fireEvent.contextMenu(document.querySelector('[data-cm="dis:z"]'));
+    expect(document.querySelector('.ctx-menu')).toBeTruthy();
+    // items list is empty (disabled filtered) — arrows must not throw
+    fireEvent.keyDown(document, { key: 'ArrowDown' });
+    fireEvent.keyDown(document, { key: 'ArrowUp' });
+    expect(document.querySelector('.ctx-menu')).toBeTruthy();
+  });
 });

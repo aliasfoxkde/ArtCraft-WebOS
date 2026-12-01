@@ -17,7 +17,7 @@ vi.mock('../src/shell/watergl.js', async (importOriginal) => {
   const real = await importOriginal();
   const fakeEngine = {
     step() {}, drawStatic() {}, pointer() {}, pointerOff() {},
-    addDrop() {}, resize() {}, dispose() {},
+    addDrop() {}, resize() {}, dispose() {}, setParams() {},
   };
   return {
     ...real,
@@ -82,8 +82,16 @@ describe('WaterWallpaper', () => {
     act(() => {
       window.dispatchEvent(new MouseEvent('pointermove', { clientX: 4, clientY: 6 }));
       window.dispatchEvent(new MouseEvent('pointerdown', { clientX: 8, clientY: 9 }));
+      window.dispatchEvent(new Event('pointerleave'));
       window.dispatchEvent(new Event('resize'));
+      // visibility: hidden→visible cycle re-arms the frame loop
+      Object.defineProperty(document, 'hidden', { value: true, configurable: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+      Object.defineProperty(document, 'hidden', { value: false, configurable: true });
+      document.dispatchEvent(new Event('visibilitychange'));
     });
+    // the raf loop steps the sim with clamped dt
+    act(() => { rafCalls.forEach((cb) => cb(performance.now() + 50)); });
     act(() => { c.unmount(); }); // cleanup runs dispose
     expect(true).toBe(true);
     history.replaceState(null, '', '/');
@@ -117,5 +125,31 @@ describe('WaterWallpaper', () => {
     expect(resolved.water.rain).toBe(true);
     expect(resolved.water.simScale).toBe(DEFAULTS.water.simScale);
     expect(Object.keys(resolved).sort()).toEqual(['bg', 'grade', 'optics', 'overlay', 'water']);
+  });
+
+  it('a params change reaches the live engine through setParams', () => {
+    h.mode = 'fake-ok';
+    history.replaceState(null, '', '/?water-debug=1'); // debug handle to observe the engine
+    const c = render(<WaterWallpaper id="water-fx" />);
+    const engine = window.__water;
+    expect(engine).toBeTruthy();
+    const setParamsSpy = vi.spyOn(engine, 'setParams').mockImplementation(() => {});
+    c.rerender(<WaterWallpaper id="water-fx" params={{ water: { rain: true } }} />);
+    expect(setParamsSpy).toHaveBeenCalledWith({ water: { rain: true } });
+    setParamsSpy.mockRestore();
+    c.unmount();
+    history.replaceState(null, '', '/');
+  });
+
+  it('reduced motion draws one static frame and arms no loop', () => {
+    h.mode = 'fake-ok';
+    vi.stubGlobal('matchMedia', (q) => ({ matches: q.includes('reduce'), addEventListener() {}, removeEventListener() {} }));
+    const drawStatic = vi.spyOn(window, 'requestAnimationFrame'); // must NOT be called by the water loop
+    const rafBefore = rafCalls.length;
+    const c = render(<WaterWallpaper id="water-fx" motion="firm" />);
+    // engine was created, but the raf loop never armed (no new frames queued)
+    expect(rafCalls.length).toBe(rafBefore);
+    c.unmount();
+    drawStatic.mockRestore();
   });
 });

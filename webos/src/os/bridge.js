@@ -10,6 +10,12 @@
    root: '..' and absolute names are rejected outright and the joined result
    is verified to stay under the root, so an app can never reach another
    app's files or /Home.
+
+   Origin pinning: every postMessage that carries data goes to a known
+   origin, never '*'. The host pins its drive-messages and replies to the
+   app's origin (derived from app.url); the app pins its requests to the
+   host's origin. If the origin is unknown, the send refuses and surfaces
+   an error instead of leaking data to any origin.
    handleBridge is pure (storage backend injected) so it unit-tests cleanly;
    EmbedFrame owns the window listener and the postMessage plumbing. */
 
@@ -105,8 +111,13 @@ export async function handleBridge(files, app, event) {
 
 /* Make a child→host request from the app side and await the matching reply.
    Used by tests and the same-origin fixture; real embedded apps can hand-roll
-   the same three lines. targetOrigin must be the HOST's origin. */
-export function bridgeRequest(win, request, timeoutMs = 10000) {
+   the same three lines. targetOrigin must be the HOST's origin: the request
+   carries data from the app, so it is never sent to a wildcard target — an
+   unknown origin refuses the send and surfaces an error. */
+export function bridgeRequest(win, request, targetOrigin, timeoutMs = 10000) {
+  if (!targetOrigin) {
+    return Promise.reject(new Error('bridgeRequest: unknown host origin — refusing to send'));
+  }
   const requestId = `req-${globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)}`;
   let timer;
   let resolve;
@@ -114,6 +125,9 @@ export function bridgeRequest(win, request, timeoutMs = 10000) {
   const handler = { current: null };
   const clear = () => { clearTimeout(timer); window.removeEventListener('message', handler.current); };
   handler.current = (event) => {
+    // The reply must come from the host window's origin as well as carrying
+    // the host marker and this requestId.
+    if (event.origin !== targetOrigin) return;
     const r = event.data;
     if (!r || r.source !== 'webos-host' || r.requestId !== requestId) return;
     clear();
@@ -125,7 +139,7 @@ export function bridgeRequest(win, request, timeoutMs = 10000) {
     reject = rej;
     timer = setTimeout(() => { clear(); reject(new Error('bridge timeout')); }, timeoutMs);
     window.addEventListener('message', handler.current);
-    win.postMessage({ source: 'webos-app', requestId, ...request }, '*');
+    win.postMessage({ source: 'webos-app', requestId, ...request }, targetOrigin);
   }).finally(clear);
 }
 
@@ -133,8 +147,15 @@ export function bridgeRequest(win, request, timeoutMs = 10000) {
    Used by firecraft-style apps: shell drives the app via openDocument,
    apply, exportPng, exportDocument and resolves each call individually.
    The matching reply carries the same `source` string the app sets.
+   Target origin must be the app's origin (derived from app.url by the
+   caller): the request carries document bytes, so it is never sent to a
+   wildcard target — an unknown origin refuses the send and surfaces an
+   error. The reply is likewise pinned to that origin before it is acted on.
    Returns the reply payload on ok, throws on timeout or error reply. */
-export function postToApp(frame, request, source, timeoutMs = 15000) {
+export function postToApp(frame, request, source, targetOrigin, timeoutMs = 15000) {
+  if (!targetOrigin) {
+    return Promise.reject(new Error(`postToApp: unknown app origin — refusing to send ${source} message`));
+  }
   const requestId = `req-${globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)}`;
   let timer;
   let resolve;
@@ -145,6 +166,9 @@ export function postToApp(frame, request, source, timeoutMs = 15000) {
     frame.contentWindow?.removeEventListener('message', handler.current);
   };
   handler.current = (event) => {
+    // The reply must come from the app that was pinned for this frame, not
+    // from another window or any impersonator.
+    if (event.origin !== targetOrigin) return;
     const r = event.data;
     if (!r || r.source !== source || r.requestId !== requestId) return;
     clear();
@@ -156,6 +180,6 @@ export function postToApp(frame, request, source, timeoutMs = 15000) {
     reject = rej;
     timer = setTimeout(() => { clear(); reject(new Error(`postToApp timeout (${source})`)); }, timeoutMs);
     frame.contentWindow.addEventListener('message', handler.current);
-    frame.contentWindow.postMessage({ source: 'webos-host', requestId, ...request }, '*');
+    frame.contentWindow.postMessage({ source: 'webos-host', requestId, ...request }, targetOrigin);
   }).finally(clear);
 }

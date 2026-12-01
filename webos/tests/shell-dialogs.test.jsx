@@ -576,4 +576,26 @@ describe('AddApp — icon and accent surfaces', () => {
     fireEvent.click(c.container.querySelector('.props-actions .btn.accent'));
     expect(cur.userApps[0].accent).toBe('#ff8800');
   });
+
+  it('an oversized icon upload is rejected with an alert', () => {
+    const alerts = [];
+    window.alert = (m) => alerts.push(m);
+    const c = setup();
+    const fileInput = c.container.querySelector('input[type="file"]');
+    const big = new File([new ArrayBuffer(513 * 1024)], 'big.png', { type: 'image/png' });
+    Reflect.defineProperty(fileInput, 'files', { configurable: true, value: [big] });
+    fireEvent.change(fileInput);
+    expect(alerts).toEqual(['Icon too large (513 KB) — keep icons under 512 KB.']);
+    // the input resets so picking the same file again still fires change
+    expect(fileInput.value).toBe('');
+    delete window.alert;
+  });
+
+  it('a change event with no selected file is ignored', () => {
+    const c = setup();
+    const fileInput = c.container.querySelector('input[type="file"]');
+    Reflect.defineProperty(fileInput, 'files', { configurable: true, value: [] });
+    expect(() => fireEvent.change(fileInput)).not.toThrow();
+    expect(c.container.querySelector('.props-head img').src).toContain('icons/custom.svg');
+  });
 });

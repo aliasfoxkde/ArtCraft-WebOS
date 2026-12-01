@@ -17,6 +17,7 @@ vi.mock('../src/os/db.js', () => ({
 }));
 
 const FAKE_FRAME = {};
+const ORIGIN = 'https://firecraft-web.pages.dev';
 
 describe('firecraftAutosave', () => {
   beforeEach(() => {
@@ -32,25 +33,25 @@ describe('firecraftAutosave', () => {
 
   it('skips when localStorage toggle is false', () => {
     localStorage.setItem('webos.firecraft.autosave', 'false');
-    firecraftAutosave(FAKE_FRAME);
+    firecraftAutosave(FAKE_FRAME, ORIGIN);
     // No postToApp call, no filePut call
     expect(postToAppMock).not.toHaveBeenCalled();
   });
 
   it('posts exportDocument to the frame', () => {
     postToAppMock.mockResolvedValue({ ok: true, bytes: new Uint8Array([0x89, 0x50]) });
-    firecraftAutosave(FAKE_FRAME);
+    firecraftAutosave(FAKE_FRAME, ORIGIN);
 
     // Advance past the 1200ms debounce
     vi.advanceTimersByTime(1300);
 
-    expect(postToAppMock).toHaveBeenCalledWith(FAKE_FRAME, { type: 'exportDocument' }, 'firecraft');
+    expect(postToAppMock).toHaveBeenCalledWith(FAKE_FRAME, { type: 'exportDocument' }, 'firecraft', ORIGIN);
   });
 
   it('stores bytes as a PNG blob when exportDocument returns them', async () => {
     const bytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47]);
     postToAppMock.mockResolvedValue({ ok: true, bytes });
-    firecraftAutosave(FAKE_FRAME);
+    firecraftAutosave(FAKE_FRAME, ORIGIN);
     vi.advanceTimersByTime(1300);
 
     // await all pending promises
@@ -67,7 +68,7 @@ describe('firecraftAutosave', () => {
 
   it('does not filePut when exportDocument returns no bytes', async () => {
     postToAppMock.mockResolvedValue({ ok: true }); // no bytes
-    firecraftAutosave(FAKE_FRAME);
+    firecraftAutosave(FAKE_FRAME, ORIGIN);
     vi.advanceTimersByTime(1300);
     await vi.runAllTimersAsync();
 
@@ -77,7 +78,7 @@ describe('firecraftAutosave', () => {
   it('silently catches postToApp errors', async () => {
     postToAppMock.mockRejectedValue(new Error('timeout'));
     // Should not throw
-    firecraftAutosave(FAKE_FRAME);
+    firecraftAutosave(FAKE_FRAME, ORIGIN);
     vi.advanceTimersByTime(1300);
     await vi.runAllTimersAsync();
     expect(filePutMock).not.toHaveBeenCalled();
@@ -93,7 +94,7 @@ describe('firecraftRestore', () => {
 
   it('skips when localStorage toggle is false', async () => {
     localStorage.setItem('webos.firecraft.autosave', 'false');
-    await firecraftRestore(FAKE_FRAME);
+    await firecraftRestore(FAKE_FRAME, undefined, ORIGIN);
     expect(fileGetMock).not.toHaveBeenCalled();
   });
 
@@ -102,13 +103,14 @@ describe('firecraftRestore', () => {
     const savedBlob = new Blob([savedBytes], { type: 'image/png' });
     fileGetMock.mockResolvedValue({ blob: savedBlob });
 
-    await firecraftRestore(FAKE_FRAME);
+    await firecraftRestore(FAKE_FRAME, undefined, ORIGIN);
 
     expect(fileGetMock).toHaveBeenCalledWith('/Apps/firecraft/autosave.fw.png');
     expect(postToAppMock).toHaveBeenCalledWith(
       FAKE_FRAME,
       expect.objectContaining({ type: 'openDocument' }),
-      'firecraft'
+      'firecraft',
+      ORIGIN
     );
     const [, req] = postToAppMock.mock.calls[0];
     expect(req.bytes).toBeInstanceOf(ArrayBuffer);
@@ -116,14 +118,14 @@ describe('firecraftRestore', () => {
 
   it('does nothing when no saved doc exists', async () => {
     fileGetMock.mockResolvedValue(null);
-    await firecraftRestore(FAKE_FRAME);
+    await firecraftRestore(FAKE_FRAME, undefined, ORIGIN);
     expect(postToAppMock).not.toHaveBeenCalled();
   });
 
   it('silently catches fileGet errors', async () => {
     fileGetMock.mockRejectedValue(new Error('indexedDB error'));
     // Should not throw
-    await firecraftRestore(FAKE_FRAME);
+    await firecraftRestore(FAKE_FRAME, undefined, ORIGIN);
     expect(postToAppMock).not.toHaveBeenCalled();
   });
 });

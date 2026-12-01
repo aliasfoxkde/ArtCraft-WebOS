@@ -40,6 +40,22 @@ describe('location + unit preferences', () => {
     window.removeEventListener('webos:units', hear);
     expect(events).toEqual(['imperial']);
   });
+
+  it('storage failures fall back honestly (private mode)', () => {
+    const throwing = {
+      getItem: () => { throw new Error('denied'); },
+      setItem: () => { throw new Error('denied'); },
+      removeItem: () => {},
+      clear: () => {},
+      key: () => null,
+      length: 0,
+    };
+    vi.stubGlobal('localStorage', throwing);
+    expect(() => saveLoc({ name: 'x', lat: 1, lon: 2 })).not.toThrow();
+    expect(() => saveUnits('imperial')).not.toThrow();
+    expect(loadLoc()).toBeNull();
+    expect(loadUnits()).toBe('metric');
+  });
 });
 
 describe('unit conversions', () => {

@@ -141,10 +141,50 @@ describe('WeatherApp', () => {
     await settle();
     expect(h.fetchWeather).toHaveBeenCalledTimes(2);
   });
+
+  it('non-finite values render the en-dash placeholder, not NaN', async () => {
+    localStorage.setItem('webos.weather.loc', JSON.stringify(OSLO));
+    h.fetchWeather.mockResolvedValue(forecast(NaN));
+    render(<WeatherApp />);
+    await settle();
+    expect(screen.getByText('–°C')).toBeTruthy();
+    expect(screen.getByText(/feels like –°C/)).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/NaN/);
+  });
+
+  it('a whitespace-only search is a no-op (geocoder not called)', async () => {
+    render(<WeatherApp />);
+    const input = screen.getByLabelText('Search location');
+    fireEvent.change(input, { target: { value: '   ' } });
+    fireEvent.submit(input.closest('form'));
+    await settle();
+    expect(h.geocode).not.toHaveBeenCalled();
+    expect(screen.getByText('No location set')).toBeTruthy();
+  });
+
+  it('shows the loading indicator while a location fetch is in flight', async () => {
+    localStorage.setItem('webos.weather.loc', JSON.stringify(OSLO));
+    h.fetchWeather.mockReturnValue(new Promise(() => {})); // never resolves
+    render(<WeatherApp />);
+    await act(async () => { await new Promise((r) => setTimeout(r, 10)); });
+    expect(screen.getByText('Loading forecast…')).toBeTruthy();
+  });
+
+  it('the units button in imperial switches back to metric', async () => {
+    localStorage.setItem('webos.weather.loc', JSON.stringify(OSLO));
+    localStorage.setItem('webos.weather.units', 'imperial');
+    render(<WeatherApp />);
+    await settle();
+    expect(screen.getByTitle(/Switch temperature/).textContent).toBe('°F');
+    fireEvent.click(screen.getByTitle(/Switch temperature/));
+    await act(async () => {});
+    expect(screen.getByText('21°C')).toBeTruthy();
+    expect(loadUnitsIs()).toBe('metric');
+  });
 });
 
 function loadUnitsIs() {
-  return localStorage.getItem('webos.weather.units') === 'imperial' ? 'imperial' : 'metric';
+  return localStorage.getItem('webos.weather.units');
 }
 
 describe('WxIcon', () => {

@@ -69,7 +69,7 @@ const settle = async () => {
   expect(document.body.textContent.includes('Starting '), 'windows still stuck on Suspense fallback after settle').toBe(false);
 };
 
-const LAZY_APPS = ['browser', 'video', 'weather', 'files', 'chat', 'notepad', 'taskmgr'];
+const LAZY_APPS = ['browser', 'video', 'weather', 'files', 'chat', 'notepad', 'taskmgr', 'photos', 'snippet', 'cast'];
 
 describe('lazy plugin chunks', () => {
   it('launching every lazy app resolves its chunk and mounts its window', async () => {

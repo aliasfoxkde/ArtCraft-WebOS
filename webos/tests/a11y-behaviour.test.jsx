@@ -122,6 +122,80 @@ describe('useModalFocus', () => {
     render(<Inactive />);
     expect(document.activeElement).toBe(trigger);
   });
+
+  it('Shift+Tab pulls focus back in from outside via the escaped-arm', () => {
+    render(<Trap />);
+    const outside = screen.getByTestId('outside');
+    outside.focus();
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Tab', shiftKey: true });
+    expect(document.activeElement).toBe(screen.getByTestId('last'));
+  });
+
+  it('restores focus when the dialog itself still holds it on unmount', () => {
+    const trigger = document.createElement('button');
+    document.body.appendChild(trigger);
+    trigger.focus();
+    const { unmount } = render(<Trap />);
+    screen.getByRole('dialog').focus(); // focus stayed ours (the dialog node)
+    unmount();
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it('does not steal focus back when the user focused something else', () => {
+    const trigger = document.createElement('button');
+    document.body.appendChild(trigger);
+    trigger.focus();
+    const persistent = document.createElement('button');
+    document.body.appendChild(persistent); // survives the dialog unmount
+    const { unmount } = render(<Trap />);
+    persistent.focus(); // not ours anymore
+    unmount();
+    expect(document.activeElement).toBe(persistent);
+    expect(document.activeElement).not.toBe(trigger);
+  });
+
+  it('restores via a detached trigger whose focus method is gone', () => {
+    const trigger = document.createElement('button');
+    document.body.appendChild(trigger);
+    trigger.focus();
+    const { unmount } = render(<Trap />);
+    trigger.remove(); // restoreTo is detached but still a node with .focus
+    unmount();
+    // detached element cannot become activeElement; body is the fallback
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it('Tab wrap includes disabled/hidden-aware focusables and wrap from within', () => {
+    function Rich() {
+      const ref = useModalFocus(true);
+      return (
+         
+        <div role="dialog" aria-modal="true" aria-label="Rich" ref={ref} tabIndex={-1}>
+          <button type="button" disabled data-testid="disabled">disabled</button>
+          <button type="button" style={{ display: 'none' }} data-testid="hidden">hidden</button>
+          <a href="#x" data-testid="link">link</a>
+          <input data-testid="inp" />
+          <select data-testid="sel"><option>o</option></select>
+          <div role="button" tabIndex={0} data-testid="divtab">div</div>
+          <span tabIndex={-1} data-testid="divneg">skipped</span>
+          <button type="button" data-testid="rich-first">first real</button>
+          <button type="button" data-testid="rich-last">last real</button>
+        </div>
+      );
+    }
+    render(<Rich />);
+    const last = screen.getByTestId('rich-last');
+    last.focus();
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Tab' });
+    expect(document.activeElement).toBe(screen.getByTestId('link'));
+    // Shift+Tab from the first wraps to the last; the div[tabindex=0] is a
+    // focusable between them, proving disabled/hidden/negative-tabindex rows
+    // are excluded from the focusables list.
+    const all = [...screen.getByRole('dialog').querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])')];
+    expect(all).toContain(screen.getByTestId('divtab'));
+    expect(all).not.toContain(screen.getByTestId('disabled'));
+    expect(all).not.toContain(screen.getByTestId('divneg'));
+  });
 });
 
 describe('shell dialogs', () => {

@@ -316,6 +316,7 @@ describe('Window', () => {
       // Simulate the iframe sending exportPng back to the host
       const ev = new MessageEvent('message', {
         data: { source: 'firecraft', type: 'exportPng' },
+        origin: 'https://firecraft-web.pages.dev',
       });
       Object.defineProperty(ev, 'source', { value: frame.contentWindow });
       act(() => { window.dispatchEvent(ev); });
@@ -389,7 +390,7 @@ describe('EmbedFrame', () => {
     expect(postSpy).not.toHaveBeenCalled();
 
     // the frame itself gets its request served and the reply posted back
-    const real = new MessageEvent('message', { data: { type: 'webos:file-list', id: 8 } });
+    const real = new MessageEvent('message', { data: { type: 'webos:file-list', id: 8 }, origin: 'https://friendly.example' });
     Object.defineProperty(real, 'source', { value: frame.contentWindow });
     fireEvent(window, real);
     await act(async () => {});

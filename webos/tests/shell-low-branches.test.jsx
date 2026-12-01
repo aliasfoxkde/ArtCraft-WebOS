@@ -79,6 +79,14 @@ vi.mock('../src/os/bridge.js', async (importOriginal) => ({
 import { handleBridge, postToApp } from '../src/os/bridge.js';
 
 describe('EmbedFrame — uncovered branches', () => {
+  beforeEach(() => {
+    // The module mocks are process-wide; reset both call state AND the one-shot
+    // queues so a test leaking a mockResolvedValueOnce can't poison later tests.
+    postToApp.mockReset();
+    postToApp.mockImplementation(async () => ({}));
+    handleBridge.mockReset();
+    handleBridge.mockImplementation(async () => null);
+  });
   const embedApp = {
     id: 'my-app', name: 'My App', url: 'https://app.example/',
     icon: 'icons/app.svg', accent: '#aaa', version: '1.0', embed: true,
@@ -110,7 +118,7 @@ describe('EmbedFrame — uncovered branches', () => {
     postToApp.mockResolvedValueOnce({ bytes: new ArrayBuffer(4) });
     const c = mount(<EmbedFrame app={embedApp} />);
     const frame = c.container.querySelector('iframe');
-    const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' } });
+    const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' }, origin: 'https://app.example' });
     Object.defineProperty(ev, 'source', { value: frame.contentWindow });
     // Must not throw despite onExportRequest being absent
     await act(async () => { fireEvent(window, ev); });
@@ -134,7 +142,7 @@ describe('EmbedFrame — uncovered branches', () => {
     const onExportRequest = vi.fn();
     const c = mount(<EmbedFrame app={embedApp} onExportRequest={onExportRequest} />);
     const frame = c.container.querySelector('iframe');
-    const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' } });
+    const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' }, origin: 'https://app.example' });
     Object.defineProperty(ev, 'source', { value: frame.contentWindow });
     await act(async () => { fireEvent(window, ev); });
     expect(onExportRequest).toHaveBeenCalledWith(bytes);
@@ -147,6 +155,41 @@ describe('EmbedFrame — uncovered branches', () => {
     const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' } });
     Object.defineProperty(ev, 'source', { value: frame.contentWindow });
     await act(async () => { fireEvent(window, ev); }); // must not throw
+  });
+
+  it('firecraft applied/ready messages drive autosave and restore paths without crashing', async () => {
+    const onMessage = vi.fn();
+    const c = mount(<EmbedFrame app={embedApp} onMessage={onMessage} />);
+    const frame = c.container.querySelector('iframe');
+    const send = (type) => {
+      const ev = new MessageEvent('message', { data: { source: 'firecraft', type }, origin: 'https://app.example' });
+      Object.defineProperty(ev, 'source', { value: frame.contentWindow });
+      return fireEvent(window, ev);
+    };
+    await act(async () => { send('applied'); }); // firecraftAutosave path
+    await act(async () => { send('ready'); }); // firecraftRestore path
+    // non-firecraft bridge traffic still flows through handleBridge (mocked null)
+    const bridgeEv = new MessageEvent('message', { data: { type: 'webos:file-put', id: 9 }, origin: 'https://app.example' });
+    Object.defineProperty(bridgeEv, 'source', { value: frame.contentWindow });
+    await act(async () => { fireEvent(window, bridgeEv); });
+    expect(handleBridge).toHaveBeenCalled();
+  });
+
+  it('a non-embed app renders the blocked explainer with both open actions', () => {
+    const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
+    const flat = { ...embedApp, embed: false };
+    const c = mount(<EmbedFrame app={flat} />);
+    expect(c.container.querySelector('.blocked')).toBeTruthy();
+    expect(c.container.querySelector('.blocked h3').textContent).toBe('My App');
+    expect(c.container.textContent).toMatch(/X-Frame-Options/);
+    const launchSpy = vi.spyOn(cur, 'launch').mockImplementation(() => {});
+    const buttons = [...c.container.querySelectorAll('.blocked .btn')];
+    fireEvent.click(buttons[0]); // Open in the WebOS Browser
+    expect(launchSpy).toHaveBeenCalledWith('browser', { url: 'https://app.example/' });
+    fireEvent.click(buttons[1]); // Open in a new tab
+    expect(openSpy).toHaveBeenCalledWith('https://app.example/', '_blank', 'noopener');
+    launchSpy.mockRestore();
+    openSpy.mockRestore();
   });
 });
 

@@ -2,6 +2,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import { postToApp } from '../src/os/bridge.js';
 
+const ORIGIN = 'https://firecraft-web.pages.dev';
+
 function makeFrame() {
   const handlers = {};
   const contentWindow = {
@@ -10,8 +12,8 @@ function makeFrame() {
     postMessage: vi.fn(),
   };
   const frame = { contentWindow };
-  const fire = (data, source = 'firecraft') =>
-    handlers['message']?.({ data: { ...data, source } });
+  const fire = (data, source = 'firecraft', origin = ORIGIN) =>
+    handlers['message']?.({ data: { ...data, source }, origin });
   return { frame, contentWindow, fire };
 }
 
@@ -20,7 +22,7 @@ describe('postToApp', () => {
     const { frame, contentWindow, fire } = makeFrame();
     let sentId;
     contentWindow.postMessage.mockImplementation((msg) => { sentId = msg.requestId; });
-    const p = postToApp(frame, { type: 'ping' }, 'firecraft', 5000);
+    const p = postToApp(frame, { type: 'ping' }, 'firecraft', ORIGIN, 5000);
     fire({ requestId: sentId, ok: true, type: 'ready' });
     await expect(p).resolves.toMatchObject({ ok: true, type: 'ready' });
   });
@@ -29,14 +31,14 @@ describe('postToApp', () => {
     const { frame, contentWindow, fire } = makeFrame();
     let sentId;
     contentWindow.postMessage.mockImplementation((msg) => { sentId = msg.requestId; });
-    const p = postToApp(frame, { type: 'openDocument', bytes: [] }, 'firecraft', 5000);
+    const p = postToApp(frame, { type: 'openDocument', bytes: [] }, 'firecraft', ORIGIN, 5000);
     fire({ requestId: sentId, ok: false, error: 'document not found' });
     await expect(p).rejects.toThrow('document not found');
   });
 
   it('rejects on timeout', async () => {
     const { frame } = makeFrame();
-    const p = postToApp(frame, { type: 'exportDocument' }, 'firecraft', 50);
+    const p = postToApp(frame, { type: 'exportDocument' }, 'firecraft', ORIGIN, 50);
     await expect(p).rejects.toThrow('timeout');
   });
 
@@ -44,7 +46,7 @@ describe('postToApp', () => {
     const { frame, contentWindow, fire } = makeFrame();
     let sentId;
     contentWindow.postMessage.mockImplementation((msg) => { sentId = msg.requestId; });
-    const p = postToApp(frame, { type: 'ping' }, 'firecraft', 5000);
+    const p = postToApp(frame, { type: 'ping' }, 'firecraft', ORIGIN, 5000);
     fire({ requestId: sentId, ok: true }, 'other-source');
     fire({ requestId: sentId, ok: true }, 'firecraft');
     await expect(p).resolves.toMatchObject({ ok: true });
@@ -54,7 +56,7 @@ describe('postToApp', () => {
     const { frame, contentWindow, fire } = makeFrame();
     let sentId;
     contentWindow.postMessage.mockImplementation((msg) => { sentId = msg.requestId; });
-    const p = postToApp(frame, { type: 'ping' }, 'firecraft', 5000);
+    const p = postToApp(frame, { type: 'ping' }, 'firecraft', ORIGIN, 5000);
     fire({ requestId: 'wrong-id', ok: true }, 'firecraft');
     fire({ requestId: sentId, ok: true }, 'firecraft');
     await expect(p).resolves.toMatchObject({ ok: true });

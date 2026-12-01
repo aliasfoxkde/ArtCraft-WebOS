@@ -22,10 +22,9 @@ export default defineConfig({
       // Ratchet. The floors are the measured baseline minus a tolerance;
       // a real regression still fails the gate.
       //
-      // Measured 2026-11-01 (full suite, 91 files / 1397 tests; two
-      // consecutive runs agree — H7 protocol):
-      //   statements 98.89–98.90% (7131–7132/7211)  branches 94.91% (4458/4697)
-      //   functions  99.05–99.10% (1891–1892/1909)  lines    99.92% (5544/5548)
+      // Measured 2026-11-03 (full suite, 95 files / 1500 tests):
+      //   statements 99.01% (7538/7613)  branches 95.21–95.25% (4657–4659/4891)
+      //   functions  99.00–99.05%       lines    99.91% (5896/5901)
       //
       // Confirmed unreachable lines (marked with // istanbul ignore next):
       //   programmer.js:121 — '(' already consumed by the includes() guard above
@@ -57,9 +56,9 @@ export default defineConfig({
       // Raise the floors as tests land; a regression in any metric fails
       // `npm run coverage`.
       thresholds: {
-        statements: 98.6,
-        branches: 94.85,
-        functions: 98.8,
+        statements: 98.9,
+        branches: 95.0,
+        functions: 98.9,
         lines: 99.85,
       },
     },
