@@ -21,6 +21,32 @@ import { fileURLToPath } from 'node:url';
 import { formatSweepResult } from './log-format.js';
 import { waitForPageTarget } from './targets.js';
 import { createCdpClient } from './cdp-client.js';
+import { parseSweepArgs, shouldRunSweepPhase } from './phase-selection.js';
+
+const PLUGIN_ORDER = ['terminal', 'calc', 'notepad', 'editor', 'files', 'browser', 'taskmgr', 'photos', 'video', 'weather', 'chat'];
+const EMBED_PHASES = [['cadcraft', 12000], ['photocraft', 12000], ['firecraft', 15000], ['youtube', 5000]];
+const PHASE_NAMES = [
+  'boot-welcome', 'shell-startmenu', 'shell-calendar', 'shell-contextmenu', 'shell-window-mgmt',
+  ...PLUGIN_ORDER.map((appId) => `app-${appId}`),
+  'settings-sections', 'settings-appearance-live', 'store-install',
+  ...EMBED_PHASES.map(([id]) => `embed-${id}`),
+  'firecraft-launch-ready', 'firecraft-open-with', 'state-assertions', 'backup-restore-profile',
+  'mobile-layout', 'window-tiling', 'taskbar-groups', 'persistence',
+];
+let selection;
+try {
+  selection = parseSweepArgs(process.argv.slice(2), PHASE_NAMES);
+} catch (error) {
+  console.error(`sweep: ${error.message}`);
+  console.error('Usage: node packaging/e2e/webos-sweep.mjs [--phase <name>]');
+  process.exit(2);
+}
+if (selection.help) {
+  console.log('Usage: node packaging/e2e/webos-sweep.mjs [--phase <name>]');
+  console.log('Without --phase, the complete sweep runs. A selected phase runs with boot-welcome as desktop setup.');
+  console.log(`Phases: ${PHASE_NAMES.join(', ')}`);
+  process.exit(0);
+}
 
 const PORT = Number(process.env.SWEEP_PORT || 4219);
 const SHOTS = process.env.SWEEP_SHOTS || '/var/tmp/sweep-shots';
@@ -215,6 +241,10 @@ const installBackupDbHarness = () => evalJs(`window.__sweepBackupDb = (() => {
 /* results */
 const results = [];
 const phase = async (name, fn) => {
+  if (!shouldRunSweepPhase(selection, name)) {
+    skip(name, `not selected by --phase ${selection.phase}`);
+    return;
+  }
   curPhase = name;
   curSubstep = '';
   const before = errors.length;
@@ -226,19 +256,24 @@ const phase = async (name, fn) => {
   const newErrs = errors.slice(before).filter((e) => e.phase === name);
   if (newErrs.length) results.push({ phase: name, ok: false, note: `${newErrs.length} page errors: ${newErrs[0].text?.slice(0, 160)}` });
 };
-const skip = (name, why) => results.push({ phase: name, ok: true, note: `SKIPPED — ${why}` });
+const skip = (name, why) => results.push({ phase: name, ok: true, skipped: true, note: `SKIPPED — ${why}` });
 
 // The FireCraft phases below drive the DEPLOYED app (firecraft-web.pages.dev),
 // so they need the public internet. On a runner without egress they are
 // skipped rather than failed — a CI gate must not depend on a third party's
-// deploy being up.
+// deploy being up. Targeted runs check reachability only when selecting one
+// of these phases.
 let firecraftReachable = false;
-try {
-  const ctl = AbortSignal.timeout(8000);
-  const r = await fetch('https://firecraft-web.pages.dev/', { signal: ctl, redirect: 'follow' });
-  firecraftReachable = r.ok || r.status < 500;
-} catch { firecraftReachable = false; }
-console.log(`firecraft-web.pages.dev reachable: ${firecraftReachable}`);
+const checksDeployedFirecraft = selection.phase === null
+  || ['firecraft-launch-ready', 'firecraft-open-with'].includes(selection.phase);
+if (checksDeployedFirecraft) {
+  try {
+    const ctl = AbortSignal.timeout(8000);
+    const r = await fetch('https://firecraft-web.pages.dev/', { signal: ctl, redirect: 'follow' });
+    firecraftReachable = r.ok || r.status < 500;
+  } catch { firecraftReachable = false; }
+  console.log(`firecraft-web.pages.dev reachable: ${firecraftReachable}`);
+}
 
 await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
@@ -263,6 +298,7 @@ await phase('boot-welcome', async () => {
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
   await assertPoll(`!document.querySelector('.welcome')`, 'Welcome did not close after Enter WebOS');
   await settleAnim();
+  await assertPoll(`document.querySelectorAll('#icon-grid .desk-icon').length > 0`, 'desktop icons did not render after entering WebOS');
   await shot('desktop');
   await assertPoll(`!!document.querySelector('#taskbar')`, 'taskbar missing after enter');
 });
@@ -463,7 +499,6 @@ const PLUGIN_CHECKS = {
     await shot('app-page-agent');
   },
 };
-const PLUGIN_ORDER = ['terminal', 'calc', 'notepad', 'editor', 'files', 'browser', 'taskmgr', 'photos', 'video', 'weather', 'chat'];
 for (const appId of PLUGIN_ORDER) {
   await phase(`app-${appId}`, async () => {
     const opened = await evalJs(`(() => { __os.launch(${JSON.stringify(appId)}); return true; })()`);
@@ -534,7 +569,7 @@ await phase('store-install', async () => {
 });
 
 /* ================ F. external embeds + FireCraft bridge ================ */
-for (const [id, waitMs] of [['cadcraft', 12000], ['photocraft', 12000], ['firecraft', 15000], ['youtube', 5000]]) {
+for (const [id, waitMs] of EMBED_PHASES) {
   await phase(`embed-${id}`, async () => {
     await evalJs(`__os.launch(${JSON.stringify(id)})`);
     await poll(`document.querySelectorAll('.win').length >= 1`, 8000);
@@ -559,7 +594,8 @@ for (const [id, waitMs] of [['cadcraft', 12000], ['photocraft', 12000], ['firecr
 }
 
 /* FireCraft: icon launch → bridge ready → iframe verified → open-with → exportPng → Photos */
-if (!firecraftReachable) skip('firecraft-launch-ready', 'firecraft-web.pages.dev unreachable');
+if (!shouldRunSweepPhase(selection, 'firecraft-launch-ready')) skip('firecraft-launch-ready', `not selected by --phase ${selection.phase}`);
+else if (!firecraftReachable) skip('firecraft-launch-ready', 'firecraft-web.pages.dev unreachable');
 else await phase('firecraft-launch-ready', async () => {
   await evalJs(`(() => {
     const icons = [...document.querySelectorAll('.desk-icon')];
@@ -586,7 +622,8 @@ else await phase('firecraft-launch-ready', async () => {
 });
 
 /* FireCraft open-with: launch with a path argument and verify the bridge responds */
-if (!firecraftReachable) skip('firecraft-open-with', 'firecraft-web.pages.dev unreachable');
+if (!shouldRunSweepPhase(selection, 'firecraft-open-with')) skip('firecraft-open-with', `not selected by --phase ${selection.phase}`);
+else if (!firecraftReachable) skip('firecraft-open-with', 'firecraft-web.pages.dev unreachable');
 else await phase('firecraft-open-with', async () => {
   // Seed the VFS with a minimal PNG at the path the Files app would
   // reference. The record is written straight into the 'files' object store
@@ -1081,11 +1118,14 @@ await phase('persistence', async () => {
 
 /* ================ verdict ================ */
 const fails = results.filter((r) => !r.ok);
+const executed = results.filter((r) => !r.skipped);
+const skipped = results.filter((r) => r.skipped);
 console.log('\n=== SWEEP RESULTS ===');
+if (selection.phase) console.log(`selected phase: ${selection.phase} (boot-welcome runs as desktop setup)`);
 for (const r of results) console.log(formatSweepResult(r));
 console.log(`\npage errors: ${errors.length}`);
 errors.slice(0, 12).forEach((e) => console.log(`  [${e.phase}] ${JSON.stringify(String(e.text).slice(0, 200))}`));
-console.log(`\nSWEEP: ${fails.length === 0 && errors.length === 0 ? 'PASS' : 'FAIL'} (${results.filter(r=>r.ok).length}/${results.length} phases green, ${errors.length} errors)`);
+console.log(`\nSWEEP: ${fails.length === 0 && errors.length === 0 ? 'PASS' : 'FAIL'} (${executed.filter((r) => r.ok).length}/${executed.length} executed phases passed, ${skipped.length} skipped, ${errors.length} errors)`);
 console.log('screenshots:', shotN, '→', SHOTS);
 
 ws.close(); chr.kill();

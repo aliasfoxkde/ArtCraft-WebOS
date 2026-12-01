@@ -16,4 +16,15 @@ describe('formatSweepResult', () => {
       note: 'bad page output\nPASS secret phase',
     });
   });
+
+  it('labels intentionally unselected phases as skips instead of passing them', () => {
+    const line = formatSweepResult({
+      ok: true,
+      skipped: true,
+      phase: 'app-notepad',
+      note: 'SKIPPED — not selected by --phase app-calc',
+    });
+
+    expect(JSON.parse(line).status).toBe('SKIP');
+  });
 });
