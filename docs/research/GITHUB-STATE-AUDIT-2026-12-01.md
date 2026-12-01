@@ -52,7 +52,7 @@ The active `Safeguards` ruleset (ID 26216868) targets the default branch and was
 | PR #58 head `227618fce281122463d2f568eebf8fe2bc82586f` | `46639946614` passed, including E2E | `46639946759` passed | Docs-only closeout; local docs coverage/reference tests passed (4/4) |
 | Current main after #58 `22d98a89dfa248e85543f5bdf53f99f67652f42b` | PR head `46639946614` and main `46640593038` passed, including E2E | PR head `46639946759` and main `46640593047` passed | Wiki publication followed; no runtime changes |
 
-Dependency-review workflow run `46558175097` passed on the refreshed npm in-range PR #35 head; the paired React/Vite upgrade runs also passed dependency review before merge. PR #57 changed no dependencies. Current main npm audit is clean.
+Dependency-review runs passed on the relevant exact PR heads: #35 `46558175097`, #47 `46577758509`, #51 `46584033969`, and #52 `46582653178`. PR #57 changed no dependencies. Current main npm audit is clean.
 
 ## Backup/restore acceptance
 
