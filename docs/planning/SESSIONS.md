@@ -816,6 +816,6 @@ delivery and console/exception attribution. Local `npm run ci` passed: 102
 test files, 1,580 tests, 98.82% statements / 94.86% branches / 98.96% functions
 / 99.90% lines; ESLint and Vite build passed. Independent review prompted
 deduplicating the test socket fixture and adding explicit exception
-attribution coverage; focused tests and full CI were rerun and passed. The
-candidate still needs final independent review plus exact-head GitHub CI/E2E,
-CodeQL and screenshot review before merge.
+attribution coverage; focused tests and full CI were rerun and passed.
+Independent Standards and Spec reviews passed. PR #65 is open; exact-head
+GitHub CI/E2E, CodeQL and screenshot review remain pending before merge.
