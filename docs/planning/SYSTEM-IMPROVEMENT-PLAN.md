@@ -18,6 +18,7 @@ This plan is a task ledger, not another live GitHub status database. GitHub is a
 | Branch safeguards | Active `Safeguards` ruleset; deletion and force-push blocked; PR, CodeQL, code quality, coverage, linear history and CI rules present | `gh api repos/aliasfoxkde/ArtCraft-WebOS/rulesets/26216868`; verify on the final candidate PR too |
 | CI and CodeQL | Both pass on `e335e535`; CI run `46647348403`, CodeQL run `46647348358` | Live GitHub run receipts; these validate source, not deployment |
 | Production | `sw.js` says `webos-v3.25.0`; served JS/CSS are `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` | Live `https://artcraft-webos.pages.dev`; main has subsequent runtime changes since v3.25.0 |
+| Frontend styling and fonts | `webos/src/styles.css` is 1,522 lines across shell, app, persona and mobile rules; fonts use system stacks and there are no `@font-face` assets | Migrate one component-owned style region at a time. Keep system font fallback for offline use; assess platform readability, zoom and responsive wrapping before adding font assets. |
 | Wiki | Enabled; repo Wiki source exists | `docs/wiki/README.md`; publish after reviewed docs are ready |
 | Local workspace | Existing user changes are in the original worktree | Work for this plan is isolated in `/var/tmp/artcraft-system-improvement`; leave original changes untouched |
 
@@ -31,7 +32,7 @@ This plan is a task ledger, not another live GitHub status database. GitHub is a
 | D | Embedded-app protocol ownership | Confirm test boundaries | Filesystem and app-RPC contracts are explicit; origin/source/request correlation/teardown tests pass; no protocol behavior changes without contract coverage | Not started |
 | E | Page Agent lifecycle ownership | D or independent seam confirmation | Start/stop/consent/token/disconnect policy is behind a small coordinator boundary and stale callbacks are covered | Not started |
 | F | E2E sweep maintainability | Existing sweep acceptance preserved | Reusable driver and behavior phases retain names, screenshots, reports and complete-run behavior; targeted phases aid diagnosis | Not started |
-| G | Frontend visual ownership | C | One component region at a time is locally owned; desktop/mobile screenshots and focus/contrast checks show parity or intentional improvement | Not started |
+| G | Frontend visual ownership | C | One component region at a time is locally owned; desktop/mobile screenshots at supported widths and zoom, system-font fallbacks, focus/contrast checks show parity or intentional improvement | Not started |
 | H | Docs and Wiki parity | A through G | Indexes describe current sources; task/history/memory records contain verified outcomes; Wiki navigation matches canonical docs and is published/rendered | Not started |
 | I | Release and deployment | B through H | Exact release candidate passes CI, Aegis, CodeQL, dependency review, E2E and screenshots; deployment serves expected cache and asset hashes; rollback version is recorded | Not started |
 
@@ -50,8 +51,8 @@ Do not label a workflow Verified until the exact user-visible behavior, persiste
 
 | Workflow | Current evidence | Remaining gap |
 |---|---|---|
-| First run | `boot-welcome` in `packaging/e2e/webos-sweep.mjs` confirms Welcome opens and Enter reaches the desktop; `webos/tests/shell-dialogs.test.jsx` covers component behavior | No browser keyboard journey or storage/network limits assertion. `webos/src/shell/Welcome.jsx` says “12 real craft apps” and “everything stays in your browser”; it omits profile/origin limits, eviction/cleared data and external network requirements. |
-| Notes | `webos/tests/notepad-app.test.jsx` covers edit, autosave, search, rename, Markdown and export; E2E checks autosave | No full browser create/edit/reopen/export byte comparison in the sweep. |
+| First run | `boot-welcome` in `packaging/e2e/webos-sweep.mjs` now checks keyboard focus and storage/network disclosures before entering the desktop; `webos/tests/shell-dialogs.test.jsx` covers component behavior | Exact candidate browser run and screenshot review remain unverified. |
+| Notes | `webos/tests/notepad-app.test.jsx` covers edit, autosave, search, rename, Markdown and export; sweep now checks autosave, exported IndexedDB Blob bytes, close/reopen and reload persistence | Exact candidate browser run remains unverified because local Chromium DevTools commands hang before first screenshot. |
 | Files | `webos/tests/files-app.test.jsx` covers several import/download/backup flows; the restore E2E seeds actual files and verifies bytes | No regular user-facing import → organize → export round trip in the browser sweep. |
 | Editor | `webos/tests/editor-app.test.jsx` covers file open/save and lost handles; sweep checks editor typing | No full browser save/reload/reopen workflow with byte comparison in the sweep. |
 | Craft handoff | App launch smoke phases exist; FireCraft open-with/export has a dedicated host-flow phase | No complete supported-app handoff matrix; do not treat launch as integration proof. |
@@ -69,8 +70,10 @@ This map is based on source review plus an independent read-only acceptance audi
 - Production deployment is external state. Preserve the currently served version as rollback and verify served hashes after deployment.
 - Some browser capability behavior cannot be asserted in happy-dom. Use the browser sweep/profile harness at the agreed user-facing seam.
 - Product and architecture changes need distinct commits/PRs. Do not combine a broad refactor with unrelated acceptance changes.
-- Proposed test boundaries: user-facing product flows in a browser; bridge behavior through public handlers plus iframe origin/source events; Page Agent behavior through a coordinator interface plus panel flows. Await user confirmation before adding tests at these seams.
+- Test boundaries used under the user's blanket authorization to complete the roadmap: user-facing product flows in a browser; bridge behavior through public handlers plus iframe origin/source events; Page Agent behavior through a coordinator interface plus panel flows. Keep each seam focused and report any acceptance limitation.
 
 ## Completion record
+
+2026-12-01 — The isolated candidate branch contains four documentation/accessibility/onboarding commits. Focused tests passed (78 tests across four files); targeted lint, sweep syntax check and four documentation tests passed. Added a Notes browser acceptance path for autosave, exported bytes, close/reopen and reload persistence. Local Chromium sweep is inconclusive: two runs produced no screenshots and stopped responding to DevTools; owned browser/preview processes were stopped and port 4223 verified closed. This is not an E2E pass. GitHub baseline refreshed: `origin/main` remains `e335e535`; no open PRs; issues #13, #16, #18, #19, #21, #37 open; authenticated open alert counts remain 0/0/0 for CodeQL/Dependabot/secrets. Candidate CI/reviews/release have not run.
 
 Append dated receipts here only after corresponding exit criteria pass. The final report must include issue disposition, PR/commit status, exact test/run receipts, alert counts, branch actions, Wiki publication, deployment verification, rollback and unresolved blockers.

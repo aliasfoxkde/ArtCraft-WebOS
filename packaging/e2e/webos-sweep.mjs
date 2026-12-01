@@ -358,15 +358,39 @@ const PLUGIN_CHECKS = {
   },
   notepad: async () => {
     await poll(`!!document.querySelector('.win textarea, .np-area, .notepad textarea')`, 8000);
+    const noteTitle = 'sweep-note-12345.md';
+    const noteText = 'sweep note round trip 12345';
     await evalJs(`(() => {
-      const t = document.querySelector('.win textarea');
-      const set = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;
-      set.call(t, 'sweep note 12345');
+      const title = document.querySelector('.np-title');
+      const titleSet = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+      titleSet.call(title, ${JSON.stringify(noteTitle)});
+      title.dispatchEvent(new Event('input', { bubbles: true }));
+      const t = document.querySelector('.np-text');
+      const textSet = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;
+      textSet.call(t, ${JSON.stringify(noteText)});
       t.dispatchEvent(new Event('input', { bubbles: true }));
       return true;
     })()`);
-    await wait(1600); // autosave
-    await assertPoll(`JSON.stringify(localStorage).includes('sweep note 12345')`, 'notepad autosave missing from localStorage', 4000);
+    await wait(700); // debounce autosave
+    await assertPoll(`JSON.stringify(localStorage).includes(${JSON.stringify(noteText)})`, 'notepad autosave missing from localStorage', 4000);
+    await evalJs(`document.querySelector('.np-btn[title^="Copy this note"]')?.click()`);
+    await assertPoll(`document.querySelector('.np-msg')?.textContent.includes('saved ${noteTitle} → Files')`, 'notepad export did not report success');
+    const exported = await evalJs(`(async () => {
+      const db = await new Promise((resolve, reject) => {
+        const request = indexedDB.open('webos', 1);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      const record = await new Promise((resolve, reject) => {
+        const request = db.transaction('files', 'readonly').objectStore('files').get('/Home/${noteTitle}');
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      return record ? await record.blob.text() : null;
+    })()`);
+    if (exported !== noteText) throw new Error(`notepad export bytes differ: ${JSON.stringify(exported)}`);
+    await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); __os.launch('notepad'); return true; })()`);
+    await assertPoll(`document.querySelector('.np-title')?.value === ${JSON.stringify(noteTitle)} && document.querySelector('.np-text')?.value === ${JSON.stringify(noteText)}`, 'notepad note did not persist after close and reopen');
   },
   editor: async () => {
     if (!await poll(`!!document.querySelector('.cm-content')`, 10000)) throw new Error('CodeMirror never mounted');
@@ -1039,6 +1063,9 @@ await phase('persistence', async () => {
   const accent = await evalJs(`getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()`);
   if (!/255,\s*90,\s*90|rgb\(255, 90, 90\)|#ff5a5a/i.test(accent)) throw new Error(`accent did not persist: "${accent}"`);
   const composites = await evalJs(`localStorage.getItem('webos.composites')`);
+  const notes = await evalJs(`JSON.parse(localStorage.getItem('webos.notepad.v1') || 'null')`);
+  if (!notes?.notes?.some((note) => note.title === 'sweep-note-12345.md' && note.text === 'sweep note round trip 12345'))
+    throw new Error('notepad note did not survive a full page reload');
   await shot('after-reload');
 });
 
