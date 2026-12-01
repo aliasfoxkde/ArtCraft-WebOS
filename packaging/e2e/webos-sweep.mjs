@@ -28,6 +28,7 @@ const EMBED_PHASES = [['cadcraft', 12000], ['photocraft', 12000], ['firecraft', 
 const PHASE_NAMES = [
   'boot-welcome', 'shell-startmenu', 'shell-calendar', 'shell-contextmenu', 'shell-window-mgmt',
   ...PLUGIN_ORDER.map((appId) => `app-${appId}`),
+  'editor-byte-roundtrip',
   'settings-sections', 'settings-appearance-live', 'store-install',
   ...EMBED_PHASES.map(([id]) => `embed-${id}`),
   'firecraft-launch-ready', 'firecraft-open-with', 'state-assertions', 'backup-restore-profile',
@@ -514,6 +515,55 @@ for (const appId of PLUGIN_ORDER) {
     await wait(400);
   });
 }
+
+await phase('editor-byte-roundtrip', async () => {
+  const filename = 'editor-roundtrip.txt';
+  const expectedText = 'ArtCraft Editor byte round-trip 12345\nsecond line\n';
+
+  await evalJs(`__os.launch('files')`);
+  await assertPoll(`!!document.querySelector('.f-grid')`, 'Files did not open for the Editor byte round-trip');
+  await evalJs(`[...document.querySelectorAll('.f-btn')].find((button) => button.textContent.trim() === 'New file')?.click()`);
+  await assertPoll(`!!document.querySelector('[aria-label="New file name"]')`, 'Files did not show the new-file name field');
+  await evalJs(`(() => {
+    const input = document.querySelector('[aria-label="New file name"]');
+    const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+    set.call(input, ${JSON.stringify(filename)});
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.blur();
+    return true;
+  })()`);
+  await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^=${JSON.stringify(filename)}]')`, 'Files did not create the Editor round-trip file');
+
+  const fileTile = `.f-grid .f-tile[title^=${JSON.stringify(filename)}]`;
+  await clickAt(...(await centerOf(fileTile)), 'right');
+  await assertPoll(`!![...document.querySelectorAll('.ctx-item')].find((button) => button.textContent.trim() === 'Open in Editor')`, 'Files did not offer Open in Editor');
+  await evalJs(`[...document.querySelectorAll('.ctx-item')].find((button) => button.textContent.trim() === 'Open in Editor')?.click()`);
+  await assertPoll(`!!document.querySelector('.cm-content')`, 'Editor did not open the Files entry');
+  await evalJs(`document.querySelector('.cm-content').focus()`);
+  await typeText(expectedText);
+  await evalJs(`[...document.querySelectorAll('.ed-toolbar button')].find((button) => button.textContent.trim() === 'Save')?.click()`);
+  await assertPoll(`document.querySelector('.ed-msg')?.textContent.includes('saved ${filename} → Files')`, 'Editor did not report saving to Files');
+
+  await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+  await assertPoll(`!!document.querySelector('#taskbar')`, 'Desktop did not return after reloading the Editor workflow', 30000);
+  if (await evalJs(`!!document.querySelector('.wl-enter')`)) {
+    await evalJs(`document.querySelector('.wl-enter').click()`);
+    await assertPoll(`!!document.querySelector('#taskbar')`, 'Welcome did not enter WebOS after reloading the Editor workflow');
+  }
+  await evalJs(`__os.launch('files')`);
+  await assertPoll(`!!document.querySelector('.f-grid')`, 'Files did not reopen after the Editor workflow reload');
+  await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^=${JSON.stringify(filename)}]')`, 'Editor round-trip file did not persist in Files');
+  await clickAt(...(await centerOf(fileTile)), 'right');
+  await assertPoll(`!![...document.querySelectorAll('.ctx-item')].find((button) => button.textContent.trim() === 'Open in Editor')`, 'Files did not offer Open in Editor after reload');
+  await evalJs(`[...document.querySelectorAll('.ctx-item')].find((button) => button.textContent.trim() === 'Open in Editor')?.click()`);
+  await assertPoll(`!!document.querySelector('.cm-content')`, 'Editor did not reopen the persisted Files entry');
+  const reopenedText = await evalJs(`document.querySelector('.cm-content')?.textContent ?? null`);
+  if (reopenedText !== expectedText) throw new Error(`Editor text after reload differs: ${JSON.stringify(reopenedText)}`);
+
+  const downloaded = await downloadFromFiles(filename);
+  if (!downloaded.equals(Buffer.from(expectedText))) throw new Error('Editor-saved Files bytes differ after reload and reopen');
+  await evalJs(`([...document.querySelectorAll('.win')].forEach((windowElement) => __os.close(windowElement.dataset.id)), true)`);
+});
 
 /* ================ D. settings: all 10 sections ================ */
 await phase('settings-sections', async () => {

@@ -79,7 +79,7 @@ jobs:
           SWEEP_SHOTS: ${{ runner.temp }}/webos-sweep-shots
 
       - name: E2E targeted phase selection
-        run: node ../packaging/e2e/webos-sweep.mjs --phase shell-calendar
+        run: node ../packaging/e2e/webos-sweep.mjs --phase editor-byte-roundtrip
         env:
           CHROME: /usr/bin/google-chrome
           SWEEP_SHOTS: ${{ runner.temp }}/webos-targeted-phase-shots
