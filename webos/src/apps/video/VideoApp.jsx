@@ -4,12 +4,20 @@ import React, { useEffect, useRef, useState } from 'react';
    /embed/ URLs from a pasted link or ID, plus a few presets. */
 
 function toEmbedUrl(input) {
-  const s = input.trim();
-  if (!s) return null;
-  let m;
-  if ((m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/))) return `https://www.youtube.com/embed/${m[1]}?autoplay=1`;
-  if (/^[\w-]{11}$/.test(s)) return `https://www.youtube.com/embed/${s}?autoplay=1`;
-  if ((m = s.match(/list=([\w-]+)/))) return `https://www.youtube.com/embed/videoseries?list=${m[1]}`;
+  const inputText = input.trim();
+  if (!inputText) return null;
+  if (/^[\w-]{11}$/.exec(inputText)) return `https://www.youtube.com/embed/${inputText}?autoplay=1`;
+  let url;
+  try { url = new URL(inputText); } catch { return null; }
+  if (!['http:', 'https:'].includes(url.protocol)) return null;
+  const host = url.hostname.toLowerCase();
+  if (!['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtu.be'].includes(host)) return null;
+  const id = host.endsWith('youtu.be')
+    ? url.pathname.slice(1)
+    : url.searchParams.get('v') || url.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]{11})$/)?.[1];
+  if (id && /^[\w-]{11}$/.exec(id)) return `https://www.youtube.com/embed/${id}?autoplay=1`;
+  const list = url.searchParams.get('list');
+  if (list && /^[\w-]+$/.exec(list)) return `https://www.youtube.com/embed/videoseries?list=${list}`;
   return null;
 }
 

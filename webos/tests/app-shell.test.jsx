@@ -60,6 +60,17 @@ describe('App — first run and deep links', () => {
     expect(osNow().windows[0].args).toEqual({ path: '/Pictures/cat.png' });
   });
 
+  it('keeps prototype-shaped query keys as data without changing launch args prototype', () => {
+    history.replaceState(null, '', '/?open=photos&__proto__=owned&constructor=shadowed');
+    mount();
+    const args = osNow().windows[0].args;
+    expect(Object.getPrototypeOf(args)).toBe(Object.prototype);
+    expect(Object.hasOwn(args, '__proto__')).toBe(true);
+    expect(args.__proto__).toBe('owned');
+    expect(args.constructor).toBe('shadowed');
+    expect({}.owned).toBeUndefined();
+  });
+
   it('the webos:welcome event reopens the overlay (Settings → About)', () => {
     mount();
     expect(screen.queryByRole('dialog', { name: 'Welcome to WebOS' })).toBeNull();
