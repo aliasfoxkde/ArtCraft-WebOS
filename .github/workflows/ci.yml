@@ -39,6 +39,10 @@ jobs:
       - name: Lint (zero warnings)
         run: npm run lint
 
+      - name: Lint E2E selector modules
+        run: webos/node_modules/.bin/eslint --config webos/eslint.config.js --no-ignore packaging/e2e/phase-selection.js packaging/e2e/log-format.js
+        working-directory: .
+
       - name: Security scan (Aegis)
         run: ../packaging/aegis-scan.sh
 
@@ -73,6 +77,12 @@ jobs:
         env:
           CHROME: /usr/bin/google-chrome
           SWEEP_SHOTS: ${{ runner.temp }}/webos-sweep-shots
+
+      - name: E2E targeted phase selection
+        run: node ../packaging/e2e/webos-sweep.mjs --phase shell-calendar
+        env:
+          CHROME: /usr/bin/google-chrome
+          SWEEP_SHOTS: ${{ runner.temp }}/webos-targeted-phase-shots
 
       - name: Upload E2E screenshots
         if: always()
