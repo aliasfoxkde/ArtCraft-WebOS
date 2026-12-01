@@ -8,7 +8,7 @@ This is a dated record. GitHub remains the source of truth for live state.
 
 ## Pull requests and issues
 
-- No open application PRs remained after #57 merged; this documentation closeout was submitted separately as #58.
+- At the post-#57 snapshot, no application PRs were open; this documentation closeout was then submitted separately as #58.
 - Remediation PRs merged: #32, #35, #36, #38, #44, #45, #46, #47, #51, #52, #53, #54, #55, #56 and #57. They cover the low-risk action/dependency updates, paired CodeQL action update, Aegis v0.6.6, dependency alerts, the React/ReactDOM pair, Vite/plugin pair, test sanitization, Page Agent recovery, bridge/log CodeQL fixes, and large backup payload validation.
 - Superseded PRs closed with rationale: #10 by #51; #15 by the canonical #36 MVP/platform roadmap (its stale issue #16 link was updated before deleting its one-commit branch); #42/#43 by #44; #20 by proxy removal #26 and Page Agent recovery #54; #48/#50 by #52. #11 and #49 remain deferred because the installed ESLint plugins do not support ESLint 10; the working ESLint/@eslint/js 9.39.5 pair remains intact. Older closed PRs remain closed; no stale PR was reopened.
 - Issue #17 closed only after the populated-profile round trip and rollback acceptance passed. Its closing comment records the evidence and run IDs.
@@ -25,7 +25,16 @@ Authenticated open-alert API queries on 2026-12-01 returned:
 | Dependabot | 0 | `GET /repos/aliasfoxkde/ArtCraft-WebOS/dependabot/alerts?state=open` |
 | Secret scanning | 0 | `GET /repos/aliasfoxkde/ArtCraft-WebOS/secret-scanning/alerts?state=open` |
 
-The CodeQL alert history includes fixed findings and earlier dismissals; these counts are open counts, not claims that no historical alerts existed. Main `npm audit` returned 0 vulnerabilities. Aegis v0.6.6 produced 1,399 findings before and after the final scan, with 0 semantic/fingerprint movement; `packaging/aegis-baseline.sh --check` passed. The Aegis release asset checksum is pinned as `407baf725069f7075f3ed6e05538a8b17f6033286d6bce90302136669929d65d`.
+The CodeQL alert history includes these dispositions:
+
+| Alerts | State | Disposition |
+|---|---|---|
+| #1 `js/xss-through-dom`; #2 `js/incomplete-sanitization`; #9–#10 `js/regex/missing-regexp-anchor` | Fixed | Remediated in the CodeQL test-sanitization/video update; exact-head CodeQL and CI passed before merge. |
+| #6–#7 `js/log-injection` | Fixed | E2E sweep now serializes page-controlled notes as JSON log records; fixed in #56, with exact-head CodeQL and CI/E2E passed. |
+| #8 `js/remote-property-injection`; #11–#12 `js/missing-origin-check` | Fixed | Hostile app parameters are constrained; bridge messages check both origin and source. Fixed in #55, with exact-head CodeQL and CI/E2E passed. |
+| #3–#5 `js/bad-code-sanitization` | Dismissed as false positive by `aliasfoxkde` | The sinks are CDP test-driver expressions built from source-controlled values serialized with `JSON.stringify`: fixed app IDs, test SQL strings, and labels from a constant persona list. They are not arbitrary web-page input or production application execution. The authenticated API records each as `false positive`; source locations are `packaging/e2e/webos-sweep.mjs:424`, `webos/scripts/screenshot-drive.mjs:813`, and `:1385`. |
+
+Main `npm audit` returned 0 vulnerabilities. Aegis v0.6.6 produced 1,399 findings before and after the final scan, with 0 semantic/fingerprint movement; `packaging/aegis-baseline.sh --check` passed. The Aegis release asset checksum is pinned as `407baf725069f7075f3ed6e05538a8b17f6033286d6bce90302136669929d65d`.
 
 The active `Safeguards` ruleset (ID 26216868) targets the default branch and was confirmed active. It blocks deletion and non-fast-forward updates, requires linear history and the `webos — lint, test, coverage gate, contrast audit, build, e2e` status, and enforces CodeQL alerts at all thresholds. The legacy branch-protection endpoint returns 404 because the repository uses rulesets; this is not interpreted as disabled protection. No bypass actor is configured.
 
