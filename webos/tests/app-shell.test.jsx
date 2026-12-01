@@ -60,6 +60,18 @@ describe('App — first run and deep links', () => {
     expect(osNow().windows[0].args).toEqual({ path: '/Pictures/cat.png' });
   });
 
+  it('forwards a deep-link URL to Browser', () => {
+    history.replaceState(null, '', '/?open=browser&url=https%3A%2F%2Fexample.com%2Fdocs');
+    mount();
+    expect(osNow().windows[0].args).toEqual({ url: 'https://example.com/docs' });
+  });
+
+  it('forwards a deep-link section to Settings', () => {
+    history.replaceState(null, '', '/?open=settings&initial=taskbar');
+    mount();
+    expect(osNow().windows[0].args).toEqual({ initial: 'taskbar' });
+  });
+
   it('forwards supported deep-link args and drops prototype-shaped query keys', () => {
     history.replaceState(null, '', '/?open=photos&path=/Pictures/cat.png&__proto__=owned&constructor=shadowed&toString=shadowed');
     mount();

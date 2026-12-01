@@ -417,7 +417,7 @@ export default function App() {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const want = params.get('open');
-    if (!want || !os.findApp(want)) return;
+    if (!want || (!os.findApp(want) && !Object.hasOwn(VIRTUAL, want))) return;
     const args = {};
     const path = params.get('path');
     const url = params.get('url');
