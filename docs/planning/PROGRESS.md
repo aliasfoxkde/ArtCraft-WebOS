@@ -2,7 +2,7 @@
 
 ## Repository remediation closeout (2026-12-01)
 
-Application main is `a24c2bd45de5eb824f710da359b0c2515f339d50`. No PRs are open. Issue #17 is closed after populated-profile backup/restore and rollback acceptance; the six remaining open issues (#13, #16, #18, #19, #21, #37) are product/roadmap work. Authenticated Security API reads returned zero open CodeQL, Dependabot, and secret-scanning alerts; main `npm audit` returned zero vulnerabilities. Main post-merge CI/E2E run `46635685658` and CodeQL run `46635685743` passed. Full evidence and current exceptions are in [the 2026-12-01 closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md).
+Application main is `a24c2bd45de5eb824f710da359b0c2515f339d50`. No application PRs remain open; documentation closeout PR #58 is open for Standards/Spec review and exact-head checks. Issue #17 is closed after populated-profile backup/restore and rollback acceptance; the six remaining open issues (#13, #16, #18, #19, #21, #37) are product/roadmap work. Authenticated Security API reads returned zero open CodeQL, Dependabot, and secret-scanning alerts; main `npm audit` returned zero vulnerabilities. Main post-merge CI/E2E run `46635685658` and CodeQL run `46635685743` passed. Full evidence and current exceptions are in [the 2026-12-01 closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md).
 
 The FireCraft/WASM runtime branch remains preserved and is not merge-ready: clean-checkout build provisioning fails, its older lockfile has two high and one critical npm audit findings, and review found stale docs. Production still serves an older v3.25.0 bundle and was not redeployed in this remediation. Keep both facts visible as follow-ups; refresh live GitHub state before future action.
 
