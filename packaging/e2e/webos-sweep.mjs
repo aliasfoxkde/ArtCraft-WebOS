@@ -972,7 +972,7 @@ await phase('taskbar-groups', async () => {
   })()`);
   await clickAt(desktopPoint.x, desktopPoint.y, 'right');
   const menuReady = await poll(
-    `[...document.querySelectorAll('.ctx-item')].some(b => b.textContent.trim() === 'New group')`,
+    `[...document.querySelectorAll('.ctx-item')].some(b => b.querySelector('span')?.textContent.trim() === 'New group')`,
     8000,
   );
   if (!menuReady) {
@@ -989,10 +989,10 @@ await phase('taskbar-groups', async () => {
     throw new Error(`groups: desktop context menu did not offer New group (${JSON.stringify(diagnostic)})`);
   }
   curSubstep = 'create group from context menu';
-  const groupActionText = await evalJs(`([...document.querySelectorAll('.ctx-item')].find(b => b.textContent.trim() === 'New group')?.textContent || '')`);
+  const groupActionText = await evalJs(`([...document.querySelectorAll('.ctx-item')].find(b => b.querySelector('span')?.textContent.trim() === 'New group')?.querySelector('span')?.textContent || '')`);
   if (groupActionText.trim() !== 'New group') throw new Error('groups: New group action is missing');
   const groupPoint = await evalJs(`(() => {
-    const b = [...document.querySelectorAll('.ctx-item')].find((item) => item.textContent.trim() === 'New group');
+    const b = [...document.querySelectorAll('.ctx-item')].find((item) => item.querySelector('span')?.textContent.trim() === 'New group');
     if (!b) return null;
     const r = b.getBoundingClientRect();
     return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
