@@ -1205,6 +1205,19 @@ await phase('offline-reconnect', async () => {
     await evalJs(`window.dispatchEvent(new Event('online'))`);
     await assertPoll(`document.querySelector('.net-pop')?.textContent.includes('Connected')`, 'network panel did not report Connected after reconnect');
     await assertPoll(`document.querySelector('.win[aria-label="CADCraft"] iframe')?.dataset.sweepMarker !== 'offline-frame'`, 'embedded app did not retry after reconnect');
+    await assertPoll(`!document.querySelector('.win[aria-label="CADCraft"] .win-loading')`, 'retried embedded app did not finish loading');
+    await evalJs(`(() => { const frame = document.querySelector('.win[aria-label="CADCraft"] iframe'); if (!frame) throw new Error('retried iframe missing'); frame.dataset.loadedMarker = 'preserve-loaded-frame'; return true; })()`);
+    await emulateOffline(true);
+    offline = true;
+    await assertPoll(`navigator.onLine === false`, 'browser did not enter offline mode after embed loaded');
+    await assertPoll(`document.querySelector('.win[aria-label="CADCraft"] [role="status"]')?.textContent.includes('Connection lost. Reconnect to continue using CADCraft.')`, 'loaded embed did not explain its lost connection');
+    await assertPoll(`document.querySelector('.win[aria-label="CADCraft"] [role="status"]')?.parentElement.style.opacity === '1'`, 'loaded embed connection status was hidden');
+    await shot('offline-loaded-external-app');
+    await emulateOffline(false);
+    await assertPoll(`navigator.onLine === true`, 'browser did not reconnect after loaded embed went offline');
+    offline = false;
+    await evalJs(`window.dispatchEvent(new Event('online'))`);
+    await assertPoll(`document.querySelector('.win[aria-label="CADCraft"] iframe')?.dataset.loadedMarker === 'preserve-loaded-frame'`, 'loaded embed state was discarded on reconnect');
     await shot('reconnected-apps');
   } finally {
     if (offline) await emulateOffline(false).catch(() => {});

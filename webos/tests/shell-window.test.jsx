@@ -144,8 +144,9 @@ describe('Window', () => {
     fireEvent.load(originalFrame);
 
     act(() => window.dispatchEvent(new Event('offline')));
-    expect(c.container.querySelector('[role="status"]').textContent)
-      .toContain('Unavailable offline. Reconnect to load CADCraft.');
+    const offlineStatus = c.container.querySelector('[role="status"]');
+    expect(offlineStatus.textContent).toContain('Connection lost. Reconnect to continue using CADCraft.');
+    expect(offlineStatus.parentElement.style.opacity).toBe('1');
 
     act(() => window.dispatchEvent(new Event('online')));
     expect(c.container.querySelector('iframe')).toBe(originalFrame);
