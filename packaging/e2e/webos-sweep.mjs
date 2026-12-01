@@ -940,7 +940,18 @@ await phase('taskbar-groups', async () => {
   curSubstep = 'open empty desktop context menu';
   const desktopPoint = await evalJs(`(() => {
     const r = document.querySelector('#desktop').getBoundingClientRect();
-    return { x: r.right - 24, y: r.bottom - 24 };
+    // Choose a point whose actual hit target is the desktop itself. A fixed
+    // bottom-right point can land on an invisible/positioned desktop tile and
+    // open its app menu instead, depending on the saved icon layout.
+    for (const [x, y] of [
+      [0.88, 0.78], [0.72, 0.78], [0.88, 0.58], [0.72, 0.58],
+      [0.55, 0.78], [0.55, 0.58], [0.4, 0.78], [0.4, 0.58],
+    ].map(([fx, fy]) => [r.left + r.width * fx, r.top + r.height * fy])) {
+      const hit = document.elementFromPoint(x, y);
+      if (hit?.closest('#desktop') && hit.closest('[data-cm]') === document.querySelector('#desktop'))
+        return { x, y };
+    }
+    throw new Error('groups: no empty desktop hit target found');
   })()`);
   await clickAt(desktopPoint.x, desktopPoint.y, 'right');
   await assertPoll(
