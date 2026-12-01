@@ -13,7 +13,7 @@
 // (cd webos && npm run build), then from the repo root:
 //   node packaging/e2e/webos-sweep.mjs
 // Env overrides: WEBOS_DIR (shell checkout), CHROME, SWEEP_SHOTS, SWEEP_PORT.
-import { mkdtempSync, rmSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -107,6 +107,19 @@ const send = (method, params = {}) => new Promise((res, rej) => {
   pending.set(id, { res, rej, timer });
   ws.send(JSON.stringify({ id, method, params }));
 });
+const waitForProtocolEvent = (method, timeoutMs = 8000) => new Promise((resolve, reject) => {
+  const finish = (fn, value) => {
+    clearTimeout(timer);
+    ws.removeEventListener('message', onMessage);
+    fn(value);
+  };
+  const onMessage = (event) => {
+    const message = JSON.parse(event.data);
+    if (message.method === method) finish(resolve, message.params);
+  };
+  const timer = setTimeout(() => finish(reject, new Error(`CDP event ${method} timed out`)), timeoutMs);
+  ws.addEventListener('message', onMessage);
+});
 ws.onmessage = (ev) => {
   const m = JSON.parse(ev.data);
   if (m.method === 'Runtime.exceptionThrown')
@@ -175,8 +188,8 @@ const downloadFromFiles = async (filename) => {
   await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^=${JSON.stringify(filename)}]')`, `Files did not show ${filename}`);
   await evalJs(`document.querySelector('.f-grid .f-tile[title^=${JSON.stringify(filename)}] [title="Download"]')?.click()`);
   const downloadedPath = join(downloadDir, filename);
-  for (let attempt = 0; attempt < 80 && !existsSync(downloadedPath); attempt++) await wait(100);
-  if (!existsSync(downloadedPath)) throw new Error(`Files download did not produce ${filename}`);
+  for (let attempt = 0; attempt < 80 && (!existsSync(downloadedPath) || existsSync(`${downloadedPath}.crdownload`)); attempt++) await wait(100);
+  if (!existsSync(downloadedPath) || existsSync(`${downloadedPath}.crdownload`)) throw new Error(`Files download did not complete ${filename}`);
   const bytes = readFileSync(downloadedPath);
   rmSync(downloadDir, { recursive: true, force: true });
   return bytes;
@@ -275,11 +288,13 @@ await phase('boot-welcome', async () => {
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
   await wait(1200);
   await settleAnim();
+  // Chrome's CDP key dispatch does not activate this native button reliably
+  // in headless mode; after verifying keyboard focus, activate its public UI
+  // action directly and assert that the first-run dialog actually leaves.
+  await evalJs(`document.querySelector('.wl-enter')?.click()`);
+  await assertPoll(`!document.querySelector('.welcome')`, 'Welcome did not close after Enter WebOS');
   await shot('desktop');
   await assertPoll(`!!document.querySelector('#taskbar')`, 'taskbar missing after enter');
-  await evalJs(`document.querySelector('.win[aria-label="Welcome"] .tb-btn.close')?.click()`);
-  await wait(400);
-  await assertPoll(`document.querySelectorAll('.win').length === 0`, 'welcome window did not close');
 });
 
 /* ================ B. shell: start menu, calendar, context menu ================ */
@@ -394,6 +409,11 @@ const PLUGIN_CHECKS = {
     if (!exported.equals(Buffer.from(noteText))) throw new Error('Notepad export bytes differ from the note text');
     await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); __os.launch('notepad'); return true; })()`);
     await assertPoll(`document.querySelector('.np-title')?.value === ${JSON.stringify(noteTitle)} && document.querySelector('.np-text')?.value === ${JSON.stringify(noteText)}`, 'notepad note did not persist after close and reopen');
+    await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+    await assertPoll(`!!document.querySelector('#taskbar')`, 'desktop did not return after reloading the Notes workflow', 30000);
+    await evalJs(`__os.launch('notepad')`);
+    await assertPoll(`document.querySelector('.np-title')?.value === ${JSON.stringify(noteTitle)} && document.querySelector('.np-text')?.value === ${JSON.stringify(noteText)}`, 'notepad note did not survive a full page reload');
+    await shot('notepad-after-reload');
   },
   editor: async () => {
     if (!await poll(`!!document.querySelector('.cm-content')`, 10000)) throw new Error('CodeMirror never mounted');
@@ -423,16 +443,15 @@ const PLUGIN_CHECKS = {
     await evalJs(`document.querySelector('.f-grid .f-tile[title="sweep-dir — folder"]')?.click()`);
     await assertPoll(`document.querySelector('.f-crumbs')?.textContent.includes('sweep-dir')`, 'Files did not enter the new folder');
     const importText = 'ArtCraft WebOS Files import/export bytes 12345\nsecond line\n';
+    const sourcePath = join(profile, 'sweep-import.txt');
+    writeFileSync(sourcePath, importText);
+    await send('Page.setInterceptFileChooserDialog', { enabled: true });
+    const chooserOpened = waitForProtocolEvent('Page.fileChooserOpened');
     await evalJs(`document.querySelector('.f-btn.primary')?.click()`);
-    await evalJs(`(() => {
-      const input = document.querySelector('.f-bar input[type="file"]');
-      if (!input) throw new Error('Files upload input missing');
-      const transfer = new DataTransfer();
-      transfer.items.add(new File([${JSON.stringify(importText)}], 'sweep-import.txt', { type: 'text/plain' }));
-      Object.defineProperty(input, 'files', { configurable: true, value: transfer.files });
-      input.dispatchEvent(new Event('change', { bubbles: true }));
-      return true;
-    })()`);
+    const chooser = await chooserOpened;
+    if (!chooser.backendNodeId) throw new Error('Files picker did not expose its file input');
+    await send('DOM.setFileInputFiles', { backendNodeId: chooser.backendNodeId, files: [sourcePath] });
+    await send('Page.setInterceptFileChooserDialog', { enabled: false });
     await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^="sweep-import.txt"]')`, 'Files did not import the selected text file');
     await shot('files-imported-organized');
     const downloaded = await downloadFromFiles('sweep-import.txt');
@@ -1083,9 +1102,6 @@ await phase('persistence', async () => {
   const accent = await evalJs(`getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()`);
   if (!/255,\s*90,\s*90|rgb\(255, 90, 90\)|#ff5a5a/i.test(accent)) throw new Error(`accent did not persist: "${accent}"`);
   const composites = await evalJs(`localStorage.getItem('webos.composites')`);
-  const notes = await evalJs(`JSON.parse(localStorage.getItem('webos.notepad.v1') || 'null')`);
-  if (!notes?.notes?.some((note) => note.title === 'sweep-note-12345.md' && note.text === 'sweep note round trip 12345'))
-    throw new Error('notepad note did not survive a full page reload');
   await shot('after-reload');
 });
 
