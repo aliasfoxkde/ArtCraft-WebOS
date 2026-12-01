@@ -13,7 +13,7 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 
 ## Completed
 
-- Refreshed the PR, issue, branch, workflow, alert and ruleset state on 2026-12-01. After PR #58 merged, live GitHub showed no open PRs, six open product issues (#13, #16, #18, #19, #21, #37), and seven remote branches (main plus the six preserved work branches).
+- Refreshed the PR, issue, branch, workflow, alert and ruleset state on 2026-12-01. In the post-#58, pre-#59 snapshot, GitHub showed no open PRs, six open product issues (#13, #16, #18, #19, #21, #37), and seven remote branches (main plus the six preserved work branches). PR #59 is a follow-up docs receipt and index correction.
 - Verified the Aegis v0.6.6 checksum, regenerated the baseline through the repository script, and compared findings semantically. The current scan has 1,399 findings, zero fingerprint movement, and passes `--check`.
 - Merged #32, #35, #36, #38, #44, #45, #46, #47 and #51–#57 in separate PRs. PR #36 established backup/restore; successor PR #57 fixed the large-payload failure.
 - Closed #42/#43 as superseded by paired CodeQL update #44; closed #10 as superseded by paired React/ReactDOM #51; closed #11 after the coordinated ESLint 10 toolchain proved incompatible with current plugins; closed #20 as superseded by Page Agent recovery #54 and proxy removal #26.
