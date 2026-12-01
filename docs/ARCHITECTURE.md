@@ -14,7 +14,7 @@ Last reviewed: 2026-11-30
 ## Architecture decisions and proposals
 
 - [Integration/mobile/AI/runtime plan](planning/INTEGRATION-MOBILE-AGENT-PLAN.md) — proposed boundaries for Page Agent, Unkernel, adaptive shell and host capabilities.
-- [Platform roadmap](planning/PLATFORM-ARCHITECTURE-ROADMAP.md) — future platform direction.
+- [Platform roadmap issue #13](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/13) — future platform direction.
 - [Project context memory](memories/PROJECT-CONTEXT.md) — concise verified product boundaries.
 
 The shell architecture is not a native OS architecture. Keep browser runtime capabilities distinct from guest Linux, WASI and native execution.

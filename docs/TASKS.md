@@ -15,10 +15,10 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 
 | Workstream | GitHub source | Plan/reference |
 |---|---|---|
-| Local-first productivity MVP | Issue #37 | planning/MVP-EXECUTION-PLAN.md; issue #37 |
-| Browser-local backup/restore | Issue #17; PR #36 | planning/MVP-EXECUTION-PLAN.md; PR #36 must pass disposable-profile recovery |
-| User-owned OS roadmap | Issue #13 | planning/PLATFORM-ARCHITECTURE-ROADMAP.md |
-| AI model router | Issue #21 | planning/AI-FIRST-ARCHITECTURE.md where present; issue #21 |
+| Local-first productivity MVP | Issue #37 | issue #37 and the proposed execution plan in PR #36 |
+| Browser-local backup/restore | Issue #17; PR #36 | issue #17 and PR #36; disposable-profile recovery is a merge gate |
+| User-owned OS roadmap | Issue #13 | issue #13 |
+| AI model router | Issue #21 | issues #18 and #21; issue #21 |
 | Capability-scoped AI copilot | Issue #18 | planning/AI-FIRST-ARCHITECTURE.md where present; issue #18 |
 | WASM Workbench | Issue #19 | Issue #19; distinguish wasm32 web apps from WASI and native |
 | Onboarding/persona flow | Issue #16 | Issue #16 and existing Welcome/persona modules |

@@ -48,4 +48,6 @@ This is the documentation entrypoint. The documentation is organized as a contex
 
 The repository-maintenance and branch/PR hill climb is documented in planning/REMEDIATION-HILLCLIMB.md. The copy/paste handoff is planning/AGENT-HANDOFF.md. The dated evidence snapshot is research/GITHUB-STATE-AUDIT-2026-11-30.md. GitHub remains authoritative for all live status.
 
-Agents: read the repository contract at ../AGENTS.md. Do not preload the full docs tree.
+Agent skills: read the local workflow skills in [../.agents/skills/README.md](../.agents/skills/README.md).
+
+Agents: read the repository contract at [../AGENTS.md](../AGENTS.md). Do not preload the full docs tree.

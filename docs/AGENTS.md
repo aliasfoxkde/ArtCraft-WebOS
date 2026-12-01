@@ -10,7 +10,7 @@ This document expands the concise root contract in AGENTS.md. It is policy and n
 4. The linked, scoped document only.
 5. Current GitHub issue/PR, branch diff and required workflow runs.
 
-If the task is repository-wide maintenance, begin with docs/planning/REMEDIATION-HILLCLIMB.md and docs/planning/AGENT-HANDOFF.md. If it is security or GitHub quality, use docs/planning/SECURITY-QUALITY-RUNBOOK.md. If it is backup/restore, read issue #17 and the linked MVP execution plan before changing behavior.
+If the task is repository-wide maintenance, begin with docs/planning/REMEDIATION-HILLCLIMB.md and docs/planning/AGENT-HANDOFF.md. If it is security or GitHub quality, use docs/planning/SECURITY-QUALITY-RUNBOOK.md. If it is backup/restore, read issue #17 and the current PR #36 diff/body before changing behavior. The detailed MVP execution plan is proposed in PR #36 and is not a canonical main-branch file until that PR is merged.
 
 ## Context discipline
 

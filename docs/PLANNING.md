@@ -12,8 +12,8 @@ Last reviewed: 2026-11-30
 - [Progress board](planning/PROGRESS.md) — legacy status board. Refresh from GitHub before using.
 - [Phases](planning/PHASES.md) — prior delivery plan.
 - [Product vision](planning/product-vision.md) — scope and product principles.
-- [Platform architecture roadmap](planning/PLATFORM-ARCHITECTURE-ROADMAP.md) — longer-range platform direction, not the current P0.
-- [MVP execution plan](planning/MVP-EXECUTION-PLAN.md) — local-first productivity requirements.
+- [Platform roadmap issue #13](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/13) — longer-range platform direction, not the current P0.
+- [MVP issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37) and [backup/restore PR #36](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/36) — local-first productivity requirements. The detailed MVP plan currently exists in the PR branch; it becomes canonical documentation only after merge.
 - [Quality program](planning/QUALITY-PROGRAM.md) — scanner/coverage history and accepted residuals; reconcile stale tool versions against current workflows.
 - [Security and Quality runbook](planning/SECURITY-QUALITY-RUNBOOK.md) — GitHub alerts and required checks.
 - [Pull request and branch reconciliation](planning/PR-AND-BRANCH-RECONCILIATION.md) — dated PR/branch inventory and safe cleanup rules.

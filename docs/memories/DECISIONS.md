@@ -15,7 +15,7 @@ Record only decisions that should constrain future work. The issue/ADR remains t
 
 ### Product sequencing
 - Decision: prioritize browser-first local-first productivity and backup/recovery before native OS, arbitrary WASI, broad account sync or AI agent ambitions.
-- Source: issue #37, issue #17, planning/MVP-EXECUTION-PLAN.md.
+- Source: issue #37, issue #17 and PR #36. The branch-only execution plan becomes canonical documentation after merge.
 
 ### AI authorization
 - Decision: model output is an untrusted request, not a permission. Page Agent is an optional browser adapter, not the OS capability broker.

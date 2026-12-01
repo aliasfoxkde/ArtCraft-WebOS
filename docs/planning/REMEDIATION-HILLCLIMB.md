@@ -22,7 +22,7 @@ This is a sequence of gates, not a bulk-merge script. “Merge all PRs” means 
 - GitHub Security/Quality alert collections were inaccessible through the connected GitHub API. The alert counts and verdicts are unknown, not zero. The next agent must query them with authenticated GitHub CLI/UI access.
 - The most recent default-branch commit is dated Nov 23. Scheduled CodeQL on Nov 30 succeeded; do not infer a Nov 30 application CI push run where none was observed.
 
-See RESEARCH/GITHUB-STATE-AUDIT-2026-11-30.md for exact evidence and the PR/branch inventory for the full table.
+See ../research/GITHUB-STATE-AUDIT-2026-11-30.md for exact evidence and PR-AND-BRANCH-RECONCILIATION.md for the full table.
 
 ## Hill-climb rules
 

@@ -37,4 +37,4 @@ Unkernel is a potential isolated Linux guest, not a replacement for the WebOS sh
 
 Versions, scanner pins, open PR counts, active branch names, current alerts and CI results are volatile. Never rely on this memory for those values; refresh GitHub and the lockfiles.
 
-For more detail, see docs/ARCHITECTURE.md, docs/QUALITY.md, docs/PLANNING.md and planning/INTEGRATION-MOBILE-AGENT-PLAN.md.
+For more detail, see docs/ARCHITECTURE.md, docs/QUALITY.md, docs/PLANNING.md and docs/planning/INTEGRATION-MOBILE-AGENT-PLAN.md.
