@@ -60,14 +60,12 @@ describe('App — first run and deep links', () => {
     expect(osNow().windows[0].args).toEqual({ path: '/Pictures/cat.png' });
   });
 
-  it('keeps prototype-shaped query keys as data without changing launch args prototype', () => {
-    history.replaceState(null, '', '/?open=photos&__proto__=owned&constructor=shadowed');
+  it('forwards supported deep-link args and drops prototype-shaped query keys', () => {
+    history.replaceState(null, '', '/?open=photos&path=/Pictures/cat.png&__proto__=owned&constructor=shadowed&toString=shadowed');
     mount();
     const args = osNow().windows[0].args;
     expect(Object.getPrototypeOf(args)).toBe(Object.prototype);
-    expect(Object.hasOwn(args, '__proto__')).toBe(true);
-    expect(args.__proto__).toBe('owned');
-    expect(args.constructor).toBe('shadowed');
+    expect(args).toEqual({ path: '/Pictures/cat.png' });
     expect({}.owned).toBeUndefined();
   });
 

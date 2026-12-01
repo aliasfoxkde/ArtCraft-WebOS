@@ -412,17 +412,19 @@ export default function App() {
     return () => window.removeEventListener('keydown', h);
   }, [os]);
 
-  // Deep link: ?open=<app-id> — any further params become launch args
-  // (?open=photos&path=/Pictures/x.png hands Photos the file directly).
+  // Deep links accept only the launch args consumed by first-party apps:
+  // path (Files/Photos/Editor), url (Browser), and initial (Settings).
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const want = params.get('open');
     if (!want || !os.findApp(want)) return;
     const args = {};
-    params.forEach((v, k) => {
-      if (k === 'open') return;
-      Object.defineProperty(args, k, { value: v, enumerable: true, configurable: true, writable: true });
-    });
+    const path = params.get('path');
+    const url = params.get('url');
+    const initial = params.get('initial');
+    if (path !== null) args.path = path;
+    if (url !== null) args.url = url;
+    if (initial !== null) args.initial = initial;
     os.launch(want, args);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [os.apps.length]);
