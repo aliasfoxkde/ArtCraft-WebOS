@@ -686,6 +686,7 @@ await phase('backup-restore-profile', async () => {
   }
   curSubstep = 'read exported archive';
   const archiveText = await evalJs(`window.__backupBlob.text()`);
+  const archive = JSON.parse(archiveText);
   await evalJs(`(() => {
     URL.createObjectURL = window.__backupOriginalCreateObjectURL;
     URL.revokeObjectURL = window.__backupOriginalRevokeObjectURL;
@@ -696,17 +697,14 @@ await phase('backup-restore-profile', async () => {
     throw new Error('backup: an excluded plugin/auth value was serialized');
   }
   curSubstep = 'inspect archive manifest';
-  const archiveSummary = await evalJs(`(async () => {
-    const archive = JSON.parse(await window.__backupBlob.text());
-    return {
-      counts: archive.manifest.counts,
-      excludedLocal: archive.manifest.excludedLocalStorageKeys,
-      excludedKv: archive.manifest.excludedKvKeys,
-      localKeys: archive.storage.localStorage.map(([key]) => key),
-      kvKeys: archive.storage.kv.map(({ key }) => key),
-      paths: archive.storage.files.map(({ path }) => path),
-    };
-  })()`);
+  const archiveSummary = {
+    counts: archive.manifest.counts,
+    excludedLocal: archive.manifest.excludedLocalStorageKeys,
+    excludedKv: archive.manifest.excludedKvKeys,
+    localKeys: archive.storage.localStorage.map(([key]) => key),
+    kvKeys: archive.storage.kv.map(({ key }) => key),
+    paths: archive.storage.files.map(({ path }) => path),
+  };
   if (archiveSummary.counts.files !== 1 || archiveSummary.counts.folders !== 1) throw new Error(`backup: wrong file/folder counts ${JSON.stringify(archiveSummary.counts)}`);
   if (!archiveSummary.excludedLocal.includes('webos.plugin.private') || !archiveSummary.excludedLocal.includes('webos.auth.refresh-token')) throw new Error('backup: excluded setting names were not recorded');
   if (!archiveSummary.excludedKv.includes('plugin.private') || archiveSummary.kvKeys.includes('plugin.private')) throw new Error('backup: unregistered database key was included');
