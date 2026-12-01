@@ -4,14 +4,19 @@ import { postToApp } from '../src/os/bridge.js';
 
 function makeFrame() {
   const handlers = {};
+  const src = 'https://app.example/game';
   const contentWindow = {
     addEventListener: (evt, h) => { handlers[evt] = h; },
     removeEventListener: (evt, _h) => { delete handlers[evt]; },
     postMessage: vi.fn(),
   };
-  const frame = { contentWindow };
+  const frame = { contentWindow, src };
   const fire = (data, source = 'firecraft') =>
-    handlers['message']?.({ data: { ...data, source } });
+    handlers['message']?.({
+      data: { ...data, source },
+      source: contentWindow,
+      origin: new URL(src).origin,
+    });
   return { frame, contentWindow, fire };
 }
 
@@ -21,6 +26,7 @@ describe('postToApp', () => {
     let sentId;
     contentWindow.postMessage.mockImplementation((msg) => { sentId = msg.requestId; });
     const p = postToApp(frame, { type: 'ping' }, 'firecraft', 5000);
+    expect(contentWindow.postMessage).toHaveBeenCalledWith(expect.objectContaining({ type: 'ping' }), 'https://app.example');
     fire({ requestId: sentId, ok: true, type: 'ready' });
     await expect(p).resolves.toMatchObject({ ok: true, type: 'ready' });
   });

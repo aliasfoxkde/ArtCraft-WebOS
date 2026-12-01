@@ -57,6 +57,7 @@
   const listEl = document.getElementById('files');
   const nameEl = document.getElementById('name');
   const textEl = document.getElementById('text');
+  const hostOrigin = location.origin;
   let seq = 0;
 
   function request(type, payload = {}) {
@@ -67,6 +68,7 @@
         reject(new Error('bridge timeout — are you running embedded in WebOS?'));
       }, 3000);
       const onMsg = (event) => {
+        if (event.source !== window.parent || event.origin !== hostOrigin) return;
         const r = event.data;
         if (!r || r.source !== 'webos-host' || r.requestId !== requestId) return;
         clearTimeout(timer);
@@ -75,7 +77,7 @@
         else reject(new Error(r.error ?? 'bridge error'));
       };
       window.addEventListener('message', onMsg);
-      window.parent.postMessage({ source: 'webos-app', requestId, type, ...payload }, '*');
+      window.parent.postMessage({ source: 'webos-app', requestId, type, ...payload }, hostOrigin);
     });
   }
 
