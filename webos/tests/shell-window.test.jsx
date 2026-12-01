@@ -425,13 +425,21 @@ describe('EmbedFrame', () => {
     await waitFor(() => expect(postSpy).toHaveBeenLastCalledWith({
       source: 'webos-host', requestId: 'delete-9', ok: true, payload: { path: 'integration.txt' },
     }, 'https://friendly.example'));
-    expect(await (await import('../src/os/db.js')).fileGet('/Apps/user-friendly/integration.txt')).toBeUndefined();
+    const afterDelete = new MessageEvent('message', {
+      data: { source: 'webos-app', type: 'webos:file-list', requestId: 'list-after-delete' },
+      origin: 'https://friendly.example',
+    });
+    Object.defineProperty(afterDelete, 'source', { value: frame.contentWindow });
+    fireEvent(window, afterDelete);
+    await waitFor(() => expect(postSpy).toHaveBeenLastCalledWith({
+      source: 'webos-host', requestId: 'list-after-delete', ok: true, payload: { files: [] },
+    }, 'https://friendly.example'));
     await fileDel('/Apps/another-app/private.txt');
 
     c.unmount();
     fireEvent(window, real);
     await act(async () => {});
-    expect(handleBridge).toHaveBeenCalledTimes(2); // listener teardown prevents another dispatch
+    expect(handleBridge).toHaveBeenCalledTimes(3); // listener teardown prevents another dispatch
   });
 });
 

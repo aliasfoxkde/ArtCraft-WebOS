@@ -71,32 +71,10 @@ must be a `Blob`; it is structured-cloneable across `postMessage`. Other
 payload types are rejected. Text apps typically use
 `new Blob([JSON.stringify(state)], { type: 'application/json' })`.
 
-## Shell-to-app RPC
-
-This request/reply protocol is separate from the Files API. The shell sends
-commands such as `openDocument`, `exportDocument`, `exportPng` and `apply` to
-an embedded app. Each call has a unique request ID and is targeted at the
-app URL's exact origin:
-
-```js
-// Shell → app
-{ source: 'webos-host', requestId: 'unique-per-call', type: 'exportDocument' }
-
-// App → shell (success)
-{ source: 'firecraft', requestId: 'unique-per-call', ok: true, bytes: ArrayBuffer }
-
-// App → shell (failure)
-{ source: 'firecraft', requestId: 'unique-per-call', ok: false, error: 'reason' }
-```
-
-The app label is app-specific (`firecraft` here). The shell accepts a reply
-only from the exact iframe window and URL origin, with the expected app label
-and matching request ID. Calls time out after 15 seconds by default and
-remove their message listener after a reply or timeout. Lifecycle events such
-as `ready` and `applied` are unsolicited app-to-shell messages and are checked
-against the same frame and origin boundary. The implementation is
-`postToApp` in `webos/src/os/bridge.js`; see also
-[`docs/architecture/bridge.md`](../../architecture/bridge.md).
+Shell-to-app request/reply messages form a separate contract from this Files
+API. The canonical RPC wire format, origin/source/request correlation and
+timeout behavior are documented in
+[`docs/architecture/bridge.md`](../../architecture/bridge.md#shell-to-app-rpc).
 
 ## Minimal client
 
