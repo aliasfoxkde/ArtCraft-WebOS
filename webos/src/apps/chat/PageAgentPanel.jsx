@@ -53,6 +53,7 @@ export default function PageAgentPanel() {
       return;
     }
     setConfig(saved.config);
+    setConsent(false);
     setNotice('Provider settings saved locally. The API key remains in memory only.');
     setError('');
   };
@@ -71,6 +72,7 @@ export default function PageAgentPanel() {
     clearPageAgentToken();
     setConnectedToken(false);
     setExtension({ available: false, version: '' });
+    setConsent(false);
     setNotice('Page Agent authorization removed from this WebOS origin.');
     setError('');
   };
@@ -169,17 +171,26 @@ export default function PageAgentPanel() {
         <strong>Model provider</strong>
         <label><span>OpenAI-compatible base URL</span>
           <input id="pa-provider-url" type="url" aria-label="OpenAI-compatible base URL" autoComplete="url" value={config.baseURL}
-            onChange={(event) => setConfig((current) => ({ ...current, baseURL: event.target.value }))}
+            onChange={(event) => {
+              setConfig((current) => ({ ...current, baseURL: event.target.value }));
+              setConsent(false);
+            }}
             placeholder="https://your-provider-host/v1 or your local model endpoint" />
         </label>
         <label><span>Model</span>
           <input id="pa-provider-model" aria-label="Model" autoComplete="off" value={config.model}
-            onChange={(event) => setConfig((current) => ({ ...current, model: event.target.value }))}
+            onChange={(event) => {
+              setConfig((current) => ({ ...current, model: event.target.value }));
+              setConsent(false);
+            }}
             placeholder="Your model ID" />
         </label>
         <label><span>API key (session only)</span>
           <input id="pa-provider-key" type="password" aria-label="API key (session only)" value={apiKey}
-            onChange={(event) => setApiKey(event.target.value)}
+            onChange={(event) => {
+              setApiKey(event.target.value);
+              setConsent(false);
+            }}
             placeholder="Optional for local providers; never saved" autoComplete="off" />
         </label>
         <div className="pa-actions">
@@ -189,7 +200,10 @@ export default function PageAgentPanel() {
       </div>
       <div className="pa-task">
         <label htmlFor="pa-task"><strong>What should the agent do?</strong></label>
-        <textarea id="pa-task" value={task} onChange={(event) => setTask(event.target.value)}
+        <textarea id="pa-task" value={task} onChange={(event) => {
+          setTask(event.target.value);
+          setConsent(false);
+        }}
           rows={3} maxLength={MAX_PAGE_AGENT_TASK_LENGTH} disabled={busy || standalone}
           placeholder="Example: Find the official WebAssembly component model docs and summarize key concepts." />
         <label className="pa-consent">
