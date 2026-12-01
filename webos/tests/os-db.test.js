@@ -2,7 +2,7 @@
 // files virtual disk (records carry type/size/mtime), folder markers, and
 // recursive tree delete. Each test gets a fresh module instance so the
 // memoized connection doesn't leak rows between cases.
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 let db;
 
@@ -11,6 +11,8 @@ beforeEach(async () => {
   indexedDB = new IDBFactory(); // eslint-disable-line no-global-assign
   db = await import('../src/os/db.js');
 });
+
+afterEach(() => vi.restoreAllMocks());
 
 const blob = (s, type) => new Blob([s], { type });
 
@@ -107,5 +109,96 @@ describe('fileDelTree', () => {
   it('returns 0 for an unknown prefix', async () => {
     await seed();
     expect(await db.fileDelTree('/Home/nope')).toBe(0);
+  });
+});
+
+
+describe('database snapshots and atomic replacement', () => {
+  it('rejects when the snapshot read transaction is aborted', async () => {
+    const originalGetAll = IDBObjectStore.prototype.getAll;
+    vi.spyOn(IDBObjectStore.prototype, 'getAll').mockImplementation(function (...args) {
+      const request = originalGetAll.apply(this, args);
+      if (this.name === 'files') queueMicrotask(() => request.transaction.abort());
+      return request;
+    });
+
+    await expect(db.dbReadState()).rejects.toThrow('database state read failed');
+  });
+
+  it('snapshots kv values and file records together', async () => {
+    await db.kvSet('bytes', new Uint8Array([3, 4]));
+    await db.dirPut('/Home/Docs');
+    await db.filePut('/Home/Docs/a.txt', blob('a', 'text/plain'));
+    const snapshot = await db.dbReadState();
+    expect(snapshot.kvEntries).toEqual([['bytes', new Uint8Array([3, 4])]]);
+    expect(snapshot.files.map((item) => item.path).sort()).toEqual(['/Home/Docs', '/Home/Docs/a.txt']);
+  });
+
+  it('replaces both stores in one transaction', async () => {
+    await db.kvSet('old', 'remove');
+    await db.filePut('/Home/old.txt', blob('old'));
+    await db.dbApplyState({
+      kvEntries: [['new', { safe: true }]],
+      files: [{ path: '/Home/new.txt', blob: blob('new'), type: 'text/plain', size: 3, mtime: 7 }],
+    });
+    expect(await db.kvGet('old')).toBeUndefined();
+    expect(await db.kvGet('new')).toEqual({ safe: true });
+    expect((await db.fileList()).map((item) => item.path)).toEqual(['/Home/new.txt']);
+  });
+
+  it('rejects malformed replacement inputs before opening a transaction', async () => {
+    await expect(db.dbApplyState({ kvEntries: 'invalid', files: [] })).rejects.toThrow('requires valid kvEntries');
+    await expect(db.dbApplyState({ kvEntries: [['bad']], files: [] })).rejects.toThrow('invalid key/value');
+    await expect(db.dbApplyState({ kvEntries: [], files: [{ path: 'relative.txt' }] })).rejects.toThrow('invalid file record');
+  });
+
+  it('aborts selective replacement when an owned key write throws', async () => {
+    await db.kvSet('sqlite.db', 'old');
+    const originalPut = IDBObjectStore.prototype.put;
+    vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(function (...args) {
+      if (this.name === 'kv') throw new DOMException('cannot clone value', 'DataCloneError');
+      return originalPut.apply(this, args);
+    });
+
+    await expect(db.dbApplyState({
+      kvEntries: [['sqlite.db', 'new']],
+      files: [],
+      ownedKvKeys: ['sqlite.db'],
+    })).rejects.toThrow('cannot clone value');
+    expect(await db.kvGet('sqlite.db')).toBe('old');
+  });
+
+  it('rejects with the write error even if aborting an inactive transaction throws', async () => {
+    await db.kvSet('sqlite.db', 'old');
+    const originalAbort = IDBTransaction.prototype.abort;
+    vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(() => {
+      throw new DOMException('cannot clone value', 'DataCloneError');
+    });
+    vi.spyOn(IDBTransaction.prototype, 'abort').mockImplementation(function () {
+      originalAbort.call(this);
+      throw new DOMException('transaction inactive', 'InvalidStateError');
+    });
+
+    await expect(db.dbApplyState({
+      kvEntries: [['sqlite.db', 'new']],
+      files: [],
+      ownedKvKeys: ['sqlite.db'],
+    })).rejects.toThrow('cannot clone value');
+    expect(await db.kvGet('sqlite.db')).toBe('old');
+  });
+
+  it('aborts full replacement when a file write throws synchronously', async () => {
+    await db.filePut('/Home/old.txt', blob('old'));
+    const originalPut = IDBObjectStore.prototype.put;
+    vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(function (...args) {
+      if (this.name === 'files') throw new DOMException('cannot clone file', 'DataCloneError');
+      return originalPut.apply(this, args);
+    });
+
+    await expect(db.dbApplyState({
+      kvEntries: [],
+      files: [{ path: '/Home/new.txt', blob: blob('new'), type: 'text/plain', size: 3, mtime: 1 }],
+    })).rejects.toThrow('cannot clone file');
+    expect((await db.fileList()).map((item) => item.path)).toEqual(['/Home/old.txt']);
   });
 });

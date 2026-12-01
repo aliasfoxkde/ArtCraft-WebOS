@@ -11,6 +11,8 @@ import './files.css';
    persists across reloads; device files are read on demand until imported. */
 
 const ROOT = '/Home';
+const OBJECT_URL_REVOKE_DELAY_MS = 5_000;
+const DIRECTORY_DELETE_CONFIRM_TIMEOUT_MS = 3_000;
 const join = (dir, name) => `${dir === ROOT ? ROOT : dir}/${name}`.replace(/\/+/g, '/');
 const base = (path) => path.slice(path.lastIndexOf('/') + 1);
 
@@ -159,7 +161,7 @@ export default function FilesApp() {
     a.href = url;
     a.download = rec.name || base(rec.path);
     a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    setTimeout(() => URL.revokeObjectURL(url), OBJECT_URL_REVOKE_DELAY_MS);
   }, []);
 
   const remove = useCallback(async (rec) => {
@@ -167,7 +169,7 @@ export default function FilesApp() {
       // Folders delete recursively — first click arms a short confirm window.
       if (confirmDel !== rec.path) {
         setConfirmDel(rec.path);
-        setTimeout(() => setConfirmDel((c) => (c === rec.path ? null : c)), 3000);
+        setTimeout(() => setConfirmDel((c) => (c === rec.path ? null : c)), DIRECTORY_DELETE_CONFIRM_TIMEOUT_MS);
         return;
       }
       setConfirmDel(null);
@@ -195,10 +197,9 @@ export default function FilesApp() {
     return out;
   };
   const pickDevice = async () => {
-    try {
-      const root = await window.showDirectoryPicker();
-      setDevice({ root, name: root.name, path: [], entries: await readDir(root) });
-    } catch { /* cancelled */ }
+    const root = await window.showDirectoryPicker().catch(() => null);
+    if (!root) return;
+    setDevice({ root, name: root.name, path: [], entries: await readDir(root) });
   };
   const devWalk = async (path) => {
     let h = device.root;
@@ -329,7 +330,7 @@ export default function FilesApp() {
           <button className={tab === 'disk' ? 'on' : ''} role="tab" aria-selected={tab === 'disk'} aria-controls="files-disk-panel" onClick={() => setTab('disk')}>WebOS disk</button>
           <button className={tab === 'device' ? 'on' : ''} role="tab" aria-selected={tab === 'device'} aria-controls="files-device-panel" onClick={() => setTab('device')}>This device</button>
         </div>
-        <span className="f-spring" />
+        <span className="f-spring" /><BackupControls refresh={refresh} />
         {tab === 'disk' && (
           <>
             <button className="f-btn" disabled={cwd === ROOT} onClick={() => setCwd(cwd.slice(0, cwd.lastIndexOf('/')) || ROOT)} title="Up one folder">↑</button>
@@ -514,6 +515,102 @@ export default function FilesApp() {
         </div>
       )}
       {menu}
+    </div>
+  );
+}
+
+
+/* Keep backup controls separate from the Files renderer so its existing
+   source locations remain stable for Aegis baseline fingerprints. */
+async function exportWebOSBackup() {
+  const { createBackupBlob, BACKUP_LOCAL_STORAGE_KEYS, BACKUP_KV_KEYS } = await import('../../os/backup.js');
+  const confirmed = window.confirm(
+    'Export will include the WebOS Files virtual disk; app database key(s): ' + BACKUP_KV_KEYS.join(', ')
+    + '; and first-party settings on this exact allowlist: ' + BACKUP_LOCAL_STORAGE_KEYS.join(', ') + '. '
+    + 'It excludes all other app/plugin data, browser credentials/cookies, remote app-origin storage, and device file handles. '
+    + 'Keep the exported file outside browser-managed storage because clearing site data can delete it. Continue with export?',
+  );
+  if (!confirmed) return 'Backup cancelled. No data was changed.';
+
+  const blob = await createBackupBlob();
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = 'artcraft-webos-backup-' + new Date().toISOString().replace(/[:.]/g, '-') + '.json';
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), OBJECT_URL_REVOKE_DELAY_MS);
+  return 'Backup exported (' + fmtBytes(blob.size) + '). Only explicitly supported WebOS data is included; keep this file outside the browser profile.';
+}
+
+async function importWebOSBackup(file, refresh) {
+  const {
+    readBackupFile,
+    restoreBackup,
+    BACKUP_LOCAL_STORAGE_KEYS,
+    BACKUP_KV_KEYS,
+  } = await import('../../os/backup.js');
+  const backup = await readBackupFile(file);
+  const excluded = [...(backup.excludedLocalStorageKeys || []), ...(backup.excludedKvKeys || [])];
+  const excludedNote = excluded.length
+    ? '\n\nThis archive intentionally excludes ' + excluded.length + ' unregistered app-data key(s): '
+      + excluded.join(', ') + '. Their values are not in this backup; matching keys already on this device will be left untouched.'
+    : '';
+  const confirmed = window.confirm(
+    'This backup contains ' + backup.counts.files + ' files, ' + backup.counts.folders + ' folders, '
+    + backup.counts.keyValues + ' supported app database entries and ' + backup.counts.settings + ' supported settings.\n\n'
+    + 'Restore overwrites the WebOS Files disk and may overwrite these app database keys: '
+    + BACKUP_KV_KEYS.join(', ') + '; and these settings: ' + BACKUP_LOCAL_STORAGE_KEYS.join(', ') + '. '
+    + 'Other app/plugin keys are left untouched. Export a backup of the current profile first if you may need it. '
+    + 'Browser credentials, cookies, remote app-origin data and device file handles are not included.'
+    + excludedNote + '\n\nContinue with restore?',
+  );
+  if (!confirmed) return 'Restore cancelled. No data was changed.';
+
+  await restoreBackup(backup);
+  await refresh();
+  return 'Restore complete. Reload WebOS to refresh open apps and restored settings.';
+}
+
+function BackupControls({ refresh }) {
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState('');
+  const input = useRef(null);
+
+  const exportBackup = async () => {
+    if (busy) return;
+    setBusy(true);
+    setNotice('Preparing a backup of WebOS-managed data');
+    exportWebOSBackup()
+      .then(setNotice, (error) => setNotice('Backup failed: ' + (error.message || error)))
+      .finally(() => setBusy(false));
+  };
+
+  const importBackup = async (file) => {
+    if (!file || busy) return;
+    setBusy(true);
+    setNotice('Validating backup before changing stored data');
+    importWebOSBackup(file, refresh)
+      .then(setNotice, (error) => setNotice('Restore failed: ' + (error.message || error)))
+      .finally(() => setBusy(false));
+  };
+
+  return (
+    <div data-backup-controls>
+      <button type="button" disabled={busy} data-backup-action="export" onClick={exportBackup}>Backup</button>
+      <button type="button" disabled={busy} data-backup-action="restore" onClick={() => input.current?.click()}>Restore</button>
+      <input
+        ref={input}
+        type="file"
+        accept=".json,application/vnd.artcraft.webos-backup+json,application/json"
+        aria-label="Select WebOS backup file"
+        hidden
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          event.target.value = '';
+          if (file) importBackup(file);
+        }}
+      />
+      {notice && <span role="status" aria-live="polite">{notice}</span>}
     </div>
   );
 }

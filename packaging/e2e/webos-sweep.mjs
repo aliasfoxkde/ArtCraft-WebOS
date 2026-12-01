@@ -94,7 +94,12 @@ await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
 
 let mid = 0; const pending = new Map(); const errors = [];
 const send = (method, params = {}) => new Promise((res, rej) => {
-  const id = ++mid; pending.set(id, { res, rej });
+  const id = ++mid;
+  const timer = setTimeout(() => {
+    pending.delete(id);
+    rej(new Error(`CDP ${method} timed out after 30 seconds`));
+  }, 30000);
+  pending.set(id, { res, rej, timer });
   ws.send(JSON.stringify({ id, method, params }));
 });
 ws.onmessage = (ev) => {
@@ -103,7 +108,7 @@ ws.onmessage = (ev) => {
     errors.push({ phase: curPhase, text: m.params?.exceptionDetails?.exception?.description || 'exception' });
   if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error')
     errors.push({ phase: curPhase, text: (m.params.args || []).map((a) => a.value ?? a.description).join(' ') });
-  if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id);
+  if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); clearTimeout(p.timer);
     m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); }
 };
 await send('Page.enable'); await send('Runtime.enable');
@@ -120,6 +125,7 @@ await send('Page.addScriptToEvaluateOnNewDocument', { source: `
 ` });
 
 let curPhase = 'boot';
+let curSubstep = '';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const evalJs = async (expr) => {
   const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
@@ -157,14 +163,61 @@ const centerOf = async (sel) => evalJs(`(() => {
   return b ? [b.x + b.width / 2, b.y + b.height / 2] : null;
 })()`);
 const typeText = async (text) => { await send('Input.insertText', { text }); };
+const installBackupDbHarness = () => evalJs(`window.__sweepBackupDb = (() => {
+  let connection;
+  const open = () => connection || (connection = new Promise((resolve, reject) => {
+    const request = indexedDB.open('webos', 1);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains('kv')) request.result.createObjectStore('kv');
+      if (!request.result.objectStoreNames.contains('files')) request.result.createObjectStore('files', { keyPath: 'path' });
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  }));
+  const write = async (store, value, key) => {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(store, 'readwrite');
+      const objectStore = tx.objectStore(store);
+      if (key === undefined) objectStore.put(value); else objectStore.put(value, key);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error('write aborted'));
+    });
+  };
+  const read = async (store, key) => {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const request = db.transaction(store, 'readonly').objectStore(store).get(key);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  };
+  const clear = async () => {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(['kv', 'files'], 'readwrite');
+      tx.objectStore('kv').clear();
+      tx.objectStore('files').clear();
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error('clear aborted'));
+    });
+  };
+  return { write, read, clear };
+})(); true`);
 
 /* results */
 const results = [];
 const phase = async (name, fn) => {
   curPhase = name;
+  curSubstep = '';
   const before = errors.length;
   try { await fn(); results.push({ phase: name, ok: true, note: '' }); }
-  catch (e) { results.push({ phase: name, ok: false, note: String(e.message).slice(0, 300) }); }
+  catch (e) {
+    const detail = name === 'backup-restore-profile' && curSubstep ? ` [${curSubstep}]` : '';
+    results.push({ phase: name, ok: false, note: `${String(e.message).slice(0, 260)}${detail}` });
+  }
   const newErrs = errors.slice(before).filter((e) => e.phase === name);
   if (newErrs.length) results.push({ phase: name, ok: false, note: `${newErrs.length} page errors: ${newErrs[0].text?.slice(0, 160)}` });
 };
@@ -586,6 +639,231 @@ await phase('state-assertions', async () => {
   if (idb.kvProbe !== 'state-assertions') throw new Error(`state: kv record read back as ${JSON.stringify(idb.kvProbe)}`);
   if (idb.filePath !== '/sweep/state-probe.txt' || idb.fileSize !== 21) throw new Error(`state: files record read back as ${JSON.stringify(idb)}`);
   await shot('state-assertions');
+});
+
+await phase('backup-restore-profile', async () => {
+  curSubstep = 'open Files';
+  await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); __os.launch('files'); return true; })()`);
+  await assertPoll(`!!document.querySelector('[data-backup-controls]')`, 'backup: Files toolbar did not mount');
+  curSubstep = 'install storage harness';
+  await installBackupDbHarness();
+  await shot('backup-toolbar');
+
+  curSubstep = 'seed source profile';
+  await evalJs(`(async () => {
+    await __sweepBackupDb.clear();
+    await __sweepBackupDb.write('kv', Uint8Array.from([0, 1, 2, 255]), 'sqlite.db');
+    await __sweepBackupDb.write('kv', 'source-plugin-secret', 'plugin.private');
+    await __sweepBackupDb.write('files', { path: '/Home/Recovery', dir: true, mtime: 1700000000000 });
+    await __sweepBackupDb.write('files', {
+      path: '/Home/Recovery/bytes.bin', blob: new Blob([Uint8Array.from([0, 1, 2, 255])]),
+      type: 'application/octet-stream', size: 4, mtime: 1700000000000,
+    });
+    localStorage.clear();
+    localStorage.setItem('webos.notepad.v1', JSON.stringify({
+      notes: [{ id: 1, title: 'Backup note', text: 'profile backup', created: 1, mtime: 1 }],
+      activeId: 1,
+    }));
+    localStorage.setItem('webos.persona', 'source-persona');
+    localStorage.setItem('webos.plugin.private', 'source-local-secret');
+    localStorage.setItem('webos.auth.refresh-token', 'source-auth-secret');
+    window.__backupPrompt = '';
+    window.confirm = (message) => { window.__backupPrompt = String(message); return true; };
+    window.__backupBlob = null;
+    window.__backupOriginalCreateObjectURL = URL.createObjectURL;
+    window.__backupOriginalRevokeObjectURL = URL.revokeObjectURL;
+    window.__backupOriginalAnchorClick = HTMLAnchorElement.prototype.click;
+    URL.createObjectURL = (blob) => { window.__backupBlob = blob; return 'blob:sweep-backup'; };
+    URL.revokeObjectURL = () => {};
+    HTMLAnchorElement.prototype.click = function () { window.__backupDownloadName = this.download; };
+  })()`);
+  curSubstep = 'export archive';
+  await evalJs(`document.querySelector('[data-backup-action="export"]').click(); true`);
+  await assertPoll(`!!window.__backupBlob`, 'backup: the Files export did not produce an archive');
+  const prompt = await evalJs(`window.__backupPrompt`);
+  for (const value of ['Files virtual disk', 'sqlite.db', 'webos.notepad.v1', 'browser credentials/cookies', 'outside browser-managed storage']) {
+    if (!prompt.includes(value)) throw new Error(`backup: export disclosure omitted ${JSON.stringify(value)}`);
+  }
+  curSubstep = 'read exported archive';
+  const archiveText = await evalJs(`window.__backupBlob.text()`);
+  await evalJs(`(() => {
+    URL.createObjectURL = window.__backupOriginalCreateObjectURL;
+    URL.revokeObjectURL = window.__backupOriginalRevokeObjectURL;
+    HTMLAnchorElement.prototype.click = window.__backupOriginalAnchorClick;
+    window.confirm = () => true;
+  })()`);
+  if (archiveText.includes('source-plugin-secret') || archiveText.includes('source-local-secret') || archiveText.includes('source-auth-secret')) {
+    throw new Error('backup: an excluded plugin/auth value was serialized');
+  }
+  curSubstep = 'inspect archive manifest';
+  const archiveSummary = await evalJs(`(async () => {
+    const archive = JSON.parse(await window.__backupBlob.text());
+    return {
+      counts: archive.manifest.counts,
+      excludedLocal: archive.manifest.excludedLocalStorageKeys,
+      excludedKv: archive.manifest.excludedKvKeys,
+      localKeys: archive.storage.localStorage.map(([key]) => key),
+      kvKeys: archive.storage.kv.map(({ key }) => key),
+      paths: archive.storage.files.map(({ path }) => path),
+    };
+  })()`);
+  if (archiveSummary.counts.files !== 1 || archiveSummary.counts.folders !== 1) throw new Error(`backup: wrong file/folder counts ${JSON.stringify(archiveSummary.counts)}`);
+  if (!archiveSummary.excludedLocal.includes('webos.plugin.private') || !archiveSummary.excludedLocal.includes('webos.auth.refresh-token')) throw new Error('backup: excluded setting names were not recorded');
+  if (!archiveSummary.excludedKv.includes('plugin.private') || archiveSummary.kvKeys.includes('plugin.private')) throw new Error('backup: unregistered database key was included');
+  if (!archiveSummary.localKeys.includes('webos.notepad.v1') || !archiveSummary.paths.includes('/Home/Recovery/bytes.bin')) throw new Error('backup: expected supported data is missing');
+
+  const backupAssetUrl = await evalJs(`performance.getEntriesByType('resource').map((entry) => entry.name).find((name) => /\/assets\/backup-[^/]+\.js(?:\?|$)/.test(name)) || ''`);
+  if (!backupAssetUrl) throw new Error('backup: built backup module was not loaded by the Files action');
+  const archiveBase64 = Buffer.from(archiveText, 'utf8').toString('base64');
+  curSubstep = 'load backup module';
+  await evalJs(`(async () => {
+    window.__sweepBackupApi = await import(${JSON.stringify(backupAssetUrl)});
+    return true;
+  })()`);
+
+  // Clear this temporary browser profile, then seed destination-only plugin/auth values.
+  curSubstep = 'seed destination profile';
+  await evalJs(`(async () => {
+    await __sweepBackupDb.clear();
+    await __sweepBackupDb.write('kv', Uint8Array.from([9, 9]), 'sqlite.db');
+    await __sweepBackupDb.write('kv', 'destination-plugin-secret', 'plugin.private');
+    await __sweepBackupDb.write('files', { path: '/Home/destination-only.txt', type: 'text/plain', size: 1, mtime: 1, blob: new Blob(['x']) });
+    localStorage.clear();
+    localStorage.setItem('webos.persona', 'destination-persona');
+    localStorage.setItem('webos.plugin.private', 'destination-local-secret');
+    localStorage.setItem('webos.auth.refresh-token', 'destination-auth-secret');
+  })()`);
+
+  curSubstep = 'reject tampered archive';
+  const tamperResult = await evalJs(`(async () => {
+    const archive = JSON.parse(${JSON.stringify(archiveText)});
+    archive.storage.kv.find((entry) => entry.key === 'sqlite.db').value.data = 'AAAA';
+    try { await __sweepBackupApi.readBackupFile(new Blob([JSON.stringify(archive)])); return 'accepted'; }
+    catch (error) { return error.message; }
+  })()`);
+  if (!tamperResult.includes('integrity check failed')) throw new Error(`backup: tampered archive was not rejected: ${tamperResult}`);
+  const untouched = await evalJs(`(async () => Array.from(await __sweepBackupDb.read('kv', 'sqlite.db')))()`);
+  if (untouched.join(',') !== '9,9') throw new Error(`backup: tamper rejection changed destination data: ${JSON.stringify(untouched)}`);
+
+  curSubstep = 'restore valid archive through Files';
+  await evalJs(`(() => {
+    const bytes = Uint8Array.from(atob(${JSON.stringify(archiveBase64)}), (char) => char.charCodeAt(0));
+    const file = new File([bytes], 'profile-recovery.json', { type: 'application/json' });
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    const input = document.querySelector('[data-backup-controls] input[type="file"]');
+    input.files = transfer.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    return true;
+  })()`);
+  await assertPoll(
+    `document.querySelector('[data-backup-controls] [role="status"]')?.textContent.includes('Restore complete')`,
+    'backup: Files did not complete the selected archive restore',
+  );
+  curSubstep = 'verify restored data';
+  const restoredState = await evalJs(`(async () => {
+    const sqlite = await __sweepBackupDb.read('kv', 'sqlite.db');
+    const file = await __sweepBackupDb.read('files', '/Home/Recovery/bytes.bin');
+    return {
+      sqlite: Array.from(sqlite),
+      fileBytes: Array.from(new Uint8Array(await file.blob.arrayBuffer())),
+      directory: (await __sweepBackupDb.read('files', '/Home/Recovery'))?.dir,
+      oldFile: await __sweepBackupDb.read('files', '/Home/destination-only.txt'),
+      pluginKv: await __sweepBackupDb.read('kv', 'plugin.private'),
+      persona: localStorage.getItem('webos.persona'),
+      pluginLocal: localStorage.getItem('webos.plugin.private'),
+      auth: localStorage.getItem('webos.auth.refresh-token'),
+      notes: localStorage.getItem('webos.notepad.v1'),
+    };
+  })()`);
+  if (restoredState.sqlite.join(',') !== '0,1,2,255' || restoredState.fileBytes.join(',') !== '0,1,2,255' || !restoredState.directory) throw new Error(`backup: restored file/database bytes differ: ${JSON.stringify(restoredState)}`);
+  if (restoredState.oldFile || restoredState.pluginKv !== 'destination-plugin-secret' || restoredState.pluginLocal !== 'destination-local-secret' || restoredState.auth !== 'destination-auth-secret') throw new Error('backup: restore did not replace the Files disk and preserve unknown destination keys');
+  if (restoredState.persona !== 'source-persona' || !restoredState.notes.includes('profile backup')) throw new Error('backup: approved settings did not restore');
+
+  curSubstep = 'reload restored profile';
+  await send('Page.reload', { ignoreCache: true });
+  await assertPoll(`!!document.querySelector('#start-btn')`, 'backup: app did not reload after restore', 60000);
+  curSubstep = 'verify data after reload';
+  await installBackupDbHarness();
+  curSubstep = 'simulate quota failure and rollback';
+  await evalJs(`(async () => {
+    window.__sweepBackupApi = await import(${JSON.stringify(backupAssetUrl)});
+    return true;
+  })()`);
+  const reloadedState = await evalJs(`(async () => {
+    const sqlite = await __sweepBackupDb.read('kv', 'sqlite.db');
+    const file = await __sweepBackupDb.read('files', '/Home/Recovery/bytes.bin');
+    return {
+      sqlite: Array.from(sqlite),
+      fileBytes: Array.from(new Uint8Array(await file.blob.arrayBuffer())),
+      pluginKv: await __sweepBackupDb.read('kv', 'plugin.private'),
+      persona: localStorage.getItem('webos.persona'),
+      pluginLocal: localStorage.getItem('webos.plugin.private'),
+      auth: localStorage.getItem('webos.auth.refresh-token'),
+      notes: localStorage.getItem('webos.notepad.v1'),
+    };
+  })()`);
+  if (reloadedState.sqlite.join(',') !== '0,1,2,255'
+    || reloadedState.fileBytes.join(',') !== '0,1,2,255'
+    || reloadedState.pluginKv !== 'destination-plugin-secret'
+    || reloadedState.persona !== 'source-persona'
+    || reloadedState.pluginLocal !== 'destination-local-secret'
+    || reloadedState.auth !== 'destination-auth-secret'
+    || !reloadedState.notes.includes('profile backup')) {
+    throw new Error(`backup: restored data or unknown keys did not survive reload: ${JSON.stringify(reloadedState)}`);
+  }
+
+  // Quota failure occurs after the database transaction but during settings replacement.
+  await evalJs(`(async () => {
+    await __sweepBackupDb.write('kv', Uint8Array.from([8, 9]), 'sqlite.db');
+    await __sweepBackupDb.write('files', { path: '/Home/rollback.txt', blob: new Blob(['old']), type: 'text/plain', size: 3, mtime: 1 });
+    localStorage.setItem('webos.persona', 'before-quota');
+    const original = Storage.prototype.setItem;
+    let failOnce = true;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'webos.persona' && failOnce) { failOnce = false; throw new DOMException('quota exceeded', 'QuotaExceededError'); }
+      return original.call(this, key, value);
+    };
+    try {
+      const backup = await __sweepBackupApi.readBackupFile(new Blob([${JSON.stringify(archiveText)}]));
+      await __sweepBackupApi.restoreBackup(backup);
+      throw new Error('quota failure was not observed');
+    } catch (error) {
+      if (!error.message.includes('previous WebOS data was restored')) throw error;
+    } finally { Storage.prototype.setItem = original; }
+  })()`);
+  const quotaRollback = await evalJs(`(async () => ({
+    sqlite: Array.from(await __sweepBackupDb.read('kv', 'sqlite.db')),
+    rollbackFile: await __sweepBackupDb.read('files', '/Home/rollback.txt') !== undefined,
+    persona: localStorage.getItem('webos.persona'),
+  }))()`);
+  if (quotaRollback.sqlite.join(',') !== '8,9' || !quotaRollback.rollbackFile || quotaRollback.persona !== 'before-quota') throw new Error(`backup: quota rollback lost prior data: ${JSON.stringify(quotaRollback)}`);
+
+  // Abort the first read/write transaction to model an interrupted replacement.
+  curSubstep = 'simulate interrupted restore and rollback';
+  const interruptResult = await evalJs(`(async () => {
+    const original = IDBDatabase.prototype.transaction;
+    let abortNext = true;
+    IDBDatabase.prototype.transaction = function (...args) {
+      const tx = original.apply(this, args);
+      if (args[1] === 'readwrite' && abortNext) { abortNext = false; queueMicrotask(() => { try { tx.abort(); } catch {} }); }
+      return tx;
+    };
+    try {
+      const backup = await __sweepBackupApi.readBackupFile(new Blob([${JSON.stringify(archiveText)}]));
+      await __sweepBackupApi.restoreBackup(backup);
+      return 'accepted';
+    } catch (error) { return error.message; }
+    finally { IDBDatabase.prototype.transaction = original; }
+  })()`);
+  if (!interruptResult.includes('previous WebOS data was restored')) throw new Error(`backup: interrupted restore was not rolled back: ${interruptResult}`);
+  const interruptedRollback = await evalJs(`(async () => ({
+    sqlite: Array.from(await __sweepBackupDb.read('kv', 'sqlite.db')),
+    rollbackFile: await __sweepBackupDb.read('files', '/Home/rollback.txt') !== undefined,
+    persona: localStorage.getItem('webos.persona'),
+  }))()`);
+  if (interruptedRollback.sqlite.join(',') !== '8,9' || !interruptedRollback.rollbackFile || interruptedRollback.persona !== 'before-quota') throw new Error(`backup: interrupted restore lost prior data: ${JSON.stringify(interruptedRollback)}`);
+  await shot('backup-profile-restore');
 });
 
 /* ================ H. surfaces the legacy driver covered ================ */
