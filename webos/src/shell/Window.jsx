@@ -148,7 +148,7 @@ export default function Window({ win, isOnline = navigator.onLine, reconnectEpoc
           {pluginBody}
         </ErrorBoundary>
         {(offlineEmbed || (!loaded && !APP_COMPONENTS[win.appId] && app.embed)) ? (
-          <div className="win-loading" style={{ opacity: loaded && !offlineEmbed ? 0 : 1 }}>
+          <div className={`win-loading ${offlineEmbed ? 'offline' : ''}`} style={{ opacity: loaded && !offlineEmbed ? 0 : 1 }}>
             {!offlineEmbed && <div className="spin" />}
             <span role={offlineEmbed ? 'status' : undefined}>{offlineEmbed
               ? `${loaded ? 'Connection lost. Reconnect to continue using' : 'Unavailable offline. Reconnect to load'} ${app.name}.`

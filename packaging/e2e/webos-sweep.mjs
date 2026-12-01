@@ -1203,6 +1203,9 @@ await phase('offline-reconnect', async () => {
     // delivering the window event. Re-dispatch it so this phase verifies the
     // same app recovery path the browser normally drives.
     await evalJs(`window.dispatchEvent(new Event('online'))`);
+    if (!await evalJs(`!!document.querySelector('.net-pop')`)) {
+      await clickAt(...(await centerOf('.tray-btn[data-tray="net"]')));
+    }
     await assertPoll(`document.querySelector('.net-pop')?.textContent.includes('Connected')`, 'network panel did not report Connected after reconnect');
     await assertPoll(`document.querySelector('.win[aria-label="CADCraft"] iframe')?.dataset.sweepMarker !== 'offline-frame'`, 'embedded app did not retry after reconnect');
     await assertPoll(`!document.querySelector('.win[aria-label="CADCraft"] .win-loading')`, 'retried embedded app did not finish loading');
@@ -1217,6 +1220,10 @@ await phase('offline-reconnect', async () => {
     await assertPoll(`navigator.onLine === true`, 'browser did not reconnect after loaded embed went offline');
     offline = false;
     await evalJs(`window.dispatchEvent(new Event('online'))`);
+    if (!await evalJs(`!!document.querySelector('.net-pop')`)) {
+      await clickAt(...(await centerOf('.tray-btn[data-tray="net"]')));
+    }
+    await assertPoll(`document.querySelector('.net-pop')?.textContent.includes('Connected')`, 'network panel did not report Connected after loaded embed reconnect');
     await assertPoll(`document.querySelector('.win[aria-label="CADCraft"] iframe')?.dataset.loadedMarker === 'preserve-loaded-frame'`, 'loaded embed state was discarded on reconnect');
     await shot('reconnected-apps');
   } finally {
