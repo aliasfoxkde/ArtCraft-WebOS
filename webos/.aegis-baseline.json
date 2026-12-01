@@ -4163,6 +4163,40 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/chat/PageAgentPanel.jsx",
+        "line": 137,
+        "column": 11
+      },
+      "description": "Link opens in a new window without an accessible warning",
+      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:137:b4d4e83ec05c59d0820898005d0fe9cb749cb05d5dc5adba4cd9b7fcd06bbd5d",
+      "stable_id": "aegis-18affa5c11f1f728866535b34c31785154d909e7a97bf343ef27cd030b4c25c0"
+    },
+    {
+      "pattern": "target-blank-unlabeled",
+      "category": "accessibility",
+      "severity": "low",
+      "confidence": "medium",
+      "location": {
+        "file": "src/apps/chat/PageAgentPanel.jsx",
+        "line": 141,
+        "column": 11
+      },
+      "description": "Link opens in a new window without an accessible warning",
+      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:141:1b474504a2d559800a49d5d1ba0840487c0407b43c502ca63a2e1e6cc0f30837",
+      "stable_id": "aegis-bafcd31f207891b68dc589be5627e575d9d0fa412bee98fe454aa2f4b61f89f9"
+    },
+    {
+      "pattern": "target-blank-unlabeled",
+      "category": "accessibility",
+      "severity": "low",
+      "confidence": "medium",
+      "location": {
+        "file": "src/apps/chat/PageAgentPanel.jsx",
         "line": 145,
         "column": 11
       },
@@ -4170,42 +4204,8 @@
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:145:b4d4e83ec05c59d0820898005d0fe9cb749cb05d5dc5adba4cd9b7fcd06bbd5d",
+      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:145:02beb476577493451083ed8073bcd3b15b76599a32a34567cc5dbd158e9275b3",
       "stable_id": "aegis-418f94945d3334f750caa2f418c800ac70cd2462584f7b3bdf1dc2a9e29e2cc2"
-    },
-    {
-      "pattern": "target-blank-unlabeled",
-      "category": "accessibility",
-      "severity": "low",
-      "confidence": "medium",
-      "location": {
-        "file": "src/apps/chat/PageAgentPanel.jsx",
-        "line": 149,
-        "column": 11
-      },
-      "description": "Link opens in a new window without an accessible warning",
-      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:149:1b474504a2d559800a49d5d1ba0840487c0407b43c502ca63a2e1e6cc0f30837",
-      "stable_id": "aegis-2f5ff779429c3dbee5969e12ecb43d8a7acd36f93099c8b9e6e62f268e349a16"
-    },
-    {
-      "pattern": "target-blank-unlabeled",
-      "category": "accessibility",
-      "severity": "low",
-      "confidence": "medium",
-      "location": {
-        "file": "src/apps/chat/PageAgentPanel.jsx",
-        "line": 153,
-        "column": 11
-      },
-      "description": "Link opens in a new window without an accessible warning",
-      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:153:02beb476577493451083ed8073bcd3b15b76599a32a34567cc5dbd158e9275b3",
-      "stable_id": "aegis-393db65fcea7b604c377c627faa83f132786518afdc2329bff7b29b07e838c1a"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -4214,14 +4214,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/chat/PageAgentPanel.jsx",
-        "line": 231,
+        "line": 223,
         "column": 43
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/apps/chat/PageAgentPanel.jsx:231:a8689c1a3dc5c65252a10d2a7f8f958003fa8e0cb68dce2341c37cdb7f09168a",
-      "stable_id": "aegis-8d5b9d32fafd75d6e7d6411fdced6104261a2d9cf20652a141cd24d34898b419"
+      "fingerprint": "react-missing-key-prop:src/apps/chat/PageAgentPanel.jsx:223:a8689c1a3dc5c65252a10d2a7f8f958003fa8e0cb68dce2341c37cdb7f09168a",
+      "stable_id": "aegis-8dbc1db9b02d7f4f1854c235f6ecd55b114c8cfb2423998800851b44c94ab2af"
     },
     {
       "pattern": "slop-em-dash",
@@ -9622,7 +9622,7 @@
         "line": 1,
         "column": 0
       },
-      "description": "Comment lines make up 0% of this file's non-blank lines versus a mean of 0% across its 56 .js peers (z = 3.2). Unusually narrated for this codebase; worth a look when the comments explain what the code should do rather than what it does.",
+      "description": "Comment lines make up 0% of this file's non-blank lines versus a mean of 0% across its 57 .js peers (z = 3.2). Unusually narrated for this codebase; worth a look when the comments explain what the code should do rather than what it does.",
       "tags": [],
       "kind": "statistical",
       "fingerprint": "comment-ratio-outlier:src/apps/terminal/paths.js:1:d38d2c67b2a2a68c426bfc4df517055c738178e014bf9c01f3573f1d9048cb9a",
@@ -9676,6 +9676,22 @@
       "kind": "pattern",
       "fingerprint": "slop-em-dash:src/apps/terminal/pipes.js:23:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
       "stable_id": "aegis-55e7bdc645b8c2dffeb32e4da979136c1076371acace479356348942cc4afa89"
+    },
+    {
+      "pattern": "file-size-outlier",
+      "category": "statistical-anomaly",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/apps/terminal/wasi.js",
+        "line": 1,
+        "column": 0
+      },
+      "description": "At 618 lines this file is 4.4 standard deviations above the 60 .js mean of 93. Size outliers are where generated dumps and unsplit modules accumulate.",
+      "tags": [],
+      "kind": "statistical",
+      "fingerprint": "file-size-outlier:src/apps/terminal/wasi.js:1:23b4d5c066015f1b92fd575f2e4dab7f1a751f8b63ce8867884a7b74a403ad45",
+      "stable_id": "aegis-3f7f4ca71299384336222576dec480aeabb704e1a14554c611f4b13224f9fc32"
     },
     {
       "pattern": "slop-em-dash",
@@ -17927,22 +17943,6 @@
       "stable_id": "aegis-9a2c7f800842349c3994b1be67a6acc05a7800b172d67917442b2148904e26be"
     },
     {
-      "pattern": "file-size-outlier",
-      "category": "statistical-anomaly",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/shell/settings/Appearance.jsx",
-        "line": 1,
-        "column": 0
-      },
-      "description": "At 1102 lines this file is 4.4 standard deviations above the 54 .jsx mean of 198. Size outliers are where generated dumps and unsplit modules accumulate.",
-      "tags": [],
-      "kind": "statistical",
-      "fingerprint": "file-size-outlier:src/shell/settings/Appearance.jsx:1:c885ed142322df4574eb5aba86cc8a8fd89658161e034605df4c151ab4662f98",
-      "stable_id": "aegis-8fa0244ced9f74836b09ee40dbb0e0ad1072142f3b1f9f0726b253d85500a62f"
-    },
-    {
       "pattern": "slop-em-dash",
       "category": "ai-slop",
       "severity": "info",
@@ -22674,10 +22674,10 @@
     }
   ],
   "stats": {
-    "files_scanned": 124,
+    "files_scanned": 125,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 830258,
+    "bytes_scanned": 831206,
     "finding_count": 1397,
     "suppressed_count": 0,
     "patterns_matched": 501,
@@ -23119,6 +23119,17 @@
         },
         {
           "unit_id": "src/apps/chat/pageAgentBridge.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/chat/pageAgentCoordinator.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/chat/pageAgentCoordinator.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"

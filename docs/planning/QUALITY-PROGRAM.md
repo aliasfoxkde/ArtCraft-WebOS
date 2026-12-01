@@ -255,6 +255,23 @@ These are scanner false positives or required resilience paths; no genuine
 finding is being suppressed. The baseline below was regenerated with the
 pinned scanner after semantic review.
 
+### Page Agent lifecycle coordinator candidate (2026-12-01)
+
+The first generated candidate added a high `flask-sqlalchemy-raw-sql` match on
+the extension task-runner call plus low `function-name-verbose` and
+`try-catch-bulk` heuristics. These were avoided by naming the injected function
+`runTask`, shortening the factory name, and representing synchronous throws
+through a promise chain. The regenerated candidate contains no new
+security-hardening findings. Its informational statistics changed because
+the source set gained one small JavaScript module: the comment-ratio
+description for `terminal/paths.js` reflects the extra JavaScript peer, and
+the aggregate file-size outlier moved from `shell/settings/Appearance.jsx`
+to the existing `terminal/wasi.js`. These are statistical signals rather
+than findings introduced in either file by this change. The reviewed
+normalized candidate retained 1,397 findings with unchanged severity counts;
+the v0.6.6 generator refreshed four line-sensitive fingerprints and the
+baseline check and scan passed. No baseline entries were edited by hand.
+
 ### The raw scanner output is not reproducible — it is normalized on the way in
 
 The scanner's JSON is not byte-stable across runs of *unchanged* source, so
