@@ -29,6 +29,8 @@ mkdirSync(SHOTS, { recursive: true });
 // locally. Override with WEBOS_DIR=... when pointing at a different tree.
 const REPO_ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const WEBOS_DIR = process.env.WEBOS_DIR || join(REPO_ROOT, 'webos');
+const initSqlJs = (await import(join(WEBOS_DIR, 'node_modules/sql.js/dist/sql-wasm.js'))).default;
+const SQL = await initSqlJs({ locateFile: (file) => join(WEBOS_DIR, 'node_modules/sql.js/dist', file) });
 if (!existsSync(join(WEBOS_DIR, 'dist', 'index.html'))) {
   console.error(`sweep: no build at ${join(WEBOS_DIR, 'dist', 'index.html')} — run "npm run build" in webos/ first`);
   process.exit(2);
@@ -650,9 +652,13 @@ await phase('backup-restore-profile', async () => {
   await shot('backup-toolbar');
 
   curSubstep = 'seed source profile';
+  const sourceSql = new SQL.Database();
+  sourceSql.run('CREATE TABLE recovery_probe (id INTEGER PRIMARY KEY, value TEXT); INSERT INTO recovery_probe (value) VALUES ("restored SQLite row");');
+  const sourceSqlBytes = Array.from(sourceSql.export());
+  sourceSql.close();
   await evalJs(`(async () => {
     await __sweepBackupDb.clear();
-    await __sweepBackupDb.write('kv', Uint8Array.from([0, 1, 2, 255]), 'sqlite.db');
+    await __sweepBackupDb.write('kv', Uint8Array.from(${JSON.stringify(sourceSqlBytes)}), 'sqlite.db');
     await __sweepBackupDb.write('kv', 'source-plugin-secret', 'plugin.private');
     await __sweepBackupDb.write('files', { path: '/Home/Recovery', dir: true, mtime: 1700000000000 });
     await __sweepBackupDb.write('files', {
@@ -823,7 +829,10 @@ await phase('backup-restore-profile', async () => {
       notes: localStorage.getItem('webos.notepad.v1'),
     };
   })()`);
-  if (reloadedState.sqlite.join(',') !== '0,1,2,255'
+  const restoredSql = new SQL.Database(Uint8Array.from(reloadedState.sqlite));
+  const restoredSqlRows = restoredSql.exec("SELECT value FROM recovery_probe WHERE id = 1")[0]?.values || [];
+  restoredSql.close();
+  if (restoredSqlRows[0]?.[0] !== 'restored SQLite row'
     || reloadedState.fileBytes.join(',') !== '0,1,2,255'
     || reloadedState.pluginKv !== 'destination-plugin-secret'
     || reloadedState.persona !== 'source-persona'
@@ -954,10 +963,23 @@ await phase('taskbar-groups', async () => {
     throw new Error('groups: no empty desktop hit target found');
   })()`);
   await clickAt(desktopPoint.x, desktopPoint.y, 'right');
-  await assertPoll(
+  const menuReady = await poll(
     `[...document.querySelectorAll('.ctx-item')].some(b => b.textContent.trim() === 'New group')`,
-    'groups: desktop context menu did not offer New group',
+    8000,
   );
+  if (!menuReady) {
+    const diagnostic = await evalJs(`(() => {
+      const hit = document.elementFromPoint(${desktopPoint.x}, ${desktopPoint.y});
+      return {
+        point: ${JSON.stringify(desktopPoint)},
+        hit: hit?.tagName + '.' + hit?.className,
+        target: hit?.closest('[data-cm]')?.dataset.cm,
+        menu: document.querySelector('.ctx-menu')?.innerText || null,
+        menus: [...document.querySelectorAll('[role="menu"]')].map((e) => e.innerText),
+      };
+    })()`);
+    throw new Error(`groups: desktop context menu did not offer New group (${JSON.stringify(diagnostic)})`);
+  }
   curSubstep = 'create group from context menu';
   const groupActionText = await evalJs(`([...document.querySelectorAll('.ctx-item')].find(b => b.textContent.trim() === 'New group')?.textContent || '')`);
   if (groupActionText.trim() !== 'New group') throw new Error('groups: New group action is missing');
