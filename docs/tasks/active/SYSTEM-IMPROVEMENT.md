@@ -55,15 +55,16 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 
 ## Current evidence
 
-- `origin/main`: `e335e5357515b8f7c5363f65e24496173e8bf9a3`.
-- CI run `46647348403` and CodeQL run `46647348358` passed on that SHA.
-- Authenticated alert inventory: 0 open CodeQL, Dependabot and secret-scanning alerts at baseline time.
+- `origin/main`: `5bf0eb2356997257335913a856de6cf15032025f`; refreshed after PR #63 merged.
+- Main CI/E2E run `46732222512` and CodeQL run `46732222526` passed on that SHA. Candidate Phase E checks remain pending because the branch has not yet been pushed/opened as a PR.
+- Authenticated alert inventory: 0 open CodeQL, Dependabot and secret-scanning alerts; six open issues (#13, #16, #18, #19, #21, #37), no open PRs at refresh.
 - Current main CI artifact uses `index-qu_aG5tX.js` / `index-BkezM_LH.css`; production serves `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css`. Deployment is therefore outstanding.
 - The #37 scenario map identifies first-run disclosures, full browser Notes/Files/Editor workflows, offline/reconnect, complete keyboard/screen-reader acceptance and exact-release deployment as gaps; see the plan's evidence table.
 - Welcome disclosures, keyboard focus and Enter activation passed the exact PR #62 browser sweep. Notepad and Files flows passed end-to-end, including Files UI downloads compared byte-for-byte, close/reopen and reload persistence. E2E screenshot artifact was reviewed; see CI run `46722868835` and the plan completion record.
-- Phase D has a focused bridge slice in progress. A failing frame-message test exposed that `EmbedFrame` omitted Files `list`/`del` methods; bridge tests also reproduced acceptance of missing/blank request IDs and opaque `"null"` origins. The adapter and validation fixes pass 23/23 bridge tests and the frame-message integration test. Full local `npm run ci` then passed before commit: lint, 100 test files/1,563 tests, 98.83% statements / 94.88% branches / 99.01% functions / 99.90% lines, and Vite build. Exact PR checks remain pending.
-- The user directed completion of all recommendations after the roadmap listed these seams. I interpret that broad authorization to cover the user-facing browser, public bridge and Page Agent coordinator seams, without claiming a separate explicit selection. The latest Standards review found the direct IndexedDB assertions implementation-coupled; those were replaced with Files UI download and byte comparisons.
-- Focused documentation validation: docs coverage and references, 4 tests passed on this branch after the index and quality updates.
+- Phase D bridge work is complete in PR #63: it fixed the omitted Files `list`/`del` adapter methods, rejected missing/blank request IDs and opaque `"null"` origins, and corrected the `postToApp` listener target. Exact-head CI/E2E `46731295376`, CodeQL `46731295296`, post-merge CI/E2E `46732222512`, and post-merge CodeQL `46732222526` passed; independent Standards and Spec reviews passed.
+- Phase E has three local commits on `codex/page-agent-lifecycle-20261201`: `e0c5ee7`, `963034f`, `48c07b7`. Focused lifecycle/panel/docs tests pass 32/32. Latest full `npm run ci`: 101 files/1,574 tests; 98.83% statements / 94.86% branches / 99.01% functions / 99.90% lines; ESLint and Vite build passed. Aegis v0.6.6 check and scan pass at 1,397 findings; baseline metadata was regenerated with the official script for the current source byte count. Final Standards review has no blocking implementation finding and the Spec review has zero findings. Exact PR-head CI/E2E and CodeQL remain pending.
+- User handoff explicitly required test-first slices, focused tests, and exact-head E2E. The selected seams are user-facing browser flows, public bridge messages, and the coordinator public API plus panel flow; the rationale and limits are recorded here and in the system plan. The bridge review replaced direct IndexedDB assertions with Files UI downloads and byte comparisons.
+- Production still serves `webos-v3.25.0` assets `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css`, behind main. Deployment remains unverified for the current main and any Phase E candidate.
 
 ## Completion record
 
