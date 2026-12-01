@@ -725,13 +725,22 @@ await phase('backup-restore-profile', async () => {
   })()`);
 
   // Clear this temporary browser profile, then seed destination-only plugin/auth values.
-  curSubstep = 'seed destination profile';
+  curSubstep = 'clear source data from destination profile';
   await evalJs(`(async () => {
     await __sweepBackupDb.clear();
+    localStorage.clear();
+    if (await __sweepBackupDb.read('kv', 'sqlite.db') !== undefined
+      || await __sweepBackupDb.read('files', '/Home/Recovery/bytes.bin') !== undefined
+      || localStorage.length !== 0) {
+      throw new Error('backup: source data remained after clearing the disposable origin');
+    }
+    return true;
+  })()`);
+  curSubstep = 'seed destination-only data';
+  await evalJs(`(async () => {
     await __sweepBackupDb.write('kv', Uint8Array.from([9, 9]), 'sqlite.db');
     await __sweepBackupDb.write('kv', 'destination-plugin-secret', 'plugin.private');
     await __sweepBackupDb.write('files', { path: '/Home/destination-only.txt', type: 'text/plain', size: 1, mtime: 1, blob: new Blob(['x']) });
-    localStorage.clear();
     localStorage.setItem('webos.persona', 'destination-persona');
     localStorage.setItem('webos.plugin.private', 'destination-local-secret');
     localStorage.setItem('webos.auth.refresh-token', 'destination-auth-secret');
@@ -752,6 +761,8 @@ await phase('backup-restore-profile', async () => {
   await evalJs(`(() => {
     const bytes = Uint8Array.from(atob(${JSON.stringify(archiveBase64)}), (char) => char.charCodeAt(0));
     const file = new File([bytes], 'profile-recovery.json', { type: 'application/json' });
+    window.__backupRestorePrompt = '';
+    window.confirm = (message) => { window.__backupRestorePrompt = String(message); return true; };
     const transfer = new DataTransfer();
     transfer.items.add(file);
     const input = document.querySelector('[data-backup-controls] input[type="file"]');
@@ -759,6 +770,10 @@ await phase('backup-restore-profile', async () => {
     input.dispatchEvent(new Event('change', { bubbles: true }));
     return true;
   })()`);
+  const restorePrompt = await evalJs(`window.__backupRestorePrompt`);
+  for (const value of ['Archive file:', 'decoded data:', 'Files path conflicts overwritten:', '/Home/destination-only.txt', 'plugin.private']) {
+    if (!restorePrompt.includes(value)) throw new Error(`backup: restore preview omitted ${JSON.stringify(value)}`);
+  }
   await assertPoll(
     `document.querySelector('[data-backup-controls] [role="status"]')?.textContent.includes('Restore complete')`,
     'backup: Files did not complete the selected archive restore',
@@ -866,6 +881,12 @@ await phase('backup-restore-profile', async () => {
     persona: localStorage.getItem('webos.persona'),
   }))()`);
   if (interruptedRollback.sqlite.join(',') !== '8,9' || !interruptedRollback.rollbackFile || interruptedRollback.persona !== 'before-quota') throw new Error(`backup: interrupted restore lost prior data: ${JSON.stringify(interruptedRollback)}`);
+  curSubstep = 'dismiss welcome after restored-profile reload';
+  if (await evalJs(`!!document.querySelector('.wl-enter')`)) {
+    await evalJs(`document.querySelector('.wl-enter').click()`);
+    await assertPoll(`!!document.querySelector('#start-btn')`, 'backup: welcome screen did not enter WebOS after reload');
+    await evalJs(`document.querySelector('.win[aria-label="Welcome"] .tb-btn.close')?.click()`);
+  }
   await shot('backup-profile-restore');
 });
 
