@@ -8,9 +8,9 @@ This is a dated record. GitHub remains the source of truth for live state.
 
 ## Pull requests and issues
 
-- No open PRs remained after #57 merged.
+- No open application PRs remained after #57 merged; this documentation closeout was submitted separately as #58.
 - Remediation PRs merged: #32, #35, #36, #38, #44, #45, #46, #47, #51, #52, #53, #54, #55, #56 and #57. They cover the low-risk action/dependency updates, paired CodeQL action update, Aegis v0.6.6, dependency alerts, the React/ReactDOM pair, Vite/plugin pair, test sanitization, Page Agent recovery, bridge/log CodeQL fixes, and large backup payload validation.
-- Superseded PRs closed with rationale: #10 by #51; #42/#43 by #44; #20 by proxy removal #26 and Page Agent recovery #54; #48/#50 by #52. #11 and #49 remain deferred because the installed ESLint plugins do not support ESLint 10; the working ESLint/@eslint/js 9.39.5 pair remains intact. Older closed PRs remain closed; no stale PR was reopened.
+- Superseded PRs closed with rationale: #10 by #51; #15 by the canonical #36 MVP/platform roadmap (its stale issue #16 link was updated before deleting its one-commit branch); #42/#43 by #44; #20 by proxy removal #26 and Page Agent recovery #54; #48/#50 by #52. #11 and #49 remain deferred because the installed ESLint plugins do not support ESLint 10; the working ESLint/@eslint/js 9.39.5 pair remains intact. Older closed PRs remain closed; no stale PR was reopened.
 - Issue #17 closed only after the populated-profile round trip and rollback acceptance passed. Its closing comment records the evidence and run IDs.
 - Open product/roadmap issues: #13, #16, #18, #19, #21 and #37. They remain open because they are future work or have acceptance beyond this repository hygiene effort. #37 remains open until the product workflow and deployed build are accepted.
 - Issue #12 was already closed after browser proxy removal in #26.
@@ -60,8 +60,9 @@ The browser's CDP quota override was ineffective in this Chromium build, so the 
 - Merged PR branches were auto-deleted by GitHub where applicable. After proving their tips reachable from main and confirming the associated PRs #1–#3 were merged, deleted the three old Dependabot action refs. Deleted the React-only Dependabot ref after #10's explicit superseded rationale and confirming paired upgrade #51 is merged. PR #57's merged ref was auto-deleted by GitHub.
 - Preserve `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` (46 commits ahead / 19 behind after the final main merge). Its unique work is substantial. Review found: clean-checkout build fails because `apps/*` are gitignored but `bundle-apps.mjs` requires them and CI does not fetch them; branch lockfile has 2 high and 1 critical npm audit vulnerabilities; app-count docs and H8.1/H8.2 checklist are stale. It is not merge-ready.
 - Preserve `codex/ai-first-page-agent` because the closed #20 branch still contains unique AI-first architecture docs; the recovered Page Agent implementation merged in #54.
-- Preserve plan branches until their unique docs/skills/plans are merged or deliberately retired. Do not delete these solely because they are behind main.
-- Do not delete the divergent sweep-hardening branch until every unique commit has been compared against merged #23 and current main.
+- `codex/webos-production-roadmap` contained only its one roadmap-document commit. PR #15 explicitly closed it as a competing plan superseded by merged PR #36 and the canonical platform/product roadmaps; issue #16's stale link was updated to the canonical platform roadmap and product vision. Deleted the branch after confirming no open PR and that its only commit was intentionally discarded.
+- Preserve `codex/sweep-assertpoll-hardening` (11 branch-only commits), `feat/mvp-01-backup-restore` (65), `codex/ai-first-page-agent` (10), `plan/repository-hygiene-context-graph` (24), `plan/webos-mobile-unkernel-page-agent` (18), and the FireCraft/runtime branch (19). Their branch-only commits are not all ancestors of main; preserve them until tree-level content comparison establishes migration or explicit disposition.
+- The exact GitHub branch inventory after these deletions was main plus the six preserved branches above and the active docs PR branch. Do not delete any preserved branch solely because it is behind main.
 - `feat/mvp-01-backup-restore` has 65 branch-only commits by graph comparison, despite substantial overlap with #36; preserve it until its actual tree and unique commits are reviewed.
 
 ## Wiki and production
@@ -72,7 +73,7 @@ The browser's CDP quota override was ineffective in this Chromium build, so the 
 ## Remaining work
 
 1. Publish the prepared Wiki Home/Sidebar after the canonical docs update merges.
-2. Reconcile remaining branch refs using the safe deletion protocol; preserve the FireCraft, Page Agent architecture and plan work until migrated or explicitly deferred.
+2. Reconcile remaining branches by tree content. Preserve FireCraft, Page Agent architecture, sweep-hardening, MVP and plan work until migrated or explicitly deferred.
 3. Resolve FireCraft branch build provisioning, dependency advisories and documentation review findings before proposing a PR.
 4. Deploy and verify final main if/when the maintainer authorizes the production release.
 5. Keep product issues #13/#16/#18/#19/#21/#37 open until their own acceptance criteria are met.

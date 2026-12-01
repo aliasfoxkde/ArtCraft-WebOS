@@ -33,7 +33,7 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 ## Remaining work
 
 - Publish the prepared Wiki Home and Sidebar after this documentation update merges.
-- Refresh and reconcile remaining remote branch refs. Preserve the FireCraft/runtime branch, Page Agent architecture work, and plan branches until their unique content is merged, migrated, or explicitly deferred.
+- Reconcile remaining branches by tree content. Preserve FireCraft/runtime, Page Agent architecture, sweep-hardening, MVP, and plan work until their unique content is merged, migrated, or explicitly deferred.
 - The current production site serves service-worker cache `webos-v3.25.0` and bundle `index-Dngo8Y6x.js`; a clean build of main SHA `99feb5eb` produced `index-CWBnyEYC.js`. Production therefore predates the final remediation commits. Deployment was not performed in this remediation session; record deployment as pending.
 - FireCraft/runtime branch follow-up: fix CI provisioning for ignored app bundles, update its stale lockfile against main, correct its app-count and H8.1/H8.2 checklist docs, then rerun full checks before proposing a PR.
 - Open product issues #13, #16, #18, #19, #21 and #37 remain intentionally open as roadmap/product work. Issue #37 remains open until user workflow and deployed-build acceptance is complete.
