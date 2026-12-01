@@ -138,18 +138,11 @@ Do not inject third-party scripts into arbitrary websites or restore the removed
 
 The Page Agent extension cannot access remote content inside WebOS Browser's cross-origin iframe. Its token authorizes the extension bridge, not arbitrary iframe DOM access.
 
-### 4.2 Reconcile the existing PR #20
+### 4.2 PR #20 disposition (completed)
 
-[PR #20](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/20) is an open draft and was reported non-mergeable. Its unique Page Agent work includes **PageAgentPanel.jsx**, **pageAgentBridge.js**, tests and AI-first architecture docs. It also contains historical browser-proxy changes that have since landed on main.
+[PR #20](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/20) was closed as superseded on 2026-12-01. The proxy removal shipped in #26; the unique Page Agent panel/bridge implementation and tests were recovered, reviewed, and merged in #54. The unique AI-first architecture document remains on the preserved `codex/ai-first-page-agent` branch for a separate product decision. See the [dated repository closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md).
 
-Before implementation:
-1. Rebase or recreate only the unique Page Agent work on current main.
-2. Drop changes already made obsolete by the released proxy removal.
-3. Re-check every file against current main; do not rely on the PR's old validation receipts.
-4. Re-run CI, E2E and security gates on the rebased head.
-5. Split Page Agent, provider router, docs and unrelated CI refactors if that improves reviewability.
-
-Do not merge PR #20 merely because its architecture document is useful.
+Do not reopen PR #20. Revisit the preserved architecture document only as part of a new, explicitly scoped product decision; the remaining provider router and capability broker are tracked by issues #21 and #18.
 
 ### 4.3 Provider and authorization architecture
 
