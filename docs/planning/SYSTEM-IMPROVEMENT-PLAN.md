@@ -1,0 +1,81 @@
+# System improvement plan
+
+Status: active; execution started 2026-12-01<br>
+Owner: repository maintainers<br>
+Baseline: `origin/main` at `e335e5357515b8f7c5363f65e24496173e8bf9a3`<br>
+Product source: [MVP issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37)<br>
+User request: complete the recommendations in the 2026-12-01 architecture and quality review.
+
+This plan is a task ledger, not another live GitHub status database. GitHub is authoritative for issues, PRs, alerts, workflows and branch protection. Update dated evidence only after rechecking the source SHA or runtime state.
+
+## Current baseline (2026-12-01)
+
+| Area | Observed state | Evidence / implication |
+|---|---|---|
+| Main and PRs | Main is `e335e535`; zero open PRs | `git fetch origin main`; authenticated `gh pr list --state open` |
+| Open issues | #13, #16, #18, #19, #21, #37 | Authenticated `gh issue list --state open`; #37 is the P0 local-first MVP |
+| Security alerts | 0 open CodeQL, 0 Dependabot, 0 secret-scanning | Authenticated GitHub alert API at execution start; recheck before final report |
+| Branch safeguards | Active `Safeguards` ruleset; deletion and force-push blocked; PR, CodeQL, code quality, coverage, linear history and CI rules present | `gh api repos/aliasfoxkde/ArtCraft-WebOS/rulesets/26216868`; verify on the final candidate PR too |
+| CI and CodeQL | Both pass on `e335e535`; CI run `46647348403`, CodeQL run `46647348358` | Live GitHub run receipts; these validate source, not deployment |
+| Production | `sw.js` says `webos-v3.25.0`; served JS/CSS are `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` | Live `https://artcraft-webos.pages.dev`; main has subsequent runtime changes since v3.25.0 |
+| Frontend styling and fonts | `webos/src/styles.css` is 1,522 lines across shell, app, persona and mobile rules; fonts use system stacks and there are no `@font-face` assets | Migrate one component-owned style region at a time. Keep system font fallback for offline use; assess platform readability, zoom and responsive wrapping before adding font assets. |
+| Wiki | Enabled; repo Wiki source exists | `docs/wiki/README.md`; publish after reviewed docs are ready |
+| Local workspace | Existing user changes are in the original worktree | Work for this plan is isolated in `/var/tmp/artcraft-system-improvement`; leave original changes untouched |
+
+## Phases and exit criteria
+
+| ID | Phase | Dependencies | Exit criteria | Status |
+|---|---|---|---|---|
+| A | Baseline and task ledger | None | Current main, issues, PRs, alerts, safeguards, CI, production and Wiki are recorded with evidence; planning/task indexes point here | Complete (2026-12-01; docs tests passed) |
+| B | Deliver #37 local-first MVP evidence | A | Supported scenario matrix is truthful; clean-profile workflows verify bytes, persistence, recovery, browser/network limits, keyboard path and released bundle; issue closes only if every P0 criterion passes | In progress; acceptance gaps mapped |
+| C | Quality and accessibility | A | Fresh quality receipts are easy to find; keyboard/screen-reader and reduced-motion paths have user-facing acceptance coverage in addition to contrast tests | In progress; modal focus slice landed, full browser and screen-reader receipts remain |
+| D | Embedded-app protocol ownership | A | Filesystem and app-RPC contracts are explicit; origin/source/request correlation/teardown tests pass; no protocol behavior changes without contract coverage | Not started |
+| E | Page Agent lifecycle ownership | D or independent seam confirmation | Start/stop/consent/token/disconnect policy is behind a small coordinator boundary and stale callbacks are covered | Not started |
+| F | E2E sweep maintainability | Existing sweep acceptance preserved | Reusable driver and behavior phases retain names, screenshots, reports and complete-run behavior; targeted phases aid diagnosis | Not started |
+| G | Frontend visual ownership | C | One component region at a time is locally owned; desktop/mobile screenshots at supported widths and zoom, system-font fallbacks, focus/contrast checks show parity or intentional improvement | Not started |
+| H | Docs and Wiki parity | A through G | Indexes describe current sources; task/history/memory records contain verified outcomes; Wiki navigation matches canonical docs and is published/rendered | Not started |
+| I | Release and deployment | B through H | Exact release candidate passes CI, Aegis, CodeQL, dependency review, E2E and screenshots; deployment serves expected cache and asset hashes; rollback version is recorded | Not started |
+
+## Execution order
+
+1. Complete A and retain the evidence above.
+2. Map each #37 P0 scenario to implemented behavior, missing behavior, test seam, release status and public support statement. Do not infer support from an app launch or passing unit test.
+3. Implement the smallest missing P0 vertical slice at confirmed user-facing seams. Run focused tests after each slice; do not grow scope into AI, general OS parity, WASM execution, or native delivery.
+4. Complete C and D. Do E and F as separate reviewable changes so lifecycle behavior and test-driver behavior remain attributable.
+5. Improve G only with a measured visual target and screenshot review; avoid a wholesale stylesheet rewrite.
+6. Complete H, then I. Publish the Wiki and deploy only after the exact reviewed candidate has passed repository gates.
+
+## #37 acceptance evidence map
+
+Do not label a workflow Verified until the exact user-visible behavior, persisted bytes and failure path have a receipt on the release build.
+
+| Workflow | Current evidence | Remaining gap |
+|---|---|---|
+| First run | `boot-welcome` in `packaging/e2e/webos-sweep.mjs` checks keyboard focus, Enter activation and storage/network disclosures; `webos/tests/shell-dialogs.test.jsx` covers component behavior | PR #62 head `a1741ccd` passed E2E; keyboard-only navigation through core Files workflows and screen-reader acceptance remain open. |
+| Notes | `webos/tests/notepad-app.test.jsx` covers edit, autosave, search, rename, Markdown and export; sweep checks autosave, Files UI download bytes, close/reopen and reload persistence | PR #62 head `a1741ccd` passed the Notes flow; acceptance on the exact release bundle remains pending. |
+| Files | `webos/tests/files-app.test.jsx` covers import/download/backup flows; the sweep creates a folder, imports through the visible Files picker and compares bytes downloaded through the Files action | PR #62 head `a1741ccd` passed the import/export flow; exact release-profile and failure feedback acceptance remain pending. |
+| Editor | `webos/tests/editor-app.test.jsx` covers file open/save and lost handles; sweep checks editor typing | No full browser save/reload/reopen workflow with byte comparison in the sweep. |
+| Craft handoff | App launch smoke phases exist; FireCraft open-with/export has a dedicated host-flow phase | No complete supported-app handoff matrix; do not treat launch as integration proof. |
+| Backup / restore | `backup-restore-profile` in `packaging/e2e/webos-sweep.mjs` checks populated settings, notes, SQLite, binary bytes, exclusions, tamper, quota and interrupted rollback; `webos/tests/backup.test.js` covers validation and rollback | Strong current coverage. The sweep clears/restores in one temporary Chromium profile; a second-profile boundary is not separately proven. |
+| Offline / reconnect | Unit tests cover online/offline status events | No browser network-offline + reconnect workflow proving local shell/storage and honest external-app messaging. |
+| Recovery | Backup unit tests and E2E exercise malformed data, quota failure and interrupted rollback | Verify user-facing feedback on the exact release for each injected failure. |
+| Accessibility | `webos/tests/a11y-behaviour.test.jsx` covers DOM-level focus, modal, live-region and reduced-motion behavior; PR #62 head `a1741ccd` passed E2E focus and Enter activation | No full keyboard-only core-file path or screen-reader acceptance receipt; no claim of complete WCAG conformance. |
+| Release | Main CI and CodeQL pass on `e335e535`; CI artifact names `index-qu_aG5tX.js` / `index-BkezM_LH.css` | Production names differ; deployment and exact release-profile acceptance remain blockers. |
+
+This map is based on source review plus an independent read-only acceptance audit. It is not a replacement for running the listed scenarios on the candidate build.
+
+## Risks and controls
+
+- Backup coverage has strong unit and E2E checks. Treat clean browser-profile lifecycle and actual release-bundle recovery as remaining acceptance evidence; do not replace proven tests with mocks.
+- Production deployment is external state. Preserve the currently served version as rollback and verify served hashes after deployment.
+- Some browser capability behavior cannot be asserted in happy-dom. Use the browser sweep/profile harness at the agreed user-facing seam.
+- Product and architecture changes need distinct commits/PRs. Do not combine a broad refactor with unrelated acceptance changes.
+- Test boundaries selected under the user's overall instruction to complete the roadmap recommendations: user-facing product flows in a browser; bridge behavior through public handlers plus iframe origin/source events; Page Agent behavior through a coordinator interface plus panel flows. This is an interpretation of the broad authorization, not a claim of separate user confirmation. Keep assertions on the public user flow; the latest review rejected direct private-store reads in favor of Files downloads.
+
+## Completion record
+
+2026-12-01 — The initial isolated candidate added docs/accessibility/onboarding updates and a scanner-generated Aegis baseline update. The initial local browser attempts timed out before screenshots; those attempts are historical and superseded by GitHub E2E evidence below. GitHub baseline at the time was `e335e535`.
+
+2026-12-01 follow-up — PR #62 head `a1741ccd786496c215d3defdcdf42ddb9376bf51` passed CI run [46722868835](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46722868835), including Aegis, docs, contrast, coverage/tests, build and 32/32 E2E phases; CodeQL run [46722868831](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46722868831) passed. The 51 E2E screenshots were downloaded and visually inspected for Welcome, desktop, Notes reload, Files import, FireCraft handoff, backup/restore and mobile states. Independent Standards review found no remaining findings; Spec review confirms the keyboard Enter path is now actually asserted. PR review does not imply release acceptance: editor byte round-trip, offline/reconnect, full keyboard Files path, assistive-technology review, second-profile boundary and deployed asset verification remain outstanding. Authenticated alert snapshot at this follow-up remained 0 open CodeQL, Dependabot and secret-scanning alerts. Candidate CI/CodeQL must be rerun after this documentation update and any subsequent head change.
+
+Append dated receipts here only after corresponding exit criteria pass. The final report must include issue disposition, PR/commit status, exact test/run receipts, alert counts, branch actions, Wiki publication, deployment verification, rollback and unresolved blockers.

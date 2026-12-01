@@ -11,13 +11,15 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 - [Remediation hill climb](planning/REMEDIATION-HILLCLIMB.md) — dependency order, gates, stop conditions and completion criteria.
 - [Agent handoff](planning/AGENT-HANDOFF.md) — exact first actions and copy/paste instructions.
 - [Closeout audit](research/GITHUB-STATE-AUDIT-2026-12-01.md) — dated PR, issue, alert, ruleset, workflow, branch, Wiki and deployment evidence.
+- [System improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md) — current baseline and phased execution ledger for product, quality, architecture, frontend, docs and release work.
+- [System improvement task](tasks/active/SYSTEM-IMPROVEMENT.md) — acceptance criteria, proposed behavior seams and current evidence.
 
 ## Existing product work
 
 | Workstream | GitHub source | Plan/reference |
 |---|---|---|
-| Local-first productivity MVP | Issue #37 | issue #37 and the proposed execution plan in PR #36 |
-| Browser-local backup/restore | Issue #17 closed; PRs #36 and #57 merged | Closeout audit records populated-profile recovery and failure-path acceptance |
+| Local-first productivity MVP | Issue #37 | [MVP execution plan](planning/MVP-EXECUTION-PLAN.md); exact release/deployment acceptance remains open |
+| Browser-local backup/restore | Issue #17 closed; PRs #36 and #57 merged | Closeout audit and MVP execution plan record recovery scope; recheck release-bundle/profile acceptance before claiming #37 complete |
 | User-owned OS roadmap | Issue #13 | issue #13 |
 | AI model router | Issue #21 | issues #18 and #21; issue #21 |
 | Capability-scoped AI copilot | Issue #18 | planning/AI-FIRST-ARCHITECTURE.md where present; issue #18 |

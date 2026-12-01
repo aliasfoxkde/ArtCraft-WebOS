@@ -1,3 +1,14 @@
+## 2026-12-01 — system improvement baseline and first acceptance slice
+
+- Refreshed authenticated GitHub state on `origin/main` `e335e5357515b8f7c5363f65e24496173e8bf9a3`: no open PRs; six open product issues (#13, #16, #18, #19, #21, #37); zero open CodeQL, Dependabot and secret-scanning alerts. Production still serves `webos-v3.25.0` asset hashes that differ from the current main build.
+- Created an isolated improvement branch with a phased task ledger and updated planning/task/docs/Wiki source indexes. Left the original dirty worktree unchanged.
+- Fixed modal initial focus so Shift+Tab wraps to the last dialog control; corrected Welcome copy to describe the curated catalogue, per-site browser-profile storage, possible eviction/data clearing, backup exclusions and network-dependent apps. Added Notes and Files import/folder/download/byte-comparison assertions to the browser sweep. After Standards review found private IndexedDB reads at the acceptance seam, replaced them with Files UI downloads and byte comparisons; these assertions have only passed syntax validation, not browser E2E.
+- `npm run ci` passed: lint, 1,562 tests/100 files, 98.81% statements / 94.87% branches / 98.96% functions / 99.90% lines, and Vite build. Focused test receipts: 78 tests across four files; Notepad 15/15; docs coverage/reference 4/4. Aegis v0.6.6 checksum and scan passed; semantic comparison of the generated candidate found two fewer low-confidence Welcome em-dash matches, no new findings, and 19 line-shifted fingerprints. The scanner-generated baseline now checks clean at 1,397/1,397.
+- Local browser validation is inconclusive: an incomplete preview attempt, two direct-CDP candidate sweeps, and a separate Playwright CLI attempt produced no screenshots before DevTools/navigation timeouts. Stopped only owned browser/preview sessions and verified ports 4223/4224 closed. No E2E pass is claimed.
+- Independent Spec review found the changes advance issue #37 without scope creep and correctly preserve remaining gaps. Standards review flagged missing progress/session records (now updated) and implementation-coupled private-store assertions (now replaced). The second Standards review treated the user's overall instruction to complete roadmap recommendations as authorization for the proposed seams; records now state this interpretation without claiming separate confirmation. No PR is open; no merge or deployment was attempted.
+- `npm run ci` reran on candidate `caabe16`: lint and 1,562 tests passed with 98.82/94.87/99.01/99.90 coverage; Vite build completed. The Files public-flow assertion correction occurred afterward and has only been syntax-checked.
+- **Validation scope:** local full CI and Aegis passed; GitHub CodeQL/dependency review/E2E exact-head receipts, screenshot review, Wiki sync, deployment, issue closure, and architecture follow-on slices remain outstanding.
+
 ## 2026-12-01 — repository remediation implementation and verification
 
 - Merged docs PR #60 at main `d07a50ac00f1b66d7c58ab49bad165aac8b4011f`; exact-head CI/E2E `46644753126` and CodeQL `46644753180` passed, followed by post-merge main CI/E2E `46645437331` and CodeQL `46645437336`. Application code remains at `a24c2bd45de5eb824f710da359b0c2515f339d50`.
@@ -669,3 +680,32 @@ Validation: `npm run ci` green — lint zero warnings, coverage
 Sweep PASS 31/31, 0 page errors. Docs gates green. Remaining: push branch,
 open PR, close #12 on merge; release + deploy is a separate user-facing
 step (v3.25.0).
+
+## 2026-12-01 — system improvement PR #62 exact-head verification
+
+Continued in isolated worktree `/var/tmp/artcraft-system-improvement`; the
+original checkout and its existing dirty state were not changed. Refreshed
+authenticated GitHub state: PR #62 is open; six product issues remain open;
+CodeQL, Dependabot and secret-scanning each report zero open alerts. The
+`Safeguards` ruleset remains active with required CI and security/quality
+checks.
+
+The earlier exact-head CI run `46719811657` failed in E2E on the Welcome,
+Files-import and Notes-persistence phases. Corrected the welcome overlay
+assertion, used the actual Files picker through CDP, compared import/export
+bytes via Files UI downloads, and moved note reload verification before the
+backup phase mutates state. A first candidate E2E pass (`46721885118`, 32/32)
+revealed a false-green keyboard fallback during independent review. Removed
+that click fallback, sent rawKeyDown/char/keyUp and required Enter to dismiss
+Welcome; file chooser interception now resets in `finally` on failure.
+
+Latest code head `a1741ccd786496c215d3defdcdf42ddb9376bf51` passed CI run
+`46722868835` (Aegis, lint, docs, contrast, tests/coverage, build, E2E 32/32;
+51 screenshots) and CodeQL run `46722868831`. Downloaded and visually reviewed
+Welcome, desktop, Notes-after-reload, Files-import, FireCraft open-with,
+backup/restore and mobile screenshots. Independent Standards review found no
+remaining findings; Spec review confirmed Enter activation and listed the
+remaining acceptance gaps. Docs now record these receipts; they are a new
+candidate head and require fresh checks before merge. PR has not been merged;
+deployment, issue #37 closure, bridge/Page Agent architecture phases and
+remaining branch reconciliation are still pending.

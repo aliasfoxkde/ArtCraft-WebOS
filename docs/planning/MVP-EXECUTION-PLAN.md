@@ -1,6 +1,6 @@
 # ArtCraft WebOS — Productivity MVP Execution Plan
 
-> **Status:** active delivery plan, reviewed 2026-11-12.
+> **Status:** active delivery plan, reviewed 2026-12-01.
 > **Near-term milestone:** dependable local-first productivity beta for real users.
 > **Tracking:** [GitHub issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37).
 > **Long-term direction:** [Product vision](product-vision.md) and [platform architecture roadmap](PLATFORM-ARCHITECTURE-ROADMAP.md).
@@ -30,7 +30,7 @@ A user can:
 
 A workflow is considered supported only when it has been tested end-to-end on the released build, including its persistence and recovery behavior.
 
-## 2. Verified baseline (2026-11-10 audit)
+## 2. Historical verified baseline (2026-11-10 audit)
 
 The latest canonical `main` commit is `5b4fe552428f2fc02e7887897ceeb1744edb8fec`, committed 2026-11-02 7:47 p.m. Central (2026-11-03 01:47:19 UTC). The latest published release is [v3.25.0](https://github.com/aliasfoxkde/ArtCraft-WebOS/releases/tag/v3.25.0), published 2026-11-02 7:30 p.m. Central (2026-11-03 01:30:30 UTC). The latest full GitHub CI run on that main SHA passed on 2026-11-03; scheduled CodeQL on 2026-11-09 also passed. These are the latest verified receipts, not a claim that the current work branches have passed.
 
@@ -65,6 +65,25 @@ has published `v0.2.5`. Verify the fetched ZIP, deployed WASM/JS hashes,
 and host-bridge compatibility before updating the WebOS registry. The
 registry version must always match the actual deployed artifact, not
 merely the newest upstream tag. Include this in MVP-00 reconciliation.
+
+### 2.2 Fresh source and deployment baseline (2026-12-01)
+
+The historical baseline and its 2026-11-11 reconciliation above are retained
+as dated records; they are not the current source or release status. Current
+main is `e335e5357515b8f7c5363f65e24496173e8bf9a3`. Full CI (including Aegis,
+coverage, build and E2E) passed in [run 46647348403](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46647348403),
+and CodeQL passed in [run 46647348358](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46647348358).
+The authenticated alert inventory had zero open CodeQL, Dependabot and
+secret-scanning alerts at the same baseline time.
+
+The current `main` build artifact from CI contains
+`assets/index-qu_aG5tX.js` and `assets/index-BkezM_LH.css`. Production still
+serves `assets/index-Dngo8Y6x.js` and `assets/index-DFkpqkYJ.css` with service
+worker cache label `webos-v3.25.0`. Therefore production does **not** match the
+current main build, despite the reused cache label. Keep issue #37 open until
+the exact candidate release passes its clean-profile workflows and deployed
+asset verification. See the [system improvement ledger](SYSTEM-IMPROVEMENT-PLAN.md)
+for current phases, receipts and release controls.
 
 ## 3. MVP scope and explicit exclusions
 

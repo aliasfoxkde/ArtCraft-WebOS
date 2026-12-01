@@ -1146,6 +1146,14 @@ body[data-shadow="deep"] .win { box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75); }
 .wl-head p { margin: 2px 0 0; }
 .wl-feats { margin: 16px 0 4px; padding-left: 1.2em; color: var(--text); font-size: 0.86rem; line-height: 1.75; }
 .wl-h2 { margin: 18px 0 10px; font-size: 0.95rem; }
+.wl-storage {
+  margin-top: 14px; padding: 12px 14px; border: 1px solid var(--chrome-line);
+  border-radius: 10px; background: var(--paper); color: var(--text);
+  font-size: 0.82rem; line-height: 1.55;
+}
+.wl-storage .wl-h2 { margin: 0 0 6px; }
+.wl-storage p { margin: 0; }
+.wl-storage p + p { margin-top: 6px; }
 .wl-personas {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px;
 }

@@ -7,6 +7,7 @@ Last reviewed: 2026-12-01
 
 - [Repository remediation hill climb](planning/REMEDIATION-HILLCLIMB.md) — canonical sequence for issues, PRs, GitHub Security and Quality, branches and documentation.
 - [2026-12-01 remediation closeout audit](research/GITHUB-STATE-AUDIT-2026-12-01.md) — exact GitHub, check, alert, branch, Wiki and production receipts.
+- [System improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md) — current evidence baseline and ordered implementation ledger for product, quality, architecture, frontend, docs and release work.
 - [Agent handoff](planning/AGENT-HANDOFF.md) — execution contract for the next coding agent.
 - [Integration/mobile/AI/runtime plan](planning/INTEGRATION-MOBILE-AGENT-PLAN.md) — Unkernel, Page Agent and adaptive mobile UX.
 - [Existing project handoff](planning/HANDOFF.md) — historical continuation instructions; verify environment and status before relying on dated facts.

@@ -49,13 +49,14 @@ export default function useModalFocus(active = true) {
       }
       const first = items[0];
       const last = items[items.length - 1];
-      if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+      const activeIndex = items.indexOf(document.activeElement);
+      if (e.shiftKey && activeIndex <= 0) {
         e.preventDefault();
         last.focus();
-      } else if (!e.shiftKey && !dialog.contains(document.activeElement)) {
+      } else if (!e.shiftKey && activeIndex < 0) {
         e.preventDefault();
         first.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
+      } else if (!e.shiftKey && activeIndex === items.length - 1) {
         e.preventDefault();
         first.focus();
       }

@@ -12,7 +12,7 @@ program record; current product acceptance is in
 |---|---|---|
 | Lint | `webos/eslint.config.js` | strictest ruleset, `--max-warnings 0` |
 | Coverage | `webos/vitest.config.js` ratchet floors | statements/branches/functions/lines floors **only go up** — never lower one to pass; fix the change |
-| WCAG 2.1 AAA | `webos/tests/contrast-audit.test.js` | every theme token, incl. wallpaper-extreme flattening + desktop scrim pills |
+| Theme contrast checks | `webos/tests/contrast-audit.test.js`, `webos/tests/personas-theme.test.js` | selected theme-token pairs meet their stated AA/AAA thresholds, including wallpaper-extreme flattening; this is not a full WCAG conformance audit |
 | Docs coverage | `webos/tests/docs-coverage.test.js` | ARCHITECTURE.md Module index must name every file under `src/` |
 | Docs references | `webos/tests/docs-references.test.js` | every backticked repo path in root docs must exist |
 | Registry versions | `webos/tests/registry-versions.test.js` | 13/13 external Craft-app rows match the deployed bundle |
@@ -22,14 +22,27 @@ program record; current product acceptance is in
 
 Application and repository gates run in `.github/workflows/ci.yml` and
 `.gitforce.yml`. CodeQL runs separately. The active GitHub Safeguards ruleset
-requires both CodeQL results and the full WebOS CI check before merge. GitHub
-Code Quality is a separate billed feature and was not enabled as part of this
-setup; the PR had no Code Quality analysis result.
+requires the full WebOS CI status and configures CodeQL code-scanning and code
+quality rules. There was no open PR at the 2026-12-01 baseline, so verify the
+effective CodeQL and code-quality check behavior on the next candidate PR;
+do not infer it only from the ruleset configuration.
 
-The latest recorded full main CI receipt is 2026-11-03 on
-`5b4fe552428f2fc02e7887897ceeb1744edb8fec`; scheduled CodeQL passed
-2026-11-09 on that same SHA. These receipts do not validate later PR
-branches. Check the live workflow runs for the exact candidate commit.
+Latest verified main receipts (2026-12-01):
+
+- Full CI, including Aegis, lint, tests/coverage, contrast/documentation gates,
+  build and browser E2E: [run 46647348403](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46647348403)
+  on `e335e5357515b8f7c5363f65e24496173e8bf9a3` — passed.
+- CodeQL: [run 46647348358](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46647348358)
+  on the same SHA — passed.
+- Authenticated open-alert inventory: CodeQL 0, Dependabot 0, secret scanning 0
+  at baseline time. Refresh before each release; alert counts are time-sensitive.
+- Production was still serving cache `webos-v3.25.0` and assets
+  `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` at baseline time. Main contains
+  later runtime changes, so these CI receipts do not establish that those
+  changes are deployed. See [the active system improvement ledger](../planning/SYSTEM-IMPROVEMENT-PLAN.md).
+
+Receipts validate only the exact SHA and tested environment recorded in each
+run. Recheck GitHub for the exact candidate commit before merge or release.
 
 ## Principles
 

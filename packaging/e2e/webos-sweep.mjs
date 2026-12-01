@@ -13,7 +13,7 @@
 // (cd webos && npm run build), then from the repo root:
 //   node packaging/e2e/webos-sweep.mjs
 // Env overrides: WEBOS_DIR (shell checkout), CHROME, SWEEP_SHOTS, SWEEP_PORT.
-import { mkdtempSync, rmSync, mkdirSync, existsSync } from 'node:fs';
+import { mkdtempSync, rmSync, mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -107,6 +107,19 @@ const send = (method, params = {}) => new Promise((res, rej) => {
   pending.set(id, { res, rej, timer });
   ws.send(JSON.stringify({ id, method, params }));
 });
+const waitForProtocolEvent = (method, timeoutMs = 8000) => new Promise((resolve, reject) => {
+  const finish = (fn, value) => {
+    clearTimeout(timer);
+    ws.removeEventListener('message', onMessage);
+    fn(value);
+  };
+  const onMessage = (event) => {
+    const message = JSON.parse(event.data);
+    if (message.method === method) finish(resolve, message.params);
+  };
+  const timer = setTimeout(() => finish(reject, new Error(`CDP event ${method} timed out`)), timeoutMs);
+  ws.addEventListener('message', onMessage);
+});
 ws.onmessage = (ev) => {
   const m = JSON.parse(ev.data);
   if (m.method === 'Runtime.exceptionThrown')
@@ -168,6 +181,19 @@ const centerOf = async (sel) => evalJs(`(() => {
   return b ? [b.x + b.width / 2, b.y + b.height / 2] : null;
 })()`);
 const typeText = async (text) => { await send('Input.insertText', { text }); };
+const downloadFromFiles = async (filename) => {
+  const downloadDir = join(profile, 'downloads');
+  mkdirSync(downloadDir, { recursive: true });
+  await send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir });
+  await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^=${JSON.stringify(filename)}]')`, `Files did not show ${filename}`);
+  await evalJs(`document.querySelector('.f-grid .f-tile[title^=${JSON.stringify(filename)}] [title="Download"]')?.click()`);
+  const downloadedPath = join(downloadDir, filename);
+  for (let attempt = 0; attempt < 80 && (!existsSync(downloadedPath) || existsSync(`${downloadedPath}.crdownload`)); attempt++) await wait(100);
+  if (!existsSync(downloadedPath) || existsSync(`${downloadedPath}.crdownload`)) throw new Error(`Files download did not complete ${filename}`);
+  const bytes = readFileSync(downloadedPath);
+  rmSync(downloadDir, { recursive: true, force: true });
+  return bytes;
+};
 const installBackupDbHarness = () => evalJs(`window.__sweepBackupDb = (() => {
   let connection;
   const open = () => connection || (connection = new Promise((resolve, reject) => {
@@ -251,14 +277,20 @@ await phase('boot-welcome', async () => {
   // welcome overlay has mounted yet — assert with a poll, not a one-shot.
   if (!await poll(`!!document.querySelector('.wl-enter')`, 15000)) throw new Error('welcome landing missing');
   await shot('welcome');
-  await evalJs(`document.querySelector('.wl-enter').click()`);
-  await wait(1200);
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: 8 });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: 8 });
+  await assertPoll(`document.activeElement?.classList.contains('wl-enter')`, 'welcome keyboard focus did not wrap to Enter WebOS');
+  const limits = await evalJs(`document.querySelector('.wl-storage')?.textContent.toLowerCase() || ''`);
+  for (const phrase of ['browser profile', 'clearing site data', 'network connection', 'browser credentials']) {
+    if (!limits.includes(phrase)) throw new Error(`welcome storage/network disclosure missing: ${phrase}`);
+  }
+  await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await send('Input.dispatchKeyEvent', { type: 'char', key: 'Enter', text: '\r', unmodifiedText: '\r' });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await assertPoll(`!document.querySelector('.welcome')`, 'Welcome did not close after Enter WebOS');
   await settleAnim();
   await shot('desktop');
   await assertPoll(`!!document.querySelector('#taskbar')`, 'taskbar missing after enter');
-  await evalJs(`document.querySelector('.win[aria-label="Welcome"] .tb-btn.close')?.click()`);
-  await wait(400);
-  await assertPoll(`document.querySelectorAll('.win').length === 0`, 'welcome window did not close');
 });
 
 /* ================ B. shell: start menu, calendar, context menu ================ */
@@ -350,15 +382,34 @@ const PLUGIN_CHECKS = {
   },
   notepad: async () => {
     await poll(`!!document.querySelector('.win textarea, .np-area, .notepad textarea')`, 8000);
+    const noteTitle = 'sweep-note-12345.md';
+    const noteText = 'sweep note round trip 12345';
     await evalJs(`(() => {
-      const t = document.querySelector('.win textarea');
-      const set = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;
-      set.call(t, 'sweep note 12345');
+      const title = document.querySelector('.np-title');
+      const titleSet = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+      titleSet.call(title, ${JSON.stringify(noteTitle)});
+      title.dispatchEvent(new Event('input', { bubbles: true }));
+      const t = document.querySelector('.np-text');
+      const textSet = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;
+      textSet.call(t, ${JSON.stringify(noteText)});
       t.dispatchEvent(new Event('input', { bubbles: true }));
       return true;
     })()`);
-    await wait(1600); // autosave
-    await assertPoll(`JSON.stringify(localStorage).includes('sweep note 12345')`, 'notepad autosave missing from localStorage', 4000);
+    await wait(700); // debounce autosave
+    await assertPoll(`JSON.stringify(localStorage).includes(${JSON.stringify(noteText)})`, 'notepad autosave missing from localStorage', 4000);
+    await evalJs(`document.querySelector('.np-btn[title^="Copy this note"]')?.click()`);
+    await assertPoll(`document.querySelector('.np-msg')?.textContent.includes('saved ${noteTitle} → Files')`, 'notepad export did not report success');
+    await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); __os.launch('files'); return true; })()`);
+    await assertPoll(`!!document.querySelector('.f-grid')`, 'Files did not open for the exported note');
+    const exported = await downloadFromFiles(noteTitle);
+    if (!exported.equals(Buffer.from(noteText))) throw new Error('Notepad export bytes differ from the note text');
+    await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); __os.launch('notepad'); return true; })()`);
+    await assertPoll(`document.querySelector('.np-title')?.value === ${JSON.stringify(noteTitle)} && document.querySelector('.np-text')?.value === ${JSON.stringify(noteText)}`, 'notepad note did not persist after close and reopen');
+    await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+    await assertPoll(`!!document.querySelector('#taskbar')`, 'desktop did not return after reloading the Notes workflow', 30000);
+    await evalJs(`__os.launch('notepad')`);
+    await assertPoll(`document.querySelector('.np-title')?.value === ${JSON.stringify(noteTitle)} && document.querySelector('.np-text')?.value === ${JSON.stringify(noteText)}`, 'notepad note did not survive a full page reload');
+    await shot('notepad-after-reload');
   },
   editor: async () => {
     if (!await poll(`!!document.querySelector('.cm-content')`, 10000)) throw new Error('CodeMirror never mounted');
@@ -385,6 +436,26 @@ const PLUGIN_CHECKS = {
     })()`);
     await wait(500);
     await assertPoll(`document.querySelectorAll('.f-grid .f-tile').length > ${n0}`, `folder count did not grow (${n0} -> …)`);
+    await evalJs(`document.querySelector('.f-grid .f-tile[title="sweep-dir — folder"]')?.click()`);
+    await assertPoll(`document.querySelector('.f-crumbs')?.textContent.includes('sweep-dir')`, 'Files did not enter the new folder');
+    const importText = 'ArtCraft WebOS Files import/export bytes 12345\nsecond line\n';
+    const sourcePath = join(profile, 'sweep-import.txt');
+    writeFileSync(sourcePath, importText);
+    await send('Page.setInterceptFileChooserDialog', { enabled: true });
+    try {
+      const chooserOpened = waitForProtocolEvent('Page.fileChooserOpened');
+      chooserOpened.catch(() => {}); // Mark rejection handled if picker activation fails before awaiting it.
+      await evalJs(`document.querySelector('.f-btn.primary')?.click()`);
+      const chooser = await chooserOpened;
+      if (!chooser.backendNodeId) throw new Error('Files picker did not expose its file input');
+      await send('DOM.setFileInputFiles', { backendNodeId: chooser.backendNodeId, files: [sourcePath] });
+    } finally {
+      await send('Page.setInterceptFileChooserDialog', { enabled: false });
+    }
+    await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^="sweep-import.txt"]')`, 'Files did not import the selected text file');
+    await shot('files-imported-organized');
+    const downloaded = await downloadFromFiles('sweep-import.txt');
+    if (!downloaded.equals(Buffer.from(importText))) throw new Error('Files downloaded bytes differ from the imported file');
   },
   browser: async () => {
     await poll(`!!document.querySelector('[aria-label="Address and search bar"]')`, 8000);

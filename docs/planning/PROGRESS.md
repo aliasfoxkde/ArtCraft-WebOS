@@ -6,6 +6,10 @@ The application code SHA remains `a24c2bd45de5eb824f710da359b0c2515f339d50`; doc
 
 The FireCraft/WASM runtime branch remains preserved and is not merge-ready: clean-checkout build provisioning fails, its older lockfile has two high and one critical npm audit findings, and review found stale docs. Production still serves an older v3.25.0 bundle and was not redeployed in this remediation. Keep both facts visible as follow-ups; refresh live GitHub state before future action.
 
+## System improvement execution (2026-12-01; in progress)
+
+An isolated candidate branch `codex/system-improvement-20261201` is based on `e335e5357515b8f7c5363f65e24496173e8bf9a3`; it adds the phased ledger, quality receipts, truthful Welcome disclosures, modal focus wrapping and browser acceptance paths. The original working tree remains untouched. `npm run ci` passed locally at `caabe16` (1,562 tests/100 files, 98.82% statements / 94.87% branches / 99.01% functions / 99.90% lines); the v0.6.6 Aegis checksum, scan and normalized baseline check passed with 1,397 findings. PR #62 head `a1741ccd786496c215d3defdcdf42ddb9376bf51` passed exact-head CI/E2E run `46722868835` (32/32 phases, 51 screenshots) and CodeQL `46722868831`. Screenshots and independent Standards/Spec reviews were inspected; the actual Enter activation is asserted, while keyboard-only Files navigation and screen-reader acceptance remain gaps. PR #62 remains unmerged; its final docs commit will require fresh exact-head checks. Production still serves older bundle hashes. Authenticated snapshot: six open product issues and zero open CodeQL/Dependabot/secret alerts. See [the active system-improvement ledger](../tasks/active/SYSTEM-IMPROVEMENT.md).
+
 ## Historical repository audit (2026-11-30)
 
 The snapshot below is a historical starting point, not live GitHub state. It recorded 7 open issues and 9 open PRs at main `d08d2d11f6c5`. See [the 2026-11-30 inventory](../research/GITHUB-STATE-AUDIT-2026-11-30.md). The active execution plan is [REMEDIATION-HILLCLIMB.md](REMEDIATION-HILLCLIMB.md).
