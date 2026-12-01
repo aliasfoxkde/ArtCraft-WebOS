@@ -59,21 +59,15 @@ The current environment may not provide independent sub-agents. If unavailable, 
 
 Record findings with file/line and severity. Fix blockers; record approved deferrals with owner and due point.
 
-## Execution order
+## Remaining execution order
 
-1. Phase 0 snapshot/access validation.
-2. Phase 1 upgrade Aegis to v0.6.6 with checksum verification and semantic baseline review.
-3. Phase 2 merge low-risk green PRs #32, #35 and #38 one at a time after refreshing checks.
-4. Phase 3 replace split #42/#43 with one paired CodeQL action update and Dependabot group.
-5. Phase 4 rebase/review #36, finish backup/restore TDD and disposable-profile acceptance; close #17 only after evidence.
-6. Phase 5 rebase unique #20 Page Agent work; drop obsolete proxy work; re-run full checks.
-7. Phase 6 resolve #10/#11 as coherent major upgrades or close them as superseded/deferred with explicit follow-up.
-8. Phase 7 recover branch-only work, especially the Nov 27 FireCraft/runtime branch; do not delete it.
-9. Phase 8 inventory/fix all GitHub Security/Quality alerts and verify main protection.
-10. Phase 9 reconcile issues #12, #13, #16–#19, #21 and #37 against evidence.
-11. Phase 10 clean branches, update docs/Wiki, run final main checks and publish a final report.
+1. Publish the prepared Wiki Home and Sidebar and check the rendered links.
+2. Compare every remaining remote branch with main. Preserve FireCraft, Page Agent architecture, plan, sweep-hardening and MVP work until unique content has a recorded merged, migrated, or deferred disposition.
+3. Resolve the FireCraft/runtime branch's clean-checkout app-bundle provisioning, stale dependency lockfile and documentation findings; rerun full checks before proposing a PR.
+4. Verify the production site against the current main artifact after a production release is authorized; record the served bundle and service-worker version.
+5. Keep issues #13, #16, #18, #19, #21 and #37 open for their own product acceptance.
 
-Full task dependencies and exit gates are in REMEDIATION-HILLCLIMB.md.
+The preceding remediation phases are complete; their checks and receipts are in the [dated closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md). The detailed hill climb is retained as the original execution plan, not as a request to rerun completed phases.
 
 ## Stop conditions
 
