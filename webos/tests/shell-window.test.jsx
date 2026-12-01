@@ -378,7 +378,9 @@ describe('EmbedFrame', () => {
   it('the file bridge answers only messages authored by this frame', async () => {
     const c = mount(<EmbedFrame app={embedApp} />);
     const frame = c.container.querySelector('frame, iframe');
-    const postSpy = vi.spyOn(frame.contentWindow, 'postMessage').mockImplementation(() => {});
+    const contentWindow = { postMessage: vi.fn() };
+    Object.defineProperty(frame, 'contentWindow', { configurable: true, value: contentWindow });
+    const postSpy = contentWindow.postMessage;
 
     // a sibling frame impersonating the app is ignored outright
     const impostor = new MessageEvent('message', { data: { type: 'webos:file-get', id: 7 } });
