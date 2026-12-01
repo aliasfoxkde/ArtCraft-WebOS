@@ -778,9 +778,11 @@ local CI passed at 101 files/1,568 tests (98.82% statements, 94.85% branches,
 98.96% functions, 99.90% lines), and Aegis baseline check/scan passed. The
 first Spec review found disconnect did not stop an active task and consent /
 authorization admission still sat in the panel. Test-first follow-up now
-covers those lifecycle rules and a panel disconnect race. The final local
-CI passed at 101 files/1,573 tests (98.83% statements, 94.86% branches,
-99.01% functions, 99.90% lines). Aegis 0.6.6 generated 1,397 findings with
-zero fingerprints moved; baseline check passed and scan found no findings
-beyond the triaged baseline. Exact PR-head CI/E2E, CodeQL, final reviews and
-merge remain outstanding.
+covers those lifecycle rules and a panel disconnect race. A second Spec
+review found a queued task could still start after synchronous disconnect; a
+red test reproduced the race and the coordinator now checks run state before
+invocation. Final local CI passed at 101 files/1,574 tests (98.83% statements,
+94.86% branches, 99.01% functions, 99.90% lines). Aegis 0.6.6 generated
+1,397 findings with zero fingerprints moved; baseline check passed and scan
+found no findings beyond the triaged baseline. Exact PR-head CI/E2E, CodeQL,
+final reviews and merge remain outstanding.

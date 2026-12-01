@@ -17,15 +17,18 @@ export function createRunCoordinator({ runTask, stop, revokeAuthorization }) {
     const current = { stopped: false };
     activeRun = current;
     const isCurrent = () => activeRun === current && !current.stopped;
-    const operation = Promise.resolve().then(() => runTask(task, {
-      ...config,
-      onStatusChange: (status) => {
-        if (isCurrent()) callbacks.onStatusChange?.(status);
-      },
-      onActivity: (activity) => {
-        if (isCurrent()) callbacks.onActivity?.(activity);
-      },
-    }));
+    const operation = Promise.resolve().then(() => {
+      if (!isCurrent()) return null;
+      return runTask(task, {
+        ...config,
+        onStatusChange: (status) => {
+          if (isCurrent()) callbacks.onStatusChange?.(status);
+        },
+        onActivity: (activity) => {
+          if (isCurrent()) callbacks.onActivity?.(activity);
+        },
+      });
+    });
 
     return operation.then((outcome) => {
       if (!isCurrent()) return { status: 'stopped' };

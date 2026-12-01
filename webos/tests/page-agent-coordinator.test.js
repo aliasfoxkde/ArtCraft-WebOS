@@ -142,6 +142,18 @@ describe('Page Agent task coordinator', () => {
     await expect(pending).resolves.toEqual({ status: 'stopped' });
   });
 
+  it('does not start a queued task when disconnected before invocation', async () => {
+    const execute = vi.fn();
+    const coordinator = createRunCoordinator({
+      runTask: execute, stop: vi.fn(), revokeAuthorization: vi.fn(),
+    });
+    const pending = coordinator.run('task', {}, {}, allowed);
+
+    expect(coordinator.disconnect()).toBe(true);
+    await expect(pending).resolves.toEqual({ status: 'stopped' });
+    expect(execute).not.toHaveBeenCalled();
+  });
+
   it('revokes extension authorization when disconnecting while idle', () => {
     const revokeAuthorization = vi.fn();
     const coordinator = createRunCoordinator({
