@@ -854,3 +854,44 @@ before any desktop icons rendered, although the following phase showed them.
 Added a desktop-icon readiness poll before that screenshot so a transient blank
 capture cannot pass quietly; rerun exact-head CI/E2E and review the updated
 artifact before merge.
+
+Phase F completion — PR #66 merged as `a22dd8c22e6d075fca3f6f58133db79551e8c88b`.
+Final PR head `b9849e55e49718236c6019b21237a3b09028e590` passed CI/E2E run
+`46758037086`, JavaScript/TypeScript analysis run `46758037061`, and the
+CodeQL check. CI passed Aegis 0.6.6, selector-module lint, 103 test files /
+1,586 tests (98.82% statements / 94.86% branches / 98.96% functions / 99.90%
+lines), build, all 32 executed full-sweep phases and both selected phases
+(`editor` was not yet added; target was `shell-calendar`). It uploaded 51 full
+and 3 targeted screenshots; both sets were visually inspected. The full sweep
+initially exposed a blank desktop capture, fixed with an icon-readiness poll.
+Post-merge main CI/E2E run `46758991230` and CodeQL run `46758990763` passed on
+`a22dd8c`. The squash merge produced the same tree as the candidate; GitHub
+automatically removed the remote branch. The local worktree branch is retained.
+At 22:28 UTC, authenticated alert counts were CodeQL 0, Dependabot 0 and secret
+scanning 0; six issues remain open. Phase F is complete.
+
+Phase B Editor acceptance candidate — added an `editor-byte-roundtrip` sweep
+phase: create an empty file through Files, open it in Editor, type and save,
+reload, reopen through Files, compare editor text, then compare downloaded file
+bytes to a fixed expected value. The phase runs after the app sweep but is
+self-contained for targeted `--phase editor-byte-roundtrip` execution. CI's
+targeted phase was changed to exercise this workflow directly. Syntax and diff
+checks pass; local browser/build validation was deferred because host I/O PSI
+was high and a separate WASM build was active. Exact-head CI/E2E and CodeQL are
+pending. This verifies one Editor workflow only; issue #37 remains open.
+
+PR #67 first exact-head CI run `46761094432` failed in
+`editor-byte-roundtrip`: `.cm-content` mounted for the scratch buffer before
+the asynchronous Files path had loaded. The sweep now waits for the visible
+Editor tab name to match `editor-roundtrip.txt` before typing. The other 32
+full-sweep phases passed; CI stopped before the targeted Editor step. CodeQL
+analysis run `46761094662` passed. Re-run all exact-head gates after this fix.
+
+The second PR #67 run `46761950377` still failed at that wait. Inspection of
+Editor state showed that the earlier `app-editor` phase persists a scratch tab;
+`querySelector('.ed-name')` could keep returning that inactive first tab even
+after the Files buffer loaded. The readiness condition now requires the
+`aria-selected="true"` Editor tab to match the requested filename, preventing
+typing into a stale scratch buffer. The full sweep again passed 32 other
+phases; the targeted step did not run. CodeQL run `46761950233` passed. Re-run
+exact-head gates.
