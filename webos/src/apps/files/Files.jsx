@@ -563,7 +563,7 @@ async function importWebOSBackup(file, refresh) {
     .filter(({ path }) => !currentPaths.has(path))
     .map(({ path }) => path);
   const summarizePaths = (paths) => paths.length
-    ? `${paths.length}: ${paths.slice(0, 8).join(', ')}${paths.length > 8 ? ', …' : ''}`
+    ? `${paths.length}: ${paths.slice(0, 8).join(', ')}${paths.length > 8 ? ', and more' : ''}`
     : 'none';
   const incomingKvKeys = new Set(backup.kvEntries.map(([key]) => key));
   const currentOwnedKvKeys = currentState.kvEntries
