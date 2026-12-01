@@ -28,11 +28,11 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 - PR #57 exact-head CI: run `46634984735` (CI and E2E passed); CodeQL `46634984665` passed.
 - Main post-merge CI/E2E run `46635685658` and CodeQL run `46635685743` passed on the final application SHA.
 - PR #55/#56 main receipts and all issue, PR, alert, rule and branch details: [dated audit](../../research/GITHUB-STATE-AUDIT-2026-12-01.md).
-- Wiki repository is enabled and contains 10 pages; current Wiki HEAD is `8688f03c485fe83eee225c53f5ee9582ba503ae1`.
+- Wiki repository is enabled and contains 16 content pages plus `_Footer.md` and `_Sidebar.md`; current Wiki HEAD is `8688f03c485fe83eee225c53f5ee9582ba503ae1`.
 
 ## Remaining work
 
-- Confirm post-merge CI and CodeQL on the final main SHA, then close issue #17 with the acceptance evidence.
+- Publish the prepared Wiki Home and Sidebar after this documentation update merges.
 - Refresh and reconcile remaining remote branch refs. Preserve the FireCraft/runtime branch, Page Agent architecture work, and plan branches until their unique content is merged, migrated, or explicitly deferred.
 - The current production site serves service-worker cache `webos-v3.25.0` and bundle `index-Dngo8Y6x.js`; a clean build of main SHA `99feb5eb` produced `index-CWBnyEYC.js`. Production therefore predates the final remediation commits. Deployment was not performed in this remediation session; record deployment as pending.
 - FireCraft/runtime branch follow-up: fix CI provisioning for ignored app bundles, update its stale lockfile against main, correct its app-count and H8.1/H8.2 checklist docs, then rerun full checks before proposing a PR.
