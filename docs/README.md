@@ -17,6 +17,7 @@ Nothing in this file requires scrolling past an index.
 |---|---|
 | [Architecture overview](architecture/overview.md) | Plugin system, OS core, shell — with pointers into the full module index |
 | [Bridge protocol](architecture/bridge.md) | Dev-driver / automation bridge (`webos/src/os/bridge.js`) |
+| [Page Agent](architecture/page-agent.md) | Optional browser extension integration in Chat, including its permissions and data flow |
 | [Development setup](development/setup.md) | Clone, install, run, test |
 | [Quality gates](development/quality.md) | Lint, coverage ratchets, WCAG AAA, docs gates, CI |
 | [Packaging & release](development/release.md) | Fetching craft-app builds, Cloudflare Pages deploy, release checklist |

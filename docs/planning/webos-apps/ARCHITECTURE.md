@@ -250,6 +250,8 @@ sections above and below; this index is the complete file-level map.
 - `src/apps/chat/adapters.js` — model integration seam — adapters are { id, label, ready, run } with AsyncGenerator streams
 - `src/apps/chat/chat.css` — chat window styles (theme tokens only)
 - `src/apps/chat/manifest.js` — Chat plugin manifest (id, name, icon, default window size)
+- `src/apps/chat/PageAgentPanel.jsx` — consent-gated browser assistant controls with extension setup, provider settings, privacy disclosure, and task status
+- `src/apps/chat/pageAgentBridge.js` — provider config and authorization helpers around the optional Page Agent extension API
 - `src/apps/chat/store.js` — shared chat history (window + sidebar widget); localStorage-backed, capped, synced via the webos:chat window event
 - `src/apps/editor/Editor.jsx` — text/code editor window: CodeMirror, buffer tabs, open/save pipeline with honest failure status
 - `src/apps/editor/MarkdownView.jsx` — markdown preview renderer (token-walking React renderer — no raw HTML anywhere)
