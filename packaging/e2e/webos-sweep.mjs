@@ -518,7 +518,10 @@ for (const appId of PLUGIN_ORDER) {
 
 await phase('editor-byte-roundtrip', async () => {
   const filename = 'editor-roundtrip.txt';
-  const expectedText = 'ArtCraft Editor byte round-trip 12345\nsecond line\n';
+  const expectedText = 'ArtCraft Editor byte round-trip 12345\nsecond line';
+  const readEditorText = async () => (
+    await evalJs(`[...document.querySelectorAll('.cm-content > .cm-line')].map((line) => line.textContent)`)
+  ).join('\n');
 
   await evalJs(`__os.launch('files')`);
   await assertPoll(`!!document.querySelector('.f-grid')`, 'Files did not open for the Editor byte round-trip');
@@ -541,6 +544,7 @@ await phase('editor-byte-roundtrip', async () => {
   await assertPoll(`!!document.querySelector('.cm-content')`, 'Editor did not open the Files entry');
   await evalJs(`document.querySelector('.cm-content').focus()`);
   await typeText(expectedText);
+  if (await readEditorText() !== expectedText) throw new Error('Editor did not accept the complete round-trip text');
   await evalJs(`[...document.querySelectorAll('.ed-toolbar button')].find((button) => button.textContent.trim() === 'Save')?.click()`);
   await assertPoll(`document.querySelector('.ed-msg')?.textContent.includes('saved ${filename} → Files')`, 'Editor did not report saving to Files');
 
@@ -557,7 +561,7 @@ await phase('editor-byte-roundtrip', async () => {
   await assertPoll(`!![...document.querySelectorAll('.ctx-item')].find((button) => button.textContent.trim() === 'Open in Editor')`, 'Files did not offer Open in Editor after reload');
   await evalJs(`[...document.querySelectorAll('.ctx-item')].find((button) => button.textContent.trim() === 'Open in Editor')?.click()`);
   await assertPoll(`!!document.querySelector('.cm-content')`, 'Editor did not reopen the persisted Files entry');
-  const reopenedText = await evalJs(`document.querySelector('.cm-content')?.textContent ?? null`);
+  const reopenedText = await readEditorText();
   if (reopenedText !== expectedText) throw new Error(`Editor text after reload differs: ${JSON.stringify(reopenedText)}`);
 
   const downloaded = await downloadFromFiles(filename);
