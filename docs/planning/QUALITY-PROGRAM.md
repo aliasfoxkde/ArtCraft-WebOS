@@ -1,5 +1,14 @@
 # WebOS Quality Program — Coverage, Lint, A11y, CI
 
+> **Historical quality-program record.** The figures, findings and phases
+> below are dated audit evidence from October 2026; they are not current
+> coverage or security counts. Current executable guardrails live in
+> `webos/package.json`, `webos/vitest.config.js`, the test suite and
+> [.github/workflows/ci.yml](../../.github/workflows/ci.yml). The last
+> recorded baseline is in [PROGRESS.md](PROGRESS.md); the active product
+> acceptance criteria are in [MVP-EXECUTION-PLAN.md](MVP-EXECUTION-PLAN.md).
+> Do not reopen completed coverage work simply to chase a higher percentage.
+>
 Status: in progress · owner: webos-deploy · created 2026-10-10
 Scope: this repo's shipped surface — `webos/` (the OS shell), `packaging/`,
 repo docs. The sibling craft checkouts are independent repos with their own
@@ -210,6 +219,19 @@ scanner gate. No other semantic findings changed, and no medium- or
 high-severity findings were added. The committed baseline was copied from
 the normalized CI candidate artifact, not edited by hand; CI continues to
 fail on any later semantic or normalized-output drift.
+
+The #36 storage acceptance branch produced a fresh v0.6.6 candidate with
+1,391 findings and 42 fingerprint moves. Semantic review found two named
+Files timeout constants removed the corresponding `magic-number` matches;
+the statistical `comment-ratio-outlier` description changed only because the
+JavaScript peer count increased; and the aggregate `file-size-outlier` moved
+from `terminal/wasi.js` to the existing 1,102-line `shell/settings/Appearance.jsx`.
+The two new `try-catch-bulk` matches in `os/db.js` are intentional: one aborts
+an IndexedDB transaction when queuing writes throws, while the other safely
+ignores an abort request on an already inactive transaction. Both protect
+atomic replacement and rollback, covered by the database and backup tests.
+No scanner rule or severity was changed. The committed baseline was refreshed
+from the reviewed normalized candidate.
 
 ### The raw scanner output is not reproducible — it is normalized on the way in
 

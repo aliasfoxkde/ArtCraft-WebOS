@@ -1,3 +1,49 @@
+## 2026-12-01 — #36 Aegis triage and storage acceptance refresh
+
+- Refreshed GitHub state: #32, #35, #38, #42/#43 and #47–#53 are resolved; #36, #54 and the legacy #20 remain open. Open issues are #37, #21, #19, #18, #17, #16 and #13. Main is `7518434b7db987b5f97c25b755916ab3aa6d79d8`.
+- Aegis v0.6.6's generated candidate was semantically reviewed, including two required IndexedDB transaction-abort catches and aggregate statistical shifts, then copied from the normalized candidate. Scan and fresh-baseline checks pass at 1,391 findings with zero drift.
+- Exact PR head `d70d78ba70b2d89c0674474a4845b0632ad7522c` passed CodeQL [run 46601527752](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46601527752), Aegis, baseline, shellcheck, documentation, contrast, 1,515 tests and build. E2E failed only in `backup-restore-profile` with `SyntaxError: Unexpected end of input`; 31/32 phases passed with zero page errors. CI [run 46601527785](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46601527785) uploaded 47 screenshots; `41-backup-toolbar.png` was inspected.
+- Recreated the PR diff on current main `7518434b7db987b5f97c25b755916ab3aa6d79d8` in a linear worktree. The feature commit `d6c1d3e` includes a valid Notepad fixture, restore through the Files picker, post-reload file/database byte checks and unknown-key checks. Local `npm run ci` passes 96 files / 1,515 tests with 94.94% branch coverage; Aegis and actionlint pass. This linear branch has not yet replaced the remote PR branch; exact-head E2E remains pending.
+- Standards review found no remaining actionable issues after making required CI and CodeQL unconditional. Spec review confirms unknown-key preservation and identifies the still-missing exact-head browser receipt plus a restore-preview detail gap in the MVP plan. PR #36 and issue #17 remain open; no merge, issue closure or branch deletion was performed.
+
+## 2026-11-30 — #36 rebase validation and current GitHub refresh
+
+- Refreshed authenticated GitHub state: canonical main `28cfbe719ad8342faa9ca33a36b1268ce6c96438`; main CI run [46578287963](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46578287963) and CodeQL run [46578287946](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46578287946) passed. The active `Safeguards` ruleset has strict required WebOS CI and active CodeQL, quality, coverage, deletion and non-fast-forward rules.
+- Open alerts at refresh: 12 CodeQL, 0 Dependabot, 0 secret-scanning. All are authenticated API counts; CodeQL dispositions remain incomplete.
+- Rebased PR #36 worktree is at `24dfe0e5a77accf6ef9596d58b2e1394d20bfaba`, not pushed. Added a public backup archive test proving browser session URLs are excluded and current session state survives restore; removed `webos.browser.session` from the export allowlist. Added database snapshot abort coverage and renamed the object-URL cleanup delay constant. Restored the append-only v3.25.0 history row and appended the verified GitHub publication timestamp.
+- Focused backup/database tests passed (41 tests). Local `npm run ci` passed lint, 1,515 tests, 94.92% branch coverage (94.85% required), and production build.
+- Aegis v0.6.6 did not pass. `aegis-baseline.sh --check` reports semantic-set changes, including two transaction-abort catch findings and statistical peer-set shifts. No baseline was regenerated or hand-edited; these findings need human review and the synchronous abort protection must remain intact.
+- The full Chromium E2E sweep did not produce a receipt: after five minutes, the page CDP target stopped answering `Page.getFrameTree` and `Runtime.evaluate`; the run was stopped. No fresh screenshots were generated. Disposable-profile export/restore acceptance remains unproven, so #17 stays open and #36 unmerged.
+- Full standards/spec re-review, exact-head GitHub checks, dependency review, branch push, merge and browser recovery acceptance remain pending.
+
+## 2026-11-10 — productivity MVP reset and documentation reconciliation
+
+Repository audit (read-only baseline):
+- Canonical `main` was `5b4fe552428f2fc02e7887897ceeb1744edb8fec`, committed 2026-11-03; latest release was v3.25.0 (published 2026-11-03).
+- Full CI on that main SHA passed 2026-11-03; scheduled CodeQL passed 2026-11-09. No newer full main CI run was found in this audit.
+- Current registry has 13 external Craft applications (including SolidCraft) and the app manifest barrel has 13 bundled first-party plugins.
+- Files persistence is IndexedDB; settings and selected app state are browser-profile localStorage. User-visible export/backup + restore is still open (#17).
+- The published Chat adapter has no model configured; no production AI assistant is available by default.
+- Browser proxy issue #12 was already closed by the v3.25.0 proxy-removal work. Draft PR #20 and its body still said #12 awaited merge and required reconciliation.
+- FireCraft host integration (autosave, Files open-with, PNG→Photos/export-to-Files, bridge E2E) was completed by WebOS v3.17; the architecture page incorrectly described it as future work and included a developer-machine path.
+
+Planning decisions:
+- Created [MVP execution plan](MVP-EXECUTION-PLAN.md) and tracking issue #37. Near-term target: dependable local-first browser/PWA productivity beta; core Files/Notepad/Editor workflows; backup/export/validated restore; documented browser limits; no mandatory account or AI.
+- Native host/ISO/Btrfs/ROM, arbitrary WASM, universal SDK, identity/sync and full AI agent stay in long-term roadmap, not MVP blockers.
+- Added work-intake limits, task receipts for agent/model/token/tool/CI cost where exposed, separate queue-vs-runtime infrastructure metrics, WIP limits and product lead-time metrics. Root cause of slow cadence has not yet been measured; scope/coordination fragmentation is evidenced, while token/harness/resource causes remain hypotheses.
+
+Documentation updates on the active PR #36 branch:
+- Added MVP-EXECUTION-PLAN.md; rewrote PROGRESS.md and HANDOFF.md around current verified baseline and MVP acceptance.
+- Updated product-vision.md, PLATFORM-ARCHITECTURE-ROADMAP.md, docs/README.md, quickstart, app guide, Craft registry reference, development release/quality pages, architecture overview, and FireCraft integration history.
+- Marked PHASES.md, QUALITY-PROGRAM.md and OSS-READINESS-PLAN.md as historical records rather than active task authorities.
+- Updated webos/src/os/registry.js comment from 12 to 13 external apps.
+- PR #36 description includes MVP plan and scope.
+- PR #15 description marked superseded for active planning; PR #20 body corrected for #12 closure and its remaining Page Agent draft scope; issue #17 prioritized as MVP-01.
+- GitHub Wiki could not be resolved despite has_wiki=true (wiki API/raw page repository returned 404). No wiki content was changed; docs/ remains the verified source of truth until the page repo is accessible.
+
+Validation boundary:
+- These are planning/documentation and one source-comment changes only. No WebOS application behavior, backup/restore implementation, build, npm CI, browser sweep, release or deployment was performed in this session. CI on the updated PR #36 head remains a required validation step.
+
 ## 2026-11-02 — SolidCraft becomes the thirteenth craft app; v3.25.0 released
 
 - **SolidCraft** (tangency-labs/solidcraft v0.30.1, rigid-body physics
@@ -267,7 +313,7 @@
   `lossy-webp` encoder, which wasm does not build. The right answer was
   therefore not the local build: upstream now publishes a web zip, so H3.2
   applies and the deployment was migrated to the fetched release build
-  (`packaging/fetch-apps.sh --app firecraft --force` → `apps/firecraft/`).
+  (`packaging/fetch-apps.sh --app firecraft --force` → fetched apps/firecraft release directory, not tracked here).
   The registry row went `0.2.1` → `0.2.2`, and `pwa-inject.sh` was
   stamping the SW cache as `firecraft-web-0.2.1` — that would have kept
   browsers serving the old bundle from cache after the deploy, so it now

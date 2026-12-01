@@ -2,9 +2,9 @@
 # Shared pre-commit hook (husky v9, installed from webos/package.json's
 # "prepare" script: `cd .. && husky .husky`).
 #
-# It runs eslint over the WebOS sources and tests — but only when files under
-# webos/src or webos/tests are actually staged, so commits that touch only
-# docs or packaging stay fast. The gate matches the CI lint step
+# It runs eslint over staged JavaScript/TypeScript sources and tests — but only
+# when lintable files under webos/src or webos/tests are staged, so commits
+# that touch only styles, docs or packaging stay fast. The gate matches the CI lint step
 # (eslint . --max-warnings 0) so a commit that passes here passes CI.
 #
 # Husky runs this with `sh -e` from the repository root.
@@ -13,7 +13,7 @@ set -e
 root="$(git rev-parse --show-toplevel)"
 cd "$root"
 
-staged_src="$(git diff --cached --name-only | grep -E '^webos/(src|tests)/' | sed 's|^webos/||' | tr '\n' ' ')"
+staged_src="$(git diff --cached --name-only | grep -E '^webos/(src|tests)/.*\.(js|jsx|mjs|cjs|ts|tsx|mts|cts)$' | sed 's|^webos/||' | tr '\n' ' ')"
 
 if [ -z "$staged_src" ]; then
   echo "webos: no source or test changes staged — skipping eslint"

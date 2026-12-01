@@ -5095,14 +5095,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 27,
+        "line": 29,
         "column": 44
       },
       "description": "Unit test marker detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "unit-test-marker:src/apps/files/Files.jsx:27:882404d181adac7e2b127e556368a1ad4962196fac4dadf977e395ce035ff258",
-      "stable_id": "aegis-f94f31248342192b83790faad0d5236b1bbdd6405bdb764bcbaf1c09d8c66c62"
+      "fingerprint": "unit-test-marker:src/apps/files/Files.jsx:29:882404d181adac7e2b127e556368a1ad4962196fac4dadf977e395ce035ff258",
+      "stable_id": "aegis-be6557fd51374304ec52b5ae8817bf11bd09394e4f7824df77b65bb342698e95"
     },
     {
       "pattern": "slop-em-dash",
@@ -5111,14 +5111,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 101,
+        "line": 103,
         "column": 20
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:101:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-a6742dd55291b05a15bbc8d5c92deaf2e5a732f717219adb266f82c80212dab1"
+      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:103:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-9b90cb9c175364ca031c572e312ddfde63c7f505dd5009282eb85e75e5c0875f"
     },
     {
       "pattern": "slop-em-dash",
@@ -5127,30 +5127,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 143,
+        "line": 145,
         "column": 68
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:143:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-dfde53849b28d0e1e437fb4aefcc8162d0344d675d69e65fcc191dc481a91d27"
-    },
-    {
-      "pattern": "magic-number",
-      "category": "code-quality",
-      "severity": "low",
-      "confidence": "medium",
-      "location": {
-        "file": "src/apps/files/Files.jsx",
-        "line": 162,
-        "column": 48
-      },
-      "description": "Magic number detected",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "magic-number:src/apps/files/Files.jsx:162:0f8eb4b72b6e0c9e88b388eb967b49e067ef1004bf07bffc22c3acb13b43580a",
-      "stable_id": "aegis-847b32c919871a4c518c25a57b4607ee2493782a5b17dab2c948e3ca41d61074"
+      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:145:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-8fe83f69d10b35f64b5eb65854a418843afd4653e98f3bce8ede93dd7e2ab418"
     },
     {
       "pattern": "slop-em-dash",
@@ -5159,30 +5143,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 167,
+        "line": 169,
         "column": 37
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:167:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-165cb9774ca345ebe008e2adf6d0ff570fdf1af3e9cbfebd9aca0af2ffa2b4ef"
-    },
-    {
-      "pattern": "magic-number",
-      "category": "code-quality",
-      "severity": "low",
-      "confidence": "medium",
-      "location": {
-        "file": "src/apps/files/Files.jsx",
-        "line": 170,
-        "column": 77
-      },
-      "description": "Magic number detected",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "magic-number:src/apps/files/Files.jsx:170:a176eeb31e601c3877c87c2843a2f584968975269e369d5c86788b4c2f92d2a2",
-      "stable_id": "aegis-65a30c9212c616ba87dad6f44a7b8d50f760e066193543e9704be0c70e702dbb"
+      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:169:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-2bc332dc97365b7b0eaccbed3ba508a232bb36568e1e19a3645c13e1c9b47776"
     },
     {
       "pattern": "debug-endpoint",
@@ -5191,14 +5159,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 182,
+        "line": 184,
         "column": 16
       },
       "description": "Debug/test endpoint detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "debug-endpoint:src/apps/files/Files.jsx:182:3729d381a1a5464c38d8bd3da1c9438221b8bd41ec162c57d232c368db4682e3",
-      "stable_id": "aegis-f2a761a7004db413521587c653802b1d8a25883f645cb45e126e70afdf3c1320"
+      "fingerprint": "debug-endpoint:src/apps/files/Files.jsx:184:3729d381a1a5464c38d8bd3da1c9438221b8bd41ec162c57d232c368db4682e3",
+      "stable_id": "aegis-ba855f8cd2c808480a34c911a5a3d52375991c230ae298b2828c958f0c430245"
     },
     {
       "pattern": "slop-em-dash",
@@ -5207,14 +5175,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 182,
+        "line": 184,
         "column": 47
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:182:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-a2905d7abb5da75bcf0c905410703101ede8eed54a998c4497236aeb74dff1f7"
+      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:184:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-90a7b96d3165e0f01e965b6940c9edd48c89c77087b44460a007f8d2b72db698"
     },
     {
       "pattern": "global-variable",
@@ -5223,14 +5191,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 183,
+        "line": 185,
         "column": 27
       },
       "description": "Global variable assignment detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "global-variable:src/apps/files/Files.jsx:183:30bfc30809a218373ef8210b35129c2e12492773459ed84755d9ca32213b456f",
-      "stable_id": "aegis-3046ca975aefa5ac4cd7d0621f8a13b5ad870dd4ce67a4683fb81d794e9b9605"
+      "fingerprint": "global-variable:src/apps/files/Files.jsx:185:30bfc30809a218373ef8210b35129c2e12492773459ed84755d9ca32213b456f",
+      "stable_id": "aegis-1a919678730745c6492c5a57ac7a0684be8368c51727117345b721d19847d0ad"
     },
     {
       "pattern": "debug-endpoint",
@@ -5239,14 +5207,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 229,
+        "line": 230,
         "column": 9
       },
       "description": "Debug/test endpoint detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "debug-endpoint:src/apps/files/Files.jsx:229:3e84a4c9e00ea6ef57989283bf81d1182a7b566c8f508fbc816a4cf1a0b09a0e",
-      "stable_id": "aegis-d20c3e76ce0624e17d516e081557e46101b4c9f1756b87bd08542670432d5b27"
+      "fingerprint": "debug-endpoint:src/apps/files/Files.jsx:230:3e84a4c9e00ea6ef57989283bf81d1182a7b566c8f508fbc816a4cf1a0b09a0e",
+      "stable_id": "aegis-8929c996096ecae31e2f957d9ad04f52b64791f3d7bf3701b1b1c832b0d888a0"
     },
     {
       "pattern": "double-negation",
@@ -5255,14 +5223,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 235,
+        "line": 236,
         "column": 31
       },
       "description": "Double negation (!!) detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "double-negation:src/apps/files/Files.jsx:235:eb66c7284497d83d18b257c25d094555e8db52b5a2b85b76e282b77c949256c4",
-      "stable_id": "aegis-45ae825ad68a4ab8bf6cad50c115a9e0a7a8b9757ccb30ddc194cf2fa412d1ce"
+      "fingerprint": "double-negation:src/apps/files/Files.jsx:236:eb66c7284497d83d18b257c25d094555e8db52b5a2b85b76e282b77c949256c4",
+      "stable_id": "aegis-1f1fa53c7c171d3a0048d49aac05ec39195ee062dfa684b936422ead2b5cddcc"
     },
     {
       "pattern": "react-optimization",
@@ -5271,14 +5239,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 252,
+        "line": 253,
         "column": 23
       },
       "description": "React optimization issue",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-optimization:src/apps/files/Files.jsx:252:ce1ef1fdf1e863392e3ca6b6fc64235104304c28eab3e25ddb1b036c9397b7b1",
-      "stable_id": "aegis-9ecd88fc624141f1fc847cb8a7aa562c349690e15ae5120f540eb80119b2456d"
+      "fingerprint": "react-optimization:src/apps/files/Files.jsx:253:ce1ef1fdf1e863392e3ca6b6fc64235104304c28eab3e25ddb1b036c9397b7b1",
+      "stable_id": "aegis-a341341189ee68526b3ddd6adb1f22d6f232e8e79b436c905ea5e13e60ef6a8d"
     },
     {
       "pattern": "slop-em-dash",
@@ -5287,14 +5255,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 287,
+        "line": 288,
         "column": 66
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:287:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-68eb1b9137a6e481506c0920bcfe334b93195f5722644ee62e78ca498f4ba7f1"
+      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:288:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-50768be4c7f29f3d5e131d6d0bead7ba68c3df7c1435fac30dd8b6d500124170"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -5303,14 +5271,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 291,
+        "line": 292,
         "column": 31
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/apps/files/Files.jsx:291:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-94330505c980db0de53e419a0e9fd06e732f813f54a086f9053a57b34d7a90eb"
+      "fingerprint": "slop-ellipsis-character:src/apps/files/Files.jsx:292:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-20ade9e34c26785bec394c17da4eae368088f491b2a6bb7ca4c1378a1552e08b"
     },
     {
       "pattern": "unit-test-marker",
@@ -5319,14 +5287,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 308,
+        "line": 309,
         "column": 24
       },
       "description": "Unit test marker detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "unit-test-marker:src/apps/files/Files.jsx:308:882404d181adac7e2b127e556368a1ad4962196fac4dadf977e395ce035ff258",
-      "stable_id": "aegis-6bbc968426fe69194219d669e84b16e146ee6c0d35855c2d6d1c180aa2a6475d"
+      "fingerprint": "unit-test-marker:src/apps/files/Files.jsx:309:882404d181adac7e2b127e556368a1ad4962196fac4dadf977e395ce035ff258",
+      "stable_id": "aegis-6907a8f7592bf4f40c50ae881d73dcef628f789dd0822d17dae862f5127b0ebe"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -5335,14 +5303,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 314,
+        "line": 315,
         "column": 23
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/apps/files/Files.jsx:314:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-ec29bcbd0b4bf5eb904e446187561a210c7220b0c53e390d7217a83d2961ab26"
+      "fingerprint": "slop-ellipsis-character:src/apps/files/Files.jsx:315:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-f0b6d98ca523b8c32f3f51bc5741ea7c3078178eab957f31dca24c9f367b0b8b"
     },
     {
       "pattern": "missing-form-label",
@@ -5351,15 +5319,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 339,
+        "line": 340,
         "column": 13
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/apps/files/Files.jsx:339:bad06866465300e67921a16c5ccc66e0ea760acc34b8638f0bb16ba4c5639825",
-      "stable_id": "aegis-2633fc656e410cd819e7ad5fe8179915dd39c437edfeee58adabe01670a168f1"
+      "fingerprint": "missing-form-label:src/apps/files/Files.jsx:340:bad06866465300e67921a16c5ccc66e0ea760acc34b8638f0bb16ba4c5639825",
+      "stable_id": "aegis-ed70a4005e878b84b97023541d7b5336429b0d6cf6f4bac5ed895503242408ac"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -5368,14 +5336,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 348,
+        "line": 349,
         "column": 20
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/apps/files/Files.jsx:348:a96394bfe13ad3cbe43ed60f05ec123e627b4b1ad38bdd8a1a3cde7d66263b03",
-      "stable_id": "aegis-a4c737d29736d6e7cee68a3af10467ccf76d05b37b82cc0ca7f7d65df6c5c8b5"
+      "fingerprint": "react-missing-key-prop:src/apps/files/Files.jsx:349:a96394bfe13ad3cbe43ed60f05ec123e627b4b1ad38bdd8a1a3cde7d66263b03",
+      "stable_id": "aegis-7559af233f6edfee315cbe165a303bb9ef83afb141370bbfc1af7a8ea4bcb9e5"
     },
     {
       "pattern": "form-validation",
@@ -5384,14 +5352,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 355,
+        "line": 356,
         "column": 18
       },
       "description": "Form validation issue",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "form-validation:src/apps/files/Files.jsx:355:1a13b4e805c0a7807dfd8951ec0935fc4d4ca4ad347cdad90743d64f77a76978",
-      "stable_id": "aegis-7395973a7c295a974752bf75c53ee58634e96fd6b522fae311bf3b5eb270796e"
+      "fingerprint": "form-validation:src/apps/files/Files.jsx:356:1a13b4e805c0a7807dfd8951ec0935fc4d4ca4ad347cdad90743d64f77a76978",
+      "stable_id": "aegis-d8efeea97a44393892f32a68341382fa69a18a0cc985508aa0e076966e82656a"
     },
     {
       "pattern": "autocomplete-missing",
@@ -5400,15 +5368,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 357,
+        "line": 358,
         "column": 19
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/apps/files/Files.jsx:357:ed53b15f1d45c402aed8a9e8dfc6364325bb5fac84522c323a3d49639d0b2e79",
-      "stable_id": "aegis-cbda4d367618fde3ca3ad6fc2c2f0c41733c0063dc836e6a18fa8502d34818bf"
+      "fingerprint": "autocomplete-missing:src/apps/files/Files.jsx:358:ed53b15f1d45c402aed8a9e8dfc6364325bb5fac84522c323a3d49639d0b2e79",
+      "stable_id": "aegis-f00b9e9e8be271a4fd2cb32ddef6156289b326c0993577d25bcba2cf7dcb74e4"
     },
     {
       "pattern": "form-validation",
@@ -5417,14 +5385,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 372,
+        "line": 373,
         "column": 20
       },
       "description": "Form validation issue",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "form-validation:src/apps/files/Files.jsx:372:98280a2c1f7262916a8d6622e78e6d0d8870b2434f188d00bddf237abe964e7b",
-      "stable_id": "aegis-429f330bac3db7818db774501e70a8d2ba2ef54643215a5117418c5ab6ae2df4"
+      "fingerprint": "form-validation:src/apps/files/Files.jsx:373:98280a2c1f7262916a8d6622e78e6d0d8870b2434f188d00bddf237abe964e7b",
+      "stable_id": "aegis-e883866324897c5f561e6f26e0b1b9ae29ccbb5d94a99f15d9a8ef0cb5d0bc03"
     },
     {
       "pattern": "autocomplete-missing",
@@ -5433,15 +5401,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 374,
+        "line": 375,
         "column": 21
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/apps/files/Files.jsx:374:3e5f855ea5414487b108f50f5f7e24613737cf7b11097a12284fe2e890109cc1",
-      "stable_id": "aegis-ef85d2549739a256f7a3f7db40ea060e74be001c728cc3945bf00207e8d4fd3c"
+      "fingerprint": "autocomplete-missing:src/apps/files/Files.jsx:375:3e5f855ea5414487b108f50f5f7e24613737cf7b11097a12284fe2e890109cc1",
+      "stable_id": "aegis-864f1ee839c55ee140ad7aada3adb58ec4e297704c49007058ab4a3e8d9f5343"
     },
     {
       "pattern": "slop-em-dash",
@@ -5450,14 +5418,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 385,
+        "line": 386,
         "column": 142
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:385:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-10138b905b999467ec84476542813cce443663c9432418f32469767267a6f7a6"
+      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:386:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-96bb0844b8f55d4a5f5f40790a38437c711fd5d8fe3643c8f66a96602d2ce451"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -5466,14 +5434,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 399,
+        "line": 400,
         "column": 26
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/apps/files/Files.jsx:399:0d8cfc3094fd29bdc06709c40bf284650468cd731965ebf378abdc542569c22d",
-      "stable_id": "aegis-081e8ec9847b329486ecd1d3e174f79aa348c3894e3ad72c67765d6262570e21"
+      "fingerprint": "react-missing-key-prop:src/apps/files/Files.jsx:400:0d8cfc3094fd29bdc06709c40bf284650468cd731965ebf378abdc542569c22d",
+      "stable_id": "aegis-87434d457d363eb4ee2e91ce71a81a7bffea4a606a632187d18980d738d0e9fb"
     },
     {
       "pattern": "form-validation",
@@ -5482,14 +5450,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 401,
+        "line": 402,
         "column": 20
       },
       "description": "Form validation issue",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "form-validation:src/apps/files/Files.jsx:401:054020e5a266c0810b40a770bab67ec0bd7eb628c1d6abc204556b1e6a1c7d4e",
-      "stable_id": "aegis-0441ac46785d089cf02628b0689999687864c11c23395ddeaf8073a5d8853778"
+      "fingerprint": "form-validation:src/apps/files/Files.jsx:402:054020e5a266c0810b40a770bab67ec0bd7eb628c1d6abc204556b1e6a1c7d4e",
+      "stable_id": "aegis-d810bc695bdaaf88c72ef65049b569e63aa865f763ba7e9c3a73f2644b037e2c"
     },
     {
       "pattern": "autocomplete-missing",
@@ -5498,15 +5466,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 403,
+        "line": 404,
         "column": 21
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/apps/files/Files.jsx:403:eae324ceb7c67e18885e82da82c1aa30c41a441c7b29cd55d128516622469044",
-      "stable_id": "aegis-8b540d799fad1611456ca44ae81abe221141e3d7fad3459cc6d86b12672f4048"
+      "fingerprint": "autocomplete-missing:src/apps/files/Files.jsx:404:eae324ceb7c67e18885e82da82c1aa30c41a441c7b29cd55d128516622469044",
+      "stable_id": "aegis-676d71e7aaa67c36ee91294cf50b8c2b6aca7488a954c40074ff9ecc9c05e400"
     },
     {
       "pattern": "slop-em-dash",
@@ -5515,14 +5483,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 414,
+        "line": 415,
         "column": 147
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:414:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-a51ef30143fbc235c77436b37e4533c2447287f0bda48c739a69c76609237065"
+      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:415:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-dcf9187f581f7baab898e62fb6ed7a37cbdc6a2291cafcd73d060405e2c1330a"
     },
     {
       "pattern": "slop-em-dash",
@@ -5531,14 +5499,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 426,
+        "line": 427,
         "column": 48
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:426:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-083e8d8c6ea25cea86eca83d53907737678072e78ba56bded9ec0f9a22e9550a"
+      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:427:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-b4bc2395421c4aee5a4f626ac3602c300e8bfeb5fce86581ab2ea5bd4728e7dd"
     },
     {
       "pattern": "commit-ampersand",
@@ -5547,14 +5515,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 438,
+        "line": 439,
         "column": 36
       },
       "description": "Commit message contains '&' instead of 'and'",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "commit-ampersand:src/apps/files/Files.jsx:438:46855b390631765483ce241740fb2b7edcd26237a4a83dbabdc570ec1bcf5006",
-      "stable_id": "aegis-b073a209f42aafe1f9a42c0262151f16b01b7cc39a059134d4ab5b28d2157007"
+      "fingerprint": "commit-ampersand:src/apps/files/Files.jsx:439:46855b390631765483ce241740fb2b7edcd26237a4a83dbabdc570ec1bcf5006",
+      "stable_id": "aegis-54290e188020554ac0bb79e31b00fed459cc306176d698d88495ce2e0fc0cd1d"
     },
     {
       "pattern": "slop-em-dash",
@@ -5563,14 +5531,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 443,
+        "line": 444,
         "column": 51
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:443:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-5696cf4534c777f6bdeca956064b10f73301b4259995fea661517005c64d3b1a"
+      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:444:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-240a857ed9edc6bbcfefebe62e6ae25b1125e814c053dbb73924558c30aa457a"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -5579,14 +5547,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 445,
+        "line": 446,
         "column": 85
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/apps/files/Files.jsx:445:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-3410f558fa6ba835089ac1ce23afb6b0d9f41be872a8a24a73e55637db8fef16"
+      "fingerprint": "slop-ellipsis-character:src/apps/files/Files.jsx:446:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-2d3519777840de9f1ecd43bb50026f2934001d6b33f21e29c8106b1c2cb8c12a"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -5595,14 +5563,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 453,
+        "line": 454,
         "column": 29
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/apps/files/Files.jsx:453:680115199be2897f0014cca0a4e4897d5e82d36156bcb66b6949bd781108c366",
-      "stable_id": "aegis-0c8a4216a2d0dc0f33bd5b3af666cb6ce1ab2e031189c9cd3c1f9c51cebf45f7"
+      "fingerprint": "react-missing-key-prop:src/apps/files/Files.jsx:454:680115199be2897f0014cca0a4e4897d5e82d36156bcb66b6949bd781108c366",
+      "stable_id": "aegis-194c106fa38887c3269d27aee94c3d70016264168a74a4c4853edb2fa158bb86"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -5611,14 +5579,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 456,
+        "line": 457,
         "column": 32
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/apps/files/Files.jsx:456:4c9ea48d8af1c9ed5ae84ec29252e0ace4c79d7fbf920c4f1311225e8ea27d2b",
-      "stable_id": "aegis-d0d9afecb97eb1af315d93e1f72faae7d5039c7328d74ffa0798dca9f947ff8b"
+      "fingerprint": "react-missing-key-prop:src/apps/files/Files.jsx:457:4c9ea48d8af1c9ed5ae84ec29252e0ace4c79d7fbf920c4f1311225e8ea27d2b",
+      "stable_id": "aegis-cda73a66b4f62249cc763a110d7203dc03cb01c2a58cc38ec519a1b1f7ce6e1f"
     },
     {
       "pattern": "slop-em-dash",
@@ -5627,14 +5595,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 457,
+        "line": 458,
         "column": 140
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:457:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-6f9f280872b9d907b6d292e6cee7f9cf80934bc3cb701285f7eeade656ce2845"
+      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:458:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-dd471097dddb63f10cef867946fda8a6f0366ad31b85a683ea0f81c93cbe99a5"
     },
     {
       "pattern": "slop-em-dash",
@@ -5643,14 +5611,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 483,
+        "line": 484,
         "column": 54
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:483:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-230d9e36fdb703c13e1ea0b99e7e7e2559154cae60f03f4113f26b58f15e2df8"
+      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:484:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-89cfcc672d300687ebf0c744ea79fdc742c64ff69ebb722b366c21ae6a06ef3a"
     },
     {
       "pattern": "unsized-image",
@@ -5659,14 +5627,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 504,
+        "line": 505,
         "column": 42
       },
       "description": "Image without explicit dimensions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "unsized-image:src/apps/files/Files.jsx:504:de48e8d36a180488a0061e60187ee871533c0ce0db2af91803f0f6b7377e2a6e",
-      "stable_id": "aegis-a6eea850955307d808547cd8512c025f99a2ebd5fc9e9837c3d53c39f76c36bf"
+      "fingerprint": "unsized-image:src/apps/files/Files.jsx:505:de48e8d36a180488a0061e60187ee871533c0ce0db2af91803f0f6b7377e2a6e",
+      "stable_id": "aegis-2fe4612c9b4f47be44673688d0ebf0c4a1fc2fdaa5d4b9901d32c009c44cdf77"
     },
     {
       "pattern": "autoplay-media",
@@ -5675,15 +5643,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 507,
+        "line": 508,
         "column": 21
       },
       "description": "Media set to autoplay (must be muted or user-controlled)",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/audio-control",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autoplay-media:src/apps/files/Files.jsx:507:ff286d8363fddfed28f9621ad200634e3d49327d0716950d6ccf89ea5c27f0cb",
-      "stable_id": "aegis-fa97a2f7e1e6d8afb521da94e02c3cea0bccf01994ad156dba626d7875228dc5"
+      "fingerprint": "autoplay-media:src/apps/files/Files.jsx:508:ff286d8363fddfed28f9621ad200634e3d49327d0716950d6ccf89ea5c27f0cb",
+      "stable_id": "aegis-fdb0ad922f59d967e6b858d66e24b8d0e4579a10bea0c9178c2f523a3676f64b"
     },
     {
       "pattern": "video-missing-captions",
@@ -5692,15 +5660,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 507,
+        "line": 508,
         "column": 21
       },
       "description": "Video element missing a captions track",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "video-missing-captions:src/apps/files/Files.jsx:507:ff286d8363fddfed28f9621ad200634e3d49327d0716950d6ccf89ea5c27f0cb",
-      "stable_id": "aegis-9c6d657dd9d39881339775fd1b922498522d65d9dbc45812c3ea571fea5e240a"
+      "fingerprint": "video-missing-captions:src/apps/files/Files.jsx:508:ff286d8363fddfed28f9621ad200634e3d49327d0716950d6ccf89ea5c27f0cb",
+      "stable_id": "aegis-f22811fd5a8e60d5f3954e9c8955caa98e040607bcd75611719f31138764be33"
     },
     {
       "pattern": "audio-missing-transcript",
@@ -5709,15 +5677,15 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 510,
+        "line": 511,
         "column": 23
       },
       "description": "Audio element present - verify a transcript is provided",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-or-media-alternative-prerecorded",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "audio-missing-transcript:src/apps/files/Files.jsx:510:e0d0b173fe0e2d0d0c0fc96974830cf90253ab7abfef94b9404713389e5ec416",
-      "stable_id": "aegis-74ef62b9cebdcc7f6b08140efcfa07d9511c9551078a5dfd470c0204bfb332ac"
+      "fingerprint": "audio-missing-transcript:src/apps/files/Files.jsx:511:e0d0b173fe0e2d0d0c0fc96974830cf90253ab7abfef94b9404713389e5ec416",
+      "stable_id": "aegis-d44c07f6b62899e5b3c9ffd1977c37b006efdde7b0f35e70c2baf9b6ca2aa568"
     },
     {
       "pattern": "autoplay-media",
@@ -5726,15 +5694,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 510,
+        "line": 511,
         "column": 23
       },
       "description": "Media set to autoplay (must be muted or user-controlled)",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/audio-control",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autoplay-media:src/apps/files/Files.jsx:510:e0d0b173fe0e2d0d0c0fc96974830cf90253ab7abfef94b9404713389e5ec416",
-      "stable_id": "aegis-6b9df586023aaf9f4b7405e1afdbcf0c4e32d5a1988937ca0902e0459e7d6776"
+      "fingerprint": "autoplay-media:src/apps/files/Files.jsx:511:e0d0b173fe0e2d0d0c0fc96974830cf90253ab7abfef94b9404713389e5ec416",
+      "stable_id": "aegis-bd5186aabfa0f43d3afec797505d3435faff6f3fe3daf09f74250e2f0fb05aa4"
     },
     {
       "pattern": "slop-em-dash",
@@ -5743,14 +5711,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/files/Files.jsx",
-        "line": 512,
+        "line": 513,
         "column": 75
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:512:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-b2c12cd7f2ef4d092efd546180f4042a35a41c37aedf1135300002b30fa0005b"
+      "fingerprint": "slop-em-dash:src/apps/files/Files.jsx:513:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-2f448aef2fab734c39605f955233a1e398b3e1f9998be9c7394e5020a5a87518"
     },
     {
       "pattern": "slop-em-dash",
@@ -9503,7 +9471,7 @@
         "line": 1,
         "column": 0
       },
-      "description": "Comment lines make up 0% of this file's non-blank lines versus a mean of 0% across its 54 .js peers (z = 3.0). Unusually narrated for this codebase; worth a look when the comments explain what the code should do rather than what it does.",
+      "description": "Comment lines make up 0% of this file's non-blank lines versus a mean of 0% across its 55 .js peers (z = 3.2). Unusually narrated for this codebase; worth a look when the comments explain what the code should do rather than what it does.",
       "tags": [],
       "kind": "statistical",
       "fingerprint": "comment-ratio-outlier:src/apps/terminal/paths.js:1:d38d2c67b2a2a68c426bfc4df517055c738178e014bf9c01f3573f1d9048cb9a",
@@ -9557,22 +9525,6 @@
       "kind": "pattern",
       "fingerprint": "slop-em-dash:src/apps/terminal/pipes.js:23:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
       "stable_id": "aegis-55e7bdc645b8c2dffeb32e4da979136c1076371acace479356348942cc4afa89"
-    },
-    {
-      "pattern": "file-size-outlier",
-      "category": "statistical-anomaly",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/apps/terminal/wasi.js",
-        "line": 1,
-        "column": 0
-      },
-      "description": "At 618 lines this file is 4.6 standard deviations above the 57 .js mean of 86. Size outliers are where generated dumps and unsplit modules accumulate.",
-      "tags": [],
-      "kind": "statistical",
-      "fingerprint": "file-size-outlier:src/apps/terminal/wasi.js:1:23b4d5c066015f1b92fd575f2e4dab7f1a751f8b63ce8867884a7b74a403ad45",
-      "stable_id": "aegis-3f7f4ca71299384336222576dec480aeabb704e1a14554c611f4b13224f9fc32"
     },
     {
       "pattern": "slop-em-dash",
@@ -10849,6 +10801,38 @@
       "kind": "pattern",
       "fingerprint": "slop-em-dash:src/os/db.js:65:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
       "stable_id": "aegis-e979deabca038988ee9402ae9e9bfbe1d38786fac91622a9cbdee3d95edabcb6"
+    },
+    {
+      "pattern": "try-catch-bulk",
+      "category": "ai-detection",
+      "severity": "low",
+      "confidence": "low",
+      "location": {
+        "file": "src/os/db.js",
+        "line": 101,
+        "column": 3
+      },
+      "description": "Verbose try-catch blocks detected",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "try-catch-bulk:src/os/db.js:101:bd18eb4ab95ea92c690bb87ddf653ddf7153ed2ebc57bace35296f200cbf8881",
+      "stable_id": "aegis-ba3d5cda46ec557f77ec271d934f05d7b8fbf72e92793c9a8c0a3bf9215b04e8"
+    },
+    {
+      "pattern": "try-catch-bulk",
+      "category": "ai-detection",
+      "severity": "low",
+      "confidence": "low",
+      "location": {
+        "file": "src/os/db.js",
+        "line": 149,
+        "column": 5
+      },
+      "description": "Verbose try-catch blocks detected",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "try-catch-bulk:src/os/db.js:149:8bf3262f2780dc6f2c713a1158443706f5c2efc1b03c9b7ffb95a8e28cb8adc1",
+      "stable_id": "aegis-4ee20c565f2ce5d22781c56937df7d675f69f7d0a9e5a8708e4e171a7ebd4490"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -17840,6 +17824,22 @@
       "stable_id": "aegis-9a2c7f800842349c3994b1be67a6acc05a7800b172d67917442b2148904e26be"
     },
     {
+      "pattern": "file-size-outlier",
+      "category": "statistical-anomaly",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/shell/settings/Appearance.jsx",
+        "line": 1,
+        "column": 0
+      },
+      "description": "At 1102 lines this file is 4.4 standard deviations above the 53 .jsx mean of 196. Size outliers are where generated dumps and unsplit modules accumulate.",
+      "tags": [],
+      "kind": "statistical",
+      "fingerprint": "file-size-outlier:src/shell/settings/Appearance.jsx:1:c885ed142322df4574eb5aba86cc8a8fd89658161e034605df4c151ab4662f98",
+      "stable_id": "aegis-8fa0244ced9f74836b09ee40dbb0e0ad1072142f3b1f9f0726b253d85500a62f"
+    },
+    {
       "pattern": "slop-em-dash",
       "category": "ai-slop",
       "severity": "info",
@@ -22571,10 +22571,10 @@
     }
   ],
   "stats": {
-    "files_scanned": 121,
+    "files_scanned": 122,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 777041,
+    "bytes_scanned": 803369,
     "finding_count": 1391,
     "suppressed_count": 0,
     "patterns_matched": 498,
@@ -22587,11 +22587,11 @@
     },
     "findings_by_category": {
       "accessibility": 161,
-      "ai-detection": 33,
+      "ai-detection": 35,
       "ai-safety": 39,
       "ai-slop": 507,
       "cloud-native": 13,
-      "code-quality": 173,
+      "code-quality": 171,
       "compliance": 4,
       "data-visualization": 64,
       "devops": 3,
@@ -23514,6 +23514,17 @@
           "status": "unsupported",
           "required": false,
           "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/os/backup.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/os/backup.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
         },
         {
           "unit_id": "src/os/bridge.js",

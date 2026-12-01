@@ -61,7 +61,7 @@ belong to their owners; listing is referential.
 
 | Path | Source | License |
 |---|---|---|
-| `webos/vendor/coreutils.wasm` | aliasfoxkde/coreutils (uutils coreutils), built from source at `apps/coreutils` for `wasm32-wasip1` | MIT (`webos/vendor/coreutils-LICENSE`) |
+| `webos/vendor/coreutils.wasm` | aliasfoxkde/coreutils (uutils coreutils), built from the `aliasfoxkde/coreutils` source repository for `wasm32-wasip1` | MIT (`webos/vendor/coreutils-LICENSE`) |
 
 The binary is a build artifact of the checked-out fork (uutils upstream
 https://github.com/uutils/coreutils); the MIT license text ships alongside
