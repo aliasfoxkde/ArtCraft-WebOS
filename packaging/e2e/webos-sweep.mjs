@@ -770,6 +770,8 @@ await phase('backup-restore-profile', async () => {
     input.dispatchEvent(new Event('change', { bubbles: true }));
     return true;
   })()`);
+  curSubstep = 'wait for restore preview';
+  await assertPoll(`!!window.__backupRestorePrompt`, 'backup: Files did not show the restore preview');
   const restorePrompt = await evalJs(`window.__backupRestorePrompt`);
   for (const value of ['Archive file:', 'decoded data:', 'Files path conflicts overwritten:', '/Home/destination-only.txt', 'plugin.private']) {
     if (!restorePrompt.includes(value)) throw new Error(`backup: restore preview omitted ${JSON.stringify(value)}`);
