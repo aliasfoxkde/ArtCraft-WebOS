@@ -99,7 +99,7 @@ app label, and its request ID matches that call. Calls time out after 15
 seconds by default and remove their message listener on reply or timeout.
 Apps may also send unsolicited lifecycle messages such as `ready`, `applied`
 and `exportPng`; the shell handles these only from the configured app frame
-and origin. See [the FireCraft wire examples](../planning/webos-apps/BRIDGE-PROTOCOL.md#shell-to-app-rpc).
+and origin. See the [Files protocol and client examples](../planning/webos-apps/BRIDGE-PROTOCOL.md).
 
 ## Minimal client
 
