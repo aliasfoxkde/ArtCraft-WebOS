@@ -72,9 +72,34 @@ The `EmbedFrame` listener wires the complete Files adapter (`get`, `put`,
 `del`, and `list`) into `handleBridge`, checks both the iframe window and
 exact non-opaque origin, and removes its listener when the frame unmounts.
 
-Limits: single-save cap is 64 MiB (`MAX_SAVE` in bridge.js). Blobs are
-structured-cloned, so any Cloneable payload works; text apps typically use
+Limits: single-save cap is 64 MiB (`MAX_SAVE` in bridge.js). The `blob` field
+must be a `Blob`; it is structured-cloneable across `postMessage`. Other
+payload types are rejected. Text apps typically use
 `new Blob([JSON.stringify(state)], { type: 'application/json' })`.
+
+## Shell-to-app RPC
+
+The shell also sends request/reply RPC messages to embedded apps, currently
+used by FireCraft for document open, export and apply operations. This is a
+separate contract from the Files API above:
+
+```js
+// Shell → app, targeted at the app URL's exact origin
+{ source: 'webos-host', requestId: 'unique-per-call', type: 'exportDocument' }
+
+// App → shell, with the same requestId and its registered source label
+{ source: 'firecraft', requestId: 'unique-per-call', ok: true, bytes: ArrayBuffer }
+// Failure
+{ source: 'firecraft', requestId: 'unique-per-call', ok: false, error: 'reason' }
+```
+
+`postToApp` accepts a reply only when its `event.source` is the exact iframe
+window, its origin matches the iframe URL, its `source` matches the expected
+app label, and its request ID matches that call. Calls time out after 15
+seconds by default and remove their message listener on reply or timeout.
+Apps may also send unsolicited lifecycle messages such as `ready`, `applied`
+and `exportPng`; the shell handles these only from the configured app frame
+and origin. See [the FireCraft wire examples](../planning/webos-apps/BRIDGE-PROTOCOL.md#shell-to-app-rpc).
 
 ## Minimal client
 

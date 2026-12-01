@@ -4,7 +4,7 @@
 // Sidebar widgets, and the FxWallpaper canvas effects.
 import React from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, act, cleanup, fireEvent } from '@testing-library/react';
+import { render, act, cleanup, fireEvent, waitFor } from '@testing-library/react';
 import { OSProvider, useOS } from '../src/os/state.jsx';
 import Window from '../src/shell/Window.jsx';
 import EmbedFrame from '../src/shell/EmbedFrame.jsx';
@@ -14,13 +14,13 @@ import FxWallpaper from '../src/shell/FxWallpaper.jsx';
 import { WALLPAPERS } from '../src/os/wallpapers.js';
 import { APP_INDEX, STORE_APPS } from '../src/os/registry.js';
 
-// The file bridge is mocked at the boundary: EmbedFrame must decide WHICH
-// frame may talk to it (source pinning) before bridge logic ever runs.
-vi.mock('../src/os/bridge.js', async (importOriginal) => ({
-  ...(await importOriginal()),
-  handleBridge: vi.fn(async () => ({ id: 1, ok: true })),
-}));
+// Keep the actual Files bridge and spy at the public iframe message seam.
+vi.mock('../src/os/bridge.js', async (importOriginal) => {
+  const real = await importOriginal();
+  return { ...real, handleBridge: vi.fn((...args) => real.handleBridge(...args)) };
+});
 import { handleBridge } from '../src/os/bridge.js';
+import { filePut, fileDel } from '../src/os/db.js';
 
 let cur;
 const Probe = () => {
@@ -402,34 +402,36 @@ describe('EmbedFrame', () => {
     expect(handleBridge).not.toHaveBeenCalled();
 
     // the frame itself gets its request served and the reply posted back
-    handleBridge.mockResolvedValueOnce({
-      source: 'webos-host', requestId: 'request-8', ok: true, payload: { files: [] },
-    });
+    await filePut('/Apps/user-friendly/integration.txt', new Blob(['bridge bytes']), 'text/plain');
+    await filePut('/Apps/another-app/private.txt', new Blob(['private']), 'text/plain');
     const real = new MessageEvent('message', {
       data: { source: 'webos-app', type: 'webos:file-list', requestId: 'request-8' },
       origin: 'https://friendly.example',
     });
     Object.defineProperty(real, 'source', { value: frame.contentWindow });
     fireEvent(window, real);
-    await act(async () => {});
+    await waitFor(() => expect(postSpy).toHaveBeenCalledWith({
+      source: 'webos-host', requestId: 'request-8', ok: true,
+      payload: { files: [{ path: 'integration.txt', type: 'text/plain', size: 12, mtime: expect.any(Number) }] },
+    }, 'https://friendly.example'));
     expect(handleBridge).toHaveBeenCalledOnce();
-    expect(handleBridge.mock.calls[0][0]).toMatchObject({
-      get: expect.any(Function), put: expect.any(Function), del: expect.any(Function), list: expect.any(Function),
-    });
-    expect(handleBridge.mock.calls[0][1]).toMatchObject({ id: 'user-friendly' });
-    expect(handleBridge.mock.calls[0][2]).toMatchObject({
+
+    const deletion = new MessageEvent('message', {
+      data: { source: 'webos-app', type: 'webos:file-delete', requestId: 'delete-9', path: 'integration.txt' },
       origin: 'https://friendly.example',
-      data: { source: 'webos-app', type: 'webos:file-list', requestId: 'request-8' },
     });
-    expect(handleBridge.mock.calls[0][2].source).toBe(frame.contentWindow);
-    expect(postSpy).toHaveBeenCalledWith({
-      source: 'webos-host', requestId: 'request-8', ok: true, payload: { files: [] },
-    }, 'https://friendly.example');
+    Object.defineProperty(deletion, 'source', { value: frame.contentWindow });
+    fireEvent(window, deletion);
+    await waitFor(() => expect(postSpy).toHaveBeenLastCalledWith({
+      source: 'webos-host', requestId: 'delete-9', ok: true, payload: { path: 'integration.txt' },
+    }, 'https://friendly.example'));
+    expect(await (await import('../src/os/db.js')).fileGet('/Apps/user-friendly/integration.txt')).toBeUndefined();
+    await fileDel('/Apps/another-app/private.txt');
 
     c.unmount();
     fireEvent(window, real);
     await act(async () => {});
-    expect(handleBridge).toHaveBeenCalledOnce(); // listener teardown prevents a second dispatch
+    expect(handleBridge).toHaveBeenCalledTimes(2); // listener teardown prevents another dispatch
   });
 });
 
