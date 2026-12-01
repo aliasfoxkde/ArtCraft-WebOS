@@ -3,14 +3,22 @@ export const PAGE_AGENT_STORAGE_SLOT = 'PageAgentExtUserAuthToken';
 export const MAX_PAGE_AGENT_TASK_LENGTH = 4_000;
 const DEFAULT_CONFIG = Object.freeze({ baseURL: '', model: '' });
 
-export function normalizeProviderBaseURL(value) {
+function parseProviderBaseURL(value) {
   const providerUrlInput = String(value ?? '').trim();
-  if (!providerUrlInput) throw new Error('Enter an OpenAI-compatible provider base URL.');
-  let url;
-  try { url = new URL(providerUrlInput); } catch { throw new Error('The provider base URL is not a valid URL.'); }
-  if (!['http:', 'https:'].includes(url.protocol)) throw new Error('The provider must use HTTP or HTTPS.');
-  if (url.username || url.password || url.search || url.hash) throw new Error('Do not put credentials, query parameters, or fragments in the provider URL.');
-  return `${url.origin}${url.pathname.replace(/\/+$/, '')}`;
+  if (!providerUrlInput) return { ok: false, error: new Error('Enter an OpenAI-compatible provider base URL.') };
+  if (!URL.canParse(providerUrlInput)) return { ok: false, error: new Error('The provider base URL is not a valid URL.') };
+  const url = new URL(providerUrlInput);
+  if (!['http:', 'https:'].includes(url.protocol)) return { ok: false, error: new Error('The provider must use HTTP or HTTPS.') };
+  if (url.username || url.password || url.search || url.hash) {
+    return { ok: false, error: new Error('Do not put credentials, query parameters, or fragments in the provider URL.') };
+  }
+  return { ok: true, value: `${url.origin}${url.pathname.replace(/\/+$/, '')}` };
+}
+
+export function normalizeProviderBaseURL(value) {
+  const parsed = parseProviderBaseURL(value);
+  if (!parsed.ok) throw parsed.error;
+  return parsed.value;
 }
 
 export function loadPageAgentConfig(storage = globalThis.localStorage) {
@@ -24,10 +32,13 @@ export function loadPageAgentConfig(storage = globalThis.localStorage) {
 }
 
 export function savePageAgentConfig(config, storage = globalThis.localStorage) {
-  const normalizedConfig = { baseURL: normalizeProviderBaseURL(config?.baseURL), model: String(config?.model ?? '').trim() };
-  if (!normalizedConfig.model) throw new Error('Enter a model name.');
-  storage.setItem(CONFIG_KEY, JSON.stringify(normalizedConfig));
-  return normalizedConfig;
+  const baseURL = parseProviderBaseURL(config?.baseURL);
+  if (!baseURL.ok) return baseURL;
+  const normalizedConfig = { baseURL: baseURL.value, model: String(config?.model ?? '').trim() };
+  if (!normalizedConfig.model) return { ok: false, error: new Error('Enter a model name.') };
+  try { storage.setItem(CONFIG_KEY, JSON.stringify(normalizedConfig)); }
+  catch (error) { return { ok: false, error }; }
+  return { ok: true, config: normalizedConfig };
 }
 
 export function hasPageAgentToken(storage = globalThis.localStorage) {
@@ -35,9 +46,14 @@ export function hasPageAgentToken(storage = globalThis.localStorage) {
 }
 export function savePageAgentToken(token, storage = globalThis.localStorage) {
   const clean = String(token ?? '').trim();
-  if (!clean) throw new Error('Paste the authorization token from the Page Agent extension.');
-  storage.setItem(PAGE_AGENT_STORAGE_SLOT, clean);
-  return true;
+  if (!clean) return { ok: false, error: new Error('Paste the authorization token from the Page Agent extension.') };
+  try { storage.setItem(PAGE_AGENT_STORAGE_SLOT, clean); }
+  catch (error) { return { ok: false, error }; }
+  return { ok: true };
+}
+export function isStandaloneWindow(target = globalThis.window) {
+  try { return target?.matchMedia?.('(display-mode: standalone)').matches || globalThis.navigator?.standalone === true; }
+  catch { return false; }
 }
 export function clearPageAgentToken(storage = globalThis.localStorage) {
   try { storage.removeItem(PAGE_AGENT_STORAGE_SLOT); } catch { /* unavailable storage */ }

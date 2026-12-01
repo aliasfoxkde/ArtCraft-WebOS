@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   PAGE_AGENT_STORAGE_SLOT, clearPageAgentToken, executePageAgentTask,
   hasPageAgentToken, loadPageAgentConfig, normalizeProviderBaseURL,
-  pageAgentExtensionStatus, savePageAgentConfig, savePageAgentToken, stopPageAgentTask,
+  isStandaloneWindow, pageAgentExtensionStatus, savePageAgentConfig,
+  savePageAgentToken, stopPageAgentTask,
 } from '../src/apps/chat/pageAgentBridge.js';
 
 beforeEach(() => localStorage.clear());
@@ -10,9 +11,9 @@ beforeEach(() => localStorage.clear());
 describe('Page Agent provider configuration', () => {
   it('normalizes endpoints and stores only model/base URL', () => {
     expect(normalizeProviderBaseURL(' https://api.example.com/v1/ ')).toBe('https://api.example.com/v1');
-    const config = savePageAgentConfig({ baseURL: 'http://localhost:11434/v1/', model: 'qwen3:14b', apiKey: 'do-not-store' });
-    expect(config).toEqual({ baseURL: 'http://localhost:11434/v1', model: 'qwen3:14b' });
-    expect(loadPageAgentConfig()).toEqual(config);
+    const saved = savePageAgentConfig({ baseURL: 'http://localhost:11434/v1/', model: 'qwen3:14b', apiKey: 'do-not-store' });
+    expect(saved).toEqual({ ok: true, config: { baseURL: 'http://localhost:11434/v1', model: 'qwen3:14b' } });
+    expect(loadPageAgentConfig()).toEqual(saved.config);
     expect(localStorage.getItem('webos.pageAgent.config')).not.toContain('apiKey');
     expect(localStorage.getItem('webos.pageAgent.config')).not.toContain('do-not-store');
   });
@@ -23,8 +24,12 @@ describe('Page Agent provider configuration', () => {
   it.each(['ftp://provider.example/v1','javascript:alert(1)','https://user:pass@provider.example/v1','https://provider.example/v1?key=secret'])(
     'rejects unsafe provider URL %s', (baseURL) => expect(() => normalizeProviderBaseURL(baseURL)).toThrow()
   );
-  it('requires a model identifier', () => {
-    expect(() => savePageAgentConfig({ baseURL: 'https://api.example.com/v1', model: ' ' })).toThrow(/model/i);
+  it('requires a model identifier and preserves storage failures as results', () => {
+    expect(savePageAgentConfig({ baseURL: 'https://api.example.com/v1', model: ' ' }))
+      .toMatchObject({ ok: false, error: expect.objectContaining({ message: expect.stringMatching(/model/i) }) });
+    const brokenStorage = { setItem: () => { throw new Error('quota'); } };
+    expect(savePageAgentConfig({ baseURL: 'https://api.example.com/v1', model: 'model' }, brokenStorage))
+      .toMatchObject({ ok: false, error: new Error('quota') });
   });
   it('falls back when stored JSON or stored field types are malformed', () => {
     localStorage.setItem('webos.pageAgent.config', '{');
@@ -36,7 +41,7 @@ describe('Page Agent provider configuration', () => {
 describe('Page Agent extension authorization', () => {
   it('stores the user-copied token under the official key and disconnects', () => {
     expect(hasPageAgentToken()).toBe(false);
-    savePageAgentToken(' user-approved-token ');
+    expect(savePageAgentToken(' user-approved-token ')).toEqual({ ok: true });
     expect(localStorage.getItem(PAGE_AGENT_STORAGE_SLOT)).toBe('user-approved-token');
     expect(hasPageAgentToken()).toBe(true);
     clearPageAgentToken();
@@ -52,9 +57,9 @@ describe('Page Agent extension authorization', () => {
   });
 
   it('rejects empty extension tokens and propagates storage write errors', () => {
-    expect(() => savePageAgentToken('  ')).toThrow(/authorization token/i);
+    expect(savePageAgentToken('  ')).toMatchObject({ ok: false, error: expect.objectContaining({ message: expect.stringMatching(/authorization token/i) }) });
     const brokenStorage = { setItem: () => { throw new Error('quota'); } };
-    expect(() => savePageAgentToken('token', brokenStorage)).toThrow('quota');
+    expect(savePageAgentToken('token', brokenStorage)).toMatchObject({ ok: false, error: new Error('quota') });
   });
 
   it('handles unavailable storage when checking or clearing tokens', () => {
@@ -64,6 +69,11 @@ describe('Page Agent extension authorization', () => {
     };
     expect(hasPageAgentToken(brokenStorage)).toBe(false);
     expect(() => clearPageAgentToken(brokenStorage)).not.toThrow();
+  });
+  it('detects standalone windows and safely handles missing or failing media queries', () => {
+    expect(isStandaloneWindow({})).toBe(false);
+    expect(isStandaloneWindow({ matchMedia: () => ({ matches: true }) })).toBe(true);
+    expect(isStandaloneWindow({ matchMedia: () => { throw new Error('unsupported'); } })).toBe(false);
   });
   it('excludes the WebOS shell tab and disables all-tabs access', async () => {
     const execute = vi.fn().mockResolvedValue({ success: true, data: 'Done', history: [] });
