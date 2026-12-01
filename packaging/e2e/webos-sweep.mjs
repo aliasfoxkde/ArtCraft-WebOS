@@ -284,15 +284,11 @@ await phase('boot-welcome', async () => {
   for (const phrase of ['browser profile', 'clearing site data', 'network connection', 'browser credentials']) {
     if (!limits.includes(phrase)) throw new Error(`welcome storage/network disclosure missing: ${phrase}`);
   }
-  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await send('Input.dispatchKeyEvent', { type: 'char', key: 'Enter', text: '\r', unmodifiedText: '\r' });
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
-  await wait(1200);
-  await settleAnim();
-  // Chrome's CDP key dispatch does not activate this native button reliably
-  // in headless mode; after verifying keyboard focus, activate its public UI
-  // action directly and assert that the first-run dialog actually leaves.
-  await evalJs(`document.querySelector('.wl-enter')?.click()`);
   await assertPoll(`!document.querySelector('.welcome')`, 'Welcome did not close after Enter WebOS');
+  await settleAnim();
   await shot('desktop');
   await assertPoll(`!!document.querySelector('#taskbar')`, 'taskbar missing after enter');
 });
@@ -446,12 +442,16 @@ const PLUGIN_CHECKS = {
     const sourcePath = join(profile, 'sweep-import.txt');
     writeFileSync(sourcePath, importText);
     await send('Page.setInterceptFileChooserDialog', { enabled: true });
-    const chooserOpened = waitForProtocolEvent('Page.fileChooserOpened');
-    await evalJs(`document.querySelector('.f-btn.primary')?.click()`);
-    const chooser = await chooserOpened;
-    if (!chooser.backendNodeId) throw new Error('Files picker did not expose its file input');
-    await send('DOM.setFileInputFiles', { backendNodeId: chooser.backendNodeId, files: [sourcePath] });
-    await send('Page.setInterceptFileChooserDialog', { enabled: false });
+    try {
+      const chooserOpened = waitForProtocolEvent('Page.fileChooserOpened');
+      chooserOpened.catch(() => {}); // Mark rejection handled if picker activation fails before awaiting it.
+      await evalJs(`document.querySelector('.f-btn.primary')?.click()`);
+      const chooser = await chooserOpened;
+      if (!chooser.backendNodeId) throw new Error('Files picker did not expose its file input');
+      await send('DOM.setFileInputFiles', { backendNodeId: chooser.backendNodeId, files: [sourcePath] });
+    } finally {
+      await send('Page.setInterceptFileChooserDialog', { enabled: false });
+    }
     await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^="sweep-import.txt"]')`, 'Files did not import the selected text file');
     await shot('files-imported-organized');
     const downloaded = await downloadFromFiles('sweep-import.txt');
