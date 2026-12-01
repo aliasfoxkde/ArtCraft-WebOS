@@ -1,8 +1,10 @@
 # System improvement plan
 
 Status: active; execution started 2026-12-01<br>
+Last reviewed: 2026-12-01<br>
 Owner: repository maintainers<br>
-Baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
+Index: [Planning index](README.md)<br>
+Initial plan baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
 Product source: [MVP issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37)<br>
 User request: complete the recommendations in the 2026-12-01 architecture and quality review.
 
