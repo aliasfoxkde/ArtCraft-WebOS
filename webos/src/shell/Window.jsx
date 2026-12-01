@@ -117,7 +117,7 @@ export default function Window({ win, isOnline = navigator.onLine, reconnectEpoc
       <EmbedFrame
         key={isOnline && !loaded ? reconnectEpoch : 0}
         app={app}
-        onLoaded={() => setLoaded(true)}
+        onLoaded={() => { if (isOnline) setLoaded(true); }}
         onMessage={win.onMessage}
         args={win.args}
         slow={slow}

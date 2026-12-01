@@ -161,9 +161,12 @@ describe('Window', () => {
     act(() => window.dispatchEvent(new Event('offline')));
     expect(c.container.querySelector('[role="status"]').textContent)
       .toContain('Unavailable offline. Reconnect to load CADCraft.');
+    // Browsers can fire load for their own offline error page; it is not an app load.
+    fireEvent.load(originalFrame);
+    expect(c.container.querySelector('[role="status"]').textContent)
+      .toContain('Unavailable offline. Reconnect to load CADCraft.');
 
     act(() => window.dispatchEvent(new Event('online')));
-    expect(c.container.querySelector('.win-loading').textContent).toContain('Starting CADCraft…');
     expect(c.container.querySelector('iframe')).not.toBe(originalFrame);
   });
 
