@@ -21,8 +21,9 @@ const typeChat = (text) => fireEvent.change(screen.getByLabelText('Chat message'
 
 describe('VideoApp', () => {
   const paste = async (text) => {
-    fireEvent.change(screen.getByPlaceholderText('https://www.youtube.com/watch?v=…'), { target: { value: text } });
-    fireEvent.submit(screen.getByPlaceholderText('https://www.youtube.com/watch?v=…').closest('form'));
+    const input = screen.getByPlaceholderText('https://www.youtube.com/watch?v=…');
+    fireEvent.change(input, { target: { value: text } });
+    fireEvent.submit(input.closest('form'));
     await act(async () => {});
   };
 
