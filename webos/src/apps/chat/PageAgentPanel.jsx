@@ -37,6 +37,7 @@ export default function PageAgentPanel() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const runId = useRef(0);
+  const stoppedRun = useRef(null);
   const activityId = useRef(0);
   const standalone = isStandaloneWindow();
   const providerDestination = config.baseURL;
@@ -78,6 +79,7 @@ export default function PageAgentPanel() {
   };
   const run = async () => {
     const currentRun = ++runId.current;
+    stoppedRun.current = null;
     setBusy(true);
     setConsent(false);
     setStatus('running');
@@ -86,30 +88,34 @@ export default function PageAgentPanel() {
     setError('');
     setNotice('');
     executePageAgentTask(task, {
-        ...config, apiKey: apiKey.trim(), onStatusChange: setStatus,
+        ...config, apiKey: apiKey.trim(), onStatusChange: (nextStatus) => {
+          if (currentRun !== runId.current || stoppedRun.current === currentRun) return;
+          setStatus(nextStatus);
+        },
         onActivity: (item) => {
-          if (currentRun !== runId.current) return;
+          if (currentRun !== runId.current || stoppedRun.current === currentRun) return;
           setActivity((items) => [...items.slice(-(MAX_ACTIVITY_ENTRIES - 1)), {
             id: ++activityId.current, label: activityLabel(item),
           }]);
         },
       }).then((outcome) => {
-      if (currentRun !== runId.current) return;
+      if (currentRun !== runId.current || stoppedRun.current === currentRun) return;
       setStatus(outcome?.success ? 'completed' : 'error');
       setResult(typeof outcome?.data === 'string' ? outcome.data : 'The agent returned no text result.');
     }).catch((err) => {
-      if (currentRun !== runId.current) return;
+      if (currentRun !== runId.current || stoppedRun.current === currentRun) return;
       setStatus('error');
       setError(err?.message || 'The browser task failed.');
     }).finally(() => {
-      if (currentRun === runId.current) setBusy(false);
+      if (currentRun !== runId.current) return;
+      if (stoppedRun.current === currentRun) setStatus('stopped');
+      setBusy(false);
     });
   };
   const stop = () => {
-    runId.current += 1;
+    stoppedRun.current = runId.current;
     try { stopPageAgentTask(); } catch { /* extension may have disconnected */ }
-    setStatus('stopped');
-    setBusy(false);
+    setStatus('stopping');
   };
 
   return (
@@ -213,7 +219,7 @@ export default function PageAgentPanel() {
         </label>
         {!connectedToken && <p className="pa-note">Save an extension authorization token before running a browser task.</p>}
         <div className="pa-actions">
-          {busy ? <button type="button" className="btn" onClick={stop}>Stop task</button>
+          {busy ? <button type="button" className="btn" onClick={stop} disabled={status === 'stopping'}>{status === 'stopping' ? 'Stopping' : 'Stop task'}</button>
             : <button type="button" className="btn accent" onClick={run}
                 disabled={!task.trim() || !config.baseURL.trim() || !config.model.trim() || !extension.available || !connectedToken || !consent || standalone}>Run browser task</button>}
           <span className="pa-subtle">Each run is explicit and requires a fresh disclosure acknowledgement.</span>
