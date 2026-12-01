@@ -53,18 +53,10 @@ need node
 need sha256sum
 
 # --- the scanner ------------------------------------------------------------
-# Reuse the pinned binary the gate uses (packaging/aegis-scan.sh downloads and
-# verifies it); fall back to a local install of the same version.
-AEGIS_BIN="$WORK_DIR/aegis"
-if [ ! -x "$AEGIS_BIN" ]; then
-  if [ -x "$HOME/.local/bin/aegis" ] && \
-     [ "$("$HOME/.local/bin/aegis" --version)" = "aegis ${AEGIS_VERSION#v}" ]; then
-    AEGIS_BIN="$HOME/.local/bin/aegis"
-  else
-    echo "aegis-baseline: aegis $AEGIS_VERSION not found; run packaging/aegis-scan.sh once to install it" >&2
-    exit 2
-  fi
-fi
+# shellcheck source=packaging/aegis-install.sh
+source "$HERE/aegis-install.sh"
+AEGIS_SHA256="${AEGIS_SHA256:-407baf725069f7075f3ed6e05538a8b17f6033286d6bce90302136669929d65d}"
+AEGIS_BIN="$(aegis_install_pinned "$AEGIS_VERSION" "$AEGIS_SHA256" "$WORK_DIR")"
 
 echo "aegis-baseline: scanning webos/src with $("$AEGIS_BIN" --version)"
 mkdir -p "$WORK_DIR"
