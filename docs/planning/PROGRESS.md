@@ -8,7 +8,7 @@ The FireCraft/WASM runtime branch remains preserved and is not merge-ready: clea
 
 ## System improvement execution (2026-12-01; in progress)
 
-The current main SHA, live PR/issue/alert state, run receipts, production status, and Phase F follow-up are maintained in the [system-improvement plan](SYSTEM-IMPROVEMENT-PLAN.md). That plan is the current status source; this board routes readers to it rather than copying its live state.
+Main is `a685466b391bd045011695e1775e8f2400f9470e`; PR #65's post-merge CI/E2E and CodeQL both pass. The targeted E2E phase-selector candidate is under implementation, with focused tests passing and exact PR checks pending. The current main SHA, live issue/PR/alert state, run receipts, production status and remaining phases are maintained in the [system-improvement plan](SYSTEM-IMPROVEMENT-PLAN.md), which is the current status source.
 
 ## Historical repository audit (2026-11-30)
 

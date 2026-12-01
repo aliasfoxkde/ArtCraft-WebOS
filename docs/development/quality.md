@@ -16,7 +16,7 @@ program record; current product acceptance is in
 | Docs coverage | `webos/tests/docs-coverage.test.js` | ARCHITECTURE.md Module index must name every file under `src/` |
 | Docs references | `webos/tests/docs-references.test.js` | every backticked repo path in root docs must exist |
 | Registry versions | `webos/tests/registry-versions.test.js` | 13/13 external Craft-app rows match the deployed bundle |
-| E2E sweep | `packaging/e2e/webos-sweep.mjs` | the current sweep phases in CI, console errors attributed per phase |
+| E2E sweep | `packaging/e2e/webos-sweep.mjs` | the full sweep runs in CI; `--phase <name>` runs one selected phase with desktop setup, and skipped phases are reported as `SKIP` |
 | Shellcheck + Aegis | CI | shell scripts linted; scanner pinned to `aliasfoxkde/aegis` (baseline-gated) |
 | CodeQL | `.github/workflows/codeql.yml` | pinned JavaScript/TypeScript security-extended scan on pull requests, main pushes, and weekly |
 
@@ -27,15 +27,16 @@ quality rules. There was no open PR at the 2026-12-01 baseline, so verify the
 effective CodeQL and code-quality check behavior on the next candidate PR;
 do not infer it only from the ruleset configuration.
 
-Latest verified main receipts (2026-12-01):
+Latest verified main receipts (2026-12-01; `a685466b391bd045011695e1775e8f2400f9470e`):
 
 - Full CI, including Aegis, lint, tests/coverage, contrast/documentation gates,
-  build and browser E2E: [run 46647348403](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46647348403)
-  on `e335e5357515b8f7c5363f65e24496173e8bf9a3` — passed.
-- CodeQL: [run 46647348358](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46647348358)
-  on the same SHA — passed.
-- Authenticated open-alert inventory: CodeQL 0, Dependabot 0, secret scanning 0
-  at baseline time. Refresh before each release; alert counts are time-sensitive.
+  build and full browser E2E: [run 46754173509](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46754173509)
+  — passed.
+- CodeQL: [run 46754173562](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46754173562)
+  — passed.
+- Authenticated open-alert inventory at 2026-12-01 22:04 UTC: CodeQL 0,
+  Dependabot 0, secret scanning 0. Refresh before each release; alert counts
+  are time-sensitive.
 - Production was still serving cache `webos-v3.25.0` and assets
   `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` at baseline time. Main contains
   later runtime changes, so these CI receipts do not establish that those

@@ -819,3 +819,23 @@ deduplicating the test socket fixture and adding explicit exception
 attribution coverage; focused tests and full CI were rerun and passed.
 Independent Standards and Spec reviews passed. PR #65 is open; exact-head
 GitHub CI/E2E, CodeQL and screenshot review remain pending before merge.
+
+Phase F transport merge — PR #65 merged as
+`a685466b391bd045011695e1775e8f2400f9470e`. Exact-head CI/E2E run
+`46753252045` and CodeQL run `46753252058` passed; 51 screenshots were
+downloaded and visually inspected. Post-merge main CI/E2E run `46754173509`
+and CodeQL run `46754173562` both passed. Authenticated alert APIs returned
+zero open CodeQL, Dependabot and secret-scanning alerts at 2026-12-01 22:04 UTC.
+The active Safeguards ruleset still requires the CI context and CodeQL gate.
+
+Phase F targeted selector candidate — added `--phase <name>` with validation
+against the sweep phase list, kept the no-argument full sweep, and kept
+`boot-welcome` as desktop setup for targeted runs. Non-selected phases are
+reported with status `SKIP`; the CI workflow now runs the full sweep and a
+targeted `shell-calendar` browser phase into separate screenshot directories.
+Test-first evidence: the parser test failed before its module existed; after
+implementation, phase-selection and logging tests passed (13 tests total).
+`--help`, invalid-phase exit code 2, syntax checks and `git diff --check` also
+passed. Host I/O pressure was elevated and another full coverage job was active,
+so local full CI and browser execution were deferred to the exact PR-head GitHub
+workflow. Independent review, exact-head CI/E2E and CodeQL remain pending.
