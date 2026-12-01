@@ -89,7 +89,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: webos-e2e-screenshots
-          path: ${{ runner.temp }}/webos-sweep-shots/
+          path: |
+            ${{ runner.temp }}/webos-sweep-shots/
+            ${{ runner.temp }}/webos-targeted-phase-shots/
           if-no-files-found: warn
           retention-days: 3
 
