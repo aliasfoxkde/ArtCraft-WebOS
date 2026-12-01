@@ -87,7 +87,9 @@ describe('EmbedFrame — uncovered branches', () => {
   it('handleBridge returning null posts no reply to the frame', async () => {
     const c = mount(<EmbedFrame app={embedApp} />);
     const frame = c.container.querySelector('iframe');
-    const postSpy = vi.spyOn(frame.contentWindow, 'postMessage').mockImplementation(() => {});
+    const contentWindow = { postMessage: vi.fn() };
+    Object.defineProperty(frame, 'contentWindow', { configurable: true, value: contentWindow });
+    const postSpy = contentWindow.postMessage;
 
     const ev = new MessageEvent('message', { data: { type: 'webos:file-get', id: 1 } });
     Object.defineProperty(ev, 'source', { value: frame.contentWindow });
