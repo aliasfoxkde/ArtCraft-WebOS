@@ -9,7 +9,6 @@ export const BACKUP_SCHEMA_VERSION = 1;
 export const MAX_ARCHIVE_BYTES = 180 * 1024 * 1024;
 export const MAX_PAYLOAD_BYTES = 128 * 1024 * 1024;
 export const MAX_BACKUP_ITEMS = 20_000;
-const BASE64_PATTERN = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}={2}|[A-Za-z0-9+/]{3}=)?$/;
 const SHA256_PATTERN = /^[a-f0-9]{64}$/;
 
 /*
@@ -90,9 +89,21 @@ async function toBase64(bytes) {
   return dataUrl.slice(dataUrl.indexOf(',') + 1);
 }
 
+function isBase64(value) {
+  if (typeof value !== 'string' || value.length % 4 !== 0) return false;
+  const endsWithPadding = value.charCodeAt(value.length - 1) === 61;
+  const padding = endsWithPadding && value.charCodeAt(value.length - 2) === 61 ? 2 : endsWithPadding ? 1 : 0;
+  const contentLength = value.length - padding;
+  for (let index = 0; index < contentLength; index += 1) {
+    const code = value.charCodeAt(index);
+    const alphanumeric = (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || (code >= 48 && code <= 57);
+    if (!alphanumeric && code !== 43 && code !== 47) return false;
+  }
+  return true;
+}
+
 function fromBase64(value) {
-  ensure(typeof value === 'string' && BASE64_PATTERN.exec(value) !== null,
-    'Backup contains malformed Base64 data');
+  ensure(isBase64(value), 'Backup contains malformed Base64 data');
   const binary = atob(value);
   const bytes = new Uint8Array(binary.length);
   for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);

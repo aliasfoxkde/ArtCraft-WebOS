@@ -47,6 +47,22 @@ const reSign = async (archive) => {
 };
 
 describe('WebOS data backup', () => {
+  it('reads multi-megabyte file payloads from a valid archive', async () => {
+    const bytes = new Uint8Array(4 * 1024 * 1024);
+    for (let index = 0; index < bytes.length; index += 1) bytes[index] = index % 251;
+    await db.filePut('/Home/large.bin', new Blob([bytes]), 'application/octet-stream');
+
+    const restored = await backup.readBackupFile(await archiveOf());
+    const file = restored.files.find((entry) => entry.path === '/Home/large.bin');
+
+    expect(file.blob.size).toBe(bytes.length);
+    expect(new Uint8Array(await file.blob.slice(0, 5).arrayBuffer())).toEqual(bytes.slice(0, 5));
+    const restoredBytes = new Uint8Array(await file.blob.arrayBuffer());
+    const expectedHash = new Uint8Array(await webcrypto.subtle.digest('SHA-256', bytes));
+    const restoredHash = new Uint8Array(await webcrypto.subtle.digest('SHA-256', restoredBytes));
+    expect(restoredHash).toEqual(expectedHash);
+  });
+
   it('excludes browser session history and preserves it in the current profile on restore', async () => {
     const browserSession = JSON.stringify({
       tabs: [{ url: 'https://private.example/path?token=secret' }],
