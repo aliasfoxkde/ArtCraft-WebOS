@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { filePut, fileGet, fileDel, fileDelTree, fileList, dirPut } from '../../os/db.js';
+import { dbReadState, filePut, fileGet, fileDel, fileDelTree, fileList, dirPut } from '../../os/db.js';
 import { fmtBytes } from '../../os/format.js';
 import { useOS } from '../../os/state.jsx';
 import { useContextMenu } from '../../shell/ContextMenu.jsx';
@@ -550,6 +550,37 @@ async function importWebOSBackup(file, refresh) {
     BACKUP_KV_KEYS,
   } = await import('../../os/backup.js');
   const backup = await readBackupFile(file);
+  const currentState = await dbReadState();
+  const incomingPaths = new Set(backup.files.map(({ path }) => path));
+  const currentPaths = new Set(currentState.files.map(({ path }) => path));
+  const replacedPaths = currentState.files
+    .filter(({ path }) => incomingPaths.has(path))
+    .map(({ path }) => path);
+  const removedPaths = currentState.files
+    .filter(({ path }) => !incomingPaths.has(path))
+    .map(({ path }) => path);
+  const addedPaths = backup.files
+    .filter(({ path }) => !currentPaths.has(path))
+    .map(({ path }) => path);
+  const summarizePaths = (paths) => paths.length
+    ? `${paths.length}: ${paths.slice(0, 8).join(', ')}${paths.length > 8 ? ', …' : ''}`
+    : 'none';
+  const incomingKvKeys = new Set(backup.kvEntries.map(([key]) => key));
+  const currentOwnedKvKeys = currentState.kvEntries
+    .map(([key]) => key)
+    .filter((key) => BACKUP_KV_KEYS.includes(key));
+  const replacedKvKeys = currentOwnedKvKeys.filter((key) => incomingKvKeys.has(key));
+  const removedKvKeys = currentOwnedKvKeys.filter((key) => !incomingKvKeys.has(key));
+  const incomingSettings = new Set(backup.localStorageEntries.map(([key]) => key));
+  const currentOwnedSettings = BACKUP_LOCAL_STORAGE_KEYS
+    .filter((key) => localStorage.getItem(key) !== null);
+  const replacedSettings = currentOwnedSettings.filter((key) => incomingSettings.has(key));
+  const removedSettings = currentOwnedSettings.filter((key) => !incomingSettings.has(key));
+  const preservedUnknownKeys = [
+    ...currentState.kvEntries.map(([key]) => key).filter((key) => !BACKUP_KV_KEYS.includes(key)),
+    ...Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index))
+      .filter((key) => key && !BACKUP_LOCAL_STORAGE_KEYS.includes(key)),
+  ];
   const excluded = [...(backup.excludedLocalStorageKeys || []), ...(backup.excludedKvKeys || [])];
   const excludedNote = excluded.length
     ? '\n\nThis archive intentionally excludes ' + excluded.length + ' unregistered app-data key(s): '
@@ -558,6 +589,13 @@ async function importWebOSBackup(file, refresh) {
   const confirmed = window.confirm(
     'This backup contains ' + backup.counts.files + ' files, ' + backup.counts.folders + ' folders, '
     + backup.counts.keyValues + ' supported app database entries and ' + backup.counts.settings + ' supported settings.\n\n'
+    + 'Archive file: ' + fmtBytes(file.size) + '; decoded data: ' + fmtBytes(backup.payloadBytes) + '.\n'
+    + 'Files path conflicts overwritten: ' + summarizePaths(replacedPaths) + '.\n'
+    + 'Existing Files paths removed: ' + summarizePaths(removedPaths) + '.\n'
+    + 'New Files paths added: ' + summarizePaths(addedPaths) + '.\n'
+    + 'Supported app database keys replaced: ' + summarizePaths(replacedKvKeys) + '; removed: ' + summarizePaths(removedKvKeys) + '.\n'
+    + 'Supported settings replaced: ' + summarizePaths(replacedSettings) + '; removed: ' + summarizePaths(removedSettings) + '.\n\n'
+    + 'Unregistered destination keys preserved: ' + summarizePaths(preservedUnknownKeys) + '.\n\n'
     + 'Restore overwrites the WebOS Files disk and may overwrite these app database keys: '
     + BACKUP_KV_KEYS.join(', ') + '; and these settings: ' + BACKUP_LOCAL_STORAGE_KEYS.join(', ') + '. '
     + 'Other app/plugin keys are left untouched. Export a backup of the current profile first if you may need it. '
