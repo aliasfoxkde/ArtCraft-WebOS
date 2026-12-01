@@ -233,6 +233,28 @@ atomic replacement and rollback, covered by the database and backup tests.
 No scanner rule or severity was changed. The committed baseline was refreshed
 from the reviewed normalized candidate.
 
+### Page Agent v0.6.6 findings (2026-12-01)
+
+The generated candidate adds ten source matches in the Page Agent integration.
+They were reviewed against Aegis v0.6.6's pattern definitions and actual
+behavior:
+
+- Four `ssrf-localhost` matches are regex hits on the local-provider exception.
+  HTTP is allowed only for the user-configured `localhost` model endpoint;
+  remote providers must use HTTPS. The endpoint is disclosed in per-task
+  consent and is not derived from page content.
+- Three `target-blank-unlabeled` matches use a JSX regex that does not inspect
+  link contents. Each external link has visible “opens in a new window” text and
+  a matching `aria-label`.
+- One `react-missing-key-prop` match uses a `.map()` regex that does not inspect
+  the returned element. The activity row has stable `key={item.id}`.
+- Two `try-catch-bulk` matches are local-storage fallbacks: corrupt or blocked
+  storage returns safe defaults or a surfaced error.
+
+These are scanner false positives or required resilience paths; no genuine
+finding is being suppressed. The baseline below was regenerated with the
+pinned scanner after semantic review.
+
 ### The raw scanner output is not reproducible — it is normalized on the way in
 
 The scanner's JSON is not byte-stable across runs of *unchanged* source, so

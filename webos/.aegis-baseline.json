@@ -4035,14 +4035,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/chat/Chat.jsx",
-        "line": 6,
+        "line": 7,
         "column": 12
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/chat/Chat.jsx:6:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-c21b33a8f705f02271b34847c29cb93b854354f027de4ee104e4de2d7d2d23f1"
+      "fingerprint": "slop-em-dash:src/apps/chat/Chat.jsx:7:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-218e533e9a560ddd164ca12687dbe9802e10ca31bc6c37c7f245c9178af197ac"
     },
     {
       "pattern": "force-reflow",
@@ -4051,14 +4051,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/chat/Chat.jsx",
-        "line": 20,
+        "line": 22,
         "column": 70
       },
       "description": "Reading layout properties causes forced reflow",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "force-reflow:src/apps/chat/Chat.jsx:20:0ca36b50589b30506fbfef8763ecfce8c4ff29fce235f3d8f869e2d26b778938",
-      "stable_id": "aegis-03cccb2e2ab664a567eba3192c2898b10b81641259a3d66ebb2af6d219848893"
+      "fingerprint": "force-reflow:src/apps/chat/Chat.jsx:22:0ca36b50589b30506fbfef8763ecfce8c4ff29fce235f3d8f869e2d26b778938",
+      "stable_id": "aegis-1bbd01f0c7f8a78c947d69305d2ed1a8c74543cf8d1e537e98bb95519378857f"
     },
     {
       "pattern": "try-catch-bulk",
@@ -4067,14 +4067,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/chat/Chat.jsx",
-        "line": 35,
+        "line": 37,
         "column": 5
       },
       "description": "Verbose try-catch blocks detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "try-catch-bulk:src/apps/chat/Chat.jsx:35:6ff607d1e72540b556ccaf6fd138cede73ae57c43ba7d5e63b1c9692513798ce",
-      "stable_id": "aegis-0d045f0e090660d86320e215b8abd5d779c3d4152398854a6022653d6ca79524"
+      "fingerprint": "try-catch-bulk:src/apps/chat/Chat.jsx:37:6ff607d1e72540b556ccaf6fd138cede73ae57c43ba7d5e63b1c9692513798ce",
+      "stable_id": "aegis-90fa2f3fad531ed12b30c1ff80312ff71a74ba369aafe88adcc2bb5008f4ebac"
     },
     {
       "pattern": "slop-em-dash",
@@ -4083,14 +4083,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/chat/Chat.jsx",
-        "line": 41,
+        "line": 43,
         "column": 86
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/chat/Chat.jsx:41:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-5cb64bbd331ca1cb6d74299ac13d86b8d921aef677a42a5f4d3b70f46e04dc03"
+      "fingerprint": "slop-em-dash:src/apps/chat/Chat.jsx:43:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-1c16043f0f1280ced2ad6c28a17fb7ce97f24ee8c3533ed9db0af22d34d62986"
     },
     {
       "pattern": "slop-em-dash",
@@ -4099,14 +4099,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/chat/Chat.jsx",
-        "line": 45,
+        "line": 47,
         "column": 66
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/chat/Chat.jsx:45:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-a4f883f0e9e9574dfaf14493396b24ea00fcfc418b34b1cef46b020939f52c49"
+      "fingerprint": "slop-em-dash:src/apps/chat/Chat.jsx:47:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-2536816a098ddbd8c8ab83efa620b1baae40ea1aa7ae6fe3302503592b93f68c"
     },
     {
       "pattern": "slop-em-dash",
@@ -4115,14 +4115,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/chat/Chat.jsx",
-        "line": 63,
+        "line": 75,
         "column": 38
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/chat/Chat.jsx:63:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-4e0a4d392e9cf6013735a06fdc2422401e2335c986bebe912b1e8ec273f497b2"
+      "fingerprint": "slop-em-dash:src/apps/chat/Chat.jsx:75:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-24f61ef12e38772d364c6db94e4b627a88b3f8c6d80fc7854030f5edf763a68b"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -4131,14 +4131,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/chat/Chat.jsx",
-        "line": 75,
+        "line": 87,
         "column": 14
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/apps/chat/Chat.jsx:75:173e05a5ce0a66519cbd52b9aada2ae40bb8eea5e0b229313e3a7b0ed79938cb",
-      "stable_id": "aegis-64dd72a279497400934cac78d9d226d58957527a58b77a39ead6fdf7d35db1ab"
+      "fingerprint": "react-missing-key-prop:src/apps/chat/Chat.jsx:87:173e05a5ce0a66519cbd52b9aada2ae40bb8eea5e0b229313e3a7b0ed79938cb",
+      "stable_id": "aegis-4da3167be3038c40137b597dba65893edb384d75ecb58c80d99e217a0b881e82"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -4147,14 +4147,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/chat/Chat.jsx",
-        "line": 81,
+        "line": 93,
         "column": 44
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/apps/chat/Chat.jsx:81:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-39dfa30c04f8d8f43c08fb9a7c34d4bde02314269e5c7817581c24ba2b9decc9"
+      "fingerprint": "slop-ellipsis-character:src/apps/chat/Chat.jsx:93:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-c32a310ba3d5d76995cfdb84d3586e3813cf0bc3cf77cf8a8e7d0f45821f25d7"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -4163,14 +4163,81 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/chat/Chat.jsx",
-        "line": 87,
+        "line": 99,
         "column": 53
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/apps/chat/Chat.jsx:87:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-f076fc0042097d99cd83550784c79686ab907b935790e50779930f505b3e143c"
+      "fingerprint": "slop-ellipsis-character:src/apps/chat/Chat.jsx:99:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-8805cfb10eb90a1ddb563965acb88960bb951a5ae34f79735e61e7ddf90d62bb"
+    },
+    {
+      "pattern": "target-blank-unlabeled",
+      "category": "accessibility",
+      "severity": "low",
+      "confidence": "medium",
+      "location": {
+        "file": "src/apps/chat/PageAgentPanel.jsx",
+        "line": 137,
+        "column": 11
+      },
+      "description": "Link opens in a new window without an accessible warning",
+      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:137:b4d4e83ec05c59d0820898005d0fe9cb749cb05d5dc5adba4cd9b7fcd06bbd5d",
+      "stable_id": "aegis-18affa5c11f1f728866535b34c31785154d909e7a97bf343ef27cd030b4c25c0"
+    },
+    {
+      "pattern": "target-blank-unlabeled",
+      "category": "accessibility",
+      "severity": "low",
+      "confidence": "medium",
+      "location": {
+        "file": "src/apps/chat/PageAgentPanel.jsx",
+        "line": 141,
+        "column": 11
+      },
+      "description": "Link opens in a new window without an accessible warning",
+      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:141:1b474504a2d559800a49d5d1ba0840487c0407b43c502ca63a2e1e6cc0f30837",
+      "stable_id": "aegis-bafcd31f207891b68dc589be5627e575d9d0fa412bee98fe454aa2f4b61f89f9"
+    },
+    {
+      "pattern": "target-blank-unlabeled",
+      "category": "accessibility",
+      "severity": "low",
+      "confidence": "medium",
+      "location": {
+        "file": "src/apps/chat/PageAgentPanel.jsx",
+        "line": 145,
+        "column": 11
+      },
+      "description": "Link opens in a new window without an accessible warning",
+      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:145:02beb476577493451083ed8073bcd3b15b76599a32a34567cc5dbd158e9275b3",
+      "stable_id": "aegis-418f94945d3334f750caa2f418c800ac70cd2462584f7b3bdf1dc2a9e29e2cc2"
+    },
+    {
+      "pattern": "react-missing-key-prop",
+      "category": "frameworks",
+      "severity": "low",
+      "confidence": "high",
+      "location": {
+        "file": "src/apps/chat/PageAgentPanel.jsx",
+        "line": 211,
+        "column": 43
+      },
+      "description": "React map without key prop detected.",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "react-missing-key-prop:src/apps/chat/PageAgentPanel.jsx:211:a8689c1a3dc5c65252a10d2a7f8f958003fa8e0cb68dce2341c37cdb7f09168a",
+      "stable_id": "aegis-64c0d4424126862711b05720c75fa618dbf73d4f692e3f7086f476ffa75addad"
     },
     {
       "pattern": "slop-em-dash",
@@ -4219,6 +4286,106 @@
       "kind": "pattern",
       "fingerprint": "slop-em-dash:src/apps/chat/adapters.js:13:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
       "stable_id": "aegis-890fd996655a5f18047563955a60972e2e243007ac0b8674132d9d9f45b2c2a0"
+    },
+    {
+      "pattern": "ssrf-localhost",
+      "category": "web-security",
+      "severity": "medium",
+      "confidence": "medium",
+      "location": {
+        "file": "src/apps/chat/pageAgentBridge.js",
+        "line": 11,
+        "column": 9
+      },
+      "description": "Potential SSRF targeting internal resources",
+      "reference": "https://owasp.org/www-community/attacks/Server_Side_Request_Forgery",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "ssrf-localhost:src/apps/chat/pageAgentBridge.js:11:a8cdefda213d1c094e2e85149df360da47f6d88cc8ed074ea1371563b2e9f477",
+      "stable_id": "aegis-42b67b07a64f133dc2804ccaf8d7505ebf79c2aa42d4d5b437f40009f3b63ce2"
+    },
+    {
+      "pattern": "ssrf-localhost",
+      "category": "web-security",
+      "severity": "medium",
+      "confidence": "medium",
+      "location": {
+        "file": "src/apps/chat/pageAgentBridge.js",
+        "line": 11,
+        "column": 39
+      },
+      "description": "Potential SSRF targeting internal resources",
+      "reference": "https://owasp.org/www-community/attacks/Server_Side_Request_Forgery",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "ssrf-localhost:src/apps/chat/pageAgentBridge.js:11:49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+      "stable_id": "aegis-c7a986acd761d0a2096441323081e883827ae5beb5903a8390c43628b11d7e67"
+    },
+    {
+      "pattern": "ssrf-localhost",
+      "category": "web-security",
+      "severity": "medium",
+      "confidence": "medium",
+      "location": {
+        "file": "src/apps/chat/pageAgentBridge.js",
+        "line": 12,
+        "column": 66
+      },
+      "description": "Potential SSRF targeting internal resources",
+      "reference": "https://owasp.org/www-community/attacks/Server_Side_Request_Forgery",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "ssrf-localhost:src/apps/chat/pageAgentBridge.js:12:a8cdefda213d1c094e2e85149df360da47f6d88cc8ed074ea1371563b2e9f477",
+      "stable_id": "aegis-4e49916538ea1a893f63663c71a3cfe2142e961dacff268ddcf335b11fbfe8b0"
+    },
+    {
+      "pattern": "ssrf-localhost",
+      "category": "web-security",
+      "severity": "medium",
+      "confidence": "medium",
+      "location": {
+        "file": "src/apps/chat/pageAgentBridge.js",
+        "line": 13,
+        "column": 101
+      },
+      "description": "Potential SSRF targeting internal resources",
+      "reference": "https://owasp.org/www-community/attacks/Server_Side_Request_Forgery",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "ssrf-localhost:src/apps/chat/pageAgentBridge.js:13:49960de5880e8c687434170f6476605b8fe4aeb9a28632c7995cf3ba831d9763",
+      "stable_id": "aegis-0707c4eb561d00288fdea6b73f680284e22fc2123cf0b73b24f4b9efe0b282bf"
+    },
+    {
+      "pattern": "try-catch-bulk",
+      "category": "ai-detection",
+      "severity": "low",
+      "confidence": "low",
+      "location": {
+        "file": "src/apps/chat/pageAgentBridge.js",
+        "line": 28,
+        "column": 3
+      },
+      "description": "Verbose try-catch blocks detected",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "try-catch-bulk:src/apps/chat/pageAgentBridge.js:28:3e608231550d5b440071546decca010e33b542f2c44da4338d8f87ca5bb1b2ed",
+      "stable_id": "aegis-dad823c603cbc38f7ea48c72adb3225c9a2e97787633ff8e8308215cba2927b3"
+    },
+    {
+      "pattern": "try-catch-bulk",
+      "category": "ai-detection",
+      "severity": "low",
+      "confidence": "low",
+      "location": {
+        "file": "src/apps/chat/pageAgentBridge.js",
+        "line": 48,
+        "column": 3
+      },
+      "description": "Verbose try-catch blocks detected",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "try-catch-bulk:src/apps/chat/pageAgentBridge.js:48:d7bba44edb77aa3995d37d474dd1d85af82826d7b615859e39c785b4bcab603f",
+      "stable_id": "aegis-031cfa2f633e16b8e7ad6854c5af2ebed9fe3819e842bbe9641c02708cf0295f"
     },
     {
       "pattern": "slop-em-dash",
@@ -9471,7 +9638,7 @@
         "line": 1,
         "column": 0
       },
-      "description": "Comment lines make up 0% of this file's non-blank lines versus a mean of 0% across its 55 .js peers (z = 3.2). Unusually narrated for this codebase; worth a look when the comments explain what the code should do rather than what it does.",
+      "description": "Comment lines make up 0% of this file's non-blank lines versus a mean of 0% across its 56 .js peers (z = 3.2). Unusually narrated for this codebase; worth a look when the comments explain what the code should do rather than what it does.",
       "tags": [],
       "kind": "statistical",
       "fingerprint": "comment-ratio-outlier:src/apps/terminal/paths.js:1:d38d2c67b2a2a68c426bfc4df517055c738178e014bf9c01f3573f1d9048cb9a",
@@ -17833,7 +18000,7 @@
         "line": 1,
         "column": 0
       },
-      "description": "At 1102 lines this file is 4.3 standard deviations above the 53 .jsx mean of 196. Size outliers are where generated dumps and unsplit modules accumulate.",
+      "description": "At 1102 lines this file is 4.4 standard deviations above the 54 .jsx mean of 197. Size outliers are where generated dumps and unsplit modules accumulate.",
       "tags": [],
       "kind": "statistical",
       "fingerprint": "file-size-outlier:src/shell/settings/Appearance.jsx:1:c885ed142322df4574eb5aba86cc8a8fd89658161e034605df4c151ab4662f98",
@@ -22571,23 +22738,23 @@
     }
   ],
   "stats": {
-    "files_scanned": 122,
+    "files_scanned": 124,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 805854,
-    "finding_count": 1391,
+    "bytes_scanned": 826898,
+    "finding_count": 1401,
     "suppressed_count": 0,
-    "patterns_matched": 498,
+    "patterns_matched": 502,
     "files_by_extension": {},
     "findings_by_severity": {
       "high": 27,
       "info": 509,
-      "low": 588,
-      "medium": 267
+      "low": 594,
+      "medium": 271
     },
     "findings_by_category": {
-      "accessibility": 161,
-      "ai-detection": 35,
+      "accessibility": 164,
+      "ai-detection": 37,
       "ai-safety": 39,
       "ai-slop": 507,
       "cloud-native": 13,
@@ -22596,7 +22763,7 @@
       "data-visualization": 64,
       "devops": 3,
       "finance": 23,
-      "frameworks": 125,
+      "frameworks": 126,
       "git-hygiene": 10,
       "infrastructure": 1,
       "llm-guardrails": 1,
@@ -22608,7 +22775,7 @@
       "supply-chain": 3,
       "typescript": 4,
       "web-development": 9,
-      "web-security": 12
+      "web-security": 16
     },
     "inspection_ledger": {
       "schema_version": 1,
@@ -22966,6 +23133,17 @@
           "reason": "unsupported_extension"
         },
         {
+          "unit_id": "src/apps/chat/PageAgentPanel.jsx",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/chat/PageAgentPanel.jsx#ast",
+          "status": "unsupported",
+          "required": false,
+          "reason": "unsupported_extension"
+        },
+        {
           "unit_id": "src/apps/chat/adapters.js",
           "status": "analyzed",
           "required": true
@@ -22994,6 +23172,17 @@
         },
         {
           "unit_id": "src/apps/chat/manifest.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
+        },
+        {
+          "unit_id": "src/apps/chat/pageAgentBridge.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/apps/chat/pageAgentBridge.js#ast",
           "status": "analyzed",
           "required": false,
           "reason": "tree_sitter_feature_disabled"
