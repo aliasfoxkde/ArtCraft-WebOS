@@ -3,13 +3,14 @@
 Repository: `aliasfoxkde/ArtCraft-WebOS`<br>
 Source: authenticated GitHub CLI/API, local Aegis/npm checks, a disposable headed Chrome profile, and direct production fetches.<br>
 Final application main SHA after PR #57: `a24c2bd45de5eb824f710da359b0c2515f339d50`.<br>
-Current main after docs closeout PR #58: `22d98a89dfa248e85543f5bdf53f99f67652f42b`.
+Main after docs closeout PR #58: `22d98a89dfa248e85543f5bdf53f99f67652f42b`.<br>
+Current main after final docs receipt PR #59: `8a85bddd8c64b341538e85045416efdeec50ff4a`.
 
 This is a dated record. GitHub remains the source of truth for live state.
 
 ## Pull requests and issues
 
-- PR #58 merged at `22d98a89dfa248e85543f5bdf53f99f67652f42b` after exact-head CI/E2E and CodeQL passed. In the post-#58 snapshot before `docs/remediation-final` was pushed, no PRs were open; PR #59 is a follow-up docs receipt and index correction.
+- PR #58 merged at `22d98a89dfa248e85543f5bdf53f99f67652f42b` after exact-head CI/E2E and CodeQL passed. In the post-#58 snapshot before `docs/remediation-final` was pushed, no PRs were open. PR #59 subsequently merged the final docs receipt and index correction at `8a85bddd8c64b341538e85045416efdeec50ff4a`; no PRs are currently open.
 - Remediation PRs merged: #32, #35, #36, #38, #44, #45, #46, #47, #51, #52, #53, #54, #55, #56 and #57. They cover the low-risk action/dependency updates, paired CodeQL action update, Aegis v0.6.6, dependency alerts, the React/ReactDOM pair, Vite/plugin pair, test sanitization, Page Agent recovery, bridge/log CodeQL fixes, and large backup payload validation.
 - Superseded PRs closed with rationale: #10 by #51; #15 by the canonical #36 MVP/platform roadmap (its stale issue #16 link was updated before deleting its one-commit branch); #42/#43 by #44; #20 by proxy removal #26 and Page Agent recovery #54; #48/#50 by #52. #11 and #49 remain deferred because the installed ESLint plugins do not support ESLint 10; the working ESLint/@eslint/js 9.39.5 pair remains intact. Older closed PRs remain closed; no stale PR was reopened.
 - Issue #17 closed only after the populated-profile round trip and rollback acceptance passed. Its closing comment records the evidence and run IDs.
@@ -51,6 +52,8 @@ The active `Safeguards` ruleset (ID 26216868) targets the default branch and was
 | Final main `a24c2bd45de5eb824f710da359b0c2515f339d50` | `46635685658` passed, including E2E | `46635685743` passed | Issue #17 closed after these completed |
 | PR #58 head `227618fce281122463d2f568eebf8fe2bc82586f` | `46639946614` passed, including E2E | `46639946759` passed | Docs-only closeout; local docs coverage/reference tests passed (4/4) |
 | Current main after #58 `22d98a89dfa248e85543f5bdf53f99f67652f42b` | PR head `46639946614` and main `46640593038` passed, including E2E | PR head `46639946759` and main `46640593047` passed | Wiki publication followed; no runtime changes |
+| PR #59 head `658bf0dcf233ad8a9764a9616016ba5754e69f68` | `46642619956` passed, including E2E | `46642619921` passed | Standards/Spec reviews clear; docs tests 4/4 |
+| Current main after #59 `8a85bddd8c64b341538e85045416efdeec50ff4a` | `46643254281` passed, including E2E | `46643254301` passed | No runtime changes; all PRs closed |
 
 Dependency-review runs passed on the relevant exact PR heads: #35 `46558175097`, #47 `46577758509`, #51 `46584033969`, and #52 `46582653178`. PR #57 changed no dependencies. Current main npm audit is clean.
 
@@ -74,7 +77,7 @@ The browser's CDP quota override was ineffective in this Chromium build, so the 
 - Preserve `codex/ai-first-page-agent` because the closed #20 branch still contains unique AI-first architecture docs; the recovered Page Agent implementation merged in #54.
 - `codex/webos-production-roadmap` contained only its one roadmap-document commit. PR #15 explicitly closed it as a competing plan superseded by merged PR #36 and the canonical platform/product roadmaps; issue #16's stale link was updated to the canonical platform roadmap and product vision. Deleted the branch after confirming no open PR and that its only commit was intentionally discarded.
 - Preserve `codex/sweep-assertpoll-hardening` (11 branch-only commits), `feat/mvp-01-backup-restore` (65), `codex/ai-first-page-agent` (10), `plan/repository-hygiene-context-graph` (24), `plan/webos-mobile-unkernel-page-agent` (18), and the FireCraft/runtime branch (19). Their branch-only commits are not all ancestors of main; preserve them until tree-level content comparison establishes migration or explicit disposition.
-- The exact post-#58 inventory, captured after the #58 branch was deleted and before `docs/remediation-final` was pushed, was `main` plus the six preserved branches above. PR #59 adds its active docs branch until that PR merges. Do not delete any preserved branch solely because it is behind main.
+- The exact post-#58 inventory, captured after the #58 branch was deleted and before `docs/remediation-final` was pushed, was `main` plus the six preserved branches above. PR #59's branch was deleted after it merged. Current inventory is main plus the six preserved branches; no PR is open. Do not delete any preserved branch solely because it is behind main.
 - `feat/mvp-01-backup-restore` has 65 branch-only commits by graph comparison, despite substantial overlap with #36; preserve it until its actual tree and unique commits are reviewed.
 - Current direct tree comparison against main confirmed these distinct remaining artifacts: AI-first architecture material on `codex/ai-first-page-agent`; FireCraft/runtime handoff, hosting consolidation, bundle provisioning and five proposed app assets on the FireCraft branch; and the planning index on `plan/repository-hygiene-context-graph` (now migrated in this docs closeout). The mobile plan branch's installed skills and plan are represented on main. The sweep and MVP branches remain divergent, with code/test changes beyond simple ancestry overlap; keep both while reviewing exact behavioral equivalence and commit disposition. No preserved branch was deleted.
 
