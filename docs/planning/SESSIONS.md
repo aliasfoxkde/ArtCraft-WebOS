@@ -839,3 +839,12 @@ implementation, phase-selection and logging tests passed (13 tests total).
 passed. Host I/O pressure was elevated and another full coverage job was active,
 so local full CI and browser execution were deferred to the exact PR-head GitHub
 workflow. Independent review, exact-head CI/E2E and CodeQL remain pending.
+
+PR #66 was opened for the targeted selector. Spec review found that the
+targeted screenshot directory was not included in the uploaded CI artifact;
+the workflow now uploads both full-sweep and targeted-phase screenshots in
+commit `8ebfb14`. The test seam was presented as a CLI phase selector before
+tests were added; no preference reply arrived before implementation, so the
+recommended CLI option was used as the working assumption. Standards review
+recorded seam agreement as unverified process evidence. Recheck the final PR
+head after all docs and workflow updates; exact checks remain pending.
