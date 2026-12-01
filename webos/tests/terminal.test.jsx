@@ -274,7 +274,7 @@ describe('wosh filesystem + pipelines', () => {
     await run('echo hello world | tr a-z A-Z');
     expect(h.runUtil).toHaveBeenCalled();
     expect(screen()).toContain('HELLO WORLD');
-    await run('echo a\nb | wc -l'.replace('\n', '\\n'));
+    await run('echo a\\nb | wc -l');
     await run("echo one | wc -l");
     expect(screen()).toContain('1');
     await run('echo hi | builtin');
