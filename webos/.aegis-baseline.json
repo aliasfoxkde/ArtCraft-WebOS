@@ -17833,7 +17833,7 @@
         "line": 1,
         "column": 0
       },
-      "description": "At 1102 lines this file is 4.4 standard deviations above the 53 .jsx mean of 196. Size outliers are where generated dumps and unsplit modules accumulate.",
+      "description": "At 1102 lines this file is 4.3 standard deviations above the 53 .jsx mean of 196. Size outliers are where generated dumps and unsplit modules accumulate.",
       "tags": [],
       "kind": "statistical",
       "fingerprint": "file-size-outlier:src/shell/settings/Appearance.jsx:1:c885ed142322df4574eb5aba86cc8a8fd89658161e034605df4c151ab4662f98",
@@ -22574,7 +22574,7 @@
     "files_scanned": 122,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 803369,
+    "bytes_scanned": 805854,
     "finding_count": 1391,
     "suppressed_count": 0,
     "patterns_matched": 498,
