@@ -27,14 +27,14 @@ quality rules. There was no open PR at the 2026-12-01 baseline, so verify the
 effective CodeQL and code-quality check behavior on the next candidate PR;
 do not infer it only from the ruleset configuration.
 
-Latest verified main receipts (2026-12-01; `a22dd8c22e6d075fca3f6f58133db79551e8c88b`):
+Latest verified main receipts (2026-12-01; `4cadbf49ff582d8deffad33005198adad0c48337`):
 
 - Full CI, including Aegis, lint, tests/coverage, contrast/documentation gates,
-  build and full browser E2E: [run 46758991230](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46758991230)
+  build and full browser E2E: [run 46764083394](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46764083394)
   — passed.
-- CodeQL: [run 46758990763](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46758990763)
+- CodeQL: [run 46764083539](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46764083539)
   — passed.
-- Authenticated open-alert inventory at 2026-12-01 22:28 UTC: CodeQL 0,
+- Authenticated open-alert inventory after PR #67 merged: CodeQL 0,
   Dependabot 0, secret scanning 0. Refresh before each release; alert counts
   are time-sensitive.
 - Production was still serving cache `webos-v3.25.0` and assets
