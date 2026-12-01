@@ -14,5 +14,6 @@
 * Planning
   * [Tasks](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/TASKS.md)
   * [Roadmap](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/PLANNING.md)
+  * [System improvement plan](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/planning/SYSTEM-IMPROVEMENT-PLAN.md)
   * [History](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/HISTORY.md)
   * [Remediation audit](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/research/GITHUB-STATE-AUDIT-2026-12-01.md)

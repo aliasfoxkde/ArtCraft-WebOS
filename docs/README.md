@@ -46,7 +46,7 @@ This is the documentation entrypoint. The documentation is organized as a contex
 
 ## Current work
 
-The repository-maintenance and branch/PR hill climb is documented in planning/REMEDIATION-HILLCLIMB.md. The 2026-12-01 closeout record is research/GITHUB-STATE-AUDIT-2026-12-01.md; the 2026-11-30 inventory remains a historical starting snapshot. The current remediation task is in tasks/active/REPOSITORY-REMEDIATION.md. GitHub remains authoritative for all live status.
+The repository-remediation closeout is recorded in research/GITHUB-STATE-AUDIT-2026-12-01.md. The active system/product improvement work is tracked in planning/SYSTEM-IMPROVEMENT-PLAN.md; production is behind the current main build and issue #37 remains open until exact-release workflows are verified. The 2026-11-30 inventory is historical. GitHub remains authoritative for live status.
 
 Agent skills: read the local workflow skills in [../.agents/skills/README.md](../.agents/skills/README.md).
 

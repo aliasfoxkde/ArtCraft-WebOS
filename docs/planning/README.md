@@ -11,6 +11,7 @@ Last reviewed: 2026-12-01
 - [Security and Quality runbook](SECURITY-QUALITY-RUNBOOK.md) — security alert history, scanner setup and GitHub safeguards.
 - [Progress board](PROGRESS.md) — latest status and current blockers.
 - [2026-12-01 GitHub state audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md) — PR #58 checks, alert dispositions, branch preservation, Wiki publication and deployment evidence.
+- [System improvement plan](SYSTEM-IMPROVEMENT-PLAN.md) — active execution ledger; refresh its evidence before acting.
 
 ## Product and platform plans
 
