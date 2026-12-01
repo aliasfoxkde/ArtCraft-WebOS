@@ -895,3 +895,10 @@ after the Files buffer loaded. The readiness condition now requires the
 typing into a stale scratch buffer. The full sweep again passed 32 other
 phases; the targeted step did not run. CodeQL run `46761950233` passed. Re-run
 exact-head gates.
+
+
+## 2026-12-01 — PR #67 merge and ledger refresh
+
+PR #67 merged as `4cadbf49ff582d8deffad33005198adad0c48337`. Final PR head `fbcb10c63acc12a196210f25dea39a8461e456ae` passed CI/E2E `46763215476`, Analyze JS/TS `46763215491`, and CodeQL check `143057606697`. Post-merge main CI/E2E `46764083394` and CodeQL `46764083539` passed. The full E2E sweep passed all 33 phases; 51 full-sweep and two targeted screenshots were retained and visually inspected. Aegis 0.6.6, lint, 103 files / 1,586 tests, coverage, build, and CodeQL passed. Two failed exact-head attempts and their selector fixes are documented above.
+
+Authenticated open issue refresh: #13, #16, #18, #19, #21, and #37 remain open; no PRs are open. Authenticated CodeQL, Dependabot, and secret-scanning APIs each returned zero open alerts. The active `Safeguards` ruleset still requires the CI context, CodeQL scanning and quality, PR/linear history, and coverage. GitHub auto-deleted the merged remote branch; the local worktree remains available. Production still serves `webos-v3.25.0` with JS `index-Dngo8Y6x.js` and CSS `index-DFkpqkYJ.css`.

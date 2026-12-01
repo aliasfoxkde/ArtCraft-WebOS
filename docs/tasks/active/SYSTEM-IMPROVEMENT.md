@@ -63,4 +63,6 @@ The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) holds t
 
 Append dated implementation, review, test, merge, deployment and issue receipts here. Do not close this task or issue #37 while any P0 workflow or release criterion remains unverified.
 
-2026-12-01 — Phase F completed with PR #66; see the [plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) and [session receipt](../../planning/SESSIONS.md). The Editor byte-roundtrip is the next Phase B candidate; #37 remains open pending its exact-head checks and the remaining acceptance gaps.
+2026-12-01 — Phase F completed with PR #66; see the [plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) and [session receipt](../../planning/SESSIONS.md). PR #67 merged the Editor byte-roundtrip and exact-head/post-merge CI/E2E and CodeQL passed. #37 remains open pending release-bundle acceptance and the remaining offline, keyboard, assistive-technology, recovery-feedback, second-profile, and deployment evidence.
+
+2026-12-01 — PR #67 merged as `4cadbf49ff582d8deffad33005198adad0c48337`; see the [plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) for exact-head and post-merge run receipts.

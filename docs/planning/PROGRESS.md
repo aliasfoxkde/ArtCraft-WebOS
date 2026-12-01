@@ -8,7 +8,7 @@ The FireCraft/WASM runtime branch remains preserved and is not merge-ready: clea
 
 ## System improvement execution (2026-12-01; in progress)
 
-Main is `a22dd8c22e6d075fca3f6f58133db79551e8c88b`; PR #66's post-merge CI/E2E and CodeQL both pass and Phase F is complete. The next Phase B slice adds an Editor save/reload/reopen byte round-trip to the browser sweep; exact-head checks are pending. Current main, issue/PR/alert state, receipts, production status and remaining phases are in the [system-improvement plan](SYSTEM-IMPROVEMENT-PLAN.md).
+Main is `4cadbf49ff582d8deffad33005198adad0c48337`; PRs #66 and #67 are merged, and Phase F plus the Editor byte-roundtrip slice have passed exact-head and post-merge CI/E2E and CodeQL. Six issues remain open, including #37. Production still serves `webos-v3.25.0`; release-bundle acceptance and deployment verification remain pending. Current main, issue/PR/alert state, receipts, production status and remaining phases are in the [system-improvement plan](SYSTEM-IMPROVEMENT-PLAN.md).
 
 ## Historical repository audit (2026-11-30)
 
