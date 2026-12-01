@@ -40,6 +40,8 @@ webos/src/
   `os/db.js` IndexedDB virtual disk (`fileGet/filePut/fileList`).
 - **Dev bridge** — `os/bridge.js` accepts evalAsync envelopes and
   screenshots for automation; see [Bridge](bridge.md).
+- **Optional browser assistant** — Chat can hand explicit tasks to the Page Agent
+  extension; see [Page Agent](page-agent.md) for its permission and data boundary.
 
 ## Docs-references gate
 
