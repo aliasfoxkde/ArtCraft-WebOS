@@ -15,8 +15,8 @@ This plan is a task ledger, not another live GitHub status database. GitHub is a
 | Area | Observed state | Evidence / implication |
 |---|---|---|
 | Main and PRs | Main is `a4ebd21dd41cd495058bab3c7e434a0bdb897acb`; zero open PRs after PR #64 merge, before Phase F PR creation | `git fetch origin main`; authenticated `gh pr list --state open`, refreshed 2026-12-01 |
-| Open issues | #13, #16, #18, #19, #21, #37 | Authenticated `gh issue list --state open`, refreshed after PR #63; #37 is the P0 local-first MVP |
-| Security alerts | 0 open CodeQL, 0 Dependabot, 0 secret-scanning | Authenticated GitHub alert APIs, refreshed after PR #63 |
+| Open issues | #13, #16, #18, #19, #21, #37 | Authenticated `gh issue list --state open`, refreshed after PR #64 merge on 2026-12-01; #37 is the P0 local-first MVP |
+| Security alerts | 0 open CodeQL, 0 Dependabot, 0 secret-scanning | Authenticated GitHub alert APIs, refreshed after PR #64 merge on 2026-12-01 |
 | Branch safeguards | Active `Safeguards` ruleset; deletion and force-push blocked; PR, CodeQL, code quality, coverage, linear history and CI rules present | `gh api repos/aliasfoxkde/ArtCraft-WebOS/rulesets/26216868`; verify on the final candidate PR too |
 | CI and CodeQL | Both pass on `a4ebd21`; CI/E2E run `46746149866`, CodeQL run `46746150084` | Post-merge GitHub run receipts; these validate source, not deployment |
 | Production | `sw.js` says `webos-v3.25.0`; served JS/CSS are `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` | Live `https://artcraft-webos.pages.dev`; main has subsequent runtime changes since v3.25.0 |
