@@ -26,7 +26,7 @@ This plan is a task ledger, not another live GitHub status database. GitHub is a
 | ID | Phase | Dependencies | Exit criteria | Status |
 |---|---|---|---|---|
 | A | Baseline and task ledger | None | Current main, issues, PRs, alerts, safeguards, CI, production and Wiki are recorded with evidence; planning/task indexes point here | Complete (2026-12-01; docs tests passed) |
-| B | Deliver #37 local-first MVP evidence | A | Supported scenario matrix is truthful; clean-profile workflows verify bytes, persistence, recovery, browser/network limits, keyboard path and released bundle; issue closes only if every P0 criterion passes | Not started |
+| B | Deliver #37 local-first MVP evidence | A | Supported scenario matrix is truthful; clean-profile workflows verify bytes, persistence, recovery, browser/network limits, keyboard path and released bundle; issue closes only if every P0 criterion passes | In progress; acceptance gaps mapped |
 | C | Quality and accessibility | Confirm test boundaries | Fresh quality receipts are easy to find; keyboard/screen-reader and reduced-motion paths have user-facing acceptance coverage in addition to contrast tests | Not started |
 | D | Embedded-app protocol ownership | Confirm test boundaries | Filesystem and app-RPC contracts are explicit; origin/source/request correlation/teardown tests pass; no protocol behavior changes without contract coverage | Not started |
 | E | Page Agent lifecycle ownership | D or independent seam confirmation | Start/stop/consent/token/disconnect policy is behind a small coordinator boundary and stale callbacks are covered | Not started |
@@ -43,6 +43,25 @@ This plan is a task ledger, not another live GitHub status database. GitHub is a
 4. Complete C and D. Do E and F as separate reviewable changes so lifecycle behavior and test-driver behavior remain attributable.
 5. Improve G only with a measured visual target and screenshot review; avoid a wholesale stylesheet rewrite.
 6. Complete H, then I. Publish the Wiki and deploy only after the exact reviewed candidate has passed repository gates.
+
+## #37 acceptance evidence map
+
+Do not label a workflow Verified until the exact user-visible behavior, persisted bytes and failure path have a receipt on the release build.
+
+| Workflow | Current evidence | Remaining gap |
+|---|---|---|
+| First run | `boot-welcome` in `packaging/e2e/webos-sweep.mjs` confirms Welcome opens and Enter reaches the desktop; `webos/tests/shell-dialogs.test.jsx` covers component behavior | No browser keyboard journey or storage/network limits assertion. `webos/src/shell/Welcome.jsx` says “12 real craft apps” and “everything stays in your browser”; it omits profile/origin limits, eviction/cleared data and external network requirements. |
+| Notes | `webos/tests/notepad-app.test.jsx` covers edit, autosave, search, rename, Markdown and export; E2E checks autosave | No full browser create/edit/reopen/export byte comparison in the sweep. |
+| Files | `webos/tests/files-app.test.jsx` covers several import/download/backup flows; the restore E2E seeds actual files and verifies bytes | No regular user-facing import → organize → export round trip in the browser sweep. |
+| Editor | `webos/tests/editor-app.test.jsx` covers file open/save and lost handles; sweep checks editor typing | No full browser save/reload/reopen workflow with byte comparison in the sweep. |
+| Craft handoff | App launch smoke phases exist; FireCraft open-with/export has a dedicated host-flow phase | No complete supported-app handoff matrix; do not treat launch as integration proof. |
+| Backup / restore | `backup-restore-profile` in `packaging/e2e/webos-sweep.mjs` checks populated settings, notes, SQLite, binary bytes, exclusions, tamper, quota and interrupted rollback; `webos/tests/backup.test.js` covers validation and rollback | Strong current coverage. The sweep clears/restores in one temporary Chromium profile; a second-profile boundary is not separately proven. |
+| Offline / reconnect | Unit tests cover online/offline status events | No browser network-offline + reconnect workflow proving local shell/storage and honest external-app messaging. |
+| Recovery | Backup unit tests and E2E exercise malformed data, quota failure and interrupted rollback | Verify user-facing feedback on the exact release for each injected failure. |
+| Accessibility | `webos/tests/a11y-behaviour.test.jsx` covers DOM-level focus, modal, live-region and reduced-motion behavior; E2E includes mobile mode and shortcut smoke | No full keyboard-only first-run/core-file path or screen-reader acceptance receipt; no claim of complete WCAG conformance. |
+| Release | Main CI and CodeQL pass on `e335e535`; CI artifact names `index-qu_aG5tX.js` / `index-BkezM_LH.css` | Production names differ; deployment and exact release-profile acceptance remain blockers. |
+
+This map is based on source review plus an independent read-only acceptance audit. It is not a replacement for running the listed scenarios on the candidate build.
 
 ## Risks and controls
 
