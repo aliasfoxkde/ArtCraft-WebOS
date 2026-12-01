@@ -34,6 +34,8 @@ Nothing in this file requires scrolling past an index.
 
 - [Product vision and roadmap](planning/product-vision.md) — current scope,
   explicit gaps, and staged path toward a user-owned desktop environment.
+- [Integration and mobile plan](planning/INTEGRATION-MOBILE-AGENT-PLAN.md) — Unkernel, Page Agent, mobile UX and architecture delivery sequence.
+- [Installed agent skills](../.agents/skills/README.md) — Modern Web Guidance, architecture, TDD, code review and implementation workflows.
 - [planning/](planning/) — plan of record: [HANDOFF.md](planning/HANDOFF.md)
   (continuation context), [PROGRESS.md](planning/PROGRESS.md) (status board),
   [PHASES.md](planning/PHASES.md) (work plan), [SESSIONS.md](planning/SESSIONS.md),
