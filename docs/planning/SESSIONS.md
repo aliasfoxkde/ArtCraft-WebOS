@@ -1,3 +1,11 @@
+## 2026-11-30 — WebOS integration/mobile audit and agent skills
+
+- Audited the default-branch React/Vite shell, app registry, OS reducer, IndexedDB storage, iframe bridge/embed policy, responsive styles, PWA manifest/service worker, existing tests and planning issues.
+- Recorded the integration plan in [INTEGRATION-MOBILE-AGENT-PLAN.md](INTEGRATION-MOBILE-AGENT-PLAN.md). It treats Unkernel as an isolated Linux guest, Page Agent as an opt-in browser automation adapter, and phone UX as an adaptive navigation model rather than a desktop layout override.
+- Identified the existing Page Agent draft PR #20 as the recovery point; its old branch also contains proxy work already superseded by the released proxy removal. Rebase/review is required before merge.
+- Added the five requested skills in .agents/skills and retained Apache-2.0/MIT license texts. This is documentation/tooling guidance only; no app runtime dependency or bundled code was added.
+- **Validation scope:** source audit through GitHub repository contents only. No local checkout, npm install, npm run ci, E2E run, device test, security scan or deployment was performed. No application runtime code changed.
+
 ## 2026-11-02 — SolidCraft becomes the thirteenth craft app; v3.25.0 released
 
 - **SolidCraft** (tangency-labs/solidcraft v0.30.1, rigid-body physics
