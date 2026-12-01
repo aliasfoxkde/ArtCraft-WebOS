@@ -786,3 +786,14 @@ invocation. Final local CI passed at 101 files/1,574 tests (98.83% statements,
 1,397 findings with zero fingerprints moved; baseline check passed and scan
 found no findings beyond the triaged baseline. Exact PR-head CI/E2E, CodeQL,
 final reviews and merge remain outstanding.
+
+Phase E promotion attempt — local reviews and gates passed, and branch
+`codex/page-agent-lifecycle-20261201` was pushed. The workspace PreToolUse
+hook rejected `gh pr create`, requiring managed Aegis admission. The only
+managed `aegis-scan` profile accepts the FireCraft repository root and rejects
+this ArtCraft worktree, even under an allowlisted parent. Direct pinned
+Aegis 0.6.6 check/scan passed on the exact source, but does not satisfy the
+hook. No PR was created and no hook/branch-protection bypass was attempted.
+Next: add an ArtCraft-scoped managed scan profile through the harness owner,
+obtain the receipt, open the protected PR, and run exact-head CI/E2E and
+CodeQL.

@@ -22,7 +22,7 @@ Bring the current product acceptance, quality evidence, architecture boundaries,
 
 ## Latest verified state (2026-12-01)
 
-Phase D merged as PR #63 at `5bf0eb2356997257335913a856de6cf15032025f`; exact-head CI/E2E `46731295376`, CodeQL `46731295296`, post-merge CI/E2E `46732222512` and post-merge CodeQL `46732222526` all passed. Independent Standards and Spec reviews passed after the Files deletion test used the public list reply and RPC docs were consolidated. Aegis v0.6.6 produced 1,397 findings before and after the bridge changes; 13 line-sensitive fingerprints moved, with no semantic changes, and the generated baseline refresh passed. Authenticated alert counts remain zero; six GitHub issues remain open. Phase E is underway on `codex/page-agent-lifecycle-20261201`: test-first follow-ups now gate consent/extension availability, stop before revocation, discard stale results, and prevent a queued task from starting after synchronous disconnect. Focused lifecycle and panel tests pass (29 tests). Full local CI passed (101 files, 1,574 tests; 98.83% statements, 94.86% branches, 99.01% functions and 99.90% lines); Aegis check/scan passed with 1,397 findings and zero moved fingerprints. Exact-head E2E, CodeQL and final two-axis review remain pending.
+Phase D merged as PR #63 at `5bf0eb2356997257335913a856de6cf15032025f`; exact-head CI/E2E `46731295376`, CodeQL `46731295296`, post-merge CI/E2E `46732222512` and post-merge CodeQL `46732222526` all passed. Independent Standards and Spec reviews passed after the Files deletion test used the public list reply and RPC docs were consolidated. Aegis v0.6.6 produced 1,397 findings before and after the bridge changes; 13 line-sensitive fingerprints moved, with no semantic changes, and the generated baseline refresh passed. Authenticated alert counts remain zero; six GitHub issues remain open. Phase E is complete locally on pushed branch `codex/page-agent-lifecycle-20261201` (`aa1481dd1290d0ac2b61c95ff9ca2977b8e540ef`): tests gate consent/extension availability, revoke authorization after stopping, suppress stale activity/results, and prevent a queued task from starting after disconnect. Focused lifecycle and panel tests pass (29 tests). Full local CI passed (101 files, 1,574 tests; 98.83% statements, 94.86% branches, 99.01% functions and 99.90% lines); Aegis check/scan passed with 1,397 findings and zero moved fingerprints. The workspace pre-tool hook blocks PR creation because its managed Aegis profile only accepts FireCraft; no ArtCraft-scoped profile exists. Exact pinned direct Aegis scan passed but does not satisfy the hook. No PR was created. Next: obtain a managed ArtCraft scan profile/receipt, then open the PR and run exact-head CI/E2E and CodeQL.
 
 ## Non-goals
 
@@ -31,7 +31,7 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 ## Dependencies and gates
 
 1. Baseline and task ledger in the plan.
-2. Use the proposed behavior seams under the user's overall instruction to complete the roadmap recommendations. Keep tests at public flows and record this as an interpretation of broad authorization, not a separate seam selection.
+2. Use the public behavior seams selected under the user's explicit remediation handoff to apply TDD, focused tests, and exact-head E2E. Record the seam and limits before each slice.
 3. Exact candidate PR checks and independent Standards/Spec review before merge.
 4. Deployment only after merge and release acceptance; record rollback build first.
 
@@ -56,7 +56,7 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 ## Current evidence
 
 - `origin/main`: `5bf0eb2356997257335913a856de6cf15032025f`; refreshed after PR #63 merged.
-- Main CI/E2E run `46732222512` and CodeQL run `46732222526` passed on that SHA. Candidate Phase E checks remain pending because the branch has not yet been pushed/opened as a PR.
+- Main CI/E2E run `46732222512` and CodeQL run `46732222526` passed on that SHA. Phase E branch `codex/page-agent-lifecycle-20261201` is pushed, but no PR exists because the managed Aegis admission mismatch blocks PR creation (details below).
 - Authenticated alert inventory: 0 open CodeQL, Dependabot and secret-scanning alerts; six open issues (#13, #16, #18, #19, #21, #37), no open PRs at refresh.
 - Current main CI artifact uses `index-qu_aG5tX.js` / `index-BkezM_LH.css`; production serves `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css`. Deployment is therefore outstanding.
 - The #37 scenario map identifies first-run disclosures, full browser Notes/Files/Editor workflows, offline/reconnect, complete keyboard/screen-reader acceptance and exact-release deployment as gaps; see the plan's evidence table.
