@@ -848,3 +848,9 @@ tests were added; no preference reply arrived before implementation, so the
 recommended CLI option was used as the working assumption. Standards review
 recorded seam agreement as unverified process evidence. Recheck the final PR
 head after all docs and workflow updates; exact checks remain pending.
+
+The first PR #66 artifact review found the full sweep captured `desktop.png`
+before any desktop icons rendered, although the following phase showed them.
+Added a desktop-icon readiness poll before that screenshot so a transient blank
+capture cannot pass quietly; rerun exact-head CI/E2E and review the updated
+artifact before merge.
