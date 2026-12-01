@@ -1199,6 +1199,10 @@ await phase('offline-reconnect', async () => {
     await emulateOffline(false);
     await assertPoll(`navigator.onLine === true`, 'browser did not reconnect');
     offline = false;
+    // Chromium's CDP network emulation can update navigator.onLine without
+    // delivering the window event. Re-dispatch it so this phase verifies the
+    // same app recovery path the browser normally drives.
+    await evalJs(`window.dispatchEvent(new Event('online'))`);
     await assertPoll(`document.querySelector('.net-pop')?.textContent.includes('Connected')`, 'network panel did not report Connected after reconnect');
     await assertPoll(`document.querySelector('.win[aria-label="CADCraft"] iframe')?.dataset.sweepMarker !== 'offline-frame'`, 'embedded app did not retry after reconnect');
     await shot('reconnected-apps');

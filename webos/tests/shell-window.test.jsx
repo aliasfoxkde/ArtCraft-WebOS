@@ -92,7 +92,7 @@ describe('Window', () => {
       };
     }, []);
     return os.windows.map((win) => (
-      <Window key={win.id} win={win} isOnline={network.online} embedReloadKey={network.reconnects} />
+      <Window key={win.id} win={win} isOnline={network.online} reconnectEpoch={network.reconnects} />
     ));
   };
   const mountApp = (appId) => {
@@ -138,10 +138,23 @@ describe('Window', () => {
     expect(c.container.querySelector('.win-loading')).toBeNull();
   });
 
-  it('explains offline embeds and retries them after reconnecting', () => {
+  it('keeps a loaded embed mounted across offline and reconnect events', () => {
     const c = mountApp('cadcraft');
     const originalFrame = c.container.querySelector('iframe');
     fireEvent.load(originalFrame);
+
+    act(() => window.dispatchEvent(new Event('offline')));
+    expect(c.container.querySelector('[role="status"]').textContent)
+      .toContain('Unavailable offline. Reconnect to load CADCraft.');
+
+    act(() => window.dispatchEvent(new Event('online')));
+    expect(c.container.querySelector('iframe')).toBe(originalFrame);
+    expect(c.container.querySelector('.win-loading')).toBeNull();
+  });
+
+  it('retries an embed that was unavailable when connectivity returned', () => {
+    const c = mountApp('cadcraft');
+    const originalFrame = c.container.querySelector('iframe');
 
     act(() => window.dispatchEvent(new Event('offline')));
     expect(c.container.querySelector('[role="status"]').textContent)

@@ -34,13 +34,12 @@ function resized(start, dx, dy, dir) {
   return r;
 }
 
-export default function Window({ win, isOnline = navigator.onLine, embedReloadKey = 0 }) {
+export default function Window({ win, isOnline = navigator.onLine, reconnectEpoch = 0 }) {
   const os = useOS();
   const app = os.findApp(win.appId);
-  const [loadedAttempt, setLoadedAttempt] = useState(null);
-  const [slowAttempt, setSlowAttempt] = useState(null);
-  const loaded = loadedAttempt === embedReloadKey;
-  const slow = slowAttempt === embedReloadKey;
+  const [loaded, setLoaded] = useState(false);
+  const [slowEpoch, setSlowEpoch] = useState(null);
+  const slow = slowEpoch === reconnectEpoch;
   const [hint, setHint] = useState(null); // snap zone under the pointer while dragging
   const [pendingExport, setPendingExport] = useState(null); // { bytes: ArrayBuffer } | null
 
@@ -63,9 +62,9 @@ export default function Window({ win, isOnline = navigator.onLine, embedReloadKe
 
   useEffect(() => {
     if (loaded) return;
-    const t = setTimeout(() => setSlowAttempt(embedReloadKey), 30000);
+    const t = setTimeout(() => setSlowEpoch(reconnectEpoch), 30000);
     return () => clearTimeout(t);
-  }, [loaded, embedReloadKey]);
+  }, [loaded, reconnectEpoch]);
 
 
   if (!app) return null;
@@ -114,7 +113,17 @@ export default function Window({ win, isOnline = navigator.onLine, embedReloadKe
         </Suspense>
       );
     }
-    return <EmbedFrame key={embedReloadKey} app={app} onLoaded={() => setLoadedAttempt(embedReloadKey)} onMessage={win.onMessage} args={win.args} slow={slow} onExportRequest={handleExportRequest} />;
+    return (
+      <EmbedFrame
+        key={isOnline && !loaded ? reconnectEpoch : 0}
+        app={app}
+        onLoaded={() => setLoaded(true)}
+        onMessage={win.onMessage}
+        args={win.args}
+        slow={slow}
+        onExportRequest={handleExportRequest}
+      />
+    );
   })();
 
   return (

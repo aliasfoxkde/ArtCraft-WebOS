@@ -602,7 +602,7 @@ export default function App() {
         </section>
         <div id="windows">
           {os.windows.map((w) =>
-            VIRTUAL[w.appId] ? <VirtualWindow key={w.id} win={w} /> : <Window key={w.id} win={w} isOnline={network.online} embedReloadKey={network.reconnects} />
+            VIRTUAL[w.appId] ? <VirtualWindow key={w.id} win={w} /> : <Window key={w.id} win={w} isOnline={network.online} reconnectEpoch={network.reconnects} />
           )}
         </div>
         <Announcer windows={os.windows} />
