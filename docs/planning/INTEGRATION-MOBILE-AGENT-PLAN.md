@@ -16,7 +16,7 @@ Keep four concerns separate:
 3. **Page Agent adapters:** optional DOM/browser automation. The in-page library and browser extension are separate modes with different capabilities and support constraints.
 4. **Unkernel guest runtime:** optional Linux guest running in a Web Worker, with its own disk, lifecycle, network policy, and resource budget. It is not a replacement for the WebOS shell or its state reducer.
 
-**Recommended delivery order:** complete the local-first productivity milestone in [issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37); modernize the phone/tablet shell; reconcile the existing Page Agent draft [PR #20](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/20); deliver a restricted Page Agent pilot; then prototype Unkernel as a separate Linux Workspace app. Neither Unkernel nor Page Agent should be a P0 dependency for the browser-first productivity beta.
+**Recommended delivery order:** complete the local-first productivity milestone in [issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37); modernize the phone/tablet shell; evaluate the recovered Page Agent integration in merged [PR #54](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/54) for an explicitly scoped optional pilot; then prototype Unkernel as a separate Linux Workspace app. Neither Unkernel nor Page Agent should be a P0 dependency for the browser-first productivity beta.
 
 ## 2. Repository audit: current state and findings
 
@@ -170,7 +170,7 @@ AI Workspace / Browser Agent UI → WebOS AI task coordinator → provider-neutr
 
 ### 4.5 Page Agent milestones
 
-**P0 — PR reconciliation:** rebase unique work, verify official API/token semantics, remove obsolete changes, rerun current gates.
+**P0 — Page Agent recovery (complete):** the proxy removal shipped in #26 and the recovered Page Agent panel/bridge shipped in #54. The unique architecture document remains on a preserved branch; do not rebase the closed #20 draft.
 
 **P1 — safe desktop pilot:** explicit opt-in for normal browser windows; provider/task disclosure; fresh consent; token disconnect; provider validation; Stop/disconnect states; research/navigation first. Do not advertise unattended purchases, payments, account changes, publishing or messaging.
 
@@ -286,11 +286,11 @@ Add user-visible diagnostics for app launch/crash/slow-load, storage/quota/backu
 
 | Phase | Priority | Work | Exit gate |
 |---|---|---|---|
-| A. Baseline and reconcile | P0 | Verify current main/CI/E2E; inspect PR #20 against main; update issue map. | No duplicate scope; baseline and acceptance aligned. |
+| A. Baseline and reconcile | P0 | Refresh current main/CI/E2E and issue map; record the #20 closure and #54 recovery. | Closed PR is not reopened; baseline and acceptance aligned. |
 | B. Local-first beta | P0 | Complete issue #37 backup/restore, storage recovery, core file/document workflows and support/privacy docs. | Fresh-profile acceptance, clean restore, CI/E2E and deploy verification. |
 | C. Mobile shell foundation | P1 | Adaptive mode, navigation state, safe area/viewport/keyboard, app switching and touch contracts. | Mobile matrix passes; desktop unchanged. |
 | D. Mobile app quality | P1 | Adapt core apps individually and test real-device paths. | Core workflows pass on supported phones/tablets. |
-| E. Page Agent pilot | P1/P2 | Rebase PR #20 unique code; add disclosure, provider validation, lifecycle and extension support limits. | Consent, secrets, PWA and cancellation tests pass. |
+| E. Page Agent pilot | P1/P2 | Review the merged #54 adapter and propose any further work through issues #18/#21; keep disclosure, provider validation, lifecycle and extension limits explicit. | Consent, secrets, PWA and cancellation tests pass for any new scope. |
 | F. AI platform contract | P2 | Complete issue #21 router and #18 capability broker. | Streaming, cancellation, credentials, approval and audit tests pass. |
 | G. Unkernel spike | P2/P3 | Verify SDK/license/runtime; prototype one-CPU worker Linux Workspace. | Resource, isolation, disk, host-file and license gates pass. |
 | H. App/runtime ecosystem | P3 | Manifest/capability enforcement, WASM/WASI/package trust, optional guest networking/desktop. | Conformance, install/update/rollback/revocation pass. |
@@ -354,7 +354,7 @@ Keep issue #37 as P0. Link Page Agent work to #21/#18. Create a dedicated Unkern
 
 1. Read root agent instructions, **docs/planning/HANDOFF.md**, **PROGRESS.md**, **SESSIONS.md** and **docs/planning/webos-apps/ARCHITECTURE.md**.
 2. Verify current main, CI and E2E baseline; this source audit did not execute them.
-3. Reconcile PR #20 with current main; report unique commits/files. Do not merge in the same step.
+3. Review the merged #54 adapter and the preserved AI-first architecture document; route new work through an explicit issue. PR #20 is closed and must not be reopened as the implementation source.
 4. Complete issue #37 P0 acceptance unless the product owner changes priority.
 5. For mobile, agree the navigation model and public test seams, then implement TDD vertical slices.
 6. For Page Agent, build provider/capability contracts and disclosure before execution.
@@ -363,7 +363,7 @@ Keep issue #37 as P0. Link Page Agent work to #21/#18. Create a dedicated Unkern
 
 ## 11. References
 
-- WebOS: [issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37), [issue #18](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/18), [issue #21](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/21), [issue #13](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/13), [draft PR #20](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/20).
+- WebOS: [issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37), [issue #18](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/18), [issue #21](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/21), [issue #13](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/13), [merged PR #54](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/54); [PR #20](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/20) is closed as superseded.
 - [Unkernel](https://github.com/pithings/unkernel) and [npm package](https://www.npmjs.com/package/unkernel).
 - [Page Agent](https://github.com/alibaba/page-agent), [extension API](https://github.com/alibaba/page-agent/blob/main/packages/extension/docs/extension_api.md), [limitations](https://alibaba.github.io/page-agent/docs/introduction/limitations/), [privacy/terms](https://github.com/alibaba/page-agent/blob/main/docs/terms-and-privacy.md).
 - [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance).
