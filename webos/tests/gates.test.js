@@ -43,7 +43,9 @@ describe('CI pipeline', () => {
     expect(ci).not.toMatch(/continue-on-error/);
     // The step that runs the sweep must not be conditional. Look only at that
     // step's own block, so an unrelated `if:` later in the file cannot trip it.
-    const step = ci.slice(ci.lastIndexOf('- name:', ci.indexOf('webos-sweep.mjs')));
+    const stepStart = ci.lastIndexOf('- name:', ci.indexOf('webos-sweep.mjs'));
+    const nextStep = ci.indexOf('\n      - name:', stepStart + 1);
+    const step = ci.slice(stepStart, nextStep < 0 ? undefined : nextStep);
     expect(step).not.toMatch(/^\s+if:/m);
   });
 
