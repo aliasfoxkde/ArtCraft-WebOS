@@ -542,7 +542,7 @@ await phase('editor-byte-roundtrip', async () => {
   await assertPoll(`!![...document.querySelectorAll('.ctx-item')].find((button) => button.textContent.trim() === 'Open in Editor')`, 'Files did not offer Open in Editor');
   await evalJs(`[...document.querySelectorAll('.ctx-item')].find((button) => button.textContent.trim() === 'Open in Editor')?.click()`);
   await assertPoll(`!!document.querySelector('.cm-content')`, 'Editor did not open the Files entry');
-  await assertPoll(`document.querySelector('.ed-name')?.textContent.includes(${JSON.stringify(filename)})`, 'Editor did not finish loading the Files entry');
+  await assertPoll(`[...document.querySelectorAll('.ed-name')].some((tab) => tab.textContent.includes(${JSON.stringify(filename)}))`, 'Editor did not finish loading the Files entry');
   await evalJs(`document.querySelector('.cm-content').focus()`);
   await typeText(expectedText);
   if (await readEditorText() !== expectedText) throw new Error('Editor did not accept the complete round-trip text');

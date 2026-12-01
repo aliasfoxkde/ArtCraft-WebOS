@@ -886,3 +886,11 @@ the asynchronous Files path had loaded. The sweep now waits for the visible
 Editor tab name to match `editor-roundtrip.txt` before typing. The other 32
 full-sweep phases passed; CI stopped before the targeted Editor step. CodeQL
 analysis run `46761094662` passed. Re-run all exact-head gates after this fix.
+
+The second PR #67 run `46761950377` still failed at that wait. Inspection of
+Editor state showed that the earlier `app-editor` phase persists a scratch tab;
+`querySelector('.ed-name')` could keep returning that inactive first tab even
+after the Files buffer loaded. The readiness condition now searches all
+visible Editor tabs for the requested filename. The full sweep again passed 32
+other phases; the targeted step did not run. CodeQL run `46761950233` passed.
+Re-run exact-head gates.
