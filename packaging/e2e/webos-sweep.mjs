@@ -710,7 +710,12 @@ await phase('backup-restore-profile', async () => {
   if (!archiveSummary.excludedKv.includes('plugin.private') || archiveSummary.kvKeys.includes('plugin.private')) throw new Error('backup: unregistered database key was included');
   if (!archiveSummary.localKeys.includes('webos.notepad.v1') || !archiveSummary.paths.includes('/Home/Recovery/bytes.bin')) throw new Error('backup: expected supported data is missing');
 
-  const backupAssetUrl = await evalJs(`performance.getEntriesByType('resource').map((entry) => entry.name).find((name) => /\/assets\/backup-[^/]+\.js(?:\?|$)/.test(name)) || ''`);
+  curSubstep = 'find backup module asset';
+  const backupAssetUrls = await evalJs(`performance.getEntriesByType('resource').map((entry) => entry.name)`);
+  const backupAssetUrl = backupAssetUrls.find((name) => {
+    const { pathname } = new URL(name);
+    return pathname.startsWith('/assets/backup-') && pathname.endsWith('.js');
+  }) || '';
   if (!backupAssetUrl) throw new Error('backup: built backup module was not loaded by the Files action');
   const archiveBase64 = Buffer.from(archiveText, 'utf8').toString('base64');
   curSubstep = 'load backup module';
