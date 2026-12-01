@@ -104,9 +104,11 @@ export async function handleBridge(files, app, event) {
 }
 
 /* Make a child→host request from the app side and await the matching reply.
-   Used by tests and the same-origin fixture; real embedded apps can hand-roll
-   the same three lines. targetOrigin must be the HOST's origin. */
-export function bridgeRequest(win, request, timeoutMs = 10000) {
+   The caller must provide the trusted host origin; replies are accepted only
+   from that origin and the exact target window. */
+export function bridgeRequest(win, request, targetOrigin, timeoutMs = 10000) {
+  const hostOrigin = new URL(targetOrigin).origin;
+  if (hostOrigin === 'null') throw new TypeError('a trusted host origin is required');
   const requestId = `req-${globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)}`;
   let timer;
   let resolve;
@@ -114,6 +116,7 @@ export function bridgeRequest(win, request, timeoutMs = 10000) {
   const handler = { current: null };
   const clear = () => { clearTimeout(timer); window.removeEventListener('message', handler.current); };
   handler.current = (event) => {
+    if (event.source !== win || event.origin !== hostOrigin) return;
     const r = event.data;
     if (!r || r.source !== 'webos-host' || r.requestId !== requestId) return;
     clear();
@@ -125,7 +128,7 @@ export function bridgeRequest(win, request, timeoutMs = 10000) {
     reject = rej;
     timer = setTimeout(() => { clear(); reject(new Error('bridge timeout')); }, timeoutMs);
     window.addEventListener('message', handler.current);
-    win.postMessage({ source: 'webos-app', requestId, ...request }, '*');
+    win.postMessage({ source: 'webos-app', requestId, ...request }, hostOrigin);
   }).finally(clear);
 }
 
@@ -136,15 +139,18 @@ export function bridgeRequest(win, request, timeoutMs = 10000) {
    Returns the reply payload on ok, throws on timeout or error reply. */
 export function postToApp(frame, request, source, timeoutMs = 15000) {
   const requestId = `req-${globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)}`;
+  const targetOrigin = new URL(frame.src, window.location.href).origin;
+  const targetWindow = frame.contentWindow;
   let timer;
   let resolve;
   let reject;
   const handler = { current: null };
   const clear = () => {
     clearTimeout(timer);
-    frame.contentWindow?.removeEventListener('message', handler.current);
+    targetWindow?.removeEventListener('message', handler.current);
   };
   handler.current = (event) => {
+    if (event.source !== targetWindow || event.origin !== targetOrigin) return;
     const r = event.data;
     if (!r || r.source !== source || r.requestId !== requestId) return;
     clear();
@@ -155,7 +161,7 @@ export function postToApp(frame, request, source, timeoutMs = 15000) {
     resolve = res;
     reject = rej;
     timer = setTimeout(() => { clear(); reject(new Error(`postToApp timeout (${source})`)); }, timeoutMs);
-    frame.contentWindow.addEventListener('message', handler.current);
-    frame.contentWindow.postMessage({ source: 'webos-host', requestId, ...request }, '*');
+    targetWindow.addEventListener('message', handler.current);
+    targetWindow.postMessage({ source: 'webos-host', requestId, ...request }, targetOrigin);
   }).finally(clear);
 }

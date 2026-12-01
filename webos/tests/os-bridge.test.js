@@ -20,6 +20,11 @@ function fakeFiles(existing = []) {
 }
 
 const evt = (data, origin = ORIGIN) => ({ data, origin });
+const sendMessage = (data, origin, source) => {
+  const event = new MessageEvent('message', { data, origin });
+  Object.defineProperty(event, 'source', { value: source });
+  window.dispatchEvent(event);
+};
 
 const saveBlob = (text = 'hi') => new Blob([text], { type: 'text/plain' });
 
@@ -143,31 +148,32 @@ describe('dispatch', () => {
 });
 
 describe('bridgeRequest', () => {
-  it('resolves the matching reply and ignores unrelated messages', async () => {
+  it('sends to the configured host origin and ignores other origins and windows', async () => {
     const win = { postMessage: vi.fn() };
-    const p = bridgeRequest(win, { type: 'webos:file-list' }, 500);
+    const p = bridgeRequest(win, { type: 'webos:file-list' }, 'https://host.example/path', 500);
     expect(win.postMessage).toHaveBeenCalledTimes(1);
     const sent = win.postMessage.mock.calls[0][0];
     expect(sent).toMatchObject({ source: 'webos-app', type: 'webos:file-list' });
-    // wrong requestId, wrong source — both ignored
-    window.dispatchEvent(new MessageEvent('message', { data: { source: 'webos-host', requestId: 'other', ok: true, payload: 'x' } }));
-    window.dispatchEvent(new MessageEvent('message', { data: { source: 'webos-app', requestId: sent.requestId, ok: true, payload: 'x' } }));
-    window.dispatchEvent(new MessageEvent('message', { data: { source: 'webos-host', requestId: sent.requestId, ok: true, payload: { files: ['a.txt'] } } }));
+    expect(win.postMessage.mock.calls[0][1]).toBe('https://host.example');
+    sendMessage({ source: 'webos-host', requestId: sent.requestId, ok: true, payload: 'wrong origin' }, 'https://evil.example', win);
+    sendMessage({ source: 'webos-host', requestId: sent.requestId, ok: true, payload: 'wrong window' }, 'https://host.example', {});
+    sendMessage({ source: 'webos-host', requestId: 'other', ok: true, payload: 'wrong id' }, 'https://host.example', win);
+    sendMessage({ source: 'webos-host', requestId: sent.requestId, ok: true, payload: { files: ['a.txt'] } }, 'https://host.example', win);
     await expect(p).resolves.toEqual({ files: ['a.txt'] });
   });
 
   it('rejects ok:false replies with the error text', async () => {
     const win = { postMessage: vi.fn() };
-    const p = bridgeRequest(win, { type: 'webos:file-open', path: 'x' }, 500);
+    const p = bridgeRequest(win, { type: 'webos:file-open', path: 'x' }, 'https://host.example', 500);
     const { requestId } = win.postMessage.mock.calls[0][0];
-    window.dispatchEvent(new MessageEvent('message', { data: { source: 'webos-host', requestId, ok: false, error: 'not found' } }));
+    sendMessage({ source: 'webos-host', requestId, ok: false, error: 'not found' }, 'https://host.example', win);
     await expect(p).rejects.toThrow('not found');
   });
 
   it('times out when no reply ever lands, and stops listening', async () => {
     vi.useFakeTimers();
     const removeSpy = vi.spyOn(window, 'removeEventListener');
-    const p = bridgeRequest({ postMessage: vi.fn() }, { type: 'webos:file-list' }, 50);
+    const p = bridgeRequest({ postMessage: vi.fn() }, { type: 'webos:file-list' }, 'https://host.example', 50);
     const assertion = expect(p).rejects.toThrow('bridge timeout');
     await vi.advanceTimersByTimeAsync(60);
     await assertion;
@@ -185,9 +191,9 @@ describe('bridge — residual defensive arms', () => {
       removeEventListener: (evt, _h) => { delete handlers[evt]; },
       postMessage: vi.fn(),
     };
-    const frame = { contentWindow };
-    const fire = (data, source = 'firecraft') =>
-      handlers['message']?.({ data: { ...data, source } });
+    const frame = { contentWindow, src: 'https://firecraft.example/app' };
+    const fire = (data, source = 'firecraft', origin = 'https://firecraft.example', eventSource = contentWindow) =>
+      handlers['message']?.({ data: { ...data, source }, origin, source: eventSource });
     return { frame, contentWindow, fire };
   }
 
@@ -223,9 +229,9 @@ describe('bridge — residual defensive arms', () => {
 
   it('bridgeRequest rejects with the generic message when ok is falsy without error', async () => {
     const win = { postMessage: vi.fn() };
-    const p = bridgeRequest(win, { type: 'webos:file-list' }, 500);
+    const p = bridgeRequest(win, { type: 'webos:file-list' }, 'https://host.example', 500);
     const { requestId } = win.postMessage.mock.calls[0][0];
-    window.dispatchEvent(new MessageEvent('message', { data: { source: 'webos-host', requestId, ok: false } }));
+    sendMessage({ source: 'webos-host', requestId, ok: false }, 'https://host.example', win);
     await expect(p).rejects.toThrow('bridge error');
   });
 
@@ -239,10 +245,10 @@ describe('bridge — residual defensive arms', () => {
       vi.stubGlobal('crypto', { ...globalThis.crypto, randomUUID: undefined });
     }
     const win = { postMessage: vi.fn() };
-    const p = bridgeRequest(win, { type: 'webos:file-list' }, 500);
+    const p = bridgeRequest(win, { type: 'webos:file-list' }, 'https://host.example', 500);
     const sent = win.postMessage.mock.calls[0][0];
     expect(sent.requestId).toMatch(/^req-[a-z0-9]+$/u); // Math.random slice: no dashes after the prefix
-    window.dispatchEvent(new MessageEvent('message', { data: { source: 'webos-host', requestId: sent.requestId, ok: true, payload: 1 } }));
+    sendMessage({ source: 'webos-host', requestId: sent.requestId, ok: true, payload: 1 }, 'https://host.example', win);
     await expect(p).resolves.toBe(1);
     try {
       if (desc) Object.defineProperty(globalThis.crypto, 'randomUUID', desc);
@@ -256,7 +262,10 @@ describe('bridge — residual defensive arms', () => {
     let sentId;
     contentWindow.postMessage.mockImplementation((msg) => { sentId = msg.requestId; });
     const p = postToApp(frame, { type: 'ping' }, 'firecraft', 5000);
+    expect(contentWindow.postMessage.mock.calls[0][1]).toBe('https://firecraft.example');
     window.dispatchEvent(new MessageEvent('message', { data: null })); // null-data guard
+    fire({ requestId: sentId, ok: true }, 'firecraft', 'https://evil.example'); // wrong origin
+    fire({ requestId: sentId, ok: true }, 'firecraft', 'https://firecraft.example', {}); // wrong window
     fire({ requestId: sentId, ok: true }, 'other-source'); // wrong source
     fire({ requestId: 'nope', ok: true }, 'firecraft'); // wrong id
     fire({ requestId: sentId, ok: false }, 'firecraft'); // ok:false with no error → source fallback

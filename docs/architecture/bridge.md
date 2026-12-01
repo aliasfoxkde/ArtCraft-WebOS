@@ -73,10 +73,13 @@ structured-cloned, so any Cloneable payload works; text apps typically use
 ## Minimal client
 
 ```js
+const WEBOS_HOST_ORIGIN = 'https://artcraft-webos.pages.dev'; // set to the trusted embedding host
+
 function bridgeRequest(type, payload = {}) {
   const requestId = crypto.randomUUID();
   return new Promise((resolve, reject) => {
     const onMsg = (e) => {
+      if (e.source !== window.parent || e.origin !== WEBOS_HOST_ORIGIN) return;
       const r = e.data;
       if (r?.source === 'webos-host' && r.requestId === requestId) {
         window.removeEventListener('message', onMsg);
@@ -84,7 +87,7 @@ function bridgeRequest(type, payload = {}) {
       }
     };
     window.addEventListener('message', onMsg);
-    window.parent.postMessage({ source: 'webos-app', requestId, type, ...payload }, '*');
+    window.parent.postMessage({ source: 'webos-app', requestId, type, ...payload }, WEBOS_HOST_ORIGIN);
   });
 }
 
