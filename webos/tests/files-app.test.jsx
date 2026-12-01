@@ -8,18 +8,22 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, act, fireEvent, cleanup } from '@testing-library/react';
 import { OSProvider, useOS } from '../src/os/state.jsx';
 
-const h = vi.hoisted(() => ({ files: [] }));
+const h = vi.hoisted(() => ({ files: [], kvEntries: [] }));
 const backupApi = vi.hoisted(() => ({
   BACKUP_LOCAL_STORAGE_KEYS: ['webos.notepad.v1'],
   BACKUP_KV_KEYS: ['sqlite.db'],
   createBackupBlob: vi.fn(async () => new Blob(['backup'])),
-  readBackupFile: vi.fn(async () => ({ counts: { files: 2, folders: 1, keyValues: 1, settings: 3 } })),
+  readBackupFile: vi.fn(async () => ({
+    counts: { files: 2, folders: 1, keyValues: 1, settings: 3 },
+    payloadBytes: 0, files: [], kvEntries: [], localStorageEntries: [],
+  })),
   restoreBackup: vi.fn(async () => {}),
 }));
 
 vi.mock('../src/os/backup.js', () => backupApi);
 
 vi.mock('../src/os/db.js', () => ({
+  dbReadState: async () => ({ files: h.files, kvEntries: h.kvEntries }),
   fileList: async () => h.files,
   fileGet: async (path) => {
     const r = h.files.find((f) => f.path === path && !f.dir);
@@ -56,8 +60,12 @@ beforeEach(() => {
   cleanup();
   document.body.innerHTML = '';
   h.files = [];
+  h.kvEntries = [];
   backupApi.createBackupBlob.mockReset().mockResolvedValue(new Blob(['backup']));
-  backupApi.readBackupFile.mockReset().mockResolvedValue({ counts: { files: 2, folders: 1, keyValues: 1, settings: 3 } });
+  backupApi.readBackupFile.mockReset().mockResolvedValue({
+    counts: { files: 2, folders: 1, keyValues: 1, settings: 3 },
+    payloadBytes: 0, files: [], kvEntries: [], localStorageEntries: [],
+  });
   backupApi.restoreBackup.mockReset().mockResolvedValue(undefined);
   // iframes/pdfs would really fetch; object URLs are asserted, not loaded
   vi.stubGlobal('fetch', () => new Promise(() => {}));
@@ -358,12 +366,19 @@ describe('Files — backup toolbar', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     backupApi.readBackupFile.mockResolvedValueOnce({
       counts: { files: 2, folders: 1, keyValues: 1, settings: 3 },
+      payloadBytes: 27,
+      files: [{ path: '/Home/real.txt' }, { path: '/Home/new.txt' }],
+      kvEntries: [['sqlite.db', new Uint8Array([1, 2])]],
+      localStorageEntries: [['webos.notepad.v1', '{"notes":[]}']],
       excludedLocalStorageKeys: ['webos.future'],
       excludedKvKeys: [],
     });
+    seed(fileRec('/Home/real.txt', 'old'), fileRec('/Home/removed.txt', 'old'));
+    h.kvEntries = [['sqlite.db', new Uint8Array([9])], ['plugin.private', 'preserve']];
+    localStorage.setItem('webos.notepad.v1', '{"notes":["old"]}');
     mountFiles();
     const restoreInput = screen.getByLabelText('Select WebOS backup file');
-    const file = new File(['{}'], 'workspace.json', { type: 'application/json' });
+    const file = new File(['hello'], 'workspace.json', { type: 'application/json' });
     await act(async () => { fireEvent.change(restoreInput, { target: { files: [file] } }); });
     expect(backupApi.readBackupFile).toHaveBeenCalledWith(file);
     expect(window.confirm).toHaveBeenCalled();
@@ -372,6 +387,11 @@ describe('Files — backup toolbar', () => {
     expect(window.confirm.mock.calls[0][0]).toContain('sqlite.db');
     expect(window.confirm.mock.calls[0][0]).toContain('webos.notepad.v1');
     expect(window.confirm.mock.calls[0][0]).toContain('webos.future');
+    expect(window.confirm.mock.calls[0][0]).toContain('Archive file: 5 B');
+    expect(window.confirm.mock.calls[0][0]).toContain('decoded data: 27 B');
+    expect(window.confirm.mock.calls[0][0]).toContain('/Home/real.txt');
+    expect(window.confirm.mock.calls[0][0]).toContain('/Home/removed.txt');
+    expect(window.confirm.mock.calls[0][0]).toContain('plugin.private');
     expect(backupApi.restoreBackup).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('status').textContent).toContain('Restore complete');
   });
