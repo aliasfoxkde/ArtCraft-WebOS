@@ -24,12 +24,13 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 
 ## Current receipts
 
-- Current main SHA: `8a85bddd8c64b341538e85045416efdeec50ff4a` (docs-only PR #59; application code SHA remains `a24c2bd45de5eb824f710da359b0c2515f339d50`).
+- Application code SHA after the last runtime PR: `a24c2bd45de5eb824f710da359b0c2515f339d50`. Docs-only PRs #58–#60 updated the audit and handoff; query GitHub's `main` ref for the latest docs commit SHA.
 - PR #57 exact-head CI: run `46634984735` (CI and E2E passed); CodeQL `46634984665` passed.
 - Main post-merge CI/E2E run `46635685658` and CodeQL run `46635685743` passed on the final application SHA.
 - PR #58 merged at `22d98a89dfa248e85543f5bdf53f99f67652f42b`; exact-head CI/E2E `46639946614` and CodeQL `46639946759` passed. Local docs coverage/reference tests passed (4 tests).
 - Post-merge checks on current main also passed: CI/E2E `46640593038` and CodeQL `46640593047`.
 - PR #59 merged at the current main SHA; exact-head CI/E2E `46642619956` and CodeQL `46642619921` passed, followed by main CI/E2E `46643254281` and CodeQL `46643254301`.
+- PR #60 exact-head CI/E2E `46644753126` and CodeQL `46644753180` passed; post-merge main CI/E2E `46645437331` and CodeQL `46645437336` passed.
 - PR #55/#56 main receipts and all issue, PR, alert, rule and branch details: [dated audit](../../research/GITHUB-STATE-AUDIT-2026-12-01.md).
 - Wiki repository is enabled and contains 16 content pages plus `_Footer.md` and `_Sidebar.md`. Published refreshed Home and Sidebar at Wiki commit `48b5bae6a1f47d08762fc7dc6c1f8d805e112a8c` and verified the remote `master` ref at that SHA.
 
