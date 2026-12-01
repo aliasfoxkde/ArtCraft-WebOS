@@ -55,6 +55,15 @@ for (const field of ['findings_by_severity', 'findings_by_category']) {
   }
 }
 
+// The inspection ledger follows scanner traversal order, which can differ
+// between runners even when the source and findings are identical.
+if (Array.isArray(stats.inspection_ledger?.units)) {
+  stats.inspection_ledger = {
+    ...stats.inspection_ledger,
+    units: [...stats.inspection_ledger.units].sort((a, b) => cmp(a.unit_id, b.unit_id)),
+  };
+}
+
 // --- drop the volatile per-finding id, then sort ------------------------------
 const findings = scan.findings.map(({ id, ...finding }) => finding);
 findings.sort(
