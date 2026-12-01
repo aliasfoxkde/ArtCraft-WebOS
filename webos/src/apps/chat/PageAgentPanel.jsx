@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { createRunCoordinator } from './pageAgentCoordinator.js';
 import {
   clearPageAgentToken, executePageAgentTask, hasPageAgentToken, loadPageAgentConfig,
   isStandaloneWindow, MAX_PAGE_AGENT_TASK_LENGTH,
@@ -36,8 +37,11 @@ export default function PageAgentPanel() {
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const runId = useRef(0);
-  const stoppedRun = useRef(null);
+  const [coordinator] = useState(() => createRunCoordinator({
+    runTask: executePageAgentTask,
+    stop: stopPageAgentTask,
+    revokeAuthorization: clearPageAgentToken,
+  }));
   const activityId = useRef(0);
   const standalone = isStandaloneWindow();
   const providerDestination = config.baseURL;
@@ -70,16 +74,16 @@ export default function PageAgentPanel() {
     setError('');
   };
   const disconnectExtension = () => {
-    clearPageAgentToken();
+    const wasRunning = coordinator.disconnect();
     setConnectedToken(false);
     setExtension({ available: false, version: '' });
     setConsent(false);
+    if (wasRunning) setStatus('stopping');
     setNotice('Page Agent authorization removed from this WebOS origin.');
     setError('');
   };
-  const run = async () => {
-    const currentRun = ++runId.current;
-    stoppedRun.current = null;
+  const run = () => {
+    if (busy) return;
     setBusy(true);
     setConsent(false);
     setStatus('running');
@@ -87,35 +91,29 @@ export default function PageAgentPanel() {
     setActivity([]);
     setError('');
     setNotice('');
-    executePageAgentTask(task, {
-        ...config, apiKey: apiKey.trim(), onStatusChange: (nextStatus) => {
-          if (currentRun !== runId.current || stoppedRun.current === currentRun) return;
-          setStatus(nextStatus);
-        },
-        onActivity: (item) => {
-          if (currentRun !== runId.current || stoppedRun.current === currentRun) return;
-          setActivity((items) => [...items.slice(-(MAX_ACTIVITY_ENTRIES - 1)), {
-            id: ++activityId.current, label: activityLabel(item),
-          }]);
-        },
-      }).then((outcome) => {
-      if (currentRun !== runId.current || stoppedRun.current === currentRun) return;
-      setStatus(outcome?.success ? 'completed' : 'error');
-      setResult(typeof outcome?.data === 'string' ? outcome.data : 'The agent returned no text result.');
-    }).catch((err) => {
-      if (currentRun !== runId.current || stoppedRun.current === currentRun) return;
-      setStatus('error');
-      setError(err?.message || 'The browser task failed.');
+    const pending = coordinator.run(task, {
+      ...config, apiKey: apiKey.trim(),
+    }, {
+      onStatusChange: setStatus,
+      onActivity: (item) => setActivity((items) => [...items.slice(-(MAX_ACTIVITY_ENTRIES - 1)), {
+        id: ++activityId.current, label: activityLabel(item),
+      }]),
+    }, {
+      consented: consent,
+      connected: connectedToken,
+      available: extension.available && !standalone,
+    });
+    if (!pending) return;
+    pending.then((outcome) => {
+      setStatus(outcome.status);
+      if (outcome.result) setResult(outcome.result);
+      if (outcome.error) setError(outcome.error);
     }).finally(() => {
-      if (currentRun !== runId.current) return;
-      if (stoppedRun.current === currentRun) setStatus('stopped');
       setBusy(false);
     });
   };
   const stop = () => {
-    stoppedRun.current = runId.current;
-    try { stopPageAgentTask(); } catch { /* extension may have disconnected */ }
-    setStatus('stopping');
+    if (coordinator.stop()) setStatus('stopping');
   };
 
   return (

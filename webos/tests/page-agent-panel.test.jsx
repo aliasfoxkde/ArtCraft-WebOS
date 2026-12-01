@@ -278,6 +278,26 @@ describe('Page Agent panel', () => {
     expect(button(container, 'Run browser task')).toBeDefined();
   });
 
+  it('stops an active task before disconnecting and ignores its late result', async () => {
+    let resolveTask;
+    bridge.pageAgentExtensionStatus.mockReturnValue({ available: true, version: '2.0' });
+    bridge.hasPageAgentToken.mockReturnValue(true);
+    bridge.executePageAgentTask.mockImplementation(() => new Promise((resolve) => { resolveTask = resolve; }));
+    const { container } = render(<PageAgentPanel />);
+
+    fireEvent.change(byId(container, 'pa-task'), { target: { value: 'Do a browser task' } });
+    fireEvent.click(byId(container, 'pa-agent-consent'));
+    await act(async () => { fireEvent.click(button(container, 'Run browser task')); });
+    fireEvent.click(button(container, 'Disconnect'));
+
+    expect(bridge.stopPageAgentTask).toHaveBeenCalledOnce();
+    expect(bridge.clearPageAgentToken).toHaveBeenCalledOnce();
+    expect(container.textContent).toContain('Result · stopping');
+    await act(async () => { resolveTask({ success: true, data: 'late result' }); });
+    expect(container.textContent).toContain('Result · stopped');
+    expect(container.textContent).not.toContain('late result');
+  });
+
   it('keeps a stopped state when the extension resolves the task later', async () => {
     let resolveTask;
     bridge.pageAgentExtensionStatus.mockReturnValue({ available: true, version: '2.0' });

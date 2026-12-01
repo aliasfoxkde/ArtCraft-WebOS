@@ -755,4 +755,47 @@ The first full `npm run ci` found four older `postToApp` tests still using
 the incorrect iframe listener simulation. Those fixtures were updated. The
 latest full local CI passed: 100 test files, 1,564 tests, 98.81% statements /
 94.86% branches / 98.96% functions / 99.90% lines, plus ESLint and Vite build.
-PR #63 checks and the final independent reviews must rerun on the updated head.
+PR #63 exact-head CI/E2E `46731295376` and CodeQL `46731295296` passed, as did
+post-merge main CI/E2E `46732222512` and CodeQL `46732222526`. Independent
+Standards/Spec reviews passed after the public Files-list deletion assertion,
+the canonical RPC documentation link and its stale anchor were corrected.
+Authenticated GitHub refresh after merge showed no open PRs, six open issues
+(#13, #16, #18, #19, #21, #37), and zero open CodeQL, Dependabot or secret
+alerts. The reviewed PR branch was automatically deleted after merge.
+
+## 2026-12-01 — Page Agent lifecycle coordinator start
+
+Started Phase E on `codex/page-agent-lifecycle-20261201` from verified main
+`5bf0eb2356997257335913a856de6cf15032025f`. Inspection found run IDs,
+stopped-run tracking, callback guards, result mapping and extension stop
+behavior inside `PageAgentPanel.jsx`, while the existing tests cover consent,
+token persistence, disconnect, provider errors, stop races and PWA limits.
+Added a small coordinator for a single active run, callback filtering,
+stopped/late outcomes, error mapping and extension stop handling. Its direct
+test import failed before the new module existed. After implementation,
+focused coordinator/panel/bridge/module-index tests passed (43 tests). Full
+local CI passed at 101 files/1,568 tests (98.82% statements, 94.85% branches,
+98.96% functions, 99.90% lines), and Aegis baseline check/scan passed. The
+first Spec review found disconnect did not stop an active task and consent /
+authorization admission still sat in the panel. Test-first follow-up now
+covers those lifecycle rules and a panel disconnect race. A second Spec
+review found a queued task could still start after synchronous disconnect; a
+red test reproduced the race and the coordinator now checks run state before
+invocation. Final local CI passed at 101 files/1,574 tests (98.83% statements,
+94.86% branches, 99.01% functions, 99.90% lines). Aegis 0.6.6 generated
+1,397 findings with zero fingerprints moved; baseline check passed and scan
+found no findings beyond the triaged baseline. Independent Standards review
+found no blocking implementation finding and Spec review found zero remaining
+findings.
+
+Phase E promotion — PR #64 opened at `00fbbee974f7764f5c6f90b59c2a6d84154e357e`.
+Exact-head CI/E2E run `46743293652` and CodeQL run `46743293289` passed. CI
+passed Aegis and baseline verification, lint, docs coverage, contrast,
+tests/coverage, build, and the browser sweep; it uploaded 51 screenshots. The
+Page Agent screenshot was reviewed. Dependency Review did not trigger because
+the workflow only runs when package manifests or locks change. The initial PR
+creation command was denied because admission parsing treated Aegis scan
+wording in the PR-body heredoc as an actual scan command; separating the body
+file from the `gh pr create` command resolved it. No policy or branch
+protection was bypassed. Commit `e963893` corrects the status records; exact-
+head checks must pass on that commit before merge and main verification.
