@@ -18,6 +18,7 @@ import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { formatSweepResult } from './log-format.js';
 import { waitForPageTarget } from './targets.js';
 
 const PORT = Number(process.env.SWEEP_PORT || 4219);
@@ -1036,7 +1037,7 @@ await phase('persistence', async () => {
 /* ================ verdict ================ */
 const fails = results.filter((r) => !r.ok);
 console.log('\n=== SWEEP RESULTS ===');
-for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.phase}${r.note ? '  — ' + r.note : ''}`);
+for (const r of results) console.log(formatSweepResult(r));
 console.log(`\npage errors: ${errors.length}`);
 errors.slice(0, 12).forEach((e) => console.log(`  [${e.phase}] ${JSON.stringify(String(e.text).slice(0, 200))}`));
 console.log(`\nSWEEP: ${fails.length === 0 && errors.length === 0 ? 'PASS' : 'FAIL'} (${results.filter(r=>r.ok).length}/${results.length} phases green, ${errors.length} errors)`);
