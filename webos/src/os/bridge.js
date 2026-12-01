@@ -149,7 +149,7 @@ export function postToApp(frame, request, source, timeoutMs = 15000) {
   const handler = { current: null };
   const clear = () => {
     clearTimeout(timer);
-    targetWindow?.removeEventListener('message', handler.current);
+    window.removeEventListener('message', handler.current);
   };
   handler.current = (event) => {
     if (event.source !== targetWindow || event.origin !== targetOrigin) return;
@@ -163,7 +163,7 @@ export function postToApp(frame, request, source, timeoutMs = 15000) {
     resolve = res;
     reject = rej;
     timer = setTimeout(() => { clear(); reject(new Error(`postToApp timeout (${source})`)); }, timeoutMs);
-    targetWindow.addEventListener('message', handler.current);
+    window.addEventListener('message', handler.current);
     targetWindow.postMessage({ source: 'webos-host', requestId, ...request }, targetOrigin);
   }).finally(clear);
 }

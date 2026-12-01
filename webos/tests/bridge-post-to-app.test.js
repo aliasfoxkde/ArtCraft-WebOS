@@ -3,20 +3,14 @@ import { describe, it, expect, vi } from 'vitest';
 import { postToApp } from '../src/os/bridge.js';
 
 function makeFrame() {
-  const handlers = {};
   const src = 'https://app.example/game';
-  const contentWindow = {
-    addEventListener: (evt, h) => { handlers[evt] = h; },
-    removeEventListener: (evt, _h) => { delete handlers[evt]; },
-    postMessage: vi.fn(),
-  };
+  const contentWindow = { postMessage: vi.fn() };
   const frame = { contentWindow, src };
-  const fire = (data, source = 'firecraft') =>
-    handlers['message']?.({
-      data: { ...data, source },
-      source: contentWindow,
-      origin: new URL(src).origin,
-    });
+  const fire = (data, source = 'firecraft', origin = new URL(src).origin, eventSource = contentWindow) => {
+    const event = new MessageEvent('message', { data: { ...data, source }, origin });
+    Object.defineProperty(event, 'source', { value: eventSource });
+    window.dispatchEvent(event);
+  };
   return { frame, contentWindow, fire };
 }
 

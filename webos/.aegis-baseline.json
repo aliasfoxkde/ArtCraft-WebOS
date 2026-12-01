@@ -10646,7 +10646,7 @@
       "description": "Verbose try-catch blocks detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "try-catch-bulk:src/os/bridge.js:23:2a3e552302b6c45c9db4de3be64afaef80a8f1aa276f2b3411038fc9ee154077",
+      "fingerprint": "try-catch-bulk:src/os/bridge.js:23:54c2f8ae149ec31e263da72981b66861913061dd5e34a05d83b1d0584bb13f25",
       "stable_id": "aegis-a5864b741e1ece9d9fd95197f98681c058cc85174a4dd9e9f3b3fa2b7521bb9f"
     },
     {
@@ -10656,14 +10656,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/bridge.js",
-        "line": 32,
+        "line": 33,
         "column": 15
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/bridge.js:32:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-a9e5eed01c24c17c4be21a591c0357fe84071211485c31b4fd6d4a5942046e27"
+      "fingerprint": "slop-em-dash:src/os/bridge.js:33:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-18fed9e6b4c20be8f8e39fce03aab9825125129f9e0fcc53ba13325ebcd28ac2"
     },
     {
       "pattern": "slop-em-dash",
@@ -10672,14 +10672,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/bridge.js",
-        "line": 52,
+        "line": 53,
         "column": 38
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/bridge.js:52:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-869115fb295b24a6033f8f87e58f0d01190b0916bd8c4e2da0e746be310c4bfe"
+      "fingerprint": "slop-em-dash:src/os/bridge.js:53:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-093ca3d39f902a2c68d54741c9e0c85c3bdd66d03ef8ff5a05e6afe2888275f6"
     },
     {
       "pattern": "interpretability-tool",
@@ -10688,14 +10688,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/bridge.js",
-        "line": 52,
+        "line": 53,
         "column": 56
       },
       "description": "Interpretability tool reference detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "interpretability-tool:src/os/bridge.js:52:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
-      "stable_id": "aegis-75b8c4fcedd58889ac5cf20dd8876d6b4d9447d0c8dc69e034dab9aefc99581b"
+      "fingerprint": "interpretability-tool:src/os/bridge.js:53:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
+      "stable_id": "aegis-8c22d8f418ed7a50cb3e99b5a83cdbdbbcc63d7f095db54bb21bc21328dae44f"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -10704,14 +10704,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/bridge.js",
-        "line": 68,
+        "line": 70,
         "column": 11
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/bridge.js:68:7dbb01b1750c0b847e602b11a148fd4c2e85a44572f6471d0fc775ee82d8f60a",
-      "stable_id": "aegis-ba9a246b083354578351733ee23b6a01cb24441dc2dd1b57397ba618fe2dc5c4"
+      "fingerprint": "react-missing-key-prop:src/os/bridge.js:70:7dbb01b1750c0b847e602b11a148fd4c2e85a44572f6471d0fc775ee82d8f60a",
+      "stable_id": "aegis-65e31d5e8094eb4d3b4e92a540db8329e818cc645cb1256fe38c25731693bdea"
     },
     {
       "pattern": "magic-number",
@@ -10720,14 +10720,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/os/bridge.js",
-        "line": 109,
+        "line": 111,
         "column": 71
       },
       "description": "Magic number detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "magic-number:src/os/bridge.js:109:39e5b4830d4d9c14db7368a95b65d5463ea3d09520373723430c03a5a453b5df",
-      "stable_id": "aegis-3cd4a1122ad3d19ce57d530fdeba9806eefd7333eef9963b6d45531d4bf5ee5e"
+      "fingerprint": "magic-number:src/os/bridge.js:111:39e5b4830d4d9c14db7368a95b65d5463ea3d09520373723430c03a5a453b5df",
+      "stable_id": "aegis-08598031c514476978ef6f9b97dc7a4af070b7f9bd5646839e388359c8530b9e"
     },
     {
       "pattern": "zip-code",
@@ -10736,14 +10736,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/bridge.js",
-        "line": 109,
+        "line": 111,
         "column": 71
       },
       "description": "US ZIP code detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "zip-code:src/os/bridge.js:109:39e5b4830d4d9c14db7368a95b65d5463ea3d09520373723430c03a5a453b5df",
-      "stable_id": "aegis-bc8530acb75b717c6bb5cf662457c0653e3d6778e6b7e2f76ed8e42152a7a1ad"
+      "fingerprint": "zip-code:src/os/bridge.js:111:39e5b4830d4d9c14db7368a95b65d5463ea3d09520373723430c03a5a453b5df",
+      "stable_id": "aegis-8912312bcafea651cc358530a1a400fea499c74cd58aa031549aa3f4b3befdf1"
     },
     {
       "pattern": "insecure-random",
@@ -10752,14 +10752,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/bridge.js",
-        "line": 112,
+        "line": 114,
         "column": 65
       },
       "description": "Insecure random number generation (Math.random)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "insecure-random:src/os/bridge.js:112:70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
-      "stable_id": "aegis-06f6e8bfa71c87c74d80d596307262489958c8fa8f0644edb3a0c34b0d23edaf"
+      "fingerprint": "insecure-random:src/os/bridge.js:114:70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
+      "stable_id": "aegis-c26eb925bf54b8ddd30bf4e8bb75def1e44db9df7af97df486b94eb1c504cb08"
     },
     {
       "pattern": "event-listener-leak",
@@ -10768,14 +10768,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/os/bridge.js",
-        "line": 130,
+        "line": 132,
         "column": 12
       },
       "description": "Event listener added without removeEventListener",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "event-listener-leak:src/os/bridge.js:130:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
-      "stable_id": "aegis-79927f3924f485b3faff44dfb9a7a179750fa1d8c81fb71694ed8ddb183962fd"
+      "fingerprint": "event-listener-leak:src/os/bridge.js:132:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
+      "stable_id": "aegis-0eaaf1ab369f7f7c71ce7f8a04d8dd35ef6e45943a873d92a4663ad7ab46797f"
     },
     {
       "pattern": "magic-number",
@@ -10784,14 +10784,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/os/bridge.js",
-        "line": 140,
+        "line": 142,
         "column": 63
       },
       "description": "Magic number detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "magic-number:src/os/bridge.js:140:d4c999ae43633bd2036188d2bca68e1be8202b2cc1f3a1c42a728eaff7d2483d",
-      "stable_id": "aegis-f4950f2e405699d7f98f5cff680270353a813caef7b0341a724acb4600cf74a6"
+      "fingerprint": "magic-number:src/os/bridge.js:142:d4c999ae43633bd2036188d2bca68e1be8202b2cc1f3a1c42a728eaff7d2483d",
+      "stable_id": "aegis-61973583c2887f950a6eacdec3adb8059f604f833695e27073cde9947797af40"
     },
     {
       "pattern": "zip-code",
@@ -10800,14 +10800,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/bridge.js",
-        "line": 140,
+        "line": 142,
         "column": 63
       },
       "description": "US ZIP code detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "zip-code:src/os/bridge.js:140:d4c999ae43633bd2036188d2bca68e1be8202b2cc1f3a1c42a728eaff7d2483d",
-      "stable_id": "aegis-49cfbfab7c3fbb1d23a0f00463512215088c6c8811d130f915d0dbf7cb1a7722"
+      "fingerprint": "zip-code:src/os/bridge.js:142:d4c999ae43633bd2036188d2bca68e1be8202b2cc1f3a1c42a728eaff7d2483d",
+      "stable_id": "aegis-fa7185699e05d79421ec82e9f7e29f4a972f9677df9a90900c53751e96b03afc"
     },
     {
       "pattern": "insecure-random",
@@ -10816,14 +10816,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/bridge.js",
-        "line": 141,
+        "line": 143,
         "column": 65
       },
       "description": "Insecure random number generation (Math.random)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "insecure-random:src/os/bridge.js:141:70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
-      "stable_id": "aegis-04ab287dc3c62b2fa83ce27f8b84609ae0f36cd512b76a82c9bda98c73a6477d"
+      "fingerprint": "insecure-random:src/os/bridge.js:143:70e9d248688717df77bfb739b2384e84959ac43eb35ff5df19415eb1ca72c7be",
+      "stable_id": "aegis-386cff3533b6b8e484dbf6a41b6e3c4d2f5ba7c5dc58560187d4e73e668c50e8"
     },
     {
       "pattern": "event-listener-leak",
@@ -10832,14 +10832,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/os/bridge.js",
-        "line": 164,
-        "column": 18
+        "line": 166,
+        "column": 12
       },
       "description": "Event listener added without removeEventListener",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "event-listener-leak:src/os/bridge.js:164:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
-      "stable_id": "aegis-b596cff4a23b11cc1d406cd84f40f8e8db66587278d14b00b284003abc89b618"
+      "fingerprint": "event-listener-leak:src/os/bridge.js:166:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
+      "stable_id": "aegis-dcda1efd5d75645e1088317ec10a7aac5f58076a63b01e26e98c14164664fbc5"
     },
     {
       "pattern": "slop-em-dash",
@@ -22677,7 +22677,7 @@
     "files_scanned": 124,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 830133,
+    "bytes_scanned": 830258,
     "finding_count": 1397,
     "suppressed_count": 0,
     "patterns_matched": 501,

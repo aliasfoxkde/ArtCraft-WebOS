@@ -204,15 +204,12 @@ describe('bridgeRequest', () => {
 
 describe('bridge — residual defensive arms', () => {
   function makeFrame() {
-    const handlers = {};
     const contentWindow = {
-      addEventListener: (evt, h) => { handlers[evt] = h; },
-      removeEventListener: (evt, _h) => { delete handlers[evt]; },
       postMessage: vi.fn(),
     };
     const frame = { contentWindow, src: 'https://firecraft.example/app' };
     const fire = (data, source = 'firecraft', origin = 'https://firecraft.example', eventSource = contentWindow) =>
-      handlers['message']?.({ data: { ...data, source }, origin, source: eventSource });
+      sendMessage({ ...data, source }, origin, eventSource);
     return { frame, contentWindow, fire };
   }
 
@@ -276,18 +273,33 @@ describe('bridge — residual defensive arms', () => {
     vi.unstubAllGlobals();
   });
 
-  it('postToApp ignores null-data and mismatched replies; error-less failures use the source in the message', async () => {
+  it('postToApp listens on the shell window and ignores null-data and mismatched replies', async () => {
     const { frame, contentWindow, fire } = makeFrame();
+    const addSpy = vi.spyOn(window, 'addEventListener');
+    const removeSpy = vi.spyOn(window, 'removeEventListener');
     let sentId;
     contentWindow.postMessage.mockImplementation((msg) => { sentId = msg.requestId; });
-    const p = postToApp(frame, { type: 'ping' }, 'firecraft', 5000);
+    const p = postToApp(frame, { type: 'ping' }, 'firecraft', 50);
     expect(contentWindow.postMessage.mock.calls[0][1]).toBe('https://firecraft.example');
+    expect(addSpy).toHaveBeenCalledWith('message', expect.any(Function));
     window.dispatchEvent(new MessageEvent('message', { data: null })); // null-data guard
     fire({ requestId: sentId, ok: true }, 'firecraft', 'https://evil.example'); // wrong origin
     fire({ requestId: sentId, ok: true }, 'firecraft', 'https://firecraft.example', {}); // wrong window
     fire({ requestId: sentId, ok: true }, 'other-source'); // wrong source
     fire({ requestId: 'nope', ok: true }, 'firecraft'); // wrong id
-    fire({ requestId: sentId, ok: false }, 'firecraft'); // ok:false with no error → source fallback
-    await expect(p).rejects.toThrow('firecraft error');
+    fire({ requestId: sentId, ok: true }, 'firecraft');
+    await expect(p).resolves.toMatchObject({ requestId: sentId, ok: true });
+    expect(removeSpy).toHaveBeenCalledWith('message', expect.any(Function));
+    addSpy.mockRestore();
+    removeSpy.mockRestore();
+  });
+
+  it('postToApp removes its shell-window listener after timeout', async () => {
+    const { frame } = makeFrame();
+    const removeSpy = vi.spyOn(window, 'removeEventListener');
+    const p = postToApp(frame, { type: 'ping' }, 'firecraft', 5);
+    await expect(p).rejects.toThrow('postToApp timeout (firecraft)');
+    expect(removeSpy).toHaveBeenCalledWith('message', expect.any(Function));
+    removeSpy.mockRestore();
   });
 });

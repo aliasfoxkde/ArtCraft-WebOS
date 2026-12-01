@@ -20,6 +20,10 @@ Bring the current product acceptance, quality evidence, architecture boundaries,
 - Keep docs indexes, session history and Wiki navigation aligned; publish only after review and link checks.
 - Run full candidate CI/Aegis/CodeQL/dependency review/E2E and verify the deployed asset hashes.
 
+## Latest verified state (2026-12-01)
+
+PR #63 is the active Phase D candidate. Standards review found an implementation-coupled direct IndexedDB check; it was replaced with a public bridge-list assertion. Spec review found that `postToApp` was listening on the child iframe instead of the shell `window`; the code and browser-shaped tests now use the shell event target and verify listener cleanup. The filesystem and shell RPC contracts are both documented. Aegis v0.6.6 produced 1,397 findings before and after the code change; 13 line-sensitive fingerprints moved, with no semantic changes, and the generated baseline refresh passed. Latest full local CI passed: 100 test files / 1,564 tests; 98.81% statements, 94.86% branches, 98.96% functions, 99.90% lines; ESLint and Vite build passed. Latest-head GitHub CI/E2E, CodeQL and independent reviews remain pending.
+
 ## Non-goals
 
 Issue #37 does not authorize claiming native OS parity, a complete browser engine, complete Craft-app feature parity, universal browser storage durability, cloud identity/sync, AI provider availability, arbitrary WASM execution or a particular workflow-completion percentage. Do not fold issues #13, #16, #18, #19 or #21 into the MVP unless they are necessary for a tested #37 scenario.

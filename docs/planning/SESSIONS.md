@@ -738,9 +738,21 @@ The scoped tests and `git diff --check` pass; wait for host capacity before
 committing, then require exact-head CI/E2E, CodeQL and independent review.
 
 Follow-up, same session — unrelated workloads finished and root capacity
-returned to 11 GiB. Ran full local `npm run ci` on the final Phase D working
-tree before commit: ESLint passed; all 100 files and 1,563 tests passed;
-coverage was 98.83% statements / 94.88% branches / 99.01% functions /
-99.90% lines; Vite build passed. The earlier pending-gate note is retained
-as the accurate state at that time. Exact PR-head checks and reviews are
-still required.
+returned. The exact Phase D work exposed a latent shell-to-app RPC defect:
+`postToApp` listened for replies on the iframe window although browser child
+`parent.postMessage` events arrive on the shell window. Independent Spec
+review found it; tests now dispatch browser-shaped messages, check exact
+iframe source/origin and correlation, and verify cleanup on reply and timeout.
+The Files integration test checks deletion through the public bridge list
+reply. Both filesystem and shell RPC contracts are now documented, including
+Blob-only saves.
+
+The first GitHub Aegis run reported 13 moved fingerprints after source line
+shifts. The pinned v0.6.6 candidate comparison found 1,397 findings before
+and after with no semantic additions or removals; the repository baseline
+regeneration script refreshed the generated file and the Aegis gate passed.
+The first full `npm run ci` found four older `postToApp` tests still using
+the incorrect iframe listener simulation. Those fixtures were updated. The
+latest full local CI passed: 100 test files, 1,564 tests, 98.81% statements /
+94.86% branches / 98.96% functions / 99.90% lines, plus ESLint and Vite build.
+PR #63 checks and the final independent reviews must rerun on the updated head.
