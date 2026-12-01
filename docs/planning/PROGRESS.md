@@ -6,6 +6,10 @@ The application code SHA remains `a24c2bd45de5eb824f710da359b0c2515f339d50`; doc
 
 The FireCraft/WASM runtime branch remains preserved and is not merge-ready: clean-checkout build provisioning fails, its older lockfile has two high and one critical npm audit findings, and review found stale docs. Production still serves an older v3.25.0 bundle and was not redeployed in this remediation. Keep both facts visible as follow-ups; refresh live GitHub state before future action.
 
+## System improvement execution (2026-12-01; in progress)
+
+An isolated candidate branch `codex/system-improvement-20261201` is based on `e335e5357515b8f7c5363f65e24496173e8bf9a3`; five local commits add the phased improvement ledger, refreshed quality receipts, truthful Welcome storage/network disclosure, initial-modal focus wrapping, and Notes round-trip browser acceptance assertions. The original working tree remains untouched. Focused verification passed (78 tests across four files, then 15 Notepad tests and 4 docs tests); full `npm run ci` passed with 1,562 tests and 98.81/94.87/98.96/99.90 coverage, plus build. Aegis v0.6.6 checksum verification, scan, and normalized baseline check pass at 1,397 findings; semantic review found two removed low-confidence Welcome em-dash matches and no added finding. Authenticated GitHub refresh: main remains `e335e535`, zero open PRs, six open product issues, and zero open CodeQL/Dependabot/secret alerts. Local Chromium E2E is inconclusive (two runs, no screenshots, DevTools unresponsive before first phase); no E2E pass is claimed. Production asset hashes still differ from main CI. A TDD test-seam confirmation is pending; no PR has been opened. See [the active system-improvement ledger](../tasks/active/SYSTEM-IMPROVEMENT.md) for remaining gaps and gates.
+
 ## Historical repository audit (2026-11-30)
 
 The snapshot below is a historical starting point, not live GitHub state. It recorded 7 open issues and 9 open PRs at main `d08d2d11f6c5`. See [the 2026-11-30 inventory](../research/GITHUB-STATE-AUDIT-2026-11-30.md). The active execution plan is [REMEDIATION-HILLCLIMB.md](REMEDIATION-HILLCLIMB.md).

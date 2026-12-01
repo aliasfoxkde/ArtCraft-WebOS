@@ -70,7 +70,7 @@ This map is based on source review plus an independent read-only acceptance audi
 - Production deployment is external state. Preserve the currently served version as rollback and verify served hashes after deployment.
 - Some browser capability behavior cannot be asserted in happy-dom. Use the browser sweep/profile harness at the agreed user-facing seam.
 - Product and architecture changes need distinct commits/PRs. Do not combine a broad refactor with unrelated acceptance changes.
-- Test boundaries used under the user's blanket authorization to complete the roadmap: user-facing product flows in a browser; bridge behavior through public handlers plus iframe origin/source events; Page Agent behavior through a coordinator interface plus panel flows. Keep each seam focused and report any acceptance limitation.
+- Proposed test boundaries: user-facing product flows in a browser; bridge behavior through public handlers plus iframe origin/source events; Page Agent behavior through a coordinator interface plus panel flows. The repository TDD skill requires explicit agreement; clarification is pending before more test-dependent work or PR submission.
 
 ## Completion record
 

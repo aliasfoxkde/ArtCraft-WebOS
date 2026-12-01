@@ -1,3 +1,13 @@
+## 2026-12-01 — system improvement baseline and first acceptance slice
+
+- Refreshed authenticated GitHub state on `origin/main` `e335e5357515b8f7c5363f65e24496173e8bf9a3`: no open PRs; six open product issues (#13, #16, #18, #19, #21, #37); zero open CodeQL, Dependabot and secret-scanning alerts. Production still serves `webos-v3.25.0` asset hashes that differ from the current main build.
+- Created an isolated improvement branch with a phased task ledger and updated planning/task/docs/Wiki source indexes. Left the original dirty worktree unchanged.
+- Fixed modal initial focus so Shift+Tab wraps to the last dialog control; corrected Welcome copy to describe the curated catalogue, per-site browser-profile storage, possible eviction/data clearing, backup exclusions and network-dependent apps. Added Notes autosave/export-bytes/close-reopen/reload assertions to the browser sweep.
+- `npm run ci` passed: lint, 1,562 tests/100 files, 98.81% statements / 94.87% branches / 98.96% functions / 99.90% lines, and Vite build. Focused test receipts: 78 tests across four files; Notepad 15/15; docs coverage/reference 4/4. Aegis v0.6.6 checksum and scan passed; semantic comparison of the generated candidate found two fewer low-confidence Welcome em-dash matches, no new findings, and 19 line-shifted fingerprints. The scanner-generated baseline now checks clean at 1,397/1,397.
+- Local Chromium sweep is inconclusive: two runs produced no screenshots and DevTools stopped responding before the first phase. Stopped only owned browser/preview processes and verified port 4223 closed. No E2E pass is claimed.
+- Independent Spec review found the changes advance issue #37 without scope creep and correctly preserve remaining gaps. Standards review flagged the TDD seam agreement and the missing required `PROGRESS.md` / `SESSIONS.md` updates; both docs are now updated. A clarification asking the user to confirm test boundaries is pending. No PR was opened or merge/deployment attempted.
+- **Validation scope:** full local CI and Aegis passed; GitHub CodeQL/dependency review/E2E exact-head receipts, independent user confirmation, screenshot review, Wiki sync, deployment, issue closure, and architecture follow-on slices remain outstanding.
+
 ## 2026-12-01 — repository remediation implementation and verification
 
 - Merged docs PR #60 at main `d07a50ac00f1b66d7c58ab49bad165aac8b4011f`; exact-head CI/E2E `46644753126` and CodeQL `46644753180` passed, followed by post-merge main CI/E2E `46645437331` and CodeQL `46645437336`. Application code remains at `a24c2bd45de5eb824f710da359b0c2515f339d50`.

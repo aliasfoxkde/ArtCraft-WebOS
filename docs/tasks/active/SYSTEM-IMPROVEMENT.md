@@ -27,7 +27,7 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 ## Dependencies and gates
 
 1. Baseline and task ledger in the plan.
-2. Apply the proposed behavior seams under the user's blanket authorization to complete the roadmap; keep implementation narrow and validation claims evidence-backed.
+2. Confirm the proposed behavior seams with the user before further tests; review identified this TDD gate, and test-dependent PR work is paused pending the answer.
 3. Exact candidate PR checks and independent Standards/Spec review before merge.
 4. Deployment only after merge and release acceptance; record rollback build first.
 
@@ -57,6 +57,7 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 - Current main CI artifact uses `index-qu_aG5tX.js` / `index-BkezM_LH.css`; production serves `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css`. Deployment is therefore outstanding.
 - The #37 scenario map identifies first-run disclosures, full browser Notes/Files/Editor workflows, offline/reconnect, complete keyboard/screen-reader acceptance and exact-release deployment as gaps; see the plan's evidence table.
 - Welcome disclosures and keyboard focus behavior are now covered by focused component tests and a browser-sweep assertion. Notepad sweep coverage now includes edited content, persisted note state, exported Blob bytes, close/reopen and reload persistence. The local Chromium sweep remains inconclusive before first screenshot; see the plan completion record.
+- The repository TDD skill requires explicit agreement on test seams. The implementation prompt authorized all recommended work, but did not select the seams explicitly; a focused clarification is pending before more tests or PR submission.
 - Focused documentation validation: docs coverage and references, 4 tests passed on this branch after the index and quality updates.
 
 ## Completion record
