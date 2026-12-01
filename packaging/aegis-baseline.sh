@@ -24,7 +24,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
 WEBOS_DIR="$ROOT/webos"
 BASELINE="$WEBOS_DIR/.aegis-baseline.json"
-AEGIS_VERSION="${AEGIS_VERSION:-v0.6.4}"
+AEGIS_VERSION="${AEGIS_VERSION:-v0.6.6}"
 WORK_DIR="${AEGIS_WORK_DIR:-${TMPDIR:-/var/tmp}/aegis-$AEGIS_VERSION}"
 
 CHECK_ONLY=0

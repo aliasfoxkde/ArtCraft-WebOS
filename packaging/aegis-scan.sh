@@ -15,15 +15,15 @@
 #
 # Usage:
 #   packaging/aegis-scan.sh                 # scan webos/src against the baseline
-#   AEGIS_VERSION=v0.6.4 packaging/aegis-scan.sh
+#   AEGIS_VERSION=v0.6.6 packaging/aegis-scan.sh
 #
 # The baseline is webos/.aegis-baseline.json and must be regenerated with the
 # SAME pinned scanner version — see docs/planning/QUALITY-PROGRAM.md.
 
 set -euo pipefail
 
-AEGIS_VERSION="${AEGIS_VERSION:-v0.6.4}"
-AEGIS_SHA256="${AEGIS_SHA256:-cba86099574d76c3c31104bf0a006b6dddb3379cc921aef07f322cb2a8a7ee4c}"
+AEGIS_VERSION="${AEGIS_VERSION:-v0.6.6}"
+AEGIS_SHA256="${AEGIS_SHA256:-407baf725069f7075f3ed6e05538a8b17f6033286d6bce90302136669929d65d}"
 AEGIS_ASSET="aegis-linux-x86_64.tar.gz"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

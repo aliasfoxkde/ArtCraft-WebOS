@@ -39,6 +39,9 @@ jobs:
       - name: Security scan (Aegis)
         run: ../packaging/aegis-scan.sh
 
+      - name: Verify Aegis baseline matches the pinned scanner
+        run: ../packaging/aegis-baseline.sh --check
+
       - name: Shellcheck (packaging scripts)
         run: shellcheck ../packaging/*.sh
 
