@@ -8,6 +8,10 @@ const bridge = vi.hoisted(() => ({
   clearPageAgentToken: vi.fn(),
   executePageAgentTask: vi.fn(),
   hasPageAgentToken: vi.fn(),
+  isStandaloneWindow: vi.fn(() => {
+    try { return window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true; }
+    catch { return false; }
+  }),
   loadPageAgentConfig: vi.fn(),
   pageAgentExtensionStatus: vi.fn(),
   savePageAgentConfig: vi.fn(),
@@ -20,6 +24,7 @@ vi.mock('../src/apps/chat/pageAgentBridge.js', () => ({
   clearPageAgentToken: bridge.clearPageAgentToken,
   executePageAgentTask: bridge.executePageAgentTask,
   hasPageAgentToken: bridge.hasPageAgentToken,
+  isStandaloneWindow: bridge.isStandaloneWindow,
   loadPageAgentConfig: bridge.loadPageAgentConfig,
   pageAgentExtensionStatus: bridge.pageAgentExtensionStatus,
   savePageAgentConfig: bridge.savePageAgentConfig,
@@ -36,6 +41,7 @@ beforeEach(() => {
   bridge.clearPageAgentToken.mockReset();
   bridge.executePageAgentTask.mockReset();
   bridge.hasPageAgentToken.mockReset();
+  bridge.isStandaloneWindow.mockClear();
   bridge.loadPageAgentConfig.mockReset();
   bridge.pageAgentExtensionStatus.mockReset();
   bridge.savePageAgentConfig.mockReset();
@@ -48,8 +54,8 @@ beforeEach(() => {
   });
   bridge.hasPageAgentToken.mockReturnValue(false);
   bridge.pageAgentExtensionStatus.mockReturnValue({ available: false, version: '' });
-  bridge.savePageAgentConfig.mockImplementation((value) => value);
-  bridge.savePageAgentToken.mockReturnValue(true);
+  bridge.savePageAgentConfig.mockImplementation((value) => ({ ok: true, config: value }));
+  bridge.savePageAgentToken.mockReturnValue({ ok: true });
   bridge.executePageAgentTask.mockResolvedValue({ success: true, data: 'Task completed.' });
   bridge.stopPageAgentTask.mockImplementation(() => {});
 });
@@ -87,15 +93,15 @@ describe('Page Agent panel', () => {
   });
 
   it('reports provider configuration failures', () => {
-    bridge.savePageAgentConfig.mockImplementationOnce(() => { throw new Error('invalid endpoint'); });
+    bridge.savePageAgentConfig.mockReturnValueOnce({ ok: false, error: new Error('invalid endpoint') });
     const { container } = render(<PageAgentPanel />);
     fireEvent.click(button(container, 'Save provider settings'));
     expect(container.querySelector('[role="alert"]').textContent).toBe('invalid endpoint');
   });
 
   it('shows fallback messages when save operations fail without an error message', () => {
-    bridge.savePageAgentConfig.mockImplementationOnce(() => { throw {}; });
-    bridge.savePageAgentToken.mockImplementationOnce(() => { throw {}; });
+    bridge.savePageAgentConfig.mockReturnValueOnce({ ok: false, error: {} });
+    bridge.savePageAgentToken.mockReturnValueOnce({ ok: false, error: {} });
     const { container } = render(<PageAgentPanel />);
 
     fireEvent.click(button(container, 'Save provider settings'));
@@ -126,7 +132,7 @@ describe('Page Agent panel', () => {
   });
 
   it('reports invalid extension tokens and refreshes version fallback', () => {
-    bridge.savePageAgentToken.mockImplementationOnce(() => { throw new Error('bad extension token'); });
+    bridge.savePageAgentToken.mockReturnValueOnce({ ok: false, error: new Error('bad extension token') });
     const { container } = render(<PageAgentPanel />);
     fireEvent.change(byId(container, 'pa-extension-token'), { target: { value: 'bad-token' } });
     fireEvent.click(button(container, 'Save token'));
@@ -226,6 +232,47 @@ describe('Page Agent panel', () => {
     fireEvent.click(button(container, 'Stop task'));
     expect(bridge.stopPageAgentTask).toHaveBeenCalledOnce();
     expect(container.textContent).toContain('Result · stopped');
+  });
+
+  it('keeps a stopped state when the extension resolves the task later', async () => {
+    let resolveTask;
+    bridge.pageAgentExtensionStatus.mockReturnValue({ available: true, version: '2.0' });
+    bridge.executePageAgentTask.mockImplementation(() => new Promise((resolve) => { resolveTask = resolve; }));
+    const { container } = render(<PageAgentPanel />);
+
+    fireEvent.change(byId(container, 'pa-task'), { target: { value: 'Do a browser task' } });
+    fireEvent.click(byId(container, 'pa-agent-consent'));
+    await act(async () => { fireEvent.click(button(container, 'Run browser task')); });
+    fireEvent.click(button(container, 'Stop task'));
+    await act(async () => { resolveTask({ success: true, data: 'late result' }); });
+
+    expect(container.textContent).toContain('Result · stopped');
+    expect(container.textContent).not.toContain('late result');
+  });
+
+  it('ignores activity and errors reported by a task after it was stopped', async () => {
+    let rejectTask;
+    let reportActivity;
+    bridge.pageAgentExtensionStatus.mockReturnValue({ available: true, version: '2.0' });
+    bridge.executePageAgentTask.mockImplementation((task, options) => {
+      reportActivity = options.onActivity;
+      return new Promise((resolve, reject) => { rejectTask = reject; });
+    });
+    const { container } = render(<PageAgentPanel />);
+
+    fireEvent.change(byId(container, 'pa-task'), { target: { value: 'Do a browser task' } });
+    fireEvent.click(byId(container, 'pa-agent-consent'));
+    await act(async () => { fireEvent.click(button(container, 'Run browser task')); });
+    fireEvent.click(button(container, 'Stop task'));
+    await act(async () => {
+      reportActivity({ message: 'late activity' });
+      rejectTask(new Error('late failure'));
+      await Promise.resolve();
+    });
+
+    expect(container.textContent).toContain('Result · stopped');
+    expect(container.textContent).not.toContain('late activity');
+    expect(container.querySelector('[role="alert"]')).toBeNull();
   });
 
   it('disables the browser agent in an installed PWA window', () => {
