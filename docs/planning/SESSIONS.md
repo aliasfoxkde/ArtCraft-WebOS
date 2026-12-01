@@ -937,3 +937,6 @@ PR #69 head `b736c97f162be032a085526494806f16348628af` passed CodeQL, Aegis base
 
 
 The offline iframe error-page case now passes locally. Latest full `npm run ci` passed lint, 103 files / 1,589 tests, 98.82% statements / 94.89% branches / 98.97% functions / 99.90% lines, and build. Aegis v0.6.6 generated 1,397 findings before and after, with no semantic changes or fingerprint movement; the scan passed. Focused Shell Window tests pass 49/49. Fresh final Standards review found no violations or strong heuristic smells; Spec review found no acceptance gaps. Push this exact revision, then require full CI/E2E, CodeQL, and screenshot inspection before merge.
+
+
+PR #69 exact head `b6d5b32560b212b0f77e02c7ecdbd3505cf08bb3` passed full CI/E2E `46774058676` (including full sweep, targeted phase selection, offline workflow, Aegis, build and 103 test files / 1,589 tests), CodeQL analyze `46774058834`, and CodeQL check `143094787770`. The screenshots showed the offline Note persistence and Network Offline state. Review of `offline-loaded-external-app` showed Notepad remained in front and obscured the loaded embed status; the next test revision focuses CADCraft before taking that screenshot so the visible message can be reviewed directly. Rerun exact-head gates and inspect the replacement screenshot before merge.

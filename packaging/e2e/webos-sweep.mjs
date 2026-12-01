@@ -1217,6 +1217,7 @@ await phase('offline-reconnect', async () => {
     await assertPoll(`navigator.onLine === false`, 'browser did not enter offline mode after embed loaded');
     await assertPoll(`document.querySelector('.win[aria-label="CADCraft"] [role="status"]')?.textContent.includes('Connection lost. Reconnect to continue using CADCraft.')`, 'loaded embed did not explain its lost connection');
     await assertPoll(`document.querySelector('.win[aria-label="CADCraft"] [role="status"]')?.parentElement.style.opacity === '1'`, 'loaded embed connection status was hidden');
+    await evalJs(`(() => { const win = document.querySelector('.win[aria-label="CADCraft"]'); if (!win) throw new Error('CADCraft window missing'); __os.focus(win.dataset.id); return true; })()`);
     await shot('offline-loaded-external-app');
     await emulateOffline(false);
     await assertPoll(`navigator.onLine === true`, 'browser did not reconnect after loaded embed went offline');
