@@ -51,7 +51,7 @@ jobs:
           retention-days: 3
 
       - name: Shellcheck (packaging scripts)
-        run: shellcheck ../packaging/*.sh
+        run: shellcheck -x ../packaging/*.sh
 
       # Standalone so each gate is legible in the job summary.
       - name: Docs coverage gate

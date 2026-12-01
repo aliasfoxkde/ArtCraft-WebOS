@@ -30,7 +30,7 @@ WEBOS_DIR="$REPO_ROOT/webos"
 BASELINE="$WEBOS_DIR/.aegis-baseline.json"
 
 WORK_DIR="${AEGIS_WORK_DIR:-${TMPDIR:-/var/tmp}/aegis-$AEGIS_VERSION}"
-# shellcheck source=packaging/aegis-install.sh
+# shellcheck source=../packaging/aegis-install.sh
 source "$REPO_ROOT/packaging/aegis-install.sh"
 AEGIS_BIN="$(aegis_install_pinned "$AEGIS_VERSION" "$AEGIS_SHA256" "$WORK_DIR")"
 

@@ -53,7 +53,7 @@ need node
 need sha256sum
 
 # --- the scanner ------------------------------------------------------------
-# shellcheck source=packaging/aegis-install.sh
+# shellcheck source=../packaging/aegis-install.sh
 source "$HERE/aegis-install.sh"
 AEGIS_SHA256="${AEGIS_SHA256:-407baf725069f7075f3ed6e05538a8b17f6033286d6bce90302136669929d65d}"
 AEGIS_BIN="$(aegis_install_pinned "$AEGIS_VERSION" "$AEGIS_SHA256" "$WORK_DIR")"
