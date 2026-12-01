@@ -22,7 +22,8 @@ A request is served only when **all** hold:
 
 1. `event.data.source === 'webos-app'` and `type` is a known method.
 2. `event.origin` equals the origin of the app's own `url` in the registry
-   (so only the real app origin can bridge).
+   (so only the real app origin can bridge). Opaque origins serialize as
+   `"null"`; those URLs are not eligible for this bridge.
 3. The event's `source` window is the iframe WebOS created for that app
    (checked by EmbedFrame — sibling frames can't impersonate each other).
 
@@ -35,7 +36,7 @@ Child → host (via `window.parent.postMessage(msg, hostOrigin)`):
 ```js
 {
   source: 'webos-app',
-  requestId: 'unique-per-request',   // echoed in the reply
+  requestId: 'unique-per-request',   // non-empty string; echoed in the reply
   type: 'webos:file-list' | 'webos:file-open' | 'webos:file-save' | 'webos:file-delete',
   // webos:file-open / file-delete / file-save:
   path: 'saves/slot1.json',          // relative to /Apps/<appId>/
@@ -62,9 +63,14 @@ Host → child (`event.source.postMessage(reply, appOrigin)`):
 { source: 'webos-host', requestId: '…', ok: false, error: 'reason string' }
 ```
 
-Unknown/malformed/trust-failing messages get **no reply at all** (silent —
-do not confirm liveness to untrusted frames). Storage errors and missing
-files come back as `ok: false` with an `error` string.
+Unknown, malformed (including a missing/blank request ID), or trust-failing
+messages get **no reply at all** (silent — do not confirm liveness to
+untrusted frames). Storage errors and missing files come back as `ok: false`
+with an `error` string.
+
+The `EmbedFrame` listener wires the complete Files adapter (`get`, `put`,
+`del`, and `list`) into `handleBridge`, checks both the iframe window and
+exact non-opaque origin, and removes its listener when the frame unmounts.
 
 Limits: single-save cap is 64 MiB (`MAX_SAVE` in bridge.js). Blobs are
 structured-cloned, so any Cloneable payload works; text apps typically use

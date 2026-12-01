@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { fileGet, filePut, fileDel as _fileDel, fileList as _fileList } from '../os/db.js';
+import { fileGet, filePut, fileDel, fileList } from '../os/db.js';
 import { appOrigin, handleBridge, postToApp } from '../os/bridge.js';
 import { useOS } from '../os/state.jsx';
 
@@ -72,7 +72,7 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
         if (onMessage) onMessage(fd, frame.current);
         return;
       }
-      const reply = await handleBridge({ get: fileGet, put: filePut }, app, event);
+      const reply = await handleBridge({ get: fileGet, put: filePut, del: fileDel, list: fileList }, app, event);
       if (reply) frame.current?.contentWindow?.postMessage(reply, appOrigin(app.url));
     };
     window.addEventListener('message', onMsg);

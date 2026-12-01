@@ -391,14 +391,45 @@ describe('EmbedFrame', () => {
     expect(handleBridge).not.toHaveBeenCalled();
     expect(postSpy).not.toHaveBeenCalled();
 
+    // The right frame at the wrong origin is also outside the contract.
+    const wrongOrigin = new MessageEvent('message', {
+      data: { source: 'webos-app', type: 'webos:file-list', requestId: 'wrong-origin' },
+      origin: 'https://evil.example',
+    });
+    Object.defineProperty(wrongOrigin, 'source', { value: frame.contentWindow });
+    fireEvent(window, wrongOrigin);
+    await act(async () => {});
+    expect(handleBridge).not.toHaveBeenCalled();
+
     // the frame itself gets its request served and the reply posted back
-    const real = new MessageEvent('message', { data: { type: 'webos:file-list', id: 8 }, origin: 'https://friendly.example' });
+    handleBridge.mockResolvedValueOnce({
+      source: 'webos-host', requestId: 'request-8', ok: true, payload: { files: [] },
+    });
+    const real = new MessageEvent('message', {
+      data: { source: 'webos-app', type: 'webos:file-list', requestId: 'request-8' },
+      origin: 'https://friendly.example',
+    });
     Object.defineProperty(real, 'source', { value: frame.contentWindow });
     fireEvent(window, real);
     await act(async () => {});
     expect(handleBridge).toHaveBeenCalledOnce();
+    expect(handleBridge.mock.calls[0][0]).toMatchObject({
+      get: expect.any(Function), put: expect.any(Function), del: expect.any(Function), list: expect.any(Function),
+    });
     expect(handleBridge.mock.calls[0][1]).toMatchObject({ id: 'user-friendly' });
-    expect(postSpy).toHaveBeenCalledWith({ id: 1, ok: true }, 'https://friendly.example');
+    expect(handleBridge.mock.calls[0][2]).toMatchObject({
+      origin: 'https://friendly.example',
+      data: { source: 'webos-app', type: 'webos:file-list', requestId: 'request-8' },
+    });
+    expect(handleBridge.mock.calls[0][2].source).toBe(frame.contentWindow);
+    expect(postSpy).toHaveBeenCalledWith({
+      source: 'webos-host', requestId: 'request-8', ok: true, payload: { files: [] },
+    }, 'https://friendly.example');
+
+    c.unmount();
+    fireEvent(window, real);
+    await act(async () => {});
+    expect(handleBridge).toHaveBeenCalledOnce(); // listener teardown prevents a second dispatch
   });
 });
 

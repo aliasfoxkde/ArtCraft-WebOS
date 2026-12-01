@@ -21,7 +21,8 @@ export const appRoot = (appId) => `/Apps/${appId}`;
 
 export function appOrigin(url) {
   try {
-    return new URL(url, window.location.href).origin;
+    const origin = new URL(url, window.location.href).origin;
+    return origin === 'null' ? null : origin;
   } catch {
     return null;
   }
@@ -54,6 +55,7 @@ export async function handleBridge(files, app, event) {
   const msg = event?.data;
   if (!msg || typeof msg !== 'object' || msg.source !== 'webos-app') return null;
   if (!TYPES.has(msg.type)) return null;
+  if (typeof msg.requestId !== 'string' || !msg.requestId.trim()) return null;
   const origin = appOrigin(app.url);
   if (!origin || event.origin !== origin) return null;
 
