@@ -80,7 +80,7 @@ jobs:
         with:
           name: webos-e2e-screenshots
           path: ${{ runner.temp }}/webos-sweep-shots/
-          if-no-files-found: ignore
+          if-no-files-found: warn
           retention-days: 3
 
       - name: Upload dist artifact
