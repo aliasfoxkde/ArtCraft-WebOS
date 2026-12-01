@@ -4,7 +4,8 @@ Repository: `aliasfoxkde/ArtCraft-WebOS`<br>
 Source: authenticated GitHub CLI/API, local Aegis/npm checks, a disposable headed Chrome profile, and direct production fetches.<br>
 Final application main SHA after PR #57: `a24c2bd45de5eb824f710da359b0c2515f339d50`.<br>
 Main after docs closeout PR #58: `22d98a89dfa248e85543f5bdf53f99f67652f42b`.<br>
-Current main after final docs receipt PR #59: `8a85bddd8c64b341538e85045416efdeec50ff4a`.
+Main after final docs receipt PR #59: `8a85bddd8c64b341538e85045416efdeec50ff4a`.<br>
+Main after final verification PR #60: `d07a50ac00f1b66d7c58ab49bad165aac8b4011f`.
 
 This is a dated record. GitHub remains the source of truth for live state.
 
@@ -54,6 +55,8 @@ The active `Safeguards` ruleset (ID 26216868) targets the default branch and was
 | Current main after #58 `22d98a89dfa248e85543f5bdf53f99f67652f42b` | PR head `46639946614` and main `46640593038` passed, including E2E | PR head `46639946759` and main `46640593047` passed | Wiki publication followed; no runtime changes |
 | PR #59 head `658bf0dcf233ad8a9764a9616016ba5754e69f68` | `46642619956` passed, including E2E | `46642619921` passed | Standards/Spec reviews clear; docs tests 4/4 |
 | Current main after #59 `8a85bddd8c64b341538e85045416efdeec50ff4a` | `46643254281` passed, including E2E | `46643254301` passed | No runtime changes; no PRs open at the post-#59/pre-#60 snapshot |
+| PR #60 head `0a83a4fba7c163b287237cee1deb3a29fb840678` | `46644753126` passed, including E2E | `46644753180` passed | Standards/Spec reviews clear; docs tests 4/4 |
+| Main after #60 `d07a50ac00f1b66d7c58ab49bad165aac8b4011f` | `46645437331` passed, including E2E | `46645437336` passed | Docs-only; no runtime changes |
 
 Dependency-review runs passed on the relevant exact PR heads: #35 `46558175097`, #47 `46577758509`, #51 `46584033969`, and #52 `46582653178`. PR #57 changed no dependencies. Current main npm audit is clean.
 
@@ -77,7 +80,7 @@ The browser's CDP quota override was ineffective in this Chromium build, so the 
 - Preserve `codex/ai-first-page-agent` because the closed #20 branch still contains unique AI-first architecture docs; the recovered Page Agent implementation merged in #54.
 - `codex/webos-production-roadmap` contained only its one roadmap-document commit. PR #15 explicitly closed it as a competing plan superseded by merged PR #36 and the canonical platform/product roadmaps; issue #16's stale link was updated to the canonical platform roadmap and product vision. Deleted the branch after confirming no open PR and that its only commit was intentionally discarded.
 - Preserve `codex/sweep-assertpoll-hardening` (11 branch-only commits), `feat/mvp-01-backup-restore` (65), `codex/ai-first-page-agent` (10), `plan/repository-hygiene-context-graph` (24), `plan/webos-mobile-unkernel-page-agent` (18), and the FireCraft/runtime branch (19). Their branch-only commits are not all ancestors of main; preserve them until tree-level content comparison establishes migration or explicit disposition.
-- The exact post-#58 inventory, captured after the #58 branch was deleted and before `docs/remediation-final` was pushed, was `main` plus the six preserved branches above. PR #59's branch was deleted after it merged. In the post-#59 snapshot before `docs/final-main-receipts` was pushed, inventory was again main plus the six preserved branches; PR #60 adds its active docs branch until merge. Do not delete any preserved branch solely because it is behind main.
+- The exact post-#58 inventory, captured after the #58 branch was deleted and before `docs/remediation-final` was pushed, was `main` plus the six preserved branches above. PR #59's branch was deleted after it merged. The post-#59 snapshot before `docs/final-main-receipts` was pushed also had main plus those six branches; PR #60's branch was deleted after merge. After PR #60, inventory returned to main plus the six preserved branches. Do not delete any preserved branch solely because it is behind main.
 - `feat/mvp-01-backup-restore` has 65 branch-only commits by graph comparison, despite substantial overlap with #36; preserve it until its actual tree and unique commits are reviewed.
 - Current direct tree comparison against main confirmed these distinct remaining artifacts: AI-first architecture material on `codex/ai-first-page-agent`; FireCraft/runtime handoff, hosting consolidation, bundle provisioning and five proposed app assets on the FireCraft branch; and the planning index on `plan/repository-hygiene-context-graph` (now migrated in this docs closeout). The mobile plan branch's installed skills and plan are represented on main. The sweep and MVP branches remain divergent, with code/test changes beyond simple ancestry overlap; keep both while reviewing exact behavioral equivalence and commit disposition. No preserved branch was deleted.
 
