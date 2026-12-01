@@ -543,8 +543,9 @@ overlay in App.jsx — honest about being a browser page, "Power on" reloads).
 
 - **Launch args**: `os.launch(id, args)` stores `args` on the window record;
   plugin windows render `<Plugin args={...} />`, virtual windows pass
-  `win.args` (Settings reads `args.initial` to deep-link a section —
-  `SECTIONS` is exported for the search index).
+  `win.args`. URL deep links copy only the supported `path`, `url`, and
+  `initial` keys; Settings reads `args.initial` to deep-link a section —
+  `SECTIONS` is exported for the search index.
 - **Persona styling stays CSS-only**: `body[data-persona]` rules — win =
   centered 580px panel, linux/bsd = left-anchored, mac = raised over the
   dock, tui = full-width monospace column.
