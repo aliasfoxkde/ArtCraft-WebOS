@@ -879,3 +879,10 @@ targeted phase was changed to exercise this workflow directly. Syntax and diff
 checks pass; local browser/build validation was deferred because host I/O PSI
 was high and a separate WASM build was active. Exact-head CI/E2E and CodeQL are
 pending. This verifies one Editor workflow only; issue #37 remains open.
+
+PR #67 first exact-head CI run `46761094432` failed in
+`editor-byte-roundtrip`: `.cm-content` mounted for the scratch buffer before
+the asynchronous Files path had loaded. The sweep now waits for the visible
+Editor tab name to match `editor-roundtrip.txt` before typing. The other 32
+full-sweep phases passed; CI stopped before the targeted Editor step. CodeQL
+analysis run `46761094662` passed. Re-run all exact-head gates after this fix.
