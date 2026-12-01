@@ -681,3 +681,25 @@ Validation: `npm run ci` green — lint zero warnings, coverage
 Sweep PASS 31/31, 0 page errors. Docs gates green. Remaining: push branch,
 open PR, close #12 on merge; release + deploy is a separate user-facing
 step (v3.25.0).
+
+## 2026-12-01 — repository remediation, Page Agent recovery
+
+Merged PR #53 at 7518434. Its main CI run 46592393727 and CodeQL run
+46592393739 passed; the three related CodeQL alerts (#2, #9, #10) closed.
+Authenticated alert inventory now has 9 CodeQL, 0 Dependabot, and 0 secret
+scanning alerts.
+
+Recovered only the unique Page Agent integration from PR #20 on branch
+codex/page-agent-recovery. It adds a saved-token requirement, HTTPS for remote
+providers, per-task provider destination disclosure, consent renewal after task
+or provider edits, and accessible workspace selection. The proxy removal on
+main remains intact. PR #54 is open as a draft while exact-head GitHub CI,
+CodeQL, E2E, and screenshot artifact checks run.
+
+Validation: local npm run ci passed (1,511 tests, 94.87% branches, build);
+Aegis v0.6.6 scanned 1,401 findings and its regenerated baseline passed the
+no-drift check; actionlint passed for the workflow change. The repo E2E driver
+could not complete locally because its Chrome CDP WebSocket handshake stalled
+before the first screenshot. The PR now uploads CI sweep screenshots for
+inspection. PR #36 still needs docs-reference resolution and populated
+browser-profile acceptance; issue #17 remains open pending that acceptance.
