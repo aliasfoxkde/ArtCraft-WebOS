@@ -62,14 +62,33 @@ describe('trust checks', () => {
 
   it('ignores requests from a foreign origin', async () => {
     const files = fakeFiles();
-    const reply = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-list' }, 'https://evil.example'));
+    const reply = await handleBridge(files, APP, evt({
+      source: 'webos-app', type: 'webos:file-list', requestId: 'foreign-origin',
+    }, 'https://evil.example'));
     expect(reply).toBeNull();
     expect(files.map.size).toBe(0);
+  });
+
+  it('ignores requests without a non-empty string request id', async () => {
+    const files = fakeFiles();
+    files.list = vi.fn(files.list.bind(files));
+    const missing = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-list' }));
+    const empty = await handleBridge(files, APP, evt({
+      source: 'webos-app', type: 'webos:file-list', requestId: '  ',
+    }));
+    const wrongType = await handleBridge(files, APP, evt({
+      source: 'webos-app', type: 'webos:file-list', requestId: 7,
+    }));
+    expect(missing).toBeNull();
+    expect(empty).toBeNull();
+    expect(wrongType).toBeNull();
+    expect(files.list).not.toHaveBeenCalled();
   });
 
   it('resolves the app origin from relative urls against location', () => {
     expect(appOrigin('https://x.example/a/')).toBe('https://x.example');
     expect(appOrigin('bridge-demo.html')).toBe(window.location.origin);
+    expect(appOrigin('data:text/html,opaque')).toBeNull(); // opaque origins serialize to "null"
     expect(appOrigin('http://[')).toBeNull(); // unparsable → no origin
   });
 });
@@ -103,12 +122,12 @@ describe('dispatch', () => {
 
   it('file-save rejects non-blobs and oversized payloads', async () => {
     const files = fakeFiles();
-    const noBlob = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-save', path: 'x', blob: 'plain string' }));
+    const noBlob = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-save', requestId: 'no-blob', path: 'x', blob: 'plain string' }));
     expect(noBlob).toMatchObject({ ok: false, error: 'blob required' });
     // real Blob instance with an inflated size — passes instanceof, fails the cap
     const huge = Object.create(Blob.prototype, { size: { value: MAX_SAVE + 1 } });
     const tooBig = await handleBridge(files, APP, evt({
-      source: 'webos-app', type: 'webos:file-save', path: 'x', blob: huge,
+      source: 'webos-app', type: 'webos:file-save', requestId: 'too-large', path: 'x', blob: huge,
     }));
     expect(tooBig.ok).toBe(false);
     expect(tooBig.error).toContain('too large');
@@ -117,13 +136,13 @@ describe('dispatch', () => {
 
   it('file-open returns the stored record; missing files nack', async () => {
     const files = fakeFiles([{ path: '/Apps/wordcraft/a.txt', blob: saveBlob('abc'), type: 'text/plain', size: 3, mtime: 5 }]);
-    const ok = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-open', path: 'a.txt' }));
+    const ok = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-open', requestId: 'open-a', path: 'a.txt' }));
     expect(ok.ok).toBe(true);
     expect(ok.payload.blob).toBeInstanceOf(Blob);
     expect(await ok.payload.blob.text()).toBe('abc');
-    const miss = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-open', path: 'nope.txt' }));
+    const miss = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-open', requestId: 'open-missing', path: 'nope.txt' }));
     expect(miss).toMatchObject({ ok: false, error: 'not found' });
-    const escape = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-open', path: '../otherapp/c.txt' }));
+    const escape = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-open', requestId: 'open-escape', path: '../otherapp/c.txt' }));
     expect(escape).toMatchObject({ ok: false, error: 'invalid path' });
   });
 
@@ -132,17 +151,17 @@ describe('dispatch', () => {
       { path: '/Apps/wordcraft/a.txt', size: 1, mtime: 1 },
       { path: '/Apps/other/b.txt', size: 1, mtime: 1 },
     ]);
-    const del = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-delete', path: 'a.txt' }));
+    const del = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-delete', requestId: 'delete-a', path: 'a.txt' }));
     expect(del.ok).toBe(true);
     expect(files.map.has('/Apps/wordcraft/a.txt')).toBe(false);
-    const foreign = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-delete', path: '../other/b.txt' }));
+    const foreign = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-delete', requestId: 'delete-escape', path: '../other/b.txt' }));
     expect(foreign.ok).toBe(false);
     expect(files.map.has('/Apps/other/b.txt')).toBe(true);
   });
 
   it('storage failures become ok:false replies, not throws', async () => {
     const files = { get: vi.fn(async () => { throw new Error('idb closed'); }), put: vi.fn(), del: vi.fn(), list: vi.fn(async () => []) };
-    const reply = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-open', path: 'x' }));
+    const reply = await handleBridge(files, APP, evt({ source: 'webos-app', type: 'webos:file-open', requestId: 'storage-failure', path: 'x' }));
     expect(reply).toMatchObject({ ok: false, error: 'idb closed' });
   });
 });
@@ -185,15 +204,12 @@ describe('bridgeRequest', () => {
 
 describe('bridge — residual defensive arms', () => {
   function makeFrame() {
-    const handlers = {};
     const contentWindow = {
-      addEventListener: (evt, h) => { handlers[evt] = h; },
-      removeEventListener: (evt, _h) => { delete handlers[evt]; },
       postMessage: vi.fn(),
     };
     const frame = { contentWindow, src: 'https://firecraft.example/app' };
     const fire = (data, source = 'firecraft', origin = 'https://firecraft.example', eventSource = contentWindow) =>
-      handlers['message']?.({ data: { ...data, source }, origin, source: eventSource });
+      sendMessage({ ...data, source }, origin, eventSource);
     return { frame, contentWindow, fire };
   }
 
@@ -205,7 +221,7 @@ describe('bridge — residual defensive arms', () => {
   it('file-save with an escaping path nacks before touching the blob', async () => {
     const files = fakeFiles();
     const r = await handleBridge(files, APP, evt({
-      source: 'webos-app', type: 'webos:file-save', path: '../escape', blob: saveBlob('x'),
+      source: 'webos-app', type: 'webos:file-save', requestId: 'save-escape', path: '../escape', blob: saveBlob('x'),
     }));
     expect(r).toMatchObject({ ok: false, error: 'invalid path' });
     expect(files.map.size).toBe(0);
@@ -214,7 +230,7 @@ describe('bridge — residual defensive arms', () => {
   it('file-delete of a missing file nacks with not found', async () => {
     const files = fakeFiles();
     const r = await handleBridge(files, APP, evt({
-      source: 'webos-app', type: 'webos:file-delete', path: 'ghost.txt',
+      source: 'webos-app', type: 'webos:file-delete', requestId: 'delete-ghost', path: 'ghost.txt',
     }));
     expect(r).toMatchObject({ ok: false, error: 'not found' });
   });
@@ -222,7 +238,7 @@ describe('bridge — residual defensive arms', () => {
   it('a throwing files backend surfaces the error message in the nack', async () => {
     const files = { get: async () => { throw new Error('idb closed'); } };
     const r = await handleBridge(files, APP, evt({
-      source: 'webos-app', type: 'webos:file-open', path: 'a.txt',
+      source: 'webos-app', type: 'webos:file-open', requestId: 'storage-failure', path: 'a.txt',
     }));
     expect(r).toMatchObject({ ok: false, error: 'idb closed' });
   });
@@ -257,18 +273,33 @@ describe('bridge — residual defensive arms', () => {
     vi.unstubAllGlobals();
   });
 
-  it('postToApp ignores null-data and mismatched replies; error-less failures use the source in the message', async () => {
+  it('postToApp listens on the shell window and ignores null-data and mismatched replies', async () => {
     const { frame, contentWindow, fire } = makeFrame();
+    const addSpy = vi.spyOn(window, 'addEventListener');
+    const removeSpy = vi.spyOn(window, 'removeEventListener');
     let sentId;
     contentWindow.postMessage.mockImplementation((msg) => { sentId = msg.requestId; });
-    const p = postToApp(frame, { type: 'ping' }, 'firecraft', 5000);
+    const p = postToApp(frame, { type: 'ping' }, 'firecraft', 50);
     expect(contentWindow.postMessage.mock.calls[0][1]).toBe('https://firecraft.example');
+    expect(addSpy).toHaveBeenCalledWith('message', expect.any(Function));
     window.dispatchEvent(new MessageEvent('message', { data: null })); // null-data guard
     fire({ requestId: sentId, ok: true }, 'firecraft', 'https://evil.example'); // wrong origin
     fire({ requestId: sentId, ok: true }, 'firecraft', 'https://firecraft.example', {}); // wrong window
     fire({ requestId: sentId, ok: true }, 'other-source'); // wrong source
     fire({ requestId: 'nope', ok: true }, 'firecraft'); // wrong id
-    fire({ requestId: sentId, ok: false }, 'firecraft'); // ok:false with no error → source fallback
-    await expect(p).rejects.toThrow('firecraft error');
+    fire({ requestId: sentId, ok: true }, 'firecraft');
+    await expect(p).resolves.toMatchObject({ requestId: sentId, ok: true });
+    expect(removeSpy).toHaveBeenCalledWith('message', expect.any(Function));
+    addSpy.mockRestore();
+    removeSpy.mockRestore();
+  });
+
+  it('postToApp removes its shell-window listener after timeout', async () => {
+    const { frame } = makeFrame();
+    const removeSpy = vi.spyOn(window, 'removeEventListener');
+    const p = postToApp(frame, { type: 'ping' }, 'firecraft', 5);
+    await expect(p).rejects.toThrow('postToApp timeout (firecraft)');
+    expect(removeSpy).toHaveBeenCalledWith('message', expect.any(Function));
+    removeSpy.mockRestore();
   });
 });

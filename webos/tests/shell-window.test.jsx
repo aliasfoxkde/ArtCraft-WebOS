@@ -4,7 +4,7 @@
 // Sidebar widgets, and the FxWallpaper canvas effects.
 import React from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, act, cleanup, fireEvent } from '@testing-library/react';
+import { render, act, cleanup, fireEvent, waitFor } from '@testing-library/react';
 import { OSProvider, useOS } from '../src/os/state.jsx';
 import Window from '../src/shell/Window.jsx';
 import EmbedFrame from '../src/shell/EmbedFrame.jsx';
@@ -14,13 +14,13 @@ import FxWallpaper from '../src/shell/FxWallpaper.jsx';
 import { WALLPAPERS } from '../src/os/wallpapers.js';
 import { APP_INDEX, STORE_APPS } from '../src/os/registry.js';
 
-// The file bridge is mocked at the boundary: EmbedFrame must decide WHICH
-// frame may talk to it (source pinning) before bridge logic ever runs.
-vi.mock('../src/os/bridge.js', async (importOriginal) => ({
-  ...(await importOriginal()),
-  handleBridge: vi.fn(async () => ({ id: 1, ok: true })),
-}));
+// Keep the actual Files bridge and spy at the public iframe message seam.
+vi.mock('../src/os/bridge.js', async (importOriginal) => {
+  const real = await importOriginal();
+  return { ...real, handleBridge: vi.fn((...args) => real.handleBridge(...args)) };
+});
 import { handleBridge } from '../src/os/bridge.js';
+import { filePut, fileDel } from '../src/os/db.js';
 
 let cur;
 const Probe = () => {
@@ -391,14 +391,55 @@ describe('EmbedFrame', () => {
     expect(handleBridge).not.toHaveBeenCalled();
     expect(postSpy).not.toHaveBeenCalled();
 
+    // The right frame at the wrong origin is also outside the contract.
+    const wrongOrigin = new MessageEvent('message', {
+      data: { source: 'webos-app', type: 'webos:file-list', requestId: 'wrong-origin' },
+      origin: 'https://evil.example',
+    });
+    Object.defineProperty(wrongOrigin, 'source', { value: frame.contentWindow });
+    fireEvent(window, wrongOrigin);
+    await act(async () => {});
+    expect(handleBridge).not.toHaveBeenCalled();
+
     // the frame itself gets its request served and the reply posted back
-    const real = new MessageEvent('message', { data: { type: 'webos:file-list', id: 8 }, origin: 'https://friendly.example' });
+    await filePut('/Apps/user-friendly/integration.txt', new Blob(['bridge bytes']), 'text/plain');
+    await filePut('/Apps/another-app/private.txt', new Blob(['private']), 'text/plain');
+    const real = new MessageEvent('message', {
+      data: { source: 'webos-app', type: 'webos:file-list', requestId: 'request-8' },
+      origin: 'https://friendly.example',
+    });
     Object.defineProperty(real, 'source', { value: frame.contentWindow });
     fireEvent(window, real);
-    await act(async () => {});
+    await waitFor(() => expect(postSpy).toHaveBeenCalledWith({
+      source: 'webos-host', requestId: 'request-8', ok: true,
+      payload: { files: [{ path: 'integration.txt', type: 'text/plain', size: 12, mtime: expect.any(Number) }] },
+    }, 'https://friendly.example'));
     expect(handleBridge).toHaveBeenCalledOnce();
-    expect(handleBridge.mock.calls[0][1]).toMatchObject({ id: 'user-friendly' });
-    expect(postSpy).toHaveBeenCalledWith({ id: 1, ok: true }, 'https://friendly.example');
+
+    const deletion = new MessageEvent('message', {
+      data: { source: 'webos-app', type: 'webos:file-delete', requestId: 'delete-9', path: 'integration.txt' },
+      origin: 'https://friendly.example',
+    });
+    Object.defineProperty(deletion, 'source', { value: frame.contentWindow });
+    fireEvent(window, deletion);
+    await waitFor(() => expect(postSpy).toHaveBeenLastCalledWith({
+      source: 'webos-host', requestId: 'delete-9', ok: true, payload: { path: 'integration.txt' },
+    }, 'https://friendly.example'));
+    const afterDelete = new MessageEvent('message', {
+      data: { source: 'webos-app', type: 'webos:file-list', requestId: 'list-after-delete' },
+      origin: 'https://friendly.example',
+    });
+    Object.defineProperty(afterDelete, 'source', { value: frame.contentWindow });
+    fireEvent(window, afterDelete);
+    await waitFor(() => expect(postSpy).toHaveBeenLastCalledWith({
+      source: 'webos-host', requestId: 'list-after-delete', ok: true, payload: { files: [] },
+    }, 'https://friendly.example'));
+    await fileDel('/Apps/another-app/private.txt');
+
+    c.unmount();
+    fireEvent(window, real);
+    await act(async () => {});
+    expect(handleBridge).toHaveBeenCalledTimes(3); // listener teardown prevents another dispatch
   });
 });
 

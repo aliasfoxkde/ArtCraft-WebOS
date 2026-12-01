@@ -709,3 +709,50 @@ remaining acceptance gaps. Docs now record these receipts; they are a new
 candidate head and require fresh checks before merge. PR has not been merged;
 deployment, issue #37 closure, bridge/Page Agent architecture phases and
 remaining branch reconciliation are still pending.
+
+## 2026-12-01 — PR #62 merge and embedded-app bridge slice
+
+Verified PR #62 merged as `53d0f8458f3605e4d4690b08889a83ae04b9b75f`.
+Post-merge main CI/E2E run `46724806189` and CodeQL run `46724806296` passed.
+Started Phase D on branch `codex/bridge-protocol-20261201` from that main
+SHA. A test-first integration check failed because `EmbedFrame` passed only
+`get` and `put` into the bridge although list/delete handlers require `list`
+and `del`; wired the existing DB adapters and the frame-message test passed.
+Added a failing unit test for missing/blank request IDs, then required a
+non-empty string in `handleBridge`; updated valid test messages to carry IDs.
+Added a failing opaque-origin test, then made `appOrigin` reject origins
+serialized as `"null"`. The focused bridge suite passes 23/23 and the frame
+message integration test passes 1/1. The latter emits the existing
+happy-dom iframe-load diagnostic while exiting successfully.
+
+Retrieved Modern Web Guidance for origin validation and secure window
+messaging: privileged postMessage operations require exact origin equality,
+explicit target origins, and rejecting opaque `"null"` origins. Existing
+bridge behavior already pins `event.source` to the frame; this slice preserves
+that check and makes the contract's request correlation mandatory. The
+contract docs now state the method adapter and validation requirements.
+
+Full local `npm run ci` is not run: the root filesystem has 1.5 GiB free and
+is at 100%, while unrelated Cargo/PyTorch/pytest workloads remain active.
+The scoped tests and `git diff --check` pass; wait for host capacity before
+committing, then require exact-head CI/E2E, CodeQL and independent review.
+
+Follow-up, same session — unrelated workloads finished and root capacity
+returned. The exact Phase D work exposed a latent shell-to-app RPC defect:
+`postToApp` listened for replies on the iframe window although browser child
+`parent.postMessage` events arrive on the shell window. Independent Spec
+review found it; tests now dispatch browser-shaped messages, check exact
+iframe source/origin and correlation, and verify cleanup on reply and timeout.
+The Files integration test checks deletion through the public bridge list
+reply. Both filesystem and shell RPC contracts are now documented, including
+Blob-only saves.
+
+The first GitHub Aegis run reported 13 moved fingerprints after source line
+shifts. The pinned v0.6.6 candidate comparison found 1,397 findings before
+and after with no semantic additions or removals; the repository baseline
+regeneration script refreshed the generated file and the Aegis gate passed.
+The first full `npm run ci` found four older `postToApp` tests still using
+the incorrect iframe listener simulation. Those fixtures were updated. The
+latest full local CI passed: 100 test files, 1,564 tests, 98.81% statements /
+94.86% branches / 98.96% functions / 99.90% lines, plus ESLint and Vite build.
+PR #63 checks and the final independent reviews must rerun on the updated head.

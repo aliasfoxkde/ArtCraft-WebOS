@@ -66,9 +66,15 @@ Unknown/malformed/trust-failing messages get **no reply at all** (silent —
 do not confirm liveness to untrusted frames). Storage errors and missing
 files come back as `ok: false` with an `error` string.
 
-Limits: single-save cap is 64 MiB (`MAX_SAVE` in bridge.js). Blobs are
-structured-cloned, so any Cloneable payload works; text apps typically use
+Limits: single-save cap is 64 MiB (`MAX_SAVE` in bridge.js). The `blob` field
+must be a `Blob`; it is structured-cloneable across `postMessage`. Other
+payload types are rejected. Text apps typically use
 `new Blob([JSON.stringify(state)], { type: 'application/json' })`.
+
+Shell-to-app request/reply messages form a separate contract from this Files
+API. The canonical RPC wire format, origin/source/request correlation and
+timeout behavior are documented in
+[`docs/architecture/bridge.md`](../../architecture/bridge.md#shell-to-app-rpc).
 
 ## Minimal client
 

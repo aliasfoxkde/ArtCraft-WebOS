@@ -20,6 +20,10 @@ Bring the current product acceptance, quality evidence, architecture boundaries,
 - Keep docs indexes, session history and Wiki navigation aligned; publish only after review and link checks.
 - Run full candidate CI/Aegis/CodeQL/dependency review/E2E and verify the deployed asset hashes.
 
+## Latest verified state (2026-12-01)
+
+PR #63 is the active Phase D candidate. Standards review found an implementation-coupled direct IndexedDB check; it was replaced with a public bridge-list assertion. Spec review found that `postToApp` was listening on the child iframe instead of the shell `window`; the code and browser-shaped tests now use the shell event target and verify listener cleanup. The filesystem and shell RPC contracts are both documented. Aegis v0.6.6 produced 1,397 findings before and after the code change; 13 line-sensitive fingerprints moved, with no semantic changes, and the generated baseline refresh passed. Latest full local CI passed: 100 test files / 1,564 tests; 98.81% statements, 94.86% branches, 98.96% functions, 99.90% lines; ESLint and Vite build passed. Latest-head GitHub CI/E2E, CodeQL and independent reviews remain pending.
+
 ## Non-goals
 
 Issue #37 does not authorize claiming native OS parity, a complete browser engine, complete Craft-app feature parity, universal browser storage durability, cloud identity/sync, AI provider availability, arbitrary WASM execution or a particular workflow-completion percentage. Do not fold issues #13, #16, #18, #19 or #21 into the MVP unless they are necessary for a tested #37 scenario.
@@ -57,6 +61,7 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 - Current main CI artifact uses `index-qu_aG5tX.js` / `index-BkezM_LH.css`; production serves `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css`. Deployment is therefore outstanding.
 - The #37 scenario map identifies first-run disclosures, full browser Notes/Files/Editor workflows, offline/reconnect, complete keyboard/screen-reader acceptance and exact-release deployment as gaps; see the plan's evidence table.
 - Welcome disclosures, keyboard focus and Enter activation passed the exact PR #62 browser sweep. Notepad and Files flows passed end-to-end, including Files UI downloads compared byte-for-byte, close/reopen and reload persistence. E2E screenshot artifact was reviewed; see CI run `46722868835` and the plan completion record.
+- Phase D has a focused bridge slice in progress. A failing frame-message test exposed that `EmbedFrame` omitted Files `list`/`del` methods; bridge tests also reproduced acceptance of missing/blank request IDs and opaque `"null"` origins. The adapter and validation fixes pass 23/23 bridge tests and the frame-message integration test. Full local `npm run ci` then passed before commit: lint, 100 test files/1,563 tests, 98.83% statements / 94.88% branches / 99.01% functions / 99.90% lines, and Vite build. Exact PR checks remain pending.
 - The user directed completion of all recommendations after the roadmap listed these seams. I interpret that broad authorization to cover the user-facing browser, public bridge and Page Agent coordinator seams, without claiming a separate explicit selection. The latest Standards review found the direct IndexedDB assertions implementation-coupled; those were replaced with Files UI download and byte comparisons.
 - Focused documentation validation: docs coverage and references, 4 tests passed on this branch after the index and quality updates.
 
