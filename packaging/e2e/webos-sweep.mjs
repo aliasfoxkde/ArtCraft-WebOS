@@ -18,6 +18,7 @@ import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { waitForPageTarget } from './targets.js';
 
 const PORT = Number(process.env.SWEEP_PORT || 4219);
 const SHOTS = process.env.SWEEP_SHOTS || '/var/tmp/sweep-shots';
@@ -37,7 +38,7 @@ if (!existsSync(join(WEBOS_DIR, 'dist', 'index.html'))) {
 }
 
 const srv = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1',
-  '--port', String(PORT), '--strictPort'],
+  '--port', String(PORT), '--strictPort', '--bypass-lock'],
   { cwd: WEBOS_DIR, detached: true, stdio: 'pipe' });
 let srvOut = '';
 srv.stdout.on('data', (d) => { srvOut += d; });
@@ -90,8 +91,9 @@ const wsPort = await new Promise((resolve, reject) => {
     try { resolve(new URL(m[1]).port); } catch (e) { reject(e); }
   });
 });
-const targets = await (await fetch(`http://127.0.0.1:${wsPort}/json/list`)).json();
-const ws = new WebSocket(targets.find((t) => t.type === 'page').webSocketDebuggerUrl);
+const target = await waitForPageTarget(async () =>
+  (await fetch(`http://127.0.0.1:${wsPort}/json/list`)).json());
+const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
 
 let mid = 0; const pending = new Map(); const errors = [];
@@ -1036,7 +1038,7 @@ const fails = results.filter((r) => !r.ok);
 console.log('\n=== SWEEP RESULTS ===');
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.phase}${r.note ? '  — ' + r.note : ''}`);
 console.log(`\npage errors: ${errors.length}`);
-errors.slice(0, 12).forEach((e) => console.log(`  [${e.phase}] ${String(e.text).slice(0, 200)}`));
+errors.slice(0, 12).forEach((e) => console.log(`  [${e.phase}] ${JSON.stringify(String(e.text).slice(0, 200))}`));
 console.log(`\nSWEEP: ${fails.length === 0 && errors.length === 0 ? 'PASS' : 'FAIL'} (${results.filter(r=>r.ok).length}/${results.length} phases green, ${errors.length} errors)`);
 console.log('screenshots:', shotN, '→', SHOTS);
 
