@@ -914,10 +914,28 @@ await phase('window-tiling', async () => {
 await phase('taskbar-groups', async () => {
   await evalJs(`(() => { (__os.groups || []).forEach(g => __os.removeGroup(g.id)); return true; })()`);
   await wait(400);
-  await clickAt(700, 520, 'right');
-  await poll(`!!document.querySelector('.ctx-item')`, 6000);
-  await evalJs(`[...document.querySelectorAll('.ctx-item')].find(b => b.textContent.includes('New group'))?.click()`);
-  await wait(600);
+  curSubstep = 'open empty desktop context menu';
+  const desktopPoint = await evalJs(`(() => {
+    const r = document.querySelector('#desktop').getBoundingClientRect();
+    return { x: r.right - 24, y: r.bottom - 24 };
+  })()`);
+  await clickAt(desktopPoint.x, desktopPoint.y, 'right');
+  await assertPoll(
+    `[...document.querySelectorAll('.ctx-item')].some(b => b.textContent.trim() === 'New group')`,
+    'groups: desktop context menu did not offer New group',
+  );
+  curSubstep = 'create group from context menu';
+  const groupActionText = await evalJs(`([...document.querySelectorAll('.ctx-item')].find(b => b.textContent.trim() === 'New group')?.textContent || '')`);
+  if (groupActionText.trim() !== 'New group') throw new Error('groups: New group action is missing');
+  const groupPoint = await evalJs(`(() => {
+    const b = [...document.querySelectorAll('.ctx-item')].find((item) => item.textContent.trim() === 'New group');
+    if (!b) return null;
+    const r = b.getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  })()`);
+  if (!groupPoint) throw new Error('groups: New group action has no clickable position');
+  await clickAt(groupPoint.x, groupPoint.y);
+  await wait(200);
   await assertPoll(`(__os.groups || []).length >= 1`, 'groups: the context menu did not create one');
   await assertPoll(`!!document.querySelector('.group-tile')`, 'groups: no tile on the desktop');
   const appId = await evalJs(`__os.apps[0].id`);
