@@ -1,0 +1,78 @@
+# GitHub and release closeout audit — 2026-12-01
+
+Repository: `aliasfoxkde/ArtCraft-WebOS`<br>
+Source: authenticated GitHub CLI/API, local Aegis/npm checks, a disposable headed Chrome profile, and direct production fetches.<br>
+Final application main SHA audited: `a24c2bd45de5eb824f710da359b0c2515f339d50`.
+
+This is a dated record. GitHub remains the source of truth for live state.
+
+## Pull requests and issues
+
+- No open PRs remained after #57 merged.
+- Remediation PRs merged: #32, #35, #36, #38, #44, #45, #46, #47, #51, #52, #53, #54, #55, #56 and #57. They cover the low-risk action/dependency updates, paired CodeQL action update, Aegis v0.6.6, dependency alerts, the React/ReactDOM pair, Vite/plugin pair, test sanitization, Page Agent recovery, bridge/log CodeQL fixes, and large backup payload validation.
+- Superseded PRs closed with rationale: #10 by #51; #42/#43 by #44; #20 by proxy removal #26 and Page Agent recovery #54; #48/#50 by #52. #11 and #49 remain deferred because the installed ESLint plugins do not support ESLint 10; the working ESLint/@eslint/js 9.39.5 pair remains intact. Older closed PRs remain closed; no stale PR was reopened.
+- Issue #17 closed only after the populated-profile round trip and rollback acceptance passed. Its closing comment records the evidence and run IDs.
+- Open product/roadmap issues: #13, #16, #18, #19, #21 and #37. They remain open because they are future work or have acceptance beyond this repository hygiene effort. #37 remains open until the product workflow and deployed build are accepted.
+- Issue #12 was already closed after browser proxy removal in #26.
+
+## Security and quality
+
+Authenticated open-alert API queries on 2026-12-01 returned:
+
+| Alert family | Open count | Evidence |
+|---|---:|---|
+| CodeQL code scanning | 0 | `GET /repos/aliasfoxkde/ArtCraft-WebOS/code-scanning/alerts?state=open` |
+| Dependabot | 0 | `GET /repos/aliasfoxkde/ArtCraft-WebOS/dependabot/alerts?state=open` |
+| Secret scanning | 0 | `GET /repos/aliasfoxkde/ArtCraft-WebOS/secret-scanning/alerts?state=open` |
+
+The CodeQL alert history includes fixed findings and earlier dismissals; these counts are open counts, not claims that no historical alerts existed. Main `npm audit` returned 0 vulnerabilities. Aegis v0.6.6 produced 1,399 findings before and after the final scan, with 0 semantic/fingerprint movement; `packaging/aegis-baseline.sh --check` passed. The Aegis release asset checksum is pinned as `407baf725069f7075f3ed6e05538a8b17f6033286d6bce90302136669929d65d`.
+
+The active `Safeguards` ruleset (ID 26216868) targets the default branch and was confirmed active. It blocks deletion and non-fast-forward updates, requires linear history and the `webos — lint, test, coverage gate, contrast audit, build, e2e` status, and enforces CodeQL alerts at all thresholds. The legacy branch-protection endpoint returns 404 because the repository uses rulesets; this is not interpreted as disabled protection. No bypass actor is configured.
+
+## Workflow receipts
+
+| SHA / PR | CI and E2E | CodeQL | Other evidence |
+|---|---|---|---|
+| #55 head `1439e179fce7b56180e000d556eba0a99799be51` | PR run `46628650056` passed | PR run `46628650070` passed | Fresh Standards/Spec reviews; Aegis v0.6.6 |
+| Main after #55 `ae2a6dfd13e93829f0f5a181feefda6439828b07` | `46629542856` passed | `46629542695` passed | CodeQL alert gate `142577637912` passed |
+| #56 head `a27c9503bf539f96f056065185f944f0f61ca693` | `46630902177` passed after an initial external Aegis asset HTTP 618 | `46630902164` passed | Fresh Standards/Spec reviews |
+| Main after #56 `99feb5eb6b41b12dece57c30ec7352b9ab10ecbd` | `46633249689` passed | `46633249737` passed | Live CodeQL open count 0 |
+| #57 head `ce2de6dc19d7fd75591a4a900e4bc504d5688fc3` | `46634984735` passed, including E2E | `46634984665` passed | Fresh Standards/Spec reviews; Aegis semantic comparison; headed Chrome profile acceptance |
+| Final main `a24c2bd45de5eb824f710da359b0c2515f339d50` | `46635685658` passed, including E2E | `46635685743` passed | Issue #17 closed after these completed |
+
+Dependency-review workflow run `46558175097` passed on the refreshed npm in-range PR #35 head; the paired React/Vite upgrade runs also passed dependency review before merge. PR #57 changed no dependencies. Current main npm audit is clean.
+
+## Backup/restore acceptance
+
+On the exact #57 application code in headed Chrome 155 with a persistent disposable profile, acceptance verified:
+
+- export from a populated profile, including a 4 MiB file, SQLite bytes, and a directory;
+- tampered checksum rejection before any destination mutation;
+- preservation of unknown auth/plugin settings and unknown IndexedDB keys;
+- injected `QuotaExceededError` during the IndexedDB file batch, with rollback and no success state;
+- injected interrupted settings write, with IndexedDB/settings rollback;
+- successful restore, reload persistence, exact small-file bytes, complete large-file SHA-256, SQLite bytes, directory marker, and destination-only file removal.
+
+The browser's CDP quota override was ineffective in this Chromium build, so the quota acceptance is an injected browser `QuotaExceededError`, not a claim that physical disk capacity was exhausted. The local profile, archive and screenshot are under `/var/tmp/artcraft-issue17-*` and contain synthetic data only.
+
+## Branches and unique work
+
+- Merged PR branches were auto-deleted by GitHub where applicable. After proving their tips reachable from main and confirming the associated PRs #1–#3 were merged, deleted the three old Dependabot action refs. Deleted the React-only Dependabot ref after #10's explicit superseded rationale and confirming paired upgrade #51 is merged. PR #57's merged ref was auto-deleted by GitHub.
+- Preserve `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` (46 commits ahead / 19 behind after the final main merge). Its unique work is substantial. Review found: clean-checkout build fails because `apps/*` are gitignored but `bundle-apps.mjs` requires them and CI does not fetch them; branch lockfile has 2 high and 1 critical npm audit vulnerabilities; app-count docs and H8.1/H8.2 checklist are stale. It is not merge-ready.
+- Preserve `codex/ai-first-page-agent` because the closed #20 branch still contains unique AI-first architecture docs; the recovered Page Agent implementation merged in #54.
+- Preserve plan branches until their unique docs/skills/plans are merged or deliberately retired. Do not delete these solely because they are behind main.
+- Do not delete the divergent sweep-hardening branch until every unique commit has been compared against merged #23 and current main.
+- `feat/mvp-01-backup-restore` has 65 branch-only commits by graph comparison, despite substantial overlap with #36; preserve it until its actual tree and unique commits are reviewed.
+
+## Wiki and production
+
+- The GitHub Wiki is enabled. The authenticated Wiki repository cloned successfully; it contains 16 content pages plus `_Footer.md` and `_Sidebar.md`, at HEAD `8688f03c485fe83eee225c53f5ee9582ba503ae1`. The prepared `docs/wiki` Home and Sidebar have not yet been published; publish them after the canonical docs PR merges and verify their links.
+- Production at `https://artcraft-webos.pages.dev/` responded successfully and served service worker cache `webos-v3.25.0`, index asset `index-Dngo8Y6x.js`, and stylesheet `index-DFkpqkYJ.css`. A clean build of pre-#57 main SHA `99feb5eb6b41b12dece57c30ec7352b9ab10ecbd` produced `index-CWBnyEYC.js`; the merged #57 code changes the app bundle again. The live production bundle therefore does not match the final remediation build. No deployment was performed; production deployment remains a follow-up.
+
+## Remaining work
+
+1. Publish the prepared Wiki Home/Sidebar after the canonical docs update merges.
+2. Reconcile remaining branch refs using the safe deletion protocol; preserve the FireCraft, Page Agent architecture and plan work until migrated or explicitly deferred.
+3. Resolve FireCraft branch build provisioning, dependency advisories and documentation review findings before proposing a PR.
+4. Deploy and verify final main if/when the maintainer authorizes the production release.
+5. Keep product issues #13/#16/#18/#19/#21/#37 open until their own acceptance criteria are met.
