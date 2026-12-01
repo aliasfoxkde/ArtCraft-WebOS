@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createRunCoordinator } from '../src/apps/chat/pageAgentCoordinator.js';
 
+const allowed = { consented: true, connected: true, available: true };
+
 describe('Page Agent task coordinator', () => {
   it('publishes active events, ignores post-stop callbacks, and keeps late results stopped', async () => {
     let resolveTask;
@@ -12,9 +14,9 @@ describe('Page Agent task coordinator', () => {
     const stop = vi.fn();
     const onStatusChange = vi.fn();
     const onActivity = vi.fn();
-    const coordinator = createRunCoordinator({ runTask: execute, stop });
+    const coordinator = createRunCoordinator({ runTask: execute, stop, revokeAuthorization: vi.fn() });
 
-    const pending = coordinator.run('read this page', { model: 'local' }, { onStatusChange, onActivity });
+    const pending = coordinator.run('read this page', { model: 'local' }, { onStatusChange, onActivity }, allowed);
     await Promise.resolve();
     callbacks.onStatusChange('thinking');
     callbacks.onActivity({ type: 'thinking' });
@@ -40,17 +42,17 @@ describe('Page Agent task coordinator', () => {
       .mockResolvedValueOnce({ success: true })
       .mockResolvedValueOnce({ success: false })
       .mockRejectedValueOnce({});
-    const coordinator = createRunCoordinator({ runTask: execute, stop: vi.fn() });
+    const coordinator = createRunCoordinator({ runTask: execute, stop: vi.fn(), revokeAuthorization: vi.fn() });
 
-    await expect(coordinator.run('task', {})).resolves.toEqual({ status: 'completed', result: 'finished' });
-    await expect(coordinator.run('task', {})).resolves.toEqual({ status: 'error', error: 'provider unavailable' });
-    await expect(coordinator.run('task', {})).resolves.toEqual({
+    await expect(coordinator.run('task', {}, {}, allowed)).resolves.toEqual({ status: 'completed', result: 'finished' });
+    await expect(coordinator.run('task', {}, {}, allowed)).resolves.toEqual({ status: 'error', error: 'provider unavailable' });
+    await expect(coordinator.run('task', {}, {}, allowed)).resolves.toEqual({
       status: 'completed', result: 'The agent returned no text result.',
     });
-    await expect(coordinator.run('task', {})).resolves.toEqual({
+    await expect(coordinator.run('task', {}, {}, allowed)).resolves.toEqual({
       status: 'error', result: 'The agent returned no text result.',
     });
-    await expect(coordinator.run('task', {})).resolves.toEqual({ status: 'error', error: 'The browser task failed.' });
+    await expect(coordinator.run('task', {}, {}, allowed)).resolves.toEqual({ status: 'error', error: 'The browser task failed.' });
   });
 
   it('ignores a provider rejection after stop', async () => {
@@ -58,8 +60,9 @@ describe('Page Agent task coordinator', () => {
     const coordinator = createRunCoordinator({
       runTask: () => new Promise((_resolve, reject) => { rejectTask = reject; }),
       stop: vi.fn(),
+      revokeAuthorization: vi.fn(),
     });
-    const pending = coordinator.run('task', {});
+    const pending = coordinator.run('task', {}, {}, allowed);
     await Promise.resolve();
 
     coordinator.stop();
@@ -68,21 +71,84 @@ describe('Page Agent task coordinator', () => {
     await expect(pending).resolves.toEqual({ status: 'stopped' });
   });
 
+  it('ignores callbacks from a settled run after a later run starts', async () => {
+    let oldCallbacks;
+    let resolveOld;
+    const onStatusChange = vi.fn();
+    const execute = vi.fn()
+      .mockImplementationOnce((_task, callbacks) => {
+        oldCallbacks = callbacks;
+        return new Promise((resolve) => { resolveOld = resolve; });
+      })
+      .mockResolvedValueOnce({ success: true, data: 'new run' });
+    const coordinator = createRunCoordinator({ runTask: execute, stop: vi.fn(), revokeAuthorization: vi.fn() });
+    const oldRun = coordinator.run('old task', {}, {}, allowed);
+    await Promise.resolve();
+    coordinator.stop();
+    resolveOld({ success: true, data: 'old result' });
+    await expect(oldRun).resolves.toEqual({ status: 'stopped' });
+
+    await expect(coordinator.run('new task', {}, { onStatusChange }, allowed))
+      .resolves.toEqual({ status: 'completed', result: 'new run' });
+    oldCallbacks.onStatusChange('late old status');
+    expect(onStatusChange).not.toHaveBeenCalled();
+  });
+
   it('keeps controls locked until a stopped execution settles', async () => {
     let resolveTask;
     const execute = vi.fn()
       .mockImplementationOnce(() => new Promise((resolve) => { resolveTask = resolve; }))
       .mockResolvedValueOnce({ success: true, data: 'finished' });
-    const coordinator = createRunCoordinator({ runTask: execute, stop: vi.fn() });
-    const pending = coordinator.run('task', {});
+    const coordinator = createRunCoordinator({ runTask: execute, stop: vi.fn(), revokeAuthorization: vi.fn() });
+    const pending = coordinator.run('task', {}, {}, allowed);
 
-    expect(coordinator.run('overlapping task', {})).toBeNull();
+    expect(coordinator.run('overlapping task', {}, {}, allowed)).toBeNull();
     await Promise.resolve();
     expect(execute).toHaveBeenCalledOnce();
 
     coordinator.stop();
     resolveTask({ success: true, data: 'ignored' });
     await expect(pending).resolves.toEqual({ status: 'stopped' });
-    await expect(coordinator.run('next task', {})).resolves.toEqual({ status: 'completed', result: 'finished' });
+    await expect(coordinator.run('next task', {}, {}, allowed)).resolves.toEqual({ status: 'completed', result: 'finished' });
+  });
+
+  it('requires consent and an available connected extension before running a task', async () => {
+    const execute = vi.fn();
+    const coordinator = createRunCoordinator({ runTask: execute, stop: vi.fn(), revokeAuthorization: vi.fn() });
+
+    await expect(coordinator.run('task', {}, {}, { consented: false, connected: true, available: true }))
+      .resolves.toMatchObject({ status: 'error' });
+    await expect(coordinator.run('task', {}, {}, { consented: true, connected: false, available: true }))
+      .resolves.toMatchObject({ status: 'error' });
+    await expect(coordinator.run('task', {}, {}, { consented: true, connected: true, available: false }))
+      .resolves.toMatchObject({ status: 'error' });
+    expect(execute).not.toHaveBeenCalled();
+  });
+
+  it('stops an active task before revoking extension authorization', async () => {
+    let resolveTask;
+    const order = [];
+    const coordinator = createRunCoordinator({
+      runTask: () => new Promise((resolve) => { resolveTask = resolve; }),
+      stop: () => order.push('stop'),
+      revokeAuthorization: () => order.push('revoke'),
+    });
+    const pending = coordinator.run('task', {}, {}, { consented: true, connected: true, available: true });
+    await Promise.resolve();
+
+    expect(coordinator.disconnect()).toBe(true);
+    expect(order).toEqual(['stop', 'revoke']);
+    resolveTask({ success: true, data: 'must be discarded' });
+    await expect(pending).resolves.toEqual({ status: 'stopped' });
+  });
+
+  it('revokes extension authorization when disconnecting while idle', () => {
+    const revokeAuthorization = vi.fn();
+    const coordinator = createRunCoordinator({
+      runTask: vi.fn(), stop: vi.fn(), revokeAuthorization,
+    });
+
+    expect(coordinator.disconnect()).toBe(false);
+    expect(revokeAuthorization).toHaveBeenCalledOnce();
   });
 });

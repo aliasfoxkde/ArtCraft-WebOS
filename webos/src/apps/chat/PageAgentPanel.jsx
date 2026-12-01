@@ -40,6 +40,7 @@ export default function PageAgentPanel() {
   const [coordinator] = useState(() => createRunCoordinator({
     runTask: executePageAgentTask,
     stop: stopPageAgentTask,
+    revokeAuthorization: clearPageAgentToken,
   }));
   const activityId = useRef(0);
   const standalone = isStandaloneWindow();
@@ -73,10 +74,11 @@ export default function PageAgentPanel() {
     setError('');
   };
   const disconnectExtension = () => {
-    clearPageAgentToken();
+    const wasRunning = coordinator.disconnect();
     setConnectedToken(false);
     setExtension({ available: false, version: '' });
     setConsent(false);
+    if (wasRunning) setStatus('stopping');
     setNotice('Page Agent authorization removed from this WebOS origin.');
     setError('');
   };
@@ -96,6 +98,10 @@ export default function PageAgentPanel() {
       onActivity: (item) => setActivity((items) => [...items.slice(-(MAX_ACTIVITY_ENTRIES - 1)), {
         id: ++activityId.current, label: activityLabel(item),
       }]),
+    }, {
+      consented: consent,
+      connected: connectedToken,
+      available: extension.available && !standalone,
     });
     if (!pending) return;
     pending.then((outcome) => {

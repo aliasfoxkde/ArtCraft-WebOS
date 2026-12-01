@@ -4163,15 +4163,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/chat/PageAgentPanel.jsx",
-        "line": 137,
+        "line": 143,
         "column": 11
       },
       "description": "Link opens in a new window without an accessible warning",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:137:b4d4e83ec05c59d0820898005d0fe9cb749cb05d5dc5adba4cd9b7fcd06bbd5d",
-      "stable_id": "aegis-18affa5c11f1f728866535b34c31785154d909e7a97bf343ef27cd030b4c25c0"
+      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:143:b4d4e83ec05c59d0820898005d0fe9cb749cb05d5dc5adba4cd9b7fcd06bbd5d",
+      "stable_id": "aegis-3863425ed24a58e32e1807e7cb9e9eb647e62e0d2ad1f0e2f1fde1830ae6b3e9"
     },
     {
       "pattern": "target-blank-unlabeled",
@@ -4180,15 +4180,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/chat/PageAgentPanel.jsx",
-        "line": 141,
+        "line": 147,
         "column": 11
       },
       "description": "Link opens in a new window without an accessible warning",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:141:1b474504a2d559800a49d5d1ba0840487c0407b43c502ca63a2e1e6cc0f30837",
-      "stable_id": "aegis-bafcd31f207891b68dc589be5627e575d9d0fa412bee98fe454aa2f4b61f89f9"
+      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:147:1b474504a2d559800a49d5d1ba0840487c0407b43c502ca63a2e1e6cc0f30837",
+      "stable_id": "aegis-0c1d7fe7e716bc0d760f1ab04cc9b565eee6d207e8778de3f007fed1d67c426b"
     },
     {
       "pattern": "target-blank-unlabeled",
@@ -4197,15 +4197,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/chat/PageAgentPanel.jsx",
-        "line": 145,
+        "line": 151,
         "column": 11
       },
       "description": "Link opens in a new window without an accessible warning",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:145:02beb476577493451083ed8073bcd3b15b76599a32a34567cc5dbd158e9275b3",
-      "stable_id": "aegis-418f94945d3334f750caa2f418c800ac70cd2462584f7b3bdf1dc2a9e29e2cc2"
+      "fingerprint": "target-blank-unlabeled:src/apps/chat/PageAgentPanel.jsx:151:02beb476577493451083ed8073bcd3b15b76599a32a34567cc5dbd158e9275b3",
+      "stable_id": "aegis-e66fa4a24e34961f808d9bff03dfcc9c6cc64e1d989b0c0c12c388bfbd7752e3"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -4214,14 +4214,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/chat/PageAgentPanel.jsx",
-        "line": 223,
+        "line": 229,
         "column": 43
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/apps/chat/PageAgentPanel.jsx:223:a8689c1a3dc5c65252a10d2a7f8f958003fa8e0cb68dce2341c37cdb7f09168a",
-      "stable_id": "aegis-8dbc1db9b02d7f4f1854c235f6ecd55b114c8cfb2423998800851b44c94ab2af"
+      "fingerprint": "react-missing-key-prop:src/apps/chat/PageAgentPanel.jsx:229:a8689c1a3dc5c65252a10d2a7f8f958003fa8e0cb68dce2341c37cdb7f09168a",
+      "stable_id": "aegis-7c08852bc7c3635ecdd0d9661343751450787115007d9546ad7dfd88a082922a"
     },
     {
       "pattern": "slop-em-dash",
@@ -22677,7 +22677,7 @@
     "files_scanned": 125,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 831206,
+    "bytes_scanned": 831967,
     "finding_count": 1397,
     "suppressed_count": 0,
     "patterns_matched": 501,
