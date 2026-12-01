@@ -890,7 +890,8 @@ analysis run `46761094662` passed. Re-run all exact-head gates after this fix.
 The second PR #67 run `46761950377` still failed at that wait. Inspection of
 Editor state showed that the earlier `app-editor` phase persists a scratch tab;
 `querySelector('.ed-name')` could keep returning that inactive first tab even
-after the Files buffer loaded. The readiness condition now searches all
-visible Editor tabs for the requested filename. The full sweep again passed 32
-other phases; the targeted step did not run. CodeQL run `46761950233` passed.
-Re-run exact-head gates.
+after the Files buffer loaded. The readiness condition now requires the
+`aria-selected="true"` Editor tab to match the requested filename, preventing
+typing into a stale scratch buffer. The full sweep again passed 32 other
+phases; the targeted step did not run. CodeQL run `46761950233` passed. Re-run
+exact-head gates.
