@@ -1,3 +1,12 @@
+## 2026-11-30 — repository hygiene, Security/Quality and docs context graph plan
+
+- Audited GitHub issues, PRs, branch compares, default-branch and PR workflow runs/job logs, Aegis scanner findings and documentation structure.
+- Added the repository remediation hill climb, PR/branch reconciliation, Security/Quality runbook and copy/paste agent handoff.
+- Added root agent instructions and short root documentation indexes; created a canonical plural docs/memories/ folder while preserving docs/memory/ as a compatibility pointer; prepared docs/wiki/ for publication.
+- Replaced stale proxy-warning wording in SECURITY.md. Issue #12 was already closed; no runtime changes or GitHub issue/PR/branch mutations were made.
+- The connected API could not read Security alert collections or the Wiki repository. Alert counts remain unknown and Wiki publication remains unverified.
+- **Validation scope:** GitHub source inventory, compare data and workflow job logs. No local checkout, npm install, test, build, Aegis execution, E2E, browser-profile recovery, Wiki publication or deployment was run.
+
 ## 2026-11-30 — WebOS integration/mobile audit and agent skills
 
 - Audited the default-branch React/Vite shell, app registry, OS reducer, IndexedDB storage, iframe bridge/embed policy, responsive styles, PWA manifest/service worker, existing tests and planning issues.

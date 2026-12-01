@@ -1,50 +1,51 @@
-# Documentation — ArtCraft WebOS
+# ArtCraft WebOS documentation
 
-Start here. Docs are layered: overview first, deep detail one click down.
-Nothing in this file requires scrolling past an index.
+This is the documentation entrypoint. The documentation is organized as a context graph: short indexes route to focused documents, and those documents link to their supporting evidence. Read only the depth needed for the current task.
 
-## For users
+## Users
 
-| Page | What it covers |
+| Start here | Purpose |
 |---|---|
-| [Quickstart](getting-started/quickstart.md) | Open the app, launch apps, keyboard basics |
-| [The craft apps](getting-started/apps.md) | The twelve bundled ArtCraft apps and how embedding works |
-| [Browser](architecture/browser.md) | What the bundled browser can and cannot load, and why |
+| getting-started/quickstart.md | Launch WebOS and understand the shell |
+| getting-started/apps.md | First-party and embedded Craft apps |
+| architecture/browser.md | Browser capabilities and framing limitations |
 
-## For developers
+## Developers
 
-| Page | What it covers |
+| Start here | Purpose |
 |---|---|
-| [Architecture overview](architecture/overview.md) | Plugin system, OS core, shell — with pointers into the full module index |
-| [Bridge protocol](architecture/bridge.md) | Dev-driver / automation bridge (`webos/src/os/bridge.js`) |
-| [Development setup](development/setup.md) | Clone, install, run, test |
-| [Quality gates](development/quality.md) | Lint, coverage ratchets, WCAG AAA, docs gates, CI |
-| [Packaging & release](development/release.md) | Fetching craft-app builds, Cloudflare Pages deploy, release checklist |
-| [Contributing](../CONTRIBUTING.md) | How to propose changes; community docs in [.github/](../.github) |
+| development/setup.md | Local environment and commands |
+| development/quality.md | Required tests, CI and quality gates |
+| development/release.md | Versioning, packaging and deployment |
+| architecture/overview.md | Shell architecture |
+| architecture/bridge.md | App-to-shell bridge |
+| planning/webos-apps/ARCHITECTURE.md | Enforced source-module index |
 
-## Reference
+## Root indexes: select one, then follow its links
 
-| Page | What it covers |
+| Index | Use when |
 |---|---|
-| [Craft app registry](reference/craft-apps.md) | Versions, sources, deploy routes for all twelve apps |
-| [Attribution](ATTRIBUTION.md) | Every third-party asset and its license |
-| [Liquid Glass design](planning/webos-apps/LIQUID-GLASS.md) | Design-language research + phased plan |
+| TASKS.md | Find actionable work, owners, blockers and acceptance checks |
+| PLANNING.md | Understand the active roadmap and delivery sequence |
+| RESEARCH.md | Find evidence-backed investigations and unresolved questions |
+| MEMORIES.md | Retrieve concise, durable project facts and decisions |
+| HISTORY.md | Find dated milestones and immutable session/release records |
+| ARCHITECTURE.md | Navigate architecture, contracts and module ownership |
+| QUALITY.md | Navigate test, CI, security, accessibility and release gates |
+| HANDOFF.md | Start or resume an agent session |
 
-## Planning & agent workspace
+## Folder map
 
-- [Product vision and roadmap](planning/product-vision.md) — current scope,
-  explicit gaps, and staged path toward a user-owned desktop environment.
-- [Integration and mobile plan](planning/INTEGRATION-MOBILE-AGENT-PLAN.md) — Unkernel, Page Agent, mobile UX and architecture delivery sequence.
-- [Installed agent skills](../.agents/skills/README.md) — Modern Web Guidance, architecture, TDD, code review and implementation workflows.
-- [planning/](planning/) — plan of record: [HANDOFF.md](planning/HANDOFF.md)
-  (continuation context), [PROGRESS.md](planning/PROGRESS.md) (status board),
-  [PHASES.md](planning/PHASES.md) (work plan), [SESSIONS.md](planning/SESSIONS.md),
-  [HISTORY.md](planning/HISTORY.md), [QUALITY-PROGRAM.md](planning/QUALITY-PROGRAM.md),
-  and [webos-apps/](planning/webos-apps/) design docs.
-- [history/](history/) — release history snapshots and milestone records.
-- [research/](research/) — investigation notes and findings before they become plans.
-- [memory/](memory/) — durable agent notes (gotchas, decisions, environment facts).
-- [tasks/](tasks/) — small ad-hoc task scratch; finished tasks graduate into
-  planning docs or are deleted.
+- planning/ — accepted and proposed plans, roadmaps, remediation and detailed handoffs. Start at planning/README.md.
+- tasks/ — atomic execution records. Start at tasks/README.md.
+- research/ — dated investigations and evidence. Start at research/README.md.
+- memories/ — verified facts and stable decisions only. Start at memories/README.md.
+- history/ — chronological, append-only records. Start at history/README.md.
+- wiki/ — publish-ready GitHub Wiki content that mirrors canonical docs. Start at wiki/README.md.
+- architecture/, development/, getting-started/, reference/ — curated product and engineering documentation.
 
-Agents: read [AGENTS.md](../AGENTS.md) at the repo root before writing here.
+## Current work
+
+The repository-maintenance and branch/PR hill climb is documented in planning/REMEDIATION-HILLCLIMB.md. The copy/paste handoff is planning/AGENT-HANDOFF.md. The dated evidence snapshot is research/GITHUB-STATE-AUDIT-2026-11-30.md. GitHub remains authoritative for all live status.
+
+Agents: read the repository contract at ../AGENTS.md. Do not preload the full docs tree.

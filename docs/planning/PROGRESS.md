@@ -1,5 +1,10 @@
 # Progress — ArtCraft WebOS
 
+## Current repository audit (2026-11-30)
+
+The old snapshot below is historical and must not be read as live GitHub state. A fresh repository-wide inventory is recorded in [research/GITHUB-STATE-AUDIT-2026-11-30.md](../research/GITHUB-STATE-AUDIT-2026-11-30.md). At that audit there were 7 open issues and 9 open PRs; main head was d08d2d11f6c5. The latest observed main scheduled CodeQL run on Nov 30 passed; latest observed push CI/CodeQL on Nov 23 passed. Open PRs still had dependency, scanner and CodeQL version failures. Security alert counts were not available through the audit connector and remain unverified. The active execution order is [REMEDIATION-HILLCLIMB.md](REMEDIATION-HILLCLIMB.md); use the GitHub API/UI to refresh before acting.
+
+
 Live status board. Update this (and [SESSIONS.md](SESSIONS.md)) at the end
 of every working session. Plan-of-record for open work:
 [HANDOFF.md](HANDOFF.md).

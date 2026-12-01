@@ -1,69 +1,78 @@
-# AGENTS.md — working rules for AI agents in this repo
+# Agent operating guide — ArtCraft WebOS
 
-This is **ArtCraft WebOS** (`github.com/aliasfoxkde/ArtCraft-WebOS`): a Vite + React browser
-desktop (`webos/`) that hosts twelve embedded ArtCraft craft apps, plus the
-packaging that fetches their release builds (`packaging/fetch-apps.sh`) and
-deploys them (`wrangler pages deploy`). Humans start at `README.md`; agents
-start here.
+This document expands the concise root contract in AGENTS.md. It is policy and navigation guidance; live PR, issue, check, alert and branch state must be fetched from GitHub at the start of a session.
 
-## Read order (cold start)
+## Read order
 
-1. `README.md` — what the product is, where the live app is.
-2. `CLAUDE.md` (root) — checkout layout, sibling-repo rules, craft-app
-   common rules.
-3. `docs/planning/HANDOFF.md` — **continuation context**. Read top to
-   bottom before touching anything.
-4. `docs/planning/PROGRESS.md` — live status board; update its snapshot
-   when you change anything.
-5. `docs/planning/webos-apps/ARCHITECTURE.md` — architecture; its
-   `## Module index` is enforced against `webos/src/` by
-   `webos/tests/docs-coverage.test.js`.
+1. Root AGENTS.md — rules and context-loading protocol.
+2. docs/README.md — documentation map.
+3. One relevant index: docs/TASKS.md, PLANNING.md, RESEARCH.md, MEMORIES.md, HISTORY.md, ARCHITECTURE.md, QUALITY.md or HANDOFF.md.
+4. The linked, scoped document only.
+5. Current GitHub issue/PR, branch diff and required workflow runs.
 
-## Non-negotiable gates
+If the task is repository-wide maintenance, begin with docs/planning/REMEDIATION-HILLCLIMB.md and docs/planning/AGENT-HANDOFF.md. If it is security or GitHub quality, use docs/planning/SECURITY-QUALITY-RUNBOOK.md. If it is backup/restore, read issue #17 and the linked MVP execution plan before changing behavior.
 
-- `cd webos && npm run ci` (lint zero-warnings → coverage ratchets →
-  build) is green **before every commit**. A red gate is a stop.
-- Ratchets (coverage floors, lint rules) **only go up**. Never lower one
-  to pass; fix the change.
-- Docs gates: every backticked repo path in `README.md`, `CLAUDE.md`,
-  `docs/**/*.md` must exist (`tests/docs-references.test.js`);
-  ARCHITECTURE.md's Module index must list every file under `webos/src/`.
-- Regression tests accompany fixes. Honest release notes. No placeholder
-  code, no versioned files (`*_v2.*`), no backup files.
+## Context discipline
 
-## Layout boundaries
+- Load indexes first; do not read every file in a folder.
+- Prefer one focused task file with explicit dependencies and acceptance criteria.
+- Retrieve a memory only when it directly affects the task. Do not load the entire memory folder.
+- Retrieve history only to understand a regression, migration or prior decision. History is not a current-state dashboard.
+- Store durable facts with source links and a review date. Store uncertainty as uncertainty; do not silently promote a hypothesis into memory.
+- Do not copy live issue/PR lists into multiple docs. Keep the dated audit in research and link it from planning; refresh GitHub before acting.
+- Do not store secrets, access tokens, account IDs, private customer data or sensitive personal information in repo docs or agent memory.
 
-- `webos/` — the only source you will normally edit (plus docs).
-- `apps/`, `zips/`, `r2-blobs/` — fetched artifacts, **gitignored, never
-  hand-edited or committed**.
-- `cadcraft/` … `wordcraft/`, and craft checkouts elsewhere on disk —
-  **independent git repos**, gitignored here. Never commit their contents
-  to this repo; never run cargo from this repo's root.
-- `packaging/` — release tooling (shell scripts, shellchecked in CI).
+## Task lifecycle
 
-## Docs organization
+1. Resolve the user request to an issue/spec. Define what is in scope and what is not.
+2. Inspect current state, git diff, and the relevant architecture/module index.
+3. Identify the public behavior seam. Agree observable outcomes and failure cases before tests.
+4. Use the TDD red/green/refactor loop for each behavior slice.
+5. Run focused tests and relevant static/security checks continuously.
+6. Run the full required CI, build and E2E suite before asking for merge.
+7. Perform a two-axis review: (a) repository standards/security/accessibility and (b) fidelity to the issue/spec. Fix findings, or document why they are deferred.
+8. Update focused docs, indexes and task status. Append history only for facts that happened.
+9. Commit using the repository convention. Push the branch and monitor the exact head SHA checks.
+10. Merge only when required checks, approvals and branch protections are satisfied. Verify main after merge.
 
-Topic docs live in `docs/` (see `docs/README.md` for the index):
+## GitHub state is external
 
-- `docs/getting-started/`, `docs/architecture/`, `docs/development/`,
-  `docs/reference/` — curated, tested-by-gate documentation.
-- `docs/planning/` — plan of record (HANDOFF, PROGRESS, PHASES, SESSIONS,
-  HISTORY, QUALITY-PROGRAM, webos-apps/ design docs). Update these at the
-  end of every session.
-- Agent scratch folders — `docs/history/` (release/milestone snapshots),
-  `docs/research/` (investigation notes), `docs/memory/` (durable gotchas
-  and decisions), `docs/tasks/` (ad-hoc task notes; delete or graduate
-  when done). Keep scratch out of `docs/planning/` — that directory is
-  the curated record. Nothing in these folders may hold secrets or
-  credentials.
+The repository docs are not a substitute for the current GitHub UI/API. Always refresh:
+- open issues and PRs;
+- PR head/base SHAs, mergeability, reviews and unresolved threads;
+- all required CI, CodeQL, Aegis and dependency-review checks on the current PR head;
+- Dependabot, code-scanning and secret-scanning alerts;
+- repository rulesets/branch protection and required status checks;
+- all branches and whether they have unique commits or open PRs.
 
-## Session protocol
+When an API/connector cannot read a security page or alert collection, state that limitation and use the authenticated GitHub CLI in the repository checkout. Never infer zero alerts from an inaccessible endpoint.
 
-1. Cold start per the read order; check `git log` for movement past the
-   docs' snapshot dates.
-2. Work in small, verified steps; run the gates.
-3. End of session: update `PROGRESS.md`, append `SESSIONS.md`, and if
-   user-facing, ship a release per
-   [the checklist](development/release.md).
-4. If you learn a durable gotcha, record it: a pitfall row in HANDOFF.md
-   (build/CI), or a note in `memory/`.
+## Quality gate policy
+
+No finding may be hidden by lowering a threshold, disabling a workflow, editing a baseline by hand, skipping a test or force-merging. A false positive requires a reproducible fixture and a scanner fix/version update where appropriate. A baseline update must be regenerated with the pinned, checksum-verified scanner and a semantic before/after comparison.
+
+Coverage floors and lint rules are ratchets. New exceptions require a scoped reason, owner and expiry/review date; do not create blanket exemptions.
+
+## Documentation graph rules
+
+Each index is a router, not a duplicate narrative. Every detailed page must have:
+- title;
+- status (draft, proposed, active, accepted, superseded or complete);
+- last-reviewed date;
+- owner or responsible role;
+- source-of-truth links;
+- dependencies and next action;
+- links back to the relevant index.
+
+Keep detailed records small and focused. Split a document when different readers need it for different reasons, not merely to reduce line count. When splitting, preserve a short parent summary and links.
+
+## Source-of-truth precedence
+
+1. Current GitHub state for issue/PR/check/alert/branch status.
+2. Tests, code, workflows and exact current main for implementation behavior.
+3. Accepted ADRs/decisions and focused architecture contracts.
+4. Active plans and task records.
+5. Research and dated audit snapshots.
+6. Memories and historical notes.
+
+A lower-ranked record cannot overrule a higher-ranked source. Correct stale docs when found; do not perpetuate them by copying them.

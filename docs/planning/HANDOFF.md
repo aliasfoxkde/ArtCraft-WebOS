@@ -1,5 +1,8 @@
 # Handoff — ArtCraft WebOS
 
+> **Superseded quickstart:** This document contains historical environment paths and status snapshots from October 2026. Do not follow its first-30-minutes commands or assume its versions/counts are current. Start with the root [AGENTS.md](../../AGENTS.md), [current handoff](AGENT-HANDOFF.md), [remediation plan](REMEDIATION-HILLCLIMB.md) and GitHub. Keep this document for historical operational pitfalls and release lessons; refresh any fact before acting.
+
+
 Everything a future agent (or human) needs to continue this work
 systematically. Written 2026-10-13 after the quality program (v3.14.0) and
 the FireCraft integration (v3.15.0); last updated 2026-10-15, when it

@@ -57,7 +57,7 @@ tracks the larger direction.
 
 For the live demo, open [ArtCraft WebOS](https://artcraft-webos.pages.dev/).
 For local development, follow the [setup guide](docs/development/setup.md).
-Documentation is indexed in [`docs/README.md`](docs/README.md).
+Documentation is indexed in [`docs/README.md`](docs/README.md). See [`docs/TASKS.md`](docs/TASKS.md), [`docs/PLANNING.md`](docs/PLANNING.md), [`docs/RESEARCH.md`](docs/RESEARCH.md), [`docs/MEMORIES.md`](docs/MEMORIES.md) and [`docs/HANDOFF.md`](docs/HANDOFF.md) for focused navigation. Agent entrypoint and rules are in [`AGENTS.md`](AGENTS.md).
 
 ## Contribute
 
