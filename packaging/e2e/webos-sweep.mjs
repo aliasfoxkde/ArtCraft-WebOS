@@ -1188,6 +1188,8 @@ await phase('offline-reconnect', async () => {
     await clickAt(...(await centerOf('.notepad textarea')));
     await typeText(note);
     await assertPoll(`document.querySelector('.notepad textarea')?.value === ${JSON.stringify(note)}`, 'Notepad could not edit while offline');
+    // Notepad autosaves after a 400 ms debounce; let that user-visible edit settle before unmounting.
+    await wait(500);
     await evalJs(`(() => { const win = document.querySelector('.notepad')?.closest('.win'); if (!win) throw new Error('Notepad window missing'); __os.close(win.dataset.id); return true; })()`);
     await assertPoll(`!document.querySelector('.notepad')`, 'Notepad did not close offline');
     await evalJs(`__os.launch('notepad')`);
