@@ -24,6 +24,10 @@ describe('Page Agent provider configuration', () => {
   it.each(['ftp://provider.example/v1','javascript:alert(1)','https://user:pass@provider.example/v1','https://provider.example/v1?key=secret'])(
     'rejects unsafe provider URL %s', (baseURL) => expect(() => normalizeProviderBaseURL(baseURL)).toThrow()
   );
+  it('requires HTTPS for remote providers while allowing local HTTP endpoints', () => {
+    expect(() => normalizeProviderBaseURL('http://provider.example/v1')).toThrow(/https/i);
+    expect(normalizeProviderBaseURL('http://localhost:11434/v1')).toBe('http://localhost:11434/v1');
+  });
   it('requires a model identifier and preserves storage failures as results', () => {
     expect(savePageAgentConfig({ baseURL: 'https://api.example.com/v1', model: ' ' }))
       .toMatchObject({ ok: false, error: expect.objectContaining({ message: expect.stringMatching(/model/i) }) });
@@ -76,6 +80,7 @@ describe('Page Agent extension authorization', () => {
     expect(isStandaloneWindow({ matchMedia: () => { throw new Error('unsupported'); } })).toBe(false);
   });
   it('excludes the WebOS shell tab and disables all-tabs access', async () => {
+    savePageAgentToken('extension-token');
     const execute = vi.fn().mockResolvedValue({ success: true, data: 'Done', history: [] });
     const result = await executePageAgentTask('Research WASM', {
       baseURL: 'https://api.example.com/v1', model: 'local-model', apiKey: 'ephemeral',
@@ -95,6 +100,7 @@ describe('Page Agent extension authorization', () => {
   });
 
   it('omits the API key when absent and invokes the extension with its own receiver', async () => {
+    savePageAgentToken('extension-token');
     const extension = {
       execute: vi.fn(function execute() {
         expect(this).toBe(extension);
@@ -109,6 +115,13 @@ describe('Page Agent extension authorization', () => {
     expect(options).not.toHaveProperty('apiKey');
     expect(options.includeInitialTab).toBe(false);
     expect(options.experimentalIncludeAllTabs).toBe(false);
+  });
+  it('does not invoke the extension when no authorization token is saved', async () => {
+    const execute = vi.fn();
+    await expect(executePageAgentTask('Read a page', {
+      baseURL: 'https://api.example.com/v1', model: 'model-id',
+    }, { PAGE_AGENT_EXT: { execute, stop: vi.fn() } })).rejects.toThrow(/token/i);
+    expect(execute).not.toHaveBeenCalled();
   });
   it('stops a running extension task', () => {
     const stop = vi.fn();

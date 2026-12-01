@@ -57,8 +57,10 @@ export default function ChatApp() {
       <header className="c-bar">
         <span className="c-name">AI Workspace</span>
         <nav className="c-tabs" aria-label="AI workspace tools">
-          <button type="button" className={activeView === 'chat' ? 'active' : ''} onClick={() => setActiveView('chat')}>Chat</button>
-          <button type="button" className={activeView === 'browser-agent' ? 'active' : ''} onClick={() => setActiveView('browser-agent')}>Browser Agent</button>
+          <button type="button" className={activeView === 'chat' ? 'active' : ''}
+            aria-pressed={activeView === 'chat'} onClick={() => setActiveView('chat')}>Chat</button>
+          <button type="button" className={activeView === 'browser-agent' ? 'active' : ''}
+            aria-pressed={activeView === 'browser-agent'} onClick={() => setActiveView('browser-agent')}>Browser Agent</button>
         </nav>
         <span className={`c-state ${adapter.ready() ? 'ok' : ''}`}>{activeView === 'chat' ? adapter.label : 'Page Agent'}</span>
         <span className="flex1" />
