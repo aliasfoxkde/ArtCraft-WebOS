@@ -39,6 +39,8 @@ of every working session. Plan-of-record for open work:
 
 ## Open (ordered; atomic tasks in HANDOFF.md)
 
+- [ ] **P17** Integration and mobile platform plan — audit and phased implementation plan recorded in [INTEGRATION-MOBILE-AGENT-PLAN.md](INTEGRATION-MOBILE-AGENT-PLAN.md). Runtime implementation has not started; the five requested agent skills are installed under [../../.agents/skills/](../../.agents/skills/).
+
 - [ ] **P15/P16** OSS-readiness refinements in
       [OSS-READINESS-PLAN.md](OSS-READINESS-PLAN.md) — dependency-review
       workflow, branch-coverage ratchet trial, P16.3 accessibility audit
