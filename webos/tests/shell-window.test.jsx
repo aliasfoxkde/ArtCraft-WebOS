@@ -80,7 +80,20 @@ describe('Window', () => {
   // state (snap, max, close) re-render the real thing, not a stale prop.
   const WinHost = () => {
     const os = useOS();
-    return os.windows.map((win) => <Window key={win.id} win={win} />);
+    const [network, setNetwork] = React.useState(() => ({ online: navigator.onLine, reconnects: 0 }));
+    React.useEffect(() => {
+      const off = () => setNetwork((current) => ({ ...current, online: false }));
+      const on = () => setNetwork((current) => ({ online: true, reconnects: current.reconnects + (current.online ? 0 : 1) }));
+      window.addEventListener('offline', off);
+      window.addEventListener('online', on);
+      return () => {
+        window.removeEventListener('offline', off);
+        window.removeEventListener('online', on);
+      };
+    }, []);
+    return os.windows.map((win) => (
+      <Window key={win.id} win={win} isOnline={network.online} embedReloadKey={network.reconnects} />
+    ));
   };
   const mountApp = (appId) => {
     const c = mount(<WinHost />);

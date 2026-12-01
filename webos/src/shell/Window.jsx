@@ -34,13 +34,13 @@ function resized(start, dx, dy, dir) {
   return r;
 }
 
-export default function Window({ win }) {
+export default function Window({ win, isOnline = navigator.onLine, embedReloadKey = 0 }) {
   const os = useOS();
   const app = os.findApp(win.appId);
-  const [loaded, setLoaded] = useState(false);
-  const [slow, setSlow] = useState(false);
-  const [isOnline, setIsOnline] = useState(() => navigator.onLine);
-  const [embedAttempt, setEmbedAttempt] = useState(0);
+  const [loadedAttempt, setLoadedAttempt] = useState(null);
+  const [slowAttempt, setSlowAttempt] = useState(null);
+  const loaded = loadedAttempt === embedReloadKey;
+  const slow = slowAttempt === embedReloadKey;
   const [hint, setHint] = useState(null); // snap zone under the pointer while dragging
   const [pendingExport, setPendingExport] = useState(null); // { bytes: ArrayBuffer } | null
 
@@ -63,26 +63,10 @@ export default function Window({ win }) {
 
   useEffect(() => {
     if (loaded) return;
-    const t = setTimeout(() => setSlow(true), 30000);
+    const t = setTimeout(() => setSlowAttempt(embedReloadKey), 30000);
     return () => clearTimeout(t);
-  }, [loaded]);
+  }, [loaded, embedReloadKey]);
 
-  useEffect(() => {
-    if (!app?.embed || !app?.url) return undefined;
-    const onOffline = () => setIsOnline(false);
-    const onOnline = () => {
-      setIsOnline(true);
-      setLoaded(false);
-      setSlow(false);
-      setEmbedAttempt((attempt) => attempt + 1);
-    };
-    window.addEventListener('offline', onOffline);
-    window.addEventListener('online', onOnline);
-    return () => {
-      window.removeEventListener('offline', onOffline);
-      window.removeEventListener('online', onOnline);
-    };
-  }, [app?.embed, app?.url]);
 
   if (!app) return null;
   const focused = os.focused === win.id;
@@ -130,7 +114,7 @@ export default function Window({ win }) {
         </Suspense>
       );
     }
-    return <EmbedFrame key={embedAttempt} app={app} onLoaded={() => setLoaded(true)} onMessage={win.onMessage} args={win.args} slow={slow} onExportRequest={handleExportRequest} />;
+    return <EmbedFrame key={embedReloadKey} app={app} onLoaded={() => setLoadedAttempt(embedReloadKey)} onMessage={win.onMessage} args={win.args} slow={slow} onExportRequest={handleExportRequest} />;
   })();
 
   return (

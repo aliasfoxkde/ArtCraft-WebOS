@@ -43,19 +43,12 @@ const WidgetsIcon = () => (
 );
 
 /* --- connection panel --- */
-function NetBody() {
+function NetBody({ online }) {
   const [net, setNet] = useState(() => navigator.connection || {});
-  const [online, setOnline] = useState(navigator.onLine);
   useEffect(() => {
-    const on = () => setOnline(true);
-    const off = () => setOnline(false);
     const chg = () => setNet({ ...(navigator.connection || {}) });
-    window.addEventListener('online', on);
-    window.addEventListener('offline', off);
     navigator.connection?.addEventListener?.('change', chg);
     return () => {
-      window.removeEventListener('online', on);
-      window.removeEventListener('offline', off);
       navigator.connection?.removeEventListener?.('change', chg);
     };
   }, []);
@@ -76,12 +69,24 @@ function NetBody() {
   );
 }
 
-export default function Taskbar({ openStart, startOpen, openSettings, toggleWidgets, widgetsOpen }) {
+export default function Taskbar({ openStart, startOpen, openSettings, toggleWidgets, widgetsOpen, onOnlineChange }) {
   const os = useOS();
   const [now, setNow] = useState(() => new Date());
   const [panel, setPanel] = useState(null); // 'cal' | 'vol' | 'net' | null
   const [fs, setFs] = useState(() => !!document.fullscreenElement);
+  const [online, setOnline] = useState(() => navigator.onLine);
   const rootRef = useRef(null);
+
+  useEffect(() => {
+    const on = () => { setOnline(true); onOnlineChange?.(true); };
+    const off = () => { setOnline(false); onOnlineChange?.(false); };
+    window.addEventListener('online', on);
+    window.addEventListener('offline', off);
+    return () => {
+      window.removeEventListener('online', on);
+      window.removeEventListener('offline', off);
+    };
+  }, [onOnlineChange]);
 
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000);
@@ -256,7 +261,7 @@ export default function Taskbar({ openStart, startOpen, openSettings, toggleWidg
             <WidgetsIcon />
           </button>
           {trayBtn('vol', 'Volume', <VolumeIcon level={level} muted={vol.muted} />)}
-          {trayBtn('net', 'Network', <WifiIcon online={navigator.onLine} />)}
+          {trayBtn('net', 'Network', <WifiIcon online={online} />)}
           <button className="tray-btn" id="fs-btn" data-cm="tray" onClick={toggleFullscreen} title={fs ? 'Exit fullscreen' : 'Fullscreen'}>
             {fs ? (
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M9 3v4a2 2 0 0 1-2 2H3M15 3v4a2 2 0 0 0 2 2h4M9 21v-4a2 2 0 0 0-2-2H3M15 21v-4a2 2 0 0 1 2-2h4" /></svg>
@@ -307,7 +312,7 @@ export default function Taskbar({ openStart, startOpen, openSettings, toggleWidg
             {panel === 'net' && (
               <div className="net-pop tb-pop">
                 <div className="tb-pop-title">Connection</div>
-                <NetBody />
+                <NetBody online={online} />
               </div>
             )}
           </div>
