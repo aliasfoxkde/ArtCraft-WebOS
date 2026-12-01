@@ -20,7 +20,7 @@ Assertions checked:
 - The active task, remediation plan, Security/Quality runbook, branch inventory, dated audit and agent handoff all exist.
 - Former docs/memory/ remains a compatibility pointer to the plural docs/memories/ canonical location.
 - The documentation links do not point to branch-only MVP/roadmap files that are absent from main; those references now use the live issues/PR.
-- Local Markdown links were inspected across 31 changed entrypoint/detail files in two batches. No unresolved repository-relative Markdown links remained. The Wiki sidebar Home target is an intentional GitHub Wiki page slug, not a local repository path.
+- Local Markdown links were inspected across 32 changed entrypoint/detail files in two batches. No unresolved repository-relative Markdown links remained. The Wiki sidebar Home target is an intentional GitHub Wiki page slug, not a local repository path.
 
 This was a documentation-graph verification, not a code-level red/green test cycle. The existing docs-reference and docs-coverage CI gates must still run on the branch before merge.
 
