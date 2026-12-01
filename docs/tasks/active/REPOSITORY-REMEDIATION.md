@@ -1,6 +1,6 @@
 # Active task — repository remediation
 
-Status: implementation and alert remediation complete; deployment and branch follow-ups remain<br>
+Status: issue/PR/alert closeout and Wiki publication complete; branch reconciliation and deployment follow-ups remain<br>
 Created: 2026-11-30<br>
 Updated: 2026-12-01<br>
 Owner: repository maintainer<br>
@@ -13,7 +13,7 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 
 ## Completed
 
-- Refreshed the PR, issue, branch, workflow, alert and ruleset state on 2026-12-01.
+- Refreshed the PR, issue, branch, workflow, alert and ruleset state on 2026-12-01. After PR #58 merged, live GitHub showed no open PRs, six open product issues (#13, #16, #18, #19, #21, #37), and seven remote branches (main plus the six preserved work branches).
 - Verified the Aegis v0.6.6 checksum, regenerated the baseline through the repository script, and compared findings semantically. The current scan has 1,399 findings, zero fingerprint movement, and passes `--check`.
 - Merged #32, #35, #36, #38, #44, #45, #46, #47 and #51–#57 in separate PRs. PR #36 established backup/restore; successor PR #57 fixed the large-payload failure.
 - Closed #42/#43 as superseded by paired CodeQL update #44; closed #10 as superseded by paired React/ReactDOM #51; closed #11 after the coordinated ESLint 10 toolchain proved incompatible with current plugins; closed #20 as superseded by Page Agent recovery #54 and proxy removal #26.
@@ -24,15 +24,16 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 
 ## Current receipts
 
-- Final application main SHA: `a24c2bd45de5eb824f710da359b0c2515f339d50`.
+- Final main SHA: `22d98a89dfa248e85543f5bdf53f99f67652f42b` (PR #58 documentation closeout merge).
 - PR #57 exact-head CI: run `46634984735` (CI and E2E passed); CodeQL `46634984665` passed.
 - Main post-merge CI/E2E run `46635685658` and CodeQL run `46635685743` passed on the final application SHA.
+- PR #58 merged at `22d98a89dfa248e85543f5bdf53f99f67652f42b`; exact-head CI/E2E `46639946614` and CodeQL `46639946759` passed. Local docs coverage/reference tests passed (4 tests).
+- Post-merge checks on current main also passed: CI/E2E `46640593038` and CodeQL `46640593047`.
 - PR #55/#56 main receipts and all issue, PR, alert, rule and branch details: [dated audit](../../research/GITHUB-STATE-AUDIT-2026-12-01.md).
-- Wiki repository is enabled and contains 16 content pages plus `_Footer.md` and `_Sidebar.md`; current Wiki HEAD is `8688f03c485fe83eee225c53f5ee9582ba503ae1`.
+- Wiki repository is enabled and contains 16 content pages plus `_Footer.md` and `_Sidebar.md`. Published refreshed Home and Sidebar at Wiki commit `48b5bae6a1f47d08762fc7dc6c1f8d805e112a8c` and verified the remote `master` ref at that SHA.
 
 ## Remaining work
 
-- Publish the prepared Wiki Home and Sidebar after this documentation update merges.
 - Reconcile remaining branches by tree content. Preserve FireCraft/runtime, Page Agent architecture, sweep-hardening, MVP, and plan work until their unique content is merged, migrated, or explicitly deferred.
 - The current production site serves service-worker cache `webos-v3.25.0` and bundle `index-Dngo8Y6x.js`; a clean build of main SHA `99feb5eb` produced `index-CWBnyEYC.js`. Production therefore predates the final remediation commits. Deployment was not performed in this remediation session; record deployment as pending.
 - FireCraft/runtime branch follow-up: fix CI provisioning for ignored app bundles, update its stale lockfile against main, correct its app-count and H8.1/H8.2 checklist docs, then rerun full checks before proposing a PR.
