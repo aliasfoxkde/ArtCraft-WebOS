@@ -15,9 +15,11 @@
 # The script refuses to install a baseline that does not pass the gate, and
 # refuses to install one whose finding set drifted beyond line shifts.
 #
-# Usage: packaging/aegis-baseline.sh [--check]
+# Usage: packaging/aegis-baseline.sh [--check | --candidate <path>]
 #   --check  regenerate into a temp file and report the drift against the
 #            committed baseline without writing anything (exit 1 on drift)
+#   --candidate <path>  write a normalized candidate for semantic review;
+#            never replace the committed baseline
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -28,7 +30,18 @@ AEGIS_VERSION="${AEGIS_VERSION:-v0.6.6}"
 WORK_DIR="${AEGIS_WORK_DIR:-${TMPDIR:-/var/tmp}/aegis-$AEGIS_VERSION}"
 
 CHECK_ONLY=0
-[ "${1:-}" = "--check" ] && CHECK_ONLY=1
+CANDIDATE_OUT=""
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --check) CHECK_ONLY=1; shift ;;
+    --candidate)
+      [ "$#" -ge 2 ] && [ -n "$2" ] || { echo "usage: packaging/aegis-baseline.sh [--check] [--candidate <path>]" >&2; exit 2; }
+      CANDIDATE_OUT="$2"
+      shift 2
+      ;;
+    *) echo "usage: packaging/aegis-baseline.sh [--check] [--candidate <path>]" >&2; exit 2 ;;
+  esac
+done
 
 need() {
   command -v "$1" >/dev/null 2>&1 || {
@@ -65,6 +78,12 @@ trap 'rm -f "$RAW" "$NEW"' EXIT
 
 node "$HERE/aegis-baseline.mjs" "$RAW" "$NEW"
 
+if [ -n "$CANDIDATE_OUT" ]; then
+  mkdir -p "$(dirname "$CANDIDATE_OUT")"
+  /bin/cp -f "$NEW" "$CANDIDATE_OUT"
+  echo "aegis-baseline: wrote normalized candidate to $CANDIDATE_OUT (baseline unchanged)"
+fi
+
 # --- drift check ------------------------------------------------------------
 # The semantic set (pattern, category, severity, file, description) must not
 # change: only the line numbers may move. Anything else is new or removed
@@ -72,18 +91,44 @@ node "$HERE/aegis-baseline.mjs" "$RAW" "$NEW"
 sem() {
   jq -r '.findings[] | [.pattern,.category,.severity,.location.file,.description] | @tsv' "$1" | sort
 }
+SEMANTIC_DIFF="$WORK_DIR/aegis-semantic-diff-$$.txt"
 if [ -f "$BASELINE" ]; then
-  if ! diff <(sem "$BASELINE") <(sem "$NEW") > "$WORK_DIR/aegis-semantic-diff-$$.txt"; then
-    echo "aegis-baseline: FAILED — the finding set changed beyond line shifts:" >&2
-    diff <(sem "$BASELINE") <(sem "$NEW") | head -40 >&2
-    echo "(review the new findings, triage them, then re-run)" >&2
-    exit 1
+  if ! diff <(sem "$BASELINE") <(sem "$NEW") > "$SEMANTIC_DIFF"; then
+    if [ -n "$CANDIDATE_OUT" ]; then
+      echo "aegis-baseline: semantic changes need review before installing the candidate:" >&2
+    else
+      echo "aegis-baseline: FAILED — the finding set changed beyond line shifts:" >&2
+    fi
+    comm -23 <(sem "$BASELINE") <(sem "$NEW") > "$WORK_DIR/aegis-removed-semantic-$$.tsv"
+    comm -13 <(sem "$BASELINE") <(sem "$NEW") > "$WORK_DIR/aegis-added-semantic-$$.tsv"
+    echo "Removed findings by pattern, category, severity, and file:" >&2
+    awk -F '\t' '{ print $1 "\t" $2 "\t" $3 "\t" $4 }' "$WORK_DIR/aegis-removed-semantic-$$.tsv" | sort | uniq -c >&2
+    echo "Added findings by pattern, category, severity, and file:" >&2
+    awk -F '\t' '{ print $1 "\t" $2 "\t" $3 "\t" $4 }' "$WORK_DIR/aegis-added-semantic-$$.tsv" | sort | uniq -c >&2
+    echo "First 40 semantic diff rows:" >&2
+    sed -n '1,40p' "$SEMANTIC_DIFF" >&2
+    echo "(review the semantic changes, triage any new findings, then re-run)" >&2
+    if [ -z "$CANDIDATE_OUT" ] || [ "$CHECK_ONLY" -eq 1 ]; then exit 1; fi
   fi
   old_n=$(jq '.findings | length' "$BASELINE")
   new_n=$(jq '.findings | length' "$NEW")
   moved=$(diff <(jq -r '.findings[] | .fingerprint' "$BASELINE" | sort) \
                <(jq -r '.findings[] | .fingerprint' "$NEW" | sort) | grep -c '^<' || true)
   echo "aegis-baseline: $old_n findings before, $new_n after; $moved fingerprints moved (line shifts)"
+fi
+
+if [ -n "$CANDIDATE_OUT" ]; then
+  if [ "$CHECK_ONLY" -eq 1 ]; then
+    if cmp -s "$NEW" "$BASELINE"; then
+      echo "aegis-baseline: PASS — the committed baseline matches a fresh scan"
+      exit 0
+    fi
+    echo "aegis-baseline: DRIFT — the committed baseline differs from a fresh scan" >&2
+    diff "$BASELINE" "$NEW" | sed -n '1,40p' >&2
+    exit 1
+  fi
+  echo "aegis-baseline: candidate ready for semantic review; committed baseline was not changed"
+  exit 0
 fi
 
 if [ "$CHECK_ONLY" -eq 1 ]; then

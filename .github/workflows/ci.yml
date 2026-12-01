@@ -40,7 +40,15 @@ jobs:
         run: ../packaging/aegis-scan.sh
 
       - name: Verify Aegis baseline matches the pinned scanner
-        run: ../packaging/aegis-baseline.sh --check
+        run: ../packaging/aegis-baseline.sh --check --candidate "$RUNNER_TEMP/aegis-baseline-candidate.json"
+
+      - name: Upload Aegis baseline candidate
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: aegis-baseline-candidate
+          path: ${{ runner.temp }}/aegis-baseline-candidate.json
+          retention-days: 3
 
       - name: Shellcheck (packaging scripts)
         run: shellcheck ../packaging/*.sh
