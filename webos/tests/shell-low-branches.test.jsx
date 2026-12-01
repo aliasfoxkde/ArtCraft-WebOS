@@ -108,11 +108,26 @@ describe('EmbedFrame — uncovered branches', () => {
     expect(handleBridge).not.toHaveBeenCalled();
   });
 
+  it('ignores FireCraft messages from the iframe when their origin is wrong', async () => {
+    postToApp.mockClear();
+    const onExportRequest = vi.fn();
+    const c = mount(<EmbedFrame app={embedApp} onExportRequest={onExportRequest} />);
+    const frame = c.container.querySelector('iframe');
+    const ev = new MessageEvent('message', {
+      data: { source: 'firecraft', type: 'exportPng' },
+      origin: 'https://attacker.example',
+    });
+    Object.defineProperty(ev, 'source', { value: frame.contentWindow });
+    await act(async () => { fireEvent(window, ev); });
+    expect(postToApp).not.toHaveBeenCalled();
+    expect(onExportRequest).not.toHaveBeenCalled();
+  });
+
   it('exportPng without onExportRequest silently completes (no throw)', async () => {
     postToApp.mockResolvedValueOnce({ bytes: new ArrayBuffer(4) });
     const c = mount(<EmbedFrame app={embedApp} />);
     const frame = c.container.querySelector('iframe');
-    const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' } });
+    const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' }, origin: 'https://app.example' });
     Object.defineProperty(ev, 'source', { value: frame.contentWindow });
     // Must not throw despite onExportRequest being absent
     await act(async () => { fireEvent(window, ev); });
@@ -124,7 +139,7 @@ describe('EmbedFrame — uncovered branches', () => {
     const onExportRequest = vi.fn();
     const c = mount(<EmbedFrame app={embedApp} onExportRequest={onExportRequest} />);
     const frame = c.container.querySelector('iframe');
-    const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' } });
+    const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' }, origin: 'https://app.example' });
     Object.defineProperty(ev, 'source', { value: frame.contentWindow });
     await act(async () => { fireEvent(window, ev); });
     expect(onExportRequest).not.toHaveBeenCalled();
@@ -136,7 +151,7 @@ describe('EmbedFrame — uncovered branches', () => {
     const onExportRequest = vi.fn();
     const c = mount(<EmbedFrame app={embedApp} onExportRequest={onExportRequest} />);
     const frame = c.container.querySelector('iframe');
-    const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' } });
+    const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' }, origin: 'https://app.example' });
     Object.defineProperty(ev, 'source', { value: frame.contentWindow });
     await act(async () => { fireEvent(window, ev); });
     expect(onExportRequest).toHaveBeenCalledWith(bytes);
@@ -146,7 +161,7 @@ describe('EmbedFrame — uncovered branches', () => {
     postToApp.mockRejectedValueOnce(new Error('bridge dead'));
     const c = mount(<EmbedFrame app={embedApp} />);
     const frame = c.container.querySelector('iframe');
-    const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' } });
+    const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' }, origin: 'https://app.example' });
     Object.defineProperty(ev, 'source', { value: frame.contentWindow });
     await act(async () => { fireEvent(window, ev); }); // must not throw
   });
