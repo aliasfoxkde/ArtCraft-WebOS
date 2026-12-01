@@ -802,7 +802,10 @@ await phase('backup-restore-profile', async () => {
       notes: localStorage.getItem('webos.notepad.v1'),
     };
   })()`);
-  if (restoredState.sqlite.join(',') !== '0,1,2,255' || restoredState.fileBytes.join(',') !== '0,1,2,255' || !restoredState.directory) throw new Error(`backup: restored file/database bytes differ: ${JSON.stringify(restoredState)}`);
+  const immediateSql = new SQL.Database(Uint8Array.from(restoredState.sqlite));
+  const immediateRows = immediateSql.exec("SELECT value FROM recovery_probe WHERE id = 1")[0]?.values || [];
+  immediateSql.close();
+  if (immediateRows[0]?.[0] !== 'restored SQLite row' || restoredState.fileBytes.join(',') !== '0,1,2,255' || !restoredState.directory) throw new Error('backup: restored file bytes or SQLite contents differ');
   if (restoredState.oldFile || restoredState.pluginKv !== 'destination-plugin-secret' || restoredState.pluginLocal !== 'destination-local-secret' || restoredState.auth !== 'destination-auth-secret') throw new Error('backup: restore did not replace the Files disk and preserve unknown destination keys');
   if (restoredState.persona !== 'source-persona' || !restoredState.notes.includes('profile backup')) throw new Error('backup: approved settings did not restore');
 
@@ -957,7 +960,8 @@ await phase('taskbar-groups', async () => {
       [0.55, 0.78], [0.55, 0.58], [0.4, 0.78], [0.4, 0.58],
     ].map(([fx, fy]) => [r.left + r.width * fx, r.top + r.height * fy])) {
       const hit = document.elementFromPoint(x, y);
-      if (hit?.closest('#desktop') && hit.closest('[data-cm]') === document.querySelector('#desktop'))
+      if (!hit?.closest('.ctx-menu') && hit?.closest('#desktop')
+        && hit.closest('[data-cm]') === document.querySelector('#desktop'))
         return { x, y };
     }
     throw new Error('groups: no empty desktop hit target found');
