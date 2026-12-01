@@ -39,6 +39,8 @@ export default function Window({ win }) {
   const app = os.findApp(win.appId);
   const [loaded, setLoaded] = useState(false);
   const [slow, setSlow] = useState(false);
+  const [isOnline, setIsOnline] = useState(() => navigator.onLine);
+  const [embedAttempt, setEmbedAttempt] = useState(0);
   const [hint, setHint] = useState(null); // snap zone under the pointer while dragging
   const [pendingExport, setPendingExport] = useState(null); // { bytes: ArrayBuffer } | null
 
@@ -65,8 +67,26 @@ export default function Window({ win }) {
     return () => clearTimeout(t);
   }, [loaded]);
 
+  useEffect(() => {
+    if (!app?.embed || !app?.url) return undefined;
+    const onOffline = () => setIsOnline(false);
+    const onOnline = () => {
+      setIsOnline(true);
+      setLoaded(false);
+      setSlow(false);
+      setEmbedAttempt((attempt) => attempt + 1);
+    };
+    window.addEventListener('offline', onOffline);
+    window.addEventListener('online', onOnline);
+    return () => {
+      window.removeEventListener('offline', onOffline);
+      window.removeEventListener('online', onOnline);
+    };
+  }, [app?.embed, app?.url]);
+
   if (!app) return null;
   const focused = os.focused === win.id;
+  const offlineEmbed = Boolean(app.embed && app.url && !isOnline);
 
   // Resize keeps its own gesture; moving is shared with VirtualWindow
   // (startMoveDrag) so both get snapping, tear-off, and the preview.
@@ -110,7 +130,7 @@ export default function Window({ win }) {
         </Suspense>
       );
     }
-    return <EmbedFrame app={app} onLoaded={() => setLoaded(true)} onMessage={win.onMessage} args={win.args} slow={slow} onExportRequest={handleExportRequest} />;
+    return <EmbedFrame key={embedAttempt} app={app} onLoaded={() => setLoaded(true)} onMessage={win.onMessage} args={win.args} slow={slow} onExportRequest={handleExportRequest} />;
   })();
 
   return (
@@ -134,10 +154,12 @@ export default function Window({ win }) {
         <ErrorBoundary soft label={app.name} onClose={() => os.close(win.id)}>
           {pluginBody}
         </ErrorBoundary>
-        {!loaded && !APP_COMPONENTS[win.appId] && app.embed ? (
+        {(offlineEmbed || (!loaded && !APP_COMPONENTS[win.appId] && app.embed)) ? (
           <div className="win-loading" style={{ opacity: loaded ? 0 : 1 }}>
-            <div className="spin" />
-            <span>{slow ? 'Still loading — check your connection.' : `Starting ${app.name}…`}</span>
+            {!offlineEmbed && <div className="spin" />}
+            <span role={offlineEmbed ? 'status' : undefined}>{offlineEmbed
+              ? `Unavailable offline. Reconnect to load ${app.name}.`
+              : slow ? 'Still loading — check your connection.' : `Starting ${app.name}…`}</span>
           </div>
         ) : null}
       </div>

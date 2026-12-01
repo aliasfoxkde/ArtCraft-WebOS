@@ -125,6 +125,20 @@ describe('Window', () => {
     expect(c.container.querySelector('.win-loading')).toBeNull();
   });
 
+  it('explains offline embeds and retries them after reconnecting', () => {
+    const c = mountApp('cadcraft');
+    const originalFrame = c.container.querySelector('iframe');
+    fireEvent.load(originalFrame);
+
+    act(() => window.dispatchEvent(new Event('offline')));
+    expect(c.container.querySelector('[role="status"]').textContent)
+      .toContain('Unavailable offline. Reconnect to load CADCraft.');
+
+    act(() => window.dispatchEvent(new Event('online')));
+    expect(c.container.querySelector('.win-loading').textContent).toContain('Starting CADCraft…');
+    expect(c.container.querySelector('iframe')).not.toBe(originalFrame);
+  });
+
   it('a still-loading embed escalates to the slow-connection message at 30s', () => {
     vi.useFakeTimers();
     try {
