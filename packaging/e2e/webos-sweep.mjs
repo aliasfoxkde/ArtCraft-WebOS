@@ -13,7 +13,7 @@
 // (cd webos && npm run build), then from the repo root:
 //   node packaging/e2e/webos-sweep.mjs
 // Env overrides: WEBOS_DIR (shell checkout), CHROME, SWEEP_SHOTS, SWEEP_PORT.
-import { mkdtempSync, rmSync, mkdirSync, existsSync } from 'node:fs';
+import { mkdtempSync, rmSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -417,6 +417,44 @@ const PLUGIN_CHECKS = {
     })()`);
     await wait(500);
     await assertPoll(`document.querySelectorAll('.f-grid .f-tile').length > ${n0}`, `folder count did not grow (${n0} -> …)`);
+    await evalJs(`document.querySelector('.f-grid .f-tile[title="sweep-dir — folder"]')?.click()`);
+    await assertPoll(`document.querySelector('.f-crumbs')?.textContent.includes('sweep-dir')`, 'Files did not enter the new folder');
+    const importText = 'ArtCraft WebOS Files import/export bytes 12345\nsecond line\n';
+    await evalJs(`document.querySelector('.f-btn.primary')?.click()`);
+    await evalJs(`(() => {
+      const input = document.querySelector('.f-bar input[type="file"]');
+      if (!input) throw new Error('Files upload input missing');
+      const transfer = new DataTransfer();
+      transfer.items.add(new File([${JSON.stringify(importText)}], 'sweep-import.txt', { type: 'text/plain' }));
+      Object.defineProperty(input, 'files', { configurable: true, value: transfer.files });
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      return true;
+    })()`);
+    await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^="sweep-import.txt"]')`, 'Files did not import the selected text file');
+    const imported = await evalJs(`(async () => {
+      const db = await new Promise((resolve, reject) => {
+        const request = indexedDB.open('webos', 1);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      const record = await new Promise((resolve, reject) => {
+        const request = db.transaction('files', 'readonly').objectStore('files').get('/Home/sweep-dir/sweep-import.txt');
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      return record ? await record.blob.text() : null;
+    })()`);
+    if (imported !== importText) throw new Error(`Files import bytes differ: ${JSON.stringify(imported)}`);
+    await shot('files-imported-organized');
+    const downloadDir = join(profile, 'files-download');
+    mkdirSync(downloadDir, { recursive: true });
+    await send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir });
+    await evalJs(`document.querySelector('.f-grid .f-tile[title^="sweep-import.txt"] [title="Download"]')?.click()`);
+    const downloadedPath = join(downloadDir, 'sweep-import.txt');
+    for (let attempt = 0; attempt < 80 && !existsSync(downloadedPath); attempt++) await wait(100);
+    if (!existsSync(downloadedPath)) throw new Error('Files download did not produce sweep-import.txt');
+    if (!readFileSync(downloadedPath).equals(Buffer.from(importText))) throw new Error('Files downloaded bytes differ from the imported file');
+    rmSync(downloadDir, { recursive: true, force: true });
   },
   browser: async () => {
     await poll(`!!document.querySelector('[aria-label="Address and search bar"]')`, 8000);
