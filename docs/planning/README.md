@@ -13,7 +13,7 @@ Last reviewed: 2026-11-30
 
 ## Existing product plans
 
-MVP-EXECUTION-PLAN.md, PLATFORM-ARCHITECTURE-ROADMAP.md, product-vision.md, PHASES.md, OSS-READINESS-PLAN.md, QUALITY-PROGRAM.md and webos-apps/ remain reference documents. Their dates and status labels vary. Use GitHub issues and the plan indexes to identify the current scope; do not assume a historical checklist remains open.
+product-vision.md, PHASES.md, OSS-READINESS-PLAN.md, QUALITY-PROGRAM.md and webos-apps/ remain reference documents. The more detailed MVP-EXECUTION-PLAN.md and PLATFORM-ARCHITECTURE-ROADMAP.md documents were present in the open PR #36 branch at audit time, not on main; use issues #37 and #13 as the current sources until those documents are merged. Dates and status labels in older plans vary, so do not assume a historical checklist remains open.
 
 ## File lifecycle
 
