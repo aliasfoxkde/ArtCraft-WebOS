@@ -298,6 +298,7 @@ await phase('boot-welcome', async () => {
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
   await assertPoll(`!document.querySelector('.welcome')`, 'Welcome did not close after Enter WebOS');
   await settleAnim();
+  await assertPoll(`document.querySelectorAll('#icon-grid .desk-icon').length > 0`, 'desktop icons did not render after entering WebOS');
   await shot('desktop');
   await assertPoll(`!!document.querySelector('#taskbar')`, 'taskbar missing after enter');
 });
