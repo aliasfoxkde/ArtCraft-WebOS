@@ -410,6 +410,9 @@ const PLUGIN_CHECKS = {
   chat: async () => {
     await wait(1200);
     await assertPoll(`(document.querySelector('.win')?.textContent || '').trim().length > 0`, 'chat window empty');
+    await evalJs(`document.querySelector('.c-tabs button[aria-pressed="false"]')?.click()`);
+    await assertPoll(`!!document.querySelector('.pa-panel')`, 'Page Agent panel did not open from the Chat workspace');
+    await shot('app-page-agent');
   },
 };
 const PLUGIN_ORDER = ['terminal', 'calc', 'notepad', 'editor', 'files', 'browser', 'taskmgr', 'photos', 'video', 'weather', 'chat'];
