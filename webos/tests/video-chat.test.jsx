@@ -70,6 +70,12 @@ describe('VideoApp', () => {
     expect(document.querySelector('iframe')).toBeNull();
   });
 
+  it('does not accept a YouTube-looking path on an untrusted host', async () => {
+    render(<VideoApp />);
+    await paste('https://attacker.example/watch?v=jfKfPfyJRdk');
+    expect(document.querySelector('iframe')).toBeNull();
+  });
+
   it('the preset button plays immediately', async () => {
     render(<VideoApp />);
     fireEvent.click(screen.getByText(/Lofi Girl/));

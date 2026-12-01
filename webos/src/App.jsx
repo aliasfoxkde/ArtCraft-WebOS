@@ -419,7 +419,10 @@ export default function App() {
     const want = params.get('open');
     if (!want || !os.findApp(want)) return;
     const args = {};
-    params.forEach((v, k) => { if (k !== 'open') args[k] = v; });
+    params.forEach((v, k) => {
+      if (k === 'open') return;
+      Object.defineProperty(args, k, { value: v, enumerable: true, configurable: true, writable: true });
+    });
     os.launch(want, args);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [os.apps.length]);
