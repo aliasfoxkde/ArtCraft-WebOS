@@ -20,6 +20,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { formatSweepResult } from './log-format.js';
 import { waitForPageTarget } from './targets.js';
+import { createCdpClient } from './cdp-client.js';
 
 const PORT = Number(process.env.SWEEP_PORT || 4219);
 const SHOTS = process.env.SWEEP_SHOTS || '/var/tmp/sweep-shots';
@@ -97,38 +98,13 @@ const target = await waitForPageTarget(async () =>
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
 
-let mid = 0; const pending = new Map(); const errors = [];
-const send = (method, params = {}) => new Promise((res, rej) => {
-  const id = ++mid;
-  const timer = setTimeout(() => {
-    pending.delete(id);
-    rej(new Error(`CDP ${method} timed out after 30 seconds`));
-  }, 30000);
-  pending.set(id, { res, rej, timer });
-  ws.send(JSON.stringify({ id, method, params }));
+let curPhase = 'boot';
+let curSubstep = '';
+const errors = [];
+const { send, waitForProtocolEvent } = createCdpClient(ws, {
+  getCurrentPhase: () => curPhase,
+  onRuntimeError: (error) => errors.push(error),
 });
-const waitForProtocolEvent = (method, timeoutMs = 8000) => new Promise((resolve, reject) => {
-  const finish = (fn, value) => {
-    clearTimeout(timer);
-    ws.removeEventListener('message', onMessage);
-    fn(value);
-  };
-  const onMessage = (event) => {
-    const message = JSON.parse(event.data);
-    if (message.method === method) finish(resolve, message.params);
-  };
-  const timer = setTimeout(() => finish(reject, new Error(`CDP event ${method} timed out`)), timeoutMs);
-  ws.addEventListener('message', onMessage);
-});
-ws.onmessage = (ev) => {
-  const m = JSON.parse(ev.data);
-  if (m.method === 'Runtime.exceptionThrown')
-    errors.push({ phase: curPhase, text: m.params?.exceptionDetails?.exception?.description || 'exception' });
-  if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error')
-    errors.push({ phase: curPhase, text: (m.params.args || []).map((a) => a.value ?? a.description).join(' ') });
-  if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); clearTimeout(p.timer);
-    m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); }
-};
 await send('Page.enable'); await send('Runtime.enable');
 // FireCraft bridge capture — inject once before first navigation so all phases can use it
 await send('Page.addScriptToEvaluateOnNewDocument', { source: `
@@ -142,8 +118,6 @@ await send('Page.addScriptToEvaluateOnNewDocument', { source: `
   };
 ` });
 
-let curPhase = 'boot';
-let curSubstep = '';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const evalJs = async (expr) => {
   const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });

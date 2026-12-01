@@ -797,5 +797,25 @@ the workflow only runs when package manifests or locks change. The initial PR
 creation command was denied because admission parsing treated Aegis scan
 wording in the PR-body heredoc as an actual scan command; separating the body
 file from the `gh pr create` command resolved it. No policy or branch
-protection was bypassed. Commit `e963893` corrects the status records; exact-
-head checks must pass on that commit before merge and main verification.
+protection was bypassed. Commit `e963893` corrected the status records; a
+later docs-only head rerun passed before merge.
+
+Phase E completion — PR #64's final head `de0f9d8d89a1e70119080ac098564db65087050b`
+passed exact-head CI/E2E `46745367498` and CodeQL `46745367473`. PR #64 merged
+as `a4ebd21dd41cd495058bab3c7e434a0bdb897acb`; post-merge CI/E2E
+`46746149866` and CodeQL `46746150084` passed. Authenticated alert APIs
+returned zero open CodeQL, Dependabot and secret-scanning alerts; six issues
+remain open.
+
+Phase F started on `codex/e2e-cdp-client-20261201`. The E2E sweep's CDP
+command/event transport and runtime-error attribution moved to
+`packaging/e2e/cdp-client.js`; existing phase names, screenshots, logs and the
+full-sweep entry point remain in `webos-sweep.mjs`. The tests exercise
+correlated command replies, protocol errors, command/event timeouts, event
+delivery and console/exception attribution. Local `npm run ci` passed: 102
+test files, 1,580 tests, 98.82% statements / 94.86% branches / 98.96% functions
+/ 99.90% lines; ESLint and Vite build passed. Independent review prompted
+deduplicating the test socket fixture and adding explicit exception
+attribution coverage; focused tests and full CI were rerun and passed.
+Independent Standards and Spec reviews passed. PR #65 is open; exact-head
+GitHub CI/E2E, CodeQL and screenshot review remain pending before merge.
