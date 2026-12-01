@@ -22,11 +22,7 @@ Bring the current product acceptance, quality evidence, architecture boundaries,
 
 ## Latest verified state (2026-12-01)
 
-Phase D merged as PR #63 at `5bf0eb2356997257335913a856de6cf15032025f`; exact-head CI/E2E `46731295376`, CodeQL `46731295296`, post-merge CI/E2E `46732222512` and post-merge CodeQL `46732222526` all passed. Independent Standards and Spec reviews passed after the Files deletion test used the public list reply and RPC docs were consolidated. Aegis v0.6.6 produced 1,397 findings before and after the bridge changes; 13 line-sensitive fingerprints moved, with no semantic changes, and the generated baseline refresh passed.
-
-Phase E merged as PR #64 at `a4ebd21dd41cd495058bab3c7e434a0bdb897acb`. Its final head `de0f9d8d89a1e70119080ac098564db65087050b` passed exact-head CI/E2E `46745367498` and CodeQL `46745367473`; post-merge CI/E2E `46746149866` and CodeQL `46746150084` passed on main. Lifecycle, panel and docs tests pass; full local CI passed with 101 files and 1,574 tests. Independent reviews found no remaining blockers. Dependency Review did not trigger because neither package manifest nor lockfile changed.
-
-Phase F's CDP-client extraction is on branch `codex/e2e-cdp-client-20261201`. It retains the existing sweep entry point and phase reporting while unit tests cover command correlation, protocol errors/timeouts, event delivery/timeouts, cleanup and runtime error attribution. Focused tests pass (6/6); local `npm run ci` passed with 102 files and 1,580 tests; 98.82% statements / 94.86% branches / 98.96% functions / 99.90% lines; ESLint and Vite build passed. The current candidate awaits final independent review and exact-head GitHub CI/E2E, CodeQL and screenshot inspection.
+Current main, PR, alert and quality receipts, plus phase status and the Phase F follow-up, live in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). GitHub remains authoritative for live issue, PR, alert, check and branch state. This task focuses on #37 acceptance evidence and remaining product workflow gaps below.
 
 ## Non-goals
 
@@ -59,17 +55,7 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 
 ## Current evidence
 
-- `origin/main`: `a4ebd21dd41cd495058bab3c7e434a0bdb897acb`; refreshed after PR #64 merged.
-- Main CI/E2E run `46746149866` and CodeQL run `46746150084` passed on that SHA. Phase F is PR #65 on `codex/e2e-cdp-client-20261201`; exact-head CI/E2E, CodeQL and screenshot inspection are pending.
-- Authenticated alert inventory: 0 open CodeQL, Dependabot and secret-scanning alerts; six open issues (#13, #16, #18, #19, #21, #37), no open PRs at refresh.
-- Current main CI artifact uses `index-qu_aG5tX.js` / `index-BkezM_LH.css`; production serves `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css`. Deployment is therefore outstanding.
-- The #37 scenario map identifies first-run disclosures, full browser Notes/Files/Editor workflows, offline/reconnect, complete keyboard/screen-reader acceptance and exact-release deployment as gaps; see the plan's evidence table.
-- Welcome disclosures, keyboard focus and Enter activation passed the exact PR #62 browser sweep. Notepad and Files flows passed end-to-end, including Files UI downloads compared byte-for-byte, close/reopen and reload persistence. E2E screenshot artifact was reviewed; see CI run `46722868835` and the plan completion record.
-- Phase D bridge work is complete in PR #63: it fixed the omitted Files `list`/`del` adapter methods, rejected missing/blank request IDs and opaque `"null"` origins, and corrected the `postToApp` listener target. Exact-head CI/E2E `46731295376`, CodeQL `46731295296`, post-merge CI/E2E `46732222512`, and post-merge CodeQL `46732222526` passed; independent Standards and Spec reviews passed.
-- Phase E source and lifecycle fixes are committed on `codex/page-agent-lifecycle-20261201`; subsequent commits keep planning and session evidence aligned. Focused lifecycle/panel/docs tests pass 32/32. Latest full `npm run ci`: 101 files/1,574 tests; 98.83% statements / 94.86% branches / 99.01% functions / 99.90% lines; ESLint and Vite build passed. Aegis v0.6.6 check and scan pass at 1,397 findings; baseline metadata was generated with the official script for the current source byte count. Final Standards review has no blocking implementation finding and Spec review has zero findings. Exact PR-head CI/E2E and CodeQL passed on `00fbbee`; they are running again on the current head after documentation corrections.
-- Phase F PR #65 extracts only the CDP transport and error attribution. Focused tests, local `npm run ci`, and independent Standards/Spec reviews pass; exact PR-head E2E, CodeQL and screenshots are pending.
-- User handoff explicitly required test-first slices, focused tests, and exact-head E2E. The selected seams are user-facing browser flows, public bridge messages, and the coordinator public API plus panel flow; the rationale and limits are recorded here and in the system plan. The bridge review replaced direct IndexedDB assertions with Files UI downloads and byte comparisons.
-- Production still serves `webos-v3.25.0` assets `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css`, behind main. Deployment remains unverified for current main and the Phase F candidate.
+The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) holds the current baseline and phase receipts. Its #37 acceptance map tracks first-run disclosures, byte-level Notes/Files/Editor flows, offline/reconnect, keyboard and screen-reader coverage, recovery, and exact-release verification. Issue #37 remains open until the P0 gaps are verified on the released bundle.
 
 ## Completion record
 

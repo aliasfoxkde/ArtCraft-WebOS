@@ -8,7 +8,7 @@ The FireCraft/WASM runtime branch remains preserved and is not merge-ready: clea
 
 ## System improvement execution (2026-12-01; in progress)
 
-PR #62 merged at `53d0f8458f3605e4d4690b08889a83ae04b9b75f`; PR #63 merged at `5bf0eb2356997257335913a856de6cf15032025f`; and PR #64 merged at `a4ebd21dd41cd495058bab3c7e434a0bdb897acb`. Their required CI/E2E and CodeQL receipts passed, with independent Standards/Spec reviews recorded for the reviewed changes. PR #64 exact-head CI/E2E `46745367498` and CodeQL `46745367473` passed on `de0f9d8`; post-merge CI/E2E `46746149866` and CodeQL `46746150084` passed on main. Phase F is PR #65 from `codex/e2e-cdp-client-20261201`; local `npm run ci` and independent Standards/Spec reviews passed, while exact-head CI/E2E and CodeQL are pending. Authenticated alert APIs last returned zero open CodeQL, Dependabot and secret-scanning alerts; six product issues remain open. Production asset hashes remain behind main. See [the active system-improvement ledger](../tasks/active/SYSTEM-IMPROVEMENT.md).
+The current main SHA, live PR/issue/alert state, run receipts, production status, and Phase F follow-up are maintained in the [system-improvement plan](SYSTEM-IMPROVEMENT-PLAN.md). That plan is the current status source; this board routes readers to it rather than copying its live state.
 
 ## Historical repository audit (2026-11-30)
 
