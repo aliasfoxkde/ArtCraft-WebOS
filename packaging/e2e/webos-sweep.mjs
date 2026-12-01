@@ -251,7 +251,15 @@ await phase('boot-welcome', async () => {
   // welcome overlay has mounted yet — assert with a poll, not a one-shot.
   if (!await poll(`!!document.querySelector('.wl-enter')`, 15000)) throw new Error('welcome landing missing');
   await shot('welcome');
-  await evalJs(`document.querySelector('.wl-enter').click()`);
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: 8 });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: 8 });
+  await assertPoll(`document.activeElement?.classList.contains('wl-enter')`, 'welcome keyboard focus did not wrap to Enter WebOS');
+  const limits = await evalJs(`document.querySelector('.wl-storage')?.textContent.toLowerCase() || ''`);
+  for (const phrase of ['browser profile', 'clearing site data', 'network connection', 'browser credentials']) {
+    if (!limits.includes(phrase)) throw new Error(`welcome storage/network disclosure missing: ${phrase}`);
+  }
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
   await wait(1200);
   await settleAnim();
   await shot('desktop');

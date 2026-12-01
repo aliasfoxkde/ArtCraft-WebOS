@@ -182,6 +182,17 @@ describe('Welcome', () => {
     expect(c.container.querySelector('.wl-p.on')).toBeTruthy(); // default persona preselected
   });
 
+  it('explains browser-scoped storage and network limits without overpromising', () => {
+    const c = mount(<Welcome onEnter={noop} />);
+    const text = c.container.textContent.toLowerCase();
+    expect(text).not.toContain('12 real craft apps');
+    expect(text).not.toContain('everything stays in your browser');
+    expect(text).toContain('browser profile');
+    expect(text).toContain('clearing site data');
+    expect(text).toContain('network connection');
+    expect(text).toContain('browser credentials');
+  });
+
   it('picking a persona applies it immediately; Enter hands off', () => {
     const onEnter = vi.fn();
     const c = mount(<Welcome onEnter={onEnter} />);
