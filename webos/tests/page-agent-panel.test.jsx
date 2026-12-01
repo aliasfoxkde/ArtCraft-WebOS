@@ -66,6 +66,18 @@ afterEach(() => {
 });
 
 describe('Page Agent panel', () => {
+  it('requires a saved extension token before enabling a browser task', () => {
+    bridge.pageAgentExtensionStatus.mockReturnValue({ available: true, version: '2.0' });
+    const { container } = render(<PageAgentPanel />);
+    expect(button(container, 'Run browser task').disabled).toBe(true);
+    expect(container.textContent).toContain('Save an extension authorization token');
+  });
+
+  it('names the configured provider in the per-task consent', () => {
+    const { container } = render(<PageAgentPanel />);
+    expect(container.textContent).toContain('https://provider.example/v1');
+  });
+
   it('explains the optional extension boundary when no extension is installed', () => {
     const { container } = render(<PageAgentPanel />);
     expect(container.querySelector('.pa-panel')).not.toBeNull();
@@ -146,6 +158,7 @@ describe('Page Agent panel', () => {
 
   it('runs an explicitly consented task and renders bounded activity history', async () => {
     bridge.pageAgentExtensionStatus.mockReturnValue({ available: true, version: '2.0' });
+    bridge.hasPageAgentToken.mockReturnValue(true);
     bridge.executePageAgentTask.mockImplementation(async (task, options) => {
       options.onStatusChange('thinking');
       [
@@ -191,6 +204,7 @@ describe('Page Agent panel', () => {
 
   it('renders the unsuccessful/no-result outcome', async () => {
     bridge.pageAgentExtensionStatus.mockReturnValue({ available: true, version: '2.0' });
+    bridge.hasPageAgentToken.mockReturnValue(true);
     bridge.executePageAgentTask.mockResolvedValue({ success: false });
     const { container } = render(<PageAgentPanel />);
     fireEvent.change(byId(container, 'pa-task'), { target: { value: 'Check the current tab' } });
@@ -202,6 +216,7 @@ describe('Page Agent panel', () => {
 
   it('reports provider task failures, including failures without a message', async () => {
     bridge.pageAgentExtensionStatus.mockReturnValue({ available: true, version: '2.0' });
+    bridge.hasPageAgentToken.mockReturnValue(true);
     bridge.executePageAgentTask.mockRejectedValueOnce(new Error('provider unavailable'));
     const { container, rerender } = render(<PageAgentPanel />);
 
@@ -220,6 +235,7 @@ describe('Page Agent panel', () => {
 
   it('allows the user to stop an active task even when the extension stop call throws', async () => {
     bridge.pageAgentExtensionStatus.mockReturnValue({ available: true, version: '2.0' });
+    bridge.hasPageAgentToken.mockReturnValue(true);
     bridge.executePageAgentTask.mockImplementation(() => new Promise(() => {}));
     bridge.stopPageAgentTask.mockImplementationOnce(() => { throw new Error('extension disconnected'); });
     const { container } = render(<PageAgentPanel />);
@@ -237,6 +253,7 @@ describe('Page Agent panel', () => {
   it('keeps a stopped state when the extension resolves the task later', async () => {
     let resolveTask;
     bridge.pageAgentExtensionStatus.mockReturnValue({ available: true, version: '2.0' });
+    bridge.hasPageAgentToken.mockReturnValue(true);
     bridge.executePageAgentTask.mockImplementation(() => new Promise((resolve) => { resolveTask = resolve; }));
     const { container } = render(<PageAgentPanel />);
 
@@ -254,6 +271,7 @@ describe('Page Agent panel', () => {
     let rejectTask;
     let reportActivity;
     bridge.pageAgentExtensionStatus.mockReturnValue({ available: true, version: '2.0' });
+    bridge.hasPageAgentToken.mockReturnValue(true);
     bridge.executePageAgentTask.mockImplementation((task, options) => {
       reportActivity = options.onActivity;
       return new Promise((resolve, reject) => { rejectTask = reject; });
@@ -298,10 +316,12 @@ describe('Page Agent panel', () => {
 describe('AI Workspace integration', () => {
   it('switches between Chat and the Browser Agent without showing chat-only controls', () => {
     const { container } = render(<ChatApp />);
+    expect(button(container, 'Chat').getAttribute('aria-pressed')).toBe('true');
     expect(container.querySelector('.c-thread')).not.toBeNull();
     expect(button(container, 'Clear')).toBeDefined();
 
     fireEvent.click(button(container, 'Browser Agent'));
+    expect(button(container, 'Browser Agent').getAttribute('aria-pressed')).toBe('true');
     expect(container.querySelector('.pa-panel')).not.toBeNull();
     expect(container.querySelector('.c-thread')).toBeNull();
     expect(button(container, 'Clear')).toBeUndefined();

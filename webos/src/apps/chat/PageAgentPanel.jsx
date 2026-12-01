@@ -39,6 +39,7 @@ export default function PageAgentPanel() {
   const runId = useRef(0);
   const activityId = useRef(0);
   const standalone = isStandaloneWindow();
+  const providerDestination = config.baseURL;
 
   const refreshExtension = () => {
     setExtension(pageAgentExtensionStatus());
@@ -194,12 +195,13 @@ export default function PageAgentPanel() {
         <label className="pa-consent">
           <input id="pa-agent-consent" type="checkbox" aria-label="Consent to sending page content and task to the configured provider" checked={consent}
             onChange={(event) => setConsent(event.target.checked)} />
-          <span>I understand that page contents and my instruction may be sent to my configured model provider, and the agent can interact with assigned browser tabs.</span>
+          <span>I understand that page contents and my instruction may be sent to {providerDestination}, and the agent can interact with assigned browser tabs.</span>
         </label>
+        {!connectedToken && <p className="pa-note">Save an extension authorization token before running a browser task.</p>}
         <div className="pa-actions">
           {busy ? <button type="button" className="btn" onClick={stop}>Stop task</button>
             : <button type="button" className="btn accent" onClick={run}
-                disabled={!task.trim() || !config.baseURL.trim() || !config.model.trim() || !extension.available || !consent || standalone}>Run browser task</button>}
+                disabled={!task.trim() || !config.baseURL.trim() || !config.model.trim() || !extension.available || !connectedToken || !consent || standalone}>Run browser task</button>}
           <span className="pa-subtle">Each run is explicit and requires a fresh disclosure acknowledgement.</span>
         </div>
       </div>

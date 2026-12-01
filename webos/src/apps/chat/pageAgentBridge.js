@@ -8,7 +8,10 @@ function parseProviderBaseURL(value) {
   if (!providerUrlInput) return { ok: false, error: new Error('Enter an OpenAI-compatible provider base URL.') };
   if (!URL.canParse(providerUrlInput)) return { ok: false, error: new Error('The provider base URL is not a valid URL.') };
   const url = new URL(providerUrlInput);
-  if (!['http:', 'https:'].includes(url.protocol)) return { ok: false, error: new Error('The provider must use HTTP or HTTPS.') };
+  const localHost = url.hostname === 'localhost';
+  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && localHost)) {
+    return { ok: false, error: new Error('Remote providers must use HTTPS; HTTP is allowed only for localhost.') };
+  }
   if (url.username || url.password || url.search || url.hash) {
     return { ok: false, error: new Error('Do not put credentials, query parameters, or fragments in the provider URL.') };
   }
@@ -76,6 +79,7 @@ export async function executePageAgentTask(task, config, target = globalThis.win
   if (!model) throw new Error('Enter a model name.');
   const api = target?.PAGE_AGENT_EXT;
   if (!api || typeof api.execute !== 'function') throw new Error('Page Agent extension is not connected in this browser window.');
+  if (!hasPageAgentToken()) throw new Error('Save an extension authorization token before running a browser task.');
   const extensionOptions = {
     baseURL, model, ...(config?.apiKey ? { apiKey: config.apiKey } : {}),
     includeInitialTab: false,
