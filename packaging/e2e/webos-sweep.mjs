@@ -950,6 +950,10 @@ await phase('taskbar-groups', async () => {
   await evalJs(`(() => { (__os.groups || []).forEach(g => __os.removeGroup(g.id)); return true; })()`);
   await wait(400);
   curSubstep = 'open empty desktop context menu';
+  // Earlier sweep phases can leave a context menu mounted. Escape it before
+  // hit-testing so an overlay cannot masquerade as an empty desktop target.
+  await key('Escape');
+  await assertPoll(`!document.querySelector('.ctx-menu')`, 'groups: a previous context menu did not close');
   const desktopPoint = await evalJs(`(() => {
     const r = document.querySelector('#desktop').getBoundingClientRect();
     // Choose a point whose actual hit target is the desktop itself. A fixed
