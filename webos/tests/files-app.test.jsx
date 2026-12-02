@@ -172,6 +172,7 @@ describe('Files — disk tab', () => {
     fireEvent.click(await screen.findByTitle('pic.png — 9 B'));
     await act(async () => {});
     expect(cur.windows[0]?.appId).toBe('photos');
+    expect(cur.windows[0]?.args?.path).toBe('/Home/pic.png');
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 

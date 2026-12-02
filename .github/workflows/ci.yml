@@ -85,6 +85,12 @@ jobs:
           CHROME: /usr/bin/google-chrome
           SWEEP_SHOTS: ${{ runner.temp }}/webos-targeted-phase-shots
 
+      - name: E2E Files-to-Photos byte round-trip
+        run: node ../packaging/e2e/webos-sweep.mjs --phase files-photos-roundtrip
+        env:
+          CHROME: /usr/bin/google-chrome
+          SWEEP_SHOTS: ${{ runner.temp }}/webos-photos-handoff-shots
+
       - name: E2E remote-target smoke path
         working-directory: .
         run: |
@@ -118,6 +124,7 @@ jobs:
           path: |
             ${{ runner.temp }}/webos-sweep-shots/
             ${{ runner.temp }}/webos-targeted-phase-shots/
+            ${{ runner.temp }}/webos-photos-handoff-shots/
             ${{ runner.temp }}/webos-remote-target-shots/
             ${{ runner.temp }}/webos-keyboard-files-shots/
             ${{ runner.temp }}/webos-offline-reconnect-shots/
