@@ -89,7 +89,7 @@ Authenticated GitHub shows no open PRs before this documentation follow-up. All 
 | #20 | Proxy removal shipped in #26 and Page Agent runtime work was recovered/reviewed in #54; its separate AI architecture documentation remains on the preserved branch. |
 | #40 | Out of scope for the WebOS release path: it packages a separate DSC build and one-time cross-repository deployment workflow; WebOS deployment remains in #37. |
 
-The #20 branch and six remaining remote branches stay preserved until their complete content is reconciled. The PR dispositions do not authorize deleting those branch histories.
+The five remaining remote branches stay preserved until their complete content is reconciled; this includes the recovered Page Agent work for #20 and the substantial FireCraft/runtime branch. The PR dispositions do not authorize deleting those branch histories.
 
 ## #37 acceptance evidence map
 
