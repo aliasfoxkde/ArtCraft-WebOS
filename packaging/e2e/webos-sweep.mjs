@@ -728,15 +728,14 @@ await phase('browser-download-to-files', async () => {
   });
   const fixtureUrl = `http://127.0.0.1:${fixture.address().port}/`;
   const downloadDir = join(profile, 'Downloads');
-  mkdirSync(downloadDir, { recursive: true });
-  await send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir });
   try {
+    mkdirSync(downloadDir, { recursive: true });
+    await send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir });
     await evalJs(`__os.launch('browser', { url: ${JSON.stringify(fixtureUrl)} }); true`);
     await assertPoll(`!!document.querySelector('.bw-content iframe')`, 'Browser did not mount the cross-origin fixture');
     await assertPoll(`document.querySelector('.bw-content iframe')?.src === ${JSON.stringify(fixtureUrl)}`, 'Browser iframe did not retain the fixture origin');
     const frameRect = await evalJs(`(() => { const r = document.querySelector('.bw-content iframe').getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()`);
-    const accessDenied = await evalJs(`(() => { try { void document.querySelector('.bw-content iframe').contentWindow.document; return false; } catch (error) { return error.name === 'SecurityError'; } })()`);
-    if (!accessDenied) throw new Error('Browser parent unexpectedly accessed the cross-origin page DOM');
+    await assertPoll(`(() => { try { void document.querySelector('.bw-content iframe').contentWindow.document; return false; } catch (error) { return error.name === 'SecurityError'; } })()`, 'Browser parent could access the cross-origin page DOM');
     await clickAt(frameRect[0] + frameRect[2] / 2, frameRect[1] + frameRect[3] / 2);
     const downloadedPath = join(downloadDir, filename);
     for (let attempt = 0; attempt < 120 && (!existsSync(downloadedPath) || existsSync(`${downloadedPath}.crdownload`)); attempt++) await wait(100);

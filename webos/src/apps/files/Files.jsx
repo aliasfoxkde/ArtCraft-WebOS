@@ -149,14 +149,14 @@ export default function FilesApp() {
     if (full) openBlob({ ...rec, name: rec.name || base(rec.path) }, full.blob);
   }, [openBlob, os]);
 
-  const upload = async (files) => {
+  const upload = (files) => {
     setUploadNotice('');
-    try {
-      for (const f of files) await filePut(join(cwd, f.name), f);
-      await refresh();
-    } catch (error) {
+    files.reduce(
+      (pending, file) => pending.then(() => filePut(join(cwd, file.name), file)),
+      Promise.resolve(),
+    ).then(refresh).then(undefined, (error) => {
       setUploadNotice(`Upload failed: ${error?.message || String(error)}`);
-    }
+    });
   };
 
   const download = useCallback(async (rec) => {
