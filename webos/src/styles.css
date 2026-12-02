@@ -478,7 +478,7 @@ body[data-persona="mac"] .store-hero { border-radius: 20px; }
 /* GNOME → GNOME Software: flat tiles, calm radii, quiet shadows */
 body[data-persona="linux"] .store-card { border-radius: 12px; box-shadow: none; }
 body[data-persona="linux"] .store-actions .btn, body[data-persona="linux"] .store-hero .btn { border-radius: 8px; font-weight: 500; }
-body[data-persona="linux"] .store-hero { border-radius: 14px; background: var(--panel); border-left: 3px solid var(--win-accent, var(--accent)); }
+body[data-persona="linux"] .store-hero { border-radius: 14px; background: color-mix(in srgb, var(--win-accent, var(--accent)) 7%, var(--panel)); }
 
 /* Android → Play Store: pill search, chunky radii, pill buttons */
 body[data-persona="android"] .store-search { border-radius: 999px; padding: 10px 18px; width: 280px; background: rgba(255,255,255,0.09); }
