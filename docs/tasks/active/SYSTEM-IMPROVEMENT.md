@@ -55,7 +55,7 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 
 ## Current evidence
 
-The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Remaining product gates are manual screen-reader acceptance, recovery feedback on the released build, and exact-release/deployment verification. Issue #37 remains open until its P0 workflows pass on the released bundle.
+The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Remaining #37 product gates are release-profile workflow checks, user-visible recovery failure feedback on the released build, and deployment verification. Phase C also remains open for manual screen-reader acceptance. Issue #37 remains open until its P0 workflows pass on the released bundle.
 
 ## Completion record
 
