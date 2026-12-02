@@ -1,3 +1,14 @@
+## 2026-12-01 — recovery UI acceptance, Wiki sync and live baseline refresh
+
+- Continued from isolated `/var/tmp` worktrees; the original dirty user checkout remained untouched.
+- PR #72 merged at `9bf3fe390b2d508207c7d2861cbe69b331afafa0`. Updated issue #17's body to match its already-closed acceptance, preserving Chromium scope limitations.
+- Published canonical Wiki Home/Sidebar at `f23ada112772aec36b6aabcf26c0158aa14329a7`; preserved focused pages and confirmed rendered Home contains the MVP execution plan and system improvement plan links, with the system plan in Sidebar.
+- Added PR #73's Files UI quota-failure acceptance: user-visible error includes both rollback completion and the quota reason. Exact PR head `64a9365aa2bbaf4c2ccedcee6744a170ee008eef` passed CI/E2E `46789207069` (35/35, 0 page errors, 57 screenshots), CodeQL `46789207082`, and JavaScript analysis. Main `4eb4e6d9781ed04cec96730db9ca62f67c30e8d2` passed CI/E2E `46789832210` and CodeQL `46789832248`.
+- Local targeted Chromium execution did not reach the recovery phase: the first attempt collided with an occupied preview port; a fresh-port retry still timed out before the welcome screen. Treat this as local harness/runtime failure, not acceptance evidence; the exact-head CI run passed the full clean-profile sweep.
+- Refreshed authenticated GitHub: no open PRs; six open issues (#13, #16, #18, #19, #21, #37); zero open CodeQL, Dependabot and secret-scanning alerts; six non-main remote branches. The PR #73 branch was auto-deleted after merge. Five substantial or unreviewed branch histories remain preserved; the starting hygiene branch is also retained.
+- Audited all 19 closed, unmerged PRs. Added explicit superseded/rejected/out-of-scope rationale comments to #9, #29, #33, #34 and #40; existing rationale comments cover the remaining closed PRs. Their grouped replacements and reasons are indexed in the plan.
+- Production still serves `webos-v3.25.0` (`index-Dngo8Y6x.js`, `index-DFkpqkYJ.css`); no deployment was made. The six long-term issues remain open and are ordered in the system improvement plan. #37 and manual screen-reader acceptance remain outstanding.
+
 ## 2026-12-01 — system improvement baseline and first acceptance slice
 
 - Refreshed authenticated GitHub state on `origin/main` `e335e5357515b8f7c5363f65e24496173e8bf9a3`: no open PRs; six open product issues (#13, #16, #18, #19, #21, #37); zero open CodeQL, Dependabot and secret-scanning alerts. Production still serves `webos-v3.25.0` asset hashes that differ from the current main build.

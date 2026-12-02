@@ -1,7 +1,7 @@
 # System improvement plan
 
 Status: active; execution started 2026-12-01<br>
-Last reviewed: 2026-12-01 (GitHub state refreshed through 2026-12-02 01:08 UTC)<br>
+Last reviewed: 2026-12-01 (GitHub state refreshed through 2026-12-02 01:52 UTC)<br>
 Owner: repository maintainers<br>
 Index: [Planning index](README.md)<br>
 Initial plan baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
@@ -10,32 +10,33 @@ User request: complete the recommendations in the 2026-12-01 architecture and qu
 
 This plan is a task ledger, not another live GitHub status database. GitHub is authoritative for issues, PRs, alerts, workflows and branch protection. Update dated evidence only after rechecking the source SHA or runtime state.
 
-## Current baseline (2026-12-01 local; GitHub state refreshed through 2026-12-02 01:08 UTC)
+## Current baseline (2026-12-01 local; GitHub state refreshed through 2026-12-02 01:52 UTC)
 
 | Area | Observed state | Evidence / implication |
 |---|---|---|
-| Main and PRs | Main is `810536980f227311c6f6230c1a3844bfb8959545`; PRs #70 and #71 merged; PR #72 documentation refresh open | Authenticated GitHub state refreshed 2026-12-02 01:08 UTC |
-| Open issues | #13, #16, #18, #19, #21, #37 | Authenticated issue API, refreshed 2026-12-02 01:08 UTC; #17 was closed after disposable-profile recovery acceptance passed; #37 is the P0 local-first MVP |
-| Security alerts | 0 open CodeQL, 0 Dependabot, 0 secret-scanning; local `npm audit` now reports 0 vulnerabilities after #71 | Authenticated GitHub alert APIs and clean lockfile audit, refreshed 2026-12-02 01:08 UTC |
-| Branch safeguards | Active `Safeguards` ruleset; full CI is required with strict status checks; CodeQL scanning/quality, coverage, PR, deletion, non-fast-forward, and linear-history rules are enabled | Authenticated ruleset `26216868`, refreshed 2026-12-02 00:54 UTC; both PRs passed required checks |
-| CI and CodeQL | Main after #70: CI/E2E `46780743623`, CodeQL `46780743480`; PR #70 exact head `9a659c2`: CI/E2E `46780060374`, CodeQL `46780060422` / check `143116094485`; main after #71: CI/E2E `46782385059`, CodeQL `46782385180`; PR #71 exact head `9520a50`: CI/E2E `46781427042`, CodeQL `46781427340` / check `143120878600`, dependency review `46781423620` | Exact PR-head and post-merge GitHub receipts; these validate source, not deployment |
-| Production | `sw.js` says `webos-v3.25.0`; served JS/CSS are `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` | Live `https://artcraft-webos.pages.dev`; main has subsequent runtime changes since v3.25.0 |
+| Main and PRs | Main is `4eb4e6d9781ed04cec96730db9ca62f67c30e8d2`; PRs #72 and #73 merged; no open PRs | Authenticated GitHub state refreshed 2026-12-02 01:52 UTC |
+| Open issues | #13, #16, #18, #19, #21, #37 | Authenticated issue API, refreshed 2026-12-02 01:52 UTC; #17 was closed after disposable-profile recovery acceptance passed and its stale body was corrected; #37 remains the P0 local-first MVP |
+| Security alerts | 0 open CodeQL, 0 Dependabot, 0 secret-scanning; `npm audit` reported 0 vulnerabilities after #71 | Authenticated GitHub alert APIs; clean lockfile audit after #71 |
+| Branch safeguards | Active `Safeguards` ruleset; full CI is required with strict status checks; CodeQL scanning/quality, coverage, PR, deletion, non-fast-forward, and linear-history rules are enabled | Authenticated ruleset `26216868`, refreshed 2026-12-02 01:52 UTC; PR #73 and its post-merge checks passed |
+| CI and CodeQL | PR #72 head `7183bc3`: CI/E2E `46786078448`, CodeQL `46786078439`; main `9bf3fe3`: CI `46786749129`, CodeQL `46786749131`. PR #73 head `64a9365`: CI/E2E `46789207069`, CodeQL `46789207082`; main `4eb4e6d`: CI/E2E `46789832210`, CodeQL `46789832248` | Exact PR-head and post-merge receipts; PR #73 full sweep passed 35/35 phases with 0 page errors; these validate source, not deployment |
+| Production | `sw.js` says `webos-v3.25.0`; served JS/CSS are `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` | Live `https://artcraft-webos.pages.dev`, checked 2026-12-02 01:46 UTC; main has subsequent runtime changes since v3.25.0 |
 | Frontend styling and fonts | `webos/src/styles.css` is 1,522 lines across shell, app, persona and mobile rules; fonts use system stacks and there are no `@font-face` assets | Migrate one component-owned style region at a time. Keep system font fallback for offline use; assess platform readability, zoom and responsive wrapping before adding font assets. |
-| Wiki | Enabled; Home and Sidebar were previously published | Existing Wiki commit `48b5bae6a1f47d08762fc7dc6c1f8d805e112a8c` is verified; the remote Home lacks links to the MVP execution plan and system-improvement plan; the Sidebar lacks the system-improvement-plan link now present in `docs/wiki`; republish canonical Home/Sidebar after PR #72 and verify rendering |
-| Local workspace | Existing user changes remain in the original worktree | This phase is isolated in `/var/tmp/artcraft-keyboard-files`; leave original changes untouched |
+| Wiki | Enabled; canonical navigation published | Wiki commit `f23ada112772aec36b6aabcf26c0158aa14329a7` adds the MVP execution-plan and system-improvement-plan links to Home and the system-improvement-plan link to Sidebar. The existing focused pages were preserved; rendered Home contains both plan links and rendered Sidebar contains the system-plan link. |
+| Branch backlog | 6 non-main remote branches remain; all are preserved | Refreshed through authenticated GitHub branches API at 2026-12-02 01:52 UTC. PR #73's branch was auto-deleted after merge. Cached local tracking refs for merged PR branches were stale and are not counted as remote branches. |
+| Local workspace | Existing user changes remain in the original worktree | All work stayed in isolated `/var/tmp` worktrees; the original worktree was not edited or reset |
 
 ## Phases and exit criteria
 
 | ID | Phase | Dependencies | Exit criteria | Status |
 |---|---|---|---|---|
-| A | Baseline and task ledger | None | Current main, issues, PRs, alerts, safeguards, CI, production and Wiki are recorded with evidence; planning/task indexes point here | Complete (2026-12-01; docs tests passed) |
-| B | Deliver #37 local-first MVP evidence | A | Supported scenario matrix is truthful; clean-profile workflows verify bytes, persistence, recovery, browser/network limits, keyboard path and released bundle; issue closes only if every P0 criterion passes | In progress; offline/reconnect, keyboard Files, and #17 disposable-profile backup/restore acceptance passed on the CI-built bundle. #37 still needs release-profile workflows, recovery failure feedback on release, and deployment verification. |
+| A | Baseline and task ledger | None | Current main, issues, PRs, alerts, safeguards, CI, production and Wiki are recorded with evidence; planning/task indexes point here | Complete (refreshed 2026-12-02; docs tests passed) |
+| B | Deliver #37 local-first MVP evidence | A | Supported scenario matrix is truthful; clean-profile workflows verify bytes, persistence, recovery, browser/network limits, keyboard path and released bundle; issue closes only if every P0 criterion passes | In progress; current main CI/E2E verifies first-run, Files, Notes, Editor, keyboard, offline/reconnect and backup/restore on its built bundle. PR #73 adds visible quota failure and rollback feedback. Remaining: publish a release candidate, verify the full supported workflow matrix against that exact artifact, complete broader app handoff coverage, and verify deployment. |
 | C | Quality and accessibility | A | Fresh quality receipts are easy to find; keyboard/screen-reader and reduced-motion paths have user-facing acceptance coverage in addition to contrast tests | In progress; keyboard Files exact-head E2E and screenshot review passed; manual screen-reader acceptance remains |
 | D | Embedded-app protocol ownership | A | Filesystem and app-RPC contracts are explicit; origin/source/request correlation/teardown tests pass; no protocol behavior changes without contract coverage | Complete: PR #63 merged; exact-head and post-merge CI/E2E and CodeQL passed; independent reviews clean |
 | E | Page Agent lifecycle ownership | D or independent seam confirmation | Start/stop/consent/token/disconnect policy is behind a small coordinator boundary and stale callbacks are covered | Complete: PR #64 merged as `a4ebd21`; exact-head and post-merge CI/E2E and CodeQL passed; independent reviews clean |
 | F | E2E sweep maintainability | Existing sweep acceptance preserved | Reusable driver and behavior phases retain names, screenshots, reports and complete-run behavior; targeted phases aid diagnosis | Complete: PR #65 and #66 merged; exact-head and post-merge CI/E2E and CodeQL passed. CI retains 51 full-sweep screenshots and 3 targeted screenshots; desktop readiness is asserted before its screenshot. |
 | G | Frontend visual ownership | C | One component region at a time is locally owned; desktop/mobile screenshots at supported widths and zoom, system-font fallbacks, focus/contrast checks show parity or intentional improvement | Not started; #69 improved offline status contrast and #70 screenshots were reviewed. Audit identified micro-label typography and CSS ownership as candidates; no redesign or font asset change yet. |
-| H | Docs and Wiki parity | A through G | Indexes describe current sources; task/history/memory records contain verified outcomes; Wiki navigation matches canonical docs and is published/rendered | In progress; this refresh records #70/#71 receipts; Wiki publication/render verification remains |
+| H | Docs and Wiki parity | A through G | Indexes describe current sources; task/history/memory records contain verified outcomes; Wiki navigation matches canonical docs and is published/rendered | In progress; #72/#73 and Wiki commit `f23ada1` are being recorded here; future receipts must update the same canonical ledger |
 | I | Release and deployment | B through H | Exact release candidate passes CI, Aegis, CodeQL, dependency review, E2E and screenshots; deployment serves expected cache and asset hashes; rollback version is recorded | Not started |
 
 ## Execution order
@@ -47,23 +48,65 @@ This plan is a task ledger, not another live GitHub status database. GitHub is a
 5. Improve G only with a measured visual target and screenshot review; avoid a wholesale stylesheet rewrite.
 6. Complete H, then I. Publish the Wiki and deploy only after the exact reviewed candidate has passed repository gates.
 
+## Remaining issue and branch reconciliation
+
+Keep the six open issues in their existing scope; do not close roadmap requests merely because they are not in the current MVP.
+
+| Issue | Disposition and sequence |
+|---|---|
+| #37 — local-first productivity beta | Active P0. Continue with release-candidate workflow coverage, accessible support disclosure, complete app handoff matrix and deployment verification. The CI-built Chromium flows now cover first-run, Notes, Files, Editor, keyboard Files, offline/reconnect, backup restore, quota feedback and rollback. |
+| #16 — onboarding/persona setup | Keep open as the next user-facing flow after the #37 release gate. Reuse the existing Welcome and persona model; add skippable preview/apply/cancel semantics, persistence and responsive/accessibility tests. |
+| #21 — model router | Keep open as the provider/streaming/credential boundary. Define data-flow and credential constraints before implementation; do not store credentials in backup/export history. |
+| #18 — capability-scoped copilot | Keep open but sequence after a reviewed capability model and #21 provider interface. Reuse the host capability source of truth; no second privileged tool registry. |
+| #19 — WASM Workbench | Keep open as a separate runtime track. Require an explicit browser WASM host, resource limits and disposable execution boundary; do not claim generic WASI/native support without a pinned runtime. |
+| #13 — platform vision | Keep open as the umbrella roadmap. Convert it into measurable workflow milestones as component issues land; it is not a current MVP acceptance claim. |
+
+Remote branch snapshot (authenticated GitHub API, 2026-12-02 01:52 UTC):
+
+- `codex/ai-first-page-agent` — closed PR #20; main's Page Agent coordinator/panel supersede its implementation. No code was recovered from the stale branch, and its old Browser proxy work stays excluded per PR #26. Preserve until its entire diff is explicitly dispositioned.
+- `codex/sweep-assertpoll-hardening` — preserve pending file-level comparison against merged PR #23 and current E2E helpers.
+- `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` — preserve substantial FireCraft/runtime work; it is not merge-ready and requires clean-checkout build, dependency, documentation and architecture review.
+- `feat/mvp-01-backup-restore` — preserve pending exact comparison with merged #36/#57 and current backup/restore implementation; do not infer full branch equivalence from issue #17 closure.
+- `plan/repository-hygiene-context-graph` — preserve the starting plan branch and its history.
+- `plan/webos-mobile-unkernel-page-agent` — preserve its unique mobile/unkernel/Page Agent planning work until it is reconciled with #37 and the capability architecture.
+
+No remote branch was manually deleted by this pass. GitHub automatically deleted the PR #73 feature branch after its verified merge to `main`.
+
+## Closed pull request dispositions
+
+Authenticated GitHub shows no open PRs before this documentation follow-up. All 19 closed, unmerged PRs were checked; each now has an explicit maintainer rationale in its PR comments. The active replacements and dispositions are:
+
+| Closed PRs | Disposition |
+|---|---|
+| #42, #43, #33, #34 | Superseded by #44, which pins CodeQL init/analyze together and groups Dependabot updates. |
+| #48, #50, #6, #7 | Superseded or deferred in favor of the paired Vite/plugin update in #52. |
+| #49, #11, #8 | ESLint 10 toolchain updates deferred because the supported lint plugins do not declare ESLint 10 compatibility; keep the validated ESLint 9 pair. |
+| #4, #10 | Superseded by #51's coordinated React/ReactDOM 19.3.1 update. |
+| #5 | Closed with toolchain rationale; the later dependency remediation in #47 updated the affected package on the current branch. |
+| #9, #29 | Superseded by #35's later grouped SQL.js/fake-indexeddb update. |
+| #15 | Superseded by the consolidated MVP and platform roadmap in #36; no implementation is claimed from the draft. |
+| #20 | Proxy removal shipped in #26 and Page Agent runtime work was recovered/reviewed in #54; its separate AI architecture documentation remains on the preserved branch. |
+| #40 | Out of scope for the WebOS release path: it packages a separate DSC build and one-time cross-repository deployment workflow; WebOS deployment remains in #37. |
+
+The #20 branch and six remaining remote branches stay preserved until their complete content is reconciled. The PR dispositions do not authorize deleting those branch histories.
+
 ## #37 acceptance evidence map
 
 Do not label a workflow Verified until the exact user-visible behavior, persisted bytes and failure path have a receipt on the release build.
 
 | Workflow | Current evidence | Remaining gap |
 |---|---|---|
-| First run | `boot-welcome` in `packaging/e2e/webos-sweep.mjs` checks keyboard focus, Enter activation and storage/network disclosures; `webos/tests/shell-dialogs.test.jsx` covers component behavior | PR #62 head `a1741ccd` passed first-run E2E; PR #70 passed keyboard-only Files. Manual screen-reader acceptance and exact release-profile verification remain open. |
-| Notes | `webos/tests/notepad-app.test.jsx` covers edit, autosave, search, rename, Markdown and export; sweep checks autosave, Files UI download bytes, close/reopen and reload persistence | PR #62 head `a1741ccd` passed the Notes flow; acceptance on the exact release bundle remains pending. |
-| Files | `webos/tests/files-app.test.jsx` covers import/download/backup flows; the sweep creates a folder, imports through the visible Files picker and compares bytes downloaded through the Files action | PR #62 head `a1741ccd` passed the import/export flow; exact release-profile and failure feedback acceptance remain pending. |
-| Editor | `webos/tests/editor-app.test.jsx` covers file open/save and lost handles; merged sweep phase `editor-byte-roundtrip` creates via Files, opens in Editor, saves, reloads, reopens, then compares visible text and Files-downloaded bytes | Exact PR-head and post-merge CI/E2E passed. Repeat on the release bundle/profile; this single workflow does not cover all editor failure paths. |
+| First run | `boot-welcome` in `packaging/e2e/webos-sweep.mjs` checks keyboard focus, Enter activation and storage/network disclosures; `webos/tests/shell-dialogs.test.jsx` covers component behavior | Current main CI/E2E `46789832210` passed the built-bundle sweep. Manual screen-reader acceptance and tagged release verification remain open. |
+| Notes | `webos/tests/notepad-app.test.jsx` covers edit, autosave, search, rename, Markdown and export; sweep checks autosave, Files UI download bytes, close/reopen and reload persistence | Current main CI/E2E `46789832210` passed the built-bundle sweep; a tagged release has not been verified. |
+| Files | `webos/tests/files-app.test.jsx` covers import/download/backup flows; the sweep creates a folder, imports through the visible Files picker and compares bytes downloaded through the Files action | Current main CI/E2E `46789832210` passed the built-bundle sweep, including keyboard-only Files and backup recovery UI status. A tagged release has not been verified. |
+| Editor | `webos/tests/editor-app.test.jsx` covers file open/save and lost handles; merged sweep phase `editor-byte-roundtrip` creates via Files, opens in Editor, saves, reloads, reopens, then compares visible text and Files-downloaded bytes | Current main CI/E2E `46789832210` passed the built-bundle sweep; this does not cover every editor failure path or a tagged release. |
 | Craft handoff | App launch smoke phases exist; FireCraft open-with/export has a dedicated host-flow phase | No complete supported-app handoff matrix; do not treat launch as integration proof. |
 | Backup / restore | `backup-restore-profile` in `packaging/e2e/webos-sweep.mjs` checks populated settings, notes, SQLite, binary bytes, exclusions, tamper, quota and interrupted rollback; `webos/tests/backup.test.js` covers validation and rollback | PR #36 implementation acceptance passed in exact-main run 46782385059 using a disposable Chromium profile; #17 was closed after file bytes, data, unknown-key preservation, tampering, quota, and interrupted rollback were verified. This does not establish support across every browser. |
 | Offline / reconnect | PR #69 adds `offline-reconnect`: CDP network-offline + reconnect, offline Notes write/reopen persistence, visible Network status, unloaded-embed retry, and visible connection-lost status with loaded-iframe state preservation | PR head `2aee430` passed full CI/E2E `46774767822` (including targeted offline phase); post-merge main `c38a09b` passed CI/E2E `46775545632`. Screenshots `05-offline-loaded-external-app.png`, `06-reconnected-apps.png`, and full-sweep equivalents were visually reviewed. Coverage is not every external app or browser implementation. |
 | Keyboard Files path | `keyboard-files`: from desktop, Tab/Enter opens Start search, launches Files, creates/navigates a folder, creates a text file, opens/closes its preview, then closes Files | PR #70 exact head passed full CI/E2E and targeted phase; screenshots reviewed. This proves a bounded keyboard path, not screen-reader announcements or all Files actions. |
-| Recovery | Backup unit tests and E2E exercise malformed data, quota failure and interrupted rollback | Verify user-facing feedback on the exact release for each injected failure. |
+| Recovery | `backup-restore-profile` verifies successful restore, tamper rejection, quota rollback, interrupted rollback, and now the Files status text including the `quota exceeded` cause; PR #73 exact head `64a9365` and current main `4eb4e6d` passed full CI/E2E | This acceptance is on the CI-built Chromium bundle, not every browser or a deployed release. Keep browser support limits explicit. |
 | Accessibility | `webos/tests/a11y-behaviour.test.jsx` covers DOM-level focus, modal, live-region and reduced-motion behavior; PR #62 head `a1741ccd` passed E2E focus and Enter activation; #69 adds polite live status; PR #70 passed keyboard Files | Manual screen-reader acceptance remains outstanding; no claim of complete WCAG conformance. |
-| Release | Current main `8105369` passed CI/E2E run `46782385059` and CodeQL run `46782385180`; these validate the source build only | Production still serves `webos-v3.25.0` with JS `index-Dngo8Y6x.js` and CSS `index-DFkpqkYJ.css` (checked 2026-12-02 00:54 UTC); deployed-bundle and exact release-profile acceptance remain blockers. Earlier `e335e535` and artifact names are historical, not current release evidence. |
+| Release | Current main `4eb4e6d` passed CI/E2E run `46789832210` and CodeQL run `46789832248`; these validate the source build only | Production still serves `webos-v3.25.0` with JS `index-Dngo8Y6x.js` and CSS `index-DFkpqkYJ.css` (checked 2026-12-02 01:46 UTC); tagged release and deployment verification remain blockers. Earlier SHAs and artifact names are historical, not current release evidence. |
 
 This map is based on source review plus an independent read-only acceptance audit. It is not a replacement for running the listed scenarios on the candidate build.
 
@@ -108,3 +151,7 @@ Append dated receipts here only after corresponding exit criteria pass. The fina
 2026-12-01 PR #71 completion (GitHub receipts through 2026-12-02 UTC) — merged as `810536980f227311c6f6230c1a3844bfb8959545`. Final head `9520a50879371e5444f3747751c14bab9268332b` passed CI/E2E `46781427042`, CodeQL analysis `46781427340`, CodeQL check `143120878600`, dependency review `46781423620`, and separate Standards/Spec reviews. It updates transitive `ws` from 8.22.0 to 8.23.1 within `happy-dom`'s declared range. Clean `npm ci` and `npm audit` report zero vulnerabilities. Main CI/E2E `46782385059` and CodeQL `46782385180` passed.
 
 2026-12-01 frontend audit note — `webos/src/styles.css` uses system stacks and has no bundled `@font-face`; several auxiliary labels use `0.62rem`. Modern Web Guidance typography search/retrieval was consulted. The static Impeccable CSS detector could not evaluate element-level rules, and a live local-preview scan timed out; this is not a complete visual or accessibility audit. No UI change was made. Next bounded candidate: inspect one high-traffic shell surface at supported zoom/viewport sizes, then adjust typography only with screenshot evidence. The pre-existing side-tab hook findings in the original dirty worktree remain attribution-unknown; they were not changed or suppressed.
+
+2026-12-01 PR #72 and Wiki publication (GitHub receipts through 2026-12-02 01:52 UTC) — PR #72 merged as `9bf3fe390b2d508207c7d2861cbe69b331afafa0`; exact-head CI/E2E `46786078448`, CodeQL `46786078439`, post-merge CI `46786749129`, and CodeQL `46786749131` passed. Updated issue #17's body to reflect its completed disposable-profile acceptance and browser limits. Published Wiki Home/Sidebar at `f23ada112772aec36b6aabcf26c0158aa14329a7`, preserving focused pages; rendered Home contains the MVP and system-improvement plan links and Sidebar contains the system-plan link.
+
+2026-12-01 PR #73 recovery UI acceptance — merged as `4eb4e6d9781ed04cec96730db9ca62f67c30e8d2`. Exact head `64a9365aa2bbaf4c2ccedcee6744a170ee008eef` passed CI/E2E `46789207069` (full sweep 35/35, 0 page errors; 57 screenshots), CodeQL `46789207082`, and JavaScript analysis. The added Files-level scenario injects a quota error during restore and asserts the user sees both the error reason and rollback result. Post-merge main CI/E2E `46789832210` (35/35, 0 page errors) and CodeQL `46789832248` passed. Standards and Spec reviews found no final findings. The PR branch was auto-deleted. Authenticated state at 01:52 UTC: no open PRs, six open issues, zero open CodeQL/Dependabot/secret alerts, and six non-main branches preserved. Production still serves `webos-v3.25.0`; deployment and release-candidate acceptance remain open.
