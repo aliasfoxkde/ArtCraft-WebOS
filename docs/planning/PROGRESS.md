@@ -8,7 +8,7 @@ The FireCraft/WASM runtime branch remains preserved and is not merge-ready: clea
 
 ## System improvement execution (2026-12-02; in progress)
 
-Main is `72687b95722a507abb8d780724ec8fa1d2ef1652`; PR #76 added exact-tag release and deployment gates; docs PR #77 passed exact-head and post-merge CI/E2E and CodeQL. Six issues remain open (#13, #16, #18, #19, #21, #37); authenticated open CodeQL, Dependabot and secret-scanning alerts are zero. Production still serves `webos-v3.25.0`; no v3.26.0 tag/deployment has run. Manual screen-reader acceptance, full app handoff coverage and deployment remain open. Current receipts and phase owners are in the [system-improvement plan](SYSTEM-IMPROVEMENT-PLAN.md).
+Main is `a33ad8d4621310f3a9ffdb8eaebc1891683fa740`; PR #78 prepared v3.26.0 and passed exact-head plus post-merge CI/E2E, CodeQL and dependency review. Tag `v3.26.0` passed release CI/CodeQL but deployment stopped because Cloudflare rejected `CLOUDFLARE_API_TOKEN` (9109). Production remains v3.25.0; refresh the GitHub secret before retrying. Six issues remain open (#13, #16, #18, #19, #21, #37); authenticated open CodeQL, Dependabot and secret-scanning alerts are zero. Production still serves `webos-v3.25.0`; no v3.26.0 tag/deployment has run. Manual screen-reader acceptance, full app handoff coverage and deployment remain open. Current receipts and phase owners are in the [system-improvement plan](SYSTEM-IMPROVEMENT-PLAN.md).
 
 ## Historical repository audit (2026-11-30)
 

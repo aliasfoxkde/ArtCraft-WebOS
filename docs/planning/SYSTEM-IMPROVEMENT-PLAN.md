@@ -1,7 +1,7 @@
 # System improvement plan
 
 Status: active; execution started 2026-12-01<br>
-Last reviewed: 2026-12-02 (GitHub state refreshed through 2026-12-02 03:08 UTC)<br>
+Last reviewed: 2026-12-02 (GitHub state refreshed through 2026-12-02 03:38 UTC)<br>
 Owner: repository maintainers<br>
 Index: [Planning index](README.md)<br>
 Initial plan baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
@@ -10,19 +10,19 @@ User request: complete the recommendations in the 2026-12-01 architecture and qu
 
 This plan is a task ledger, not another live GitHub status database. GitHub is authoritative for issues, PRs, alerts, workflows and branch protection. Update dated evidence only after rechecking the source SHA or runtime state.
 
-## Current baseline (main `72687b95722a507abb8d780724ec8fa1d2ef1652`; GitHub state refreshed through 2026-12-02 03:08 UTC)
+## Current baseline (main `a33ad8d4621310f3a9ffdb8eaebc1891683fa740`; GitHub state refreshed through 2026-12-02 03:38 UTC)
 
 | Area | Observed state | Evidence / implication |
 |---|---|---|
-| Main and PRs | Main is `72687b95722a507abb8d780724ec8fa1d2ef1652`; PRs #76 and #77 merged; no open PRs | Authenticated GitHub state refreshed 2026-12-02 03:08 UTC |
-| Open issues | #13, #16, #18, #19, #21, #37 | Authenticated issue API, refreshed 2026-12-02 03:08 UTC; #17 remains closed after disposable-profile recovery acceptance and correction of its stale body; #37 remains the P0 local-first MVP |
-| Security alerts | 0 open CodeQL, 0 Dependabot, 0 secret-scanning | All three authenticated GitHub alert APIs returned zero open alerts at 2026-12-02 03:08 UTC. A local locked install reported zero vulnerabilities; no dependency files changed in #76. |
-| Branch safeguards | Active `Safeguards` ruleset; strict full CI, CodeQL scanning/quality, coverage, PR, deletion, non-fast-forward and linear-history protections remain enabled | Authenticated ruleset `26216868`, refreshed 2026-12-02 03:08 UTC; PRs #76 and #77 merged without bypass |
-| CI and CodeQL | PR #77 head `209596f68ee15959cfad2bbbb4546fcf4f9948a2`: CI/E2E `46799257112`, CodeQL `46799257097` / check `143181696473`; post-merge main `72687b95`: CI/E2E `46799848369`, CodeQL `46799848323` | Both exact-head and post-merge runs passed. CI passed 35/35 full-sweep phases with 0 page errors; Aegis, docs, coverage, targeted Editor, remote-target preview, keyboard Files and offline/reconnect passed. |
-| Production | `sw.js` says `webos-v3.25.0`; served JS/CSS remain `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` | `curl` verified `https://artcraft-webos.pages.dev` at 2026-12-02 03:08 UTC. PR #76 adds a gated tag-release/deploy path but did not create a tag or deploy. |
+| Main and PRs | Main is `a33ad8d4621310f3a9ffdb8eaebc1891683fa740`; PRs #76–#78 merged; no open PRs | Authenticated GitHub state refreshed 2026-12-02 03:38 UTC |
+| Open issues | #13, #16, #18, #19, #21, #37 | Authenticated issue API, refreshed 2026-12-02 03:38 UTC; #17 remains closed after disposable-profile recovery acceptance and correction of its stale body; #37 remains the P0 local-first MVP |
+| Security alerts | 0 open CodeQL, 0 Dependabot, 0 secret-scanning | All three authenticated GitHub alert APIs returned zero open alerts at 2026-12-02 03:38 UTC. A local locked install reported zero vulnerabilities; the v3.26.0 candidate changed only the project version metadata. |
+| Branch safeguards | Active `Safeguards` ruleset; strict full CI, CodeQL scanning/quality, coverage, PR, deletion, non-fast-forward and linear-history protections remain enabled | Authenticated ruleset `26216868`, refreshed 2026-12-02 03:38 UTC; PRs #76–#78 merged without bypass |
+| CI and CodeQL | PR #78 head `cc3c0a3fae0d0e19c3614903c41bcee810a69a24`: CI/E2E `46801932560`, CodeQL `46801932580` / check `143190737046`, dependency review `46801930389`; post-merge main `a33ad8d`: CI/E2E `46802474735`, CodeQL `46802474760` | Exact-head and post-merge runs passed. CI passed 35/35 full-sweep phases with 0 page errors; Aegis, docs, coverage, targeted Editor, remote-target preview, keyboard Files and offline/reconnect passed. Separate Standards and Spec reviews were clean. |
+| Production | `sw.js` says `webos-v3.25.0`; served JS/CSS remain `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` | `curl` verified `https://artcraft-webos.pages.dev` at 2026-12-02 03:38 UTC still serves v3.25.0 and assets `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css`. Tag `v3.26.0` points to main `a33ad8d`; release workflow `46803126714` passed reusable CI/CodeQL then failed at Cloudflare deploy because the configured API token was rejected (9109). No release or deployment was created. |
 | Frontend styling and fonts | `webos/src/styles.css` is 1,522 lines across shell, app, persona and mobile rules; fonts use system stacks and there are no `@font-face` assets | Migrate one component-owned style region at a time. Keep system font fallback for offline use; assess platform readability, zoom and responsive wrapping before adding font assets. |
 | Wiki | Enabled; canonical navigation published | Wiki commit `f23ada112772aec36b6aabcf26c0158aa14329a7`; Home and Sidebar links were verified rendered. |
-| Branch backlog | 6 non-main remote branches remain; all are preserved | Authenticated GitHub branches API at 2026-12-02 03:08 UTC. GitHub auto-deleted merged PR branches #76 and #77; the six remaining branches are listed below. |
+| Branch backlog | 6 non-main remote branches remain; all are preserved | Authenticated GitHub branches API at 2026-12-02 03:38 UTC. GitHub auto-deleted merged PR branches #76–#78; the six remaining branches are listed below. |
 | Local workspace | Existing user changes remain in the original worktree | All work stayed in isolated `/var/tmp` worktrees; the original worktree was not edited or reset |
 
 ## Phases and exit criteria
@@ -30,14 +30,14 @@ This plan is a task ledger, not another live GitHub status database. GitHub is a
 | ID | Phase | Dependencies | Exit criteria | Status |
 |---|---|---|---|---|
 | A | Baseline and task ledger | None | Current main, issues, PRs, alerts, safeguards, CI, production and Wiki are recorded with evidence; planning/task indexes point here | Complete (refreshed 2026-12-02; docs tests passed) |
-| B | Deliver #37 local-first MVP evidence | A | Supported scenario matrix is truthful; clean-profile workflows verify bytes, persistence, recovery, browser/network limits, keyboard path and released bundle; issue closes only if every P0 criterion passes | In progress; main `2650091` CI/E2E `46798056310` passes the 35-phase built-bundle sweep plus Editor, remote-target, keyboard and offline phases. PR #73 covers visible quota/rollback feedback. PR #76 now gates tagged deployment and adds production Editor/backup smoke; no tag/deployment has run. Full app-handoff matrix remains open. |
+| B | Deliver #37 local-first MVP evidence | A | Supported scenario matrix is truthful; clean-profile workflows verify bytes, persistence, recovery, browser/network limits, keyboard path and released bundle; issue closes only if every P0 criterion passes | In progress; main `a33ad8d` CI/E2E `46802474735` passes the 35-phase built-bundle sweep plus Editor, remote-target, keyboard and offline phases. PR #73 covers visible quota/rollback feedback. Tag `v3.26.0` workflow `46803126714` passed CI/CodeQL but Cloudflare rejected the deploy token; production remains v3.25.0. Full app-handoff matrix remains open. |
 | C | Quality and accessibility | A | Fresh quality receipts are easy to find; keyboard/screen-reader and reduced-motion paths have user-facing acceptance coverage in addition to contrast tests | In progress; keyboard Files passes on PR/main; manual screen-reader acceptance remains outstanding. |
 | D | Embedded-app protocol ownership | A | Filesystem and app-RPC contracts are explicit; origin/source/request correlation/teardown tests pass; no protocol behavior changes without contract coverage | Complete: PR #63 merged; exact-head and post-merge CI/E2E and CodeQL passed; independent reviews clean |
 | E | Page Agent lifecycle ownership | D or independent seam confirmation | Start/stop/consent/token/disconnect policy is behind a small coordinator boundary and stale callbacks are covered | Complete: PR #64 merged as `a4ebd21`; exact-head and post-merge CI/E2E and CodeQL passed; independent reviews clean |
 | F | E2E sweep maintainability | Existing sweep acceptance preserved | Reusable driver and behavior phases retain names, screenshots, reports and complete-run behavior; targeted phases aid diagnosis | Complete: PR #65 and #66 merged; exact-head and post-merge CI/E2E and CodeQL passed. CI retains 51 full-sweep screenshots and 3 targeted screenshots; desktop readiness is asserted before its screenshot. |
 | G | Frontend visual ownership | C | One component region at a time is locally owned; desktop/mobile screenshots at supported widths and zoom, system-font fallbacks, focus/contrast checks show parity or intentional improvement | Not started; #69 improved offline status contrast, #70 and #75 UI screenshots were reviewed. The Snippet icon defect is fixed; typography and CSS ownership remain candidates. |
 | H | Docs and Wiki parity | A through G | Indexes describe current sources; task/history/memory records contain verified outcomes; Wiki navigation matches canonical docs and is published/rendered | In progress; Wiki navigation is published and #76 release instructions are current. This receipt refresh updates the current baseline and task/session records. |
-| I | Release and deployment | B through H | Exact release candidate passes CI, Aegis, CodeQL, dependency review, E2E and screenshots; deployment serves expected cache and asset hashes; rollback version is recorded | In progress; PR #76 enforces exact-tag CI/Aegis/CodeQL, version/HISTORY checks, tested-artifact deployment, PWA/registry asset checks, checksums, SBOM, deployed byte/cache verification and production smoke. No v3.26.0 tag/deployment has run; pilot is held at draft-release stage. |
+| I | Release and deployment | B through H | Exact release candidate passes CI, Aegis, CodeQL, dependency review, E2E and screenshots; deployment serves expected cache and asset hashes; rollback version is recorded | In progress; PR #76 enforces exact-tag CI/Aegis/CodeQL, version/HISTORY checks, tested-artifact deployment, PWA/registry asset checks, checksums, SBOM, deployed byte/cache verification and production smoke. Tag `v3.26.0` exists, but workflow `46803126714` stopped at deployment because Cloudflare rejected the configured token (9109); production remains v3.25.0 and no draft release was created. |
 
 ## Execution order
 
@@ -61,7 +61,7 @@ Keep the six open issues in their existing scope; do not close roadmap requests 
 | #19 — WASM Workbench | Keep open as a separate runtime track. Require an explicit browser WASM host, resource limits and disposable execution boundary; do not claim generic WASI/native support without a pinned runtime. |
 | #13 — platform vision | Keep open as the umbrella roadmap. Convert it into measurable workflow milestones as component issues land; it is not a current MVP acceptance claim. |
 
-Remote branch snapshot (authenticated GitHub API, 2026-12-02 03:08 UTC):
+Remote branch snapshot (authenticated GitHub API, 2026-12-02 03:38 UTC):
 
 - `codex/ai-first-page-agent` — closed PR #20; main's Page Agent coordinator/panel supersede its implementation. No code was recovered from the stale branch, and its old Browser proxy work stays excluded per PR #26. Preserve until its entire diff is explicitly dispositioned.
 - `codex/sweep-assertpoll-hardening` — preserve pending file-level comparison against merged PR #23 and current E2E helpers.
@@ -70,7 +70,7 @@ Remote branch snapshot (authenticated GitHub API, 2026-12-02 03:08 UTC):
 - `plan/repository-hygiene-context-graph` — preserve the starting plan branch and its history.
 - `plan/webos-mobile-unkernel-page-agent` — preserve its unique mobile/unkernel/Page Agent planning work until it is reconciled with #37 and the capability architecture.
 
-No remote branch was manually deleted by this pass. GitHub automatically deleted merged PR branches, including #76 and #77, after verified merges to `main`.
+No remote branch was manually deleted by this pass. GitHub automatically deleted merged PR branches, including #76–#78, after verified merges to `main`.
 
 ## Closed pull request dispositions
 
@@ -161,3 +161,6 @@ Append dated receipts here only after corresponding exit criteria pass. The fina
 
 
 2026-12-02 PR #77 documentation baseline refresh — merged as `72687b95722a507abb8d780724ec8fa1d2ef1652`; exact-head CI/E2E `46799257112`, CodeQL `46799257097` / check `143181696473`, and post-merge main CI/E2E `46799848369` and CodeQL `46799848323` passed. Open issues remain #13, #16, #18, #19, #21, #37; no PRs are open; authenticated CodeQL, Dependabot and secret-scanning alerts are 0; Safeguards ruleset `26216868` remains active. Production still serves `webos-v3.25.0`; no release tag/deployment has run.
+
+
+2026-12-02 v3.26.0 tag workflow failure — tag `v3.26.0` points to main `a33ad8d4621310f3a9ffdb8eaebc1891683fa740`. Workflow `46803126714` passed reusable CI/E2E (35/35 phases, 0 page errors) and CodeQL. Manifest/registry asset validation, SHA256 checksums and SPDX SBOM steps passed. Cloudflare Wrangler rejected `CLOUDFLARE_API_TOKEN` with authentication error 10000 / invalid access token 9109 before deployment. Authenticated production checks still show cache `webos-v3.25.0`, JS `index-Dngo8Y6x.js` and CSS `index-DFkpqkYJ.css`; no GitHub release was created. Rerun the failed release job after an administrator updates the GitHub Actions secret with a valid Pages deploy token; do not use an alternate deployment path.

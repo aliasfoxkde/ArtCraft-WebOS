@@ -20,9 +20,9 @@ Bring the current product acceptance, quality evidence, architecture boundaries,
 - Keep docs indexes, session history and Wiki navigation aligned; publish only after review and link checks.
 - Run full candidate CI/Aegis/CodeQL/dependency review/E2E and verify the deployed asset hashes.
 
-## Latest verified state (2026-12-02; GitHub state refreshed through 2026-12-02 03:08 UTC)
+## Latest verified state (2026-12-02; GitHub state refreshed through 2026-12-02 03:38 UTC)
 
-Current main, PR, alert and quality receipts, plus phase status and follow-ups, live in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). GitHub remains authoritative for live issue, PR, alert, check and branch state. Main is `72687b95`; PRs #76 and #77 are merged; there are no open PRs, six open product issues (#13, #16, #18, #19, #21, #37), and zero open CodeQL, Dependabot or secret-scanning alerts. Wiki navigation was published at `f23ada1` and rendered links were verified. Production remains v3.25.0. PR #76 adds a gated exact-artifact v3.26.0 deployment workflow, but no tag or deployment has run.
+Current main, PR, alert and quality receipts, plus phase status and follow-ups, live in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). GitHub remains authoritative for live issue, PR, alert, check and branch state. Main is `a33ad8d`; PRs #76–#78 are merged; there are no open PRs, six open product issues (#13, #16, #18, #19, #21, #37), and zero open CodeQL, Dependabot or secret-scanning alerts. Wiki navigation was published at `f23ada1` and rendered links were verified. Production remains v3.25.0. Tag `v3.26.0` was created on main `a33ad8d`; workflow `46803126714` passed CI and CodeQL but Cloudflare rejected the deployment token with 9109 before deployment. No draft release exists.
 
 ## Non-goals
 
@@ -80,3 +80,5 @@ Append dated implementation, review, test, merge, deployment and issue receipts 
 2026-12-02 — PR #76 merged as `265009146d776472f2d1e6f932f1fdf2ed659db4`; exact-head CI/E2E `46797375853`, CodeQL `46797375833`, and Standards/Spec reviews passed; post-merge main CI/E2E `46798056310` and CodeQL `46798056337` passed. The release workflow is ready but uninvoked. Production still serves v3.25.0; next gates are exact v3.26.0 tag/deployment smoke, supported app handoff coverage, and manual screen-reader acceptance. Keep #37 open until these P0 criteria pass.
 
 2026-12-02 — PR #77 merged as `72687b95722a507abb8d780724ec8fa1d2ef1652`; exact-head CI/E2E `46799257112`, CodeQL `46799257097`, and post-merge main CI/E2E `46799848369` and CodeQL `46799848323` passed. Candidate v3.26.0 metadata is now being prepared in a separate reviewed PR; no tag or deployment is being claimed until the exact tagged workflow passes.
+
+2026-12-02 — Tag `v3.26.0` workflow `46803126714` passed CI/Aegis/E2E, CodeQL, release asset checks, checksum and SBOM generation, then stopped before deployment: Cloudflare rejected GitHub Actions `CLOUDFLARE_API_TOKEN` (invalid token code 9109). Production was verified unchanged at `webos-v3.25.0`; no draft release was created. The next release step requires an administrator to update the repository secret with an active Pages deploy token, then rerun the failed job.
