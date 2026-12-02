@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "webos/src/styles.css"
+        ],
+        "createdAt": "2026-12-02T06:19:06.031Z",
+        "reason": "Repository's Linux persona intentionally uses this accent rail to echo GNOME Software hero styling (current match: webos/src/styles.css:481); only this stylesheet currently contains the side-tab accent."
+      }
+    ]
+  }
+}
