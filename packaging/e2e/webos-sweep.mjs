@@ -16,6 +16,7 @@
 // and SWEEP_BASE_URL for disposable-profile smoke runs against a deployed site.
 import { mkdtempSync, rmSync, mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,7 +31,7 @@ const EMBED_PHASES = [['cadcraft', 12000], ['photocraft', 12000], ['firecraft', 
 const PHASE_NAMES = [
   'boot-welcome', 'keyboard-files', 'shell-startmenu', 'shell-calendar', 'shell-contextmenu', 'shell-window-mgmt',
   ...PLUGIN_ORDER.map((appId) => `app-${appId}`),
-  'editor-byte-roundtrip', 'files-photos-roundtrip',
+  'editor-byte-roundtrip', 'files-photos-roundtrip', 'browser-download-to-files',
   'settings-sections', 'settings-appearance-live', 'store-install',
   ...EMBED_PHASES.map(([id]) => `embed-${id}`),
   'firecraft-launch-ready', 'firecraft-open-with', 'state-assertions', 'backup-restore-profile',
@@ -124,19 +125,37 @@ const chr = spawn(CHROME, [
 // usually a dbus/GL warning. Keep reading until the endpoint shows up.
 let stderr = '';
 const wsPort = await new Promise((resolve, reject) => {
+  const activePortFile = join(profile, 'DevToolsActivePort');
+  const resolvePort = (port) => {
+    clearTimeout(timer);
+    clearInterval(portFilePoll);
+    resolve(port);
+  };
   const timer = setTimeout(
-    () => reject(new Error(`chromium did not report a DevTools port\n${stderr.slice(-500)}`)),
+    () => {
+      clearInterval(portFilePoll);
+      reject(new Error(`chromium did not report a DevTools port\n${stderr.slice(-500)}`));
+    },
     // 60s: under concurrent load (coverage runs, CI pipelines) a cold
     // Chromium start has been observed to exceed 30s before announcing
     // the endpoint — the retry-then-pass flake on 2026-10-25.
     60000,
   );
+  const portFilePoll = setInterval(() => {
+    try {
+      const port = readFileSync(activePortFile, 'utf8').split('\n')[0].trim();
+      if (/^\d+$/.test(port)) resolvePort(port);
+    } catch { /* Chromium has not written its DevTools port file yet. */ }
+  }, 100);
   chr.stderr.on('data', (d) => {
     stderr += d;
     const m = stderr.match(/DevTools listening on (ws:\/\/\S+)/);
     if (!m) return;
-    clearTimeout(timer);
-    try { resolve(new URL(m[1]).port); } catch (e) { reject(e); }
+    try { resolvePort(new URL(m[1]).port); } catch (e) {
+      clearTimeout(timer);
+      clearInterval(portFilePoll);
+      reject(e);
+    }
   });
 });
 const target = await waitForPageTarget(async () =>
@@ -681,6 +700,69 @@ await phase('files-photos-roundtrip', async () => {
 
   const savedBytes = await downloadFromFiles(filename);
   if (!savedBytes.equals(expectedBytes)) throw new Error('Photos round-trip changed the original PNG bytes');
+});
+
+await phase('browser-download-to-files', async () => {
+  const filename = 'browser-import.txt';
+  const expectedBytes = Buffer.from('Browser download to Files byte round-trip\nwith exact bytes.\n');
+  const fixture = createServer((request, response) => {
+    if (request.url === '/download/browser-import.txt') {
+      response.writeHead(200, {
+        'content-type': 'text/plain; charset=utf-8',
+        'content-disposition': `attachment; filename="${filename}"`,
+        'content-length': expectedBytes.length,
+      });
+      response.end(expectedBytes);
+      return;
+    }
+    if (request.url === '/') {
+      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      response.end('<!doctype html><meta charset="utf-8"><style>body{font:24px sans-serif;display:grid;place-items:center;height:90vh}a{padding:2rem;border:2px solid}</style><a href="/download/browser-import.txt">Download sample file</a>');
+      return;
+    }
+    response.writeHead(404).end();
+  });
+  await new Promise((resolve, reject) => {
+    fixture.once('error', reject);
+    fixture.listen(0, '127.0.0.1', resolve);
+  });
+  const fixtureUrl = `http://127.0.0.1:${fixture.address().port}/`;
+  const downloadDir = join(profile, 'Downloads');
+  try {
+    mkdirSync(downloadDir, { recursive: true });
+    await send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir });
+    await evalJs(`__os.launch('browser', { url: ${JSON.stringify(fixtureUrl)} }); true`);
+    await assertPoll(`!!document.querySelector('.bw-content iframe')`, 'Browser did not mount the cross-origin fixture');
+    await assertPoll(`document.querySelector('.bw-content iframe')?.src === ${JSON.stringify(fixtureUrl)}`, 'Browser iframe did not retain the fixture origin');
+    const frameRect = await evalJs(`(() => { const r = document.querySelector('.bw-content iframe').getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()`);
+    await assertPoll(`(() => { try { void document.querySelector('.bw-content iframe').contentWindow.document; return false; } catch (error) { return error.name === 'SecurityError'; } })()`, 'Browser parent could access the cross-origin page DOM');
+    await clickAt(frameRect[0] + frameRect[2] / 2, frameRect[1] + frameRect[3] / 2);
+    const downloadedPath = join(downloadDir, filename);
+    for (let attempt = 0; attempt < 120 && (!existsSync(downloadedPath) || existsSync(`${downloadedPath}.crdownload`)); attempt++) await wait(100);
+    if (!existsSync(downloadedPath) || existsSync(`${downloadedPath}.crdownload`)) throw new Error('Browser download did not complete');
+    const sourceBytes = readFileSync(downloadedPath);
+    if (!sourceBytes.equals(expectedBytes)) throw new Error('Browser download bytes differ from the fixture');
+    await evalJs(`document.querySelector('.bw-files-btn')?.click()`);
+    await assertPoll(`!!document.querySelector('.f-grid')`, 'Browser Files action did not open Files');
+    await send('Page.setInterceptFileChooserDialog', { enabled: true });
+    try {
+      const chooserOpened = waitForProtocolEvent('Page.fileChooserOpened');
+      chooserOpened.catch(() => {});
+      await evalJs(`document.querySelector('.f-btn.primary')?.click()`);
+      const chooser = await chooserOpened;
+      if (!chooser.backendNodeId) throw new Error('Files upload picker did not expose its file input');
+      await send('DOM.setFileInputFiles', { backendNodeId: chooser.backendNodeId, files: [downloadedPath] });
+    } finally {
+      await send('Page.setInterceptFileChooserDialog', { enabled: false });
+    }
+    await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^=${JSON.stringify(filename)}]')`, 'Files did not import the browser download');
+    await shot('browser-download-files-imported');
+    rmSync(downloadDir, { recursive: true, force: true });
+    const savedBytes = await downloadFromFiles(filename);
+    if (!savedBytes.equals(expectedBytes)) throw new Error('Files import changed the browser download bytes');
+  } finally {
+    await new Promise((resolve) => fixture.close(resolve));
+  }
 });
 
 /* ================ D. settings: all 10 sections ================ */

@@ -84,6 +84,7 @@ export default function FilesApp() {
   const [cwd, setCwd] = useState(ROOT);
   const [tab, setTab] = useState('disk'); // 'disk' | 'device'
   const [all, setAll] = useState([]);
+  const [uploadNotice, setUploadNotice] = useState('');
   const [usage, setUsage] = useState(null);
   const [preview, setPreview] = useState(null); // { rec, url? , text? }
   const previewRef = useModalFocus(preview != null);
@@ -148,9 +149,14 @@ export default function FilesApp() {
     if (full) openBlob({ ...rec, name: rec.name || base(rec.path) }, full.blob);
   }, [openBlob, os]);
 
-  const upload = async (files) => {
-    for (const f of files) await filePut(join(cwd, f.name), f);
-    await refresh();
+  const upload = (files) => {
+    setUploadNotice('');
+    files.reduce(
+      (pending, file) => pending.then(() => filePut(join(cwd, file.name), file)),
+      Promise.resolve(),
+    ).then(refresh).then(undefined, (error) => {
+      setUploadNotice(`Upload failed: ${error?.message || String(error)}`);
+    });
   };
 
   const download = useCallback(async (rec) => {
@@ -483,6 +489,8 @@ export default function FilesApp() {
         )}
         {tab === 'device' && <span>Session-only view — nothing from your disk is uploaded anywhere; Import copies into the WebOS disk.</span>}
       </footer>
+
+      {uploadNotice && <div className="f-upload-notice" role="status" aria-live="polite">{uploadNotice}</div>}
 
       {preview && (
         <div className="f-preview" role="dialog" aria-modal="true" aria-label={preview.rec.name} ref={previewRef} tabIndex={-1}>

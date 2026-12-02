@@ -91,6 +91,12 @@ jobs:
           CHROME: /usr/bin/google-chrome
           SWEEP_SHOTS: ${{ runner.temp }}/webos-photos-handoff-shots
 
+      - name: E2E Browser download-to-Files byte round-trip
+        run: node ../packaging/e2e/webos-sweep.mjs --phase browser-download-to-files
+        env:
+          CHROME: /usr/bin/google-chrome
+          SWEEP_SHOTS: ${{ runner.temp }}/webos-browser-files-shots
+
       - name: E2E remote-target smoke path
         working-directory: .
         run: |
@@ -125,6 +131,7 @@ jobs:
             ${{ runner.temp }}/webos-sweep-shots/
             ${{ runner.temp }}/webos-targeted-phase-shots/
             ${{ runner.temp }}/webos-photos-handoff-shots/
+            ${{ runner.temp }}/webos-browser-files-shots/
             ${{ runner.temp }}/webos-remote-target-shots/
             ${{ runner.temp }}/webos-keyboard-files-shots/
             ${{ runner.temp }}/webos-offline-reconnect-shots/

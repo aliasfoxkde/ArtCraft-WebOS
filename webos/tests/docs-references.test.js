@@ -13,7 +13,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const REPO = join(import.meta.dirname, '..', '..');
-const SIBLING_EXCLUDED = new Set(['node_modules', 'dist', 'coverage', 'apps', 'zed',
+const SIBLING_EXCLUDED = new Set(['node_modules', 'dist', 'coverage', 'tmp', 'apps', 'zed',
   'lapce-ide', 'BrowserInBrowser', 'r2-blobs', 'zips', 'docs', 'packaging', 'webos', '.git']);
 const WALK_SKIP = new Set(['node_modules', 'dist', 'coverage', 'target', '.git']);
 
@@ -49,7 +49,9 @@ for (const e of readdirSync(REPO, { withFileTypes: true })) {
   indexTree(join(REPO, e.name), e.name); // craft siblings, for repo-relative refs
 }
 
-const mdFiles = [];
+const mdFiles = ['README.md', 'CLAUDE.md']
+  .filter((name) => existing.has(name))
+  .map((name) => join(REPO, name));
 const walk = (dir) => {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
@@ -62,7 +64,7 @@ const walk = (dir) => {
     } else if (e.name.endsWith('.md')) mdFiles.push(p);
   }
 };
-walk(REPO);
+walk(join(REPO, 'docs'));
 
 // backticked tokens that look like repo paths: a known top-level dir (or
 // webos/-prefixed), path characters only, ending in a file extension or

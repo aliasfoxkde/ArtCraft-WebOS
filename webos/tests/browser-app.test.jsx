@@ -3,9 +3,20 @@
 import React from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, act, cleanup, fireEvent } from '@testing-library/react';
+import { OSProvider, useOS } from '../src/os/state.jsx';
 import BrowserApp from '../src/apps/browser/BrowserApp.jsx';
 
-const mount = (args) => render(<BrowserApp args={args} />);
+function OSWindowProbe() {
+  const os = useOS();
+  return <output data-testid="os-window-apps">{os.windows.map((win) => win.appId).join(',')}</output>;
+}
+
+const mount = (args) => render(
+  <OSProvider>
+    <OSWindowProbe />
+    <BrowserApp args={args} />
+  </OSProvider>,
+);
 
 const key = (el, opts) => act(() => {
   el.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...opts }));
@@ -21,6 +32,13 @@ const activeTab = (c) => c.container.querySelector('.bw-tab.active .bw-tab-title
 const iframeSrcs = (c) => [...c.container.querySelectorAll('iframe.bw-frame')].map((f) => f.getAttribute('src'));
 
 describe('tab strip', () => {
+  it('opens Files from the Browser download handoff action', async () => {
+    const c = mount();
+    fireEvent.click(c.getByRole('button', { name: 'Open Files to import a download' }));
+    await c.findByTestId('os-window-apps');
+    expect(c.getByTestId('os-window-apps').textContent).toBe('files');
+  });
+
   it('starts on the new-tab page; + opens tabs; × closes and fixes focus', () => {
     const c = mount();
     expect(c.container.querySelector('.bw-home')).toBeTruthy();
