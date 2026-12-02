@@ -649,7 +649,7 @@ await phase('editor-byte-roundtrip', async () => {
 
 await phase('files-photos-roundtrip', async () => {
   const filename = 'photos-roundtrip.png';
-  const pngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==';
+  const pngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAACAAAAAYCAYAAACbU/80AAAAN0lEQVR42u3OMREAMAzDQEEs7IIIF7ccPGTRoFX3BNLELRMgQIAAAesAzv8UZagSIECAAAHrgAc5SrIbJNLuAAAAAABJRU5ErkJggg==';
   const expectedBytes = Buffer.from(pngBase64, 'base64');
 
   await installBackupDbHarness();
@@ -671,7 +671,7 @@ await phase('files-photos-roundtrip', async () => {
   await assertPoll(`!!document.querySelector(${JSON.stringify(fileSelector)})`, 'Files did not show the Photos round-trip image');
   await evalJs(`document.querySelector(${JSON.stringify(fileSelector)})?.click()`);
   await assertPoll(`!!document.querySelector('.ph-canvas[aria-label=${JSON.stringify(filename)}]')`, 'Photos did not load the image opened from Files');
-  await assertPoll(`document.querySelector('.ph-meta')?.textContent.includes('1×1')`, 'Photos did not decode the opened image dimensions');
+  await assertPoll(`document.querySelector('.ph-meta')?.textContent.includes('32×24')`, 'Photos did not decode the opened image dimensions');
   await shot('files-photos-image-open');
 
   await evalJs(`document.querySelector('.photos button[title="Write edits back to the file in Files"]')?.click()`);
