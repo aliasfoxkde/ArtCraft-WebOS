@@ -80,7 +80,20 @@ describe('Window', () => {
   // state (snap, max, close) re-render the real thing, not a stale prop.
   const WinHost = () => {
     const os = useOS();
-    return os.windows.map((win) => <Window key={win.id} win={win} />);
+    const [network, setNetwork] = React.useState(() => ({ online: navigator.onLine, reconnects: 0 }));
+    React.useEffect(() => {
+      const off = () => setNetwork((current) => ({ ...current, online: false }));
+      const on = () => setNetwork((current) => ({ online: true, reconnects: current.reconnects + (current.online ? 0 : 1) }));
+      window.addEventListener('offline', off);
+      window.addEventListener('online', on);
+      return () => {
+        window.removeEventListener('offline', off);
+        window.removeEventListener('online', on);
+      };
+    }, []);
+    return os.windows.map((win) => (
+      <Window key={win.id} win={win} isOnline={network.online} reconnectEpoch={network.reconnects} />
+    ));
   };
   const mountApp = (appId) => {
     const c = mount(<WinHost />);
@@ -123,6 +136,38 @@ describe('Window', () => {
     expect(frame.getAttribute('allow')).toContain('fullscreen');
     fireEvent.load(frame);
     expect(c.container.querySelector('.win-loading')).toBeNull();
+  });
+
+  it('keeps a loaded embed mounted across offline and reconnect events', () => {
+    const c = mountApp('cadcraft');
+    const originalFrame = c.container.querySelector('iframe');
+    fireEvent.load(originalFrame);
+
+    act(() => window.dispatchEvent(new Event('offline')));
+    const offlineStatus = c.container.querySelector('[role="status"]');
+    expect(offlineStatus.textContent).toContain('Connection lost. Reconnect to continue using CADCraft.');
+    expect(offlineStatus.parentElement.style.opacity).toBe('1');
+    expect(offlineStatus.parentElement.classList.contains('offline')).toBe(true);
+
+    act(() => window.dispatchEvent(new Event('online')));
+    expect(c.container.querySelector('iframe')).toBe(originalFrame);
+    expect(c.container.querySelector('.win-loading')).toBeNull();
+  });
+
+  it('retries an embed that was unavailable when connectivity returned', () => {
+    const c = mountApp('cadcraft');
+    const originalFrame = c.container.querySelector('iframe');
+
+    act(() => window.dispatchEvent(new Event('offline')));
+    expect(c.container.querySelector('[role="status"]').textContent)
+      .toContain('Unavailable offline. Reconnect to load CADCraft.');
+    // Browsers can fire load for their own offline error page; it is not an app load.
+    fireEvent.load(originalFrame);
+    expect(c.container.querySelector('[role="status"]').textContent)
+      .toContain('Unavailable offline. Reconnect to load CADCraft.');
+
+    act(() => window.dispatchEvent(new Event('online')));
+    expect(c.container.querySelector('iframe')).not.toBe(originalFrame);
   });
 
   it('a still-loading embed escalates to the slow-connection message at 30s', () => {

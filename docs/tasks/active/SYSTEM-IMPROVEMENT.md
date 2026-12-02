@@ -22,7 +22,7 @@ Bring the current product acceptance, quality evidence, architecture boundaries,
 
 ## Latest verified state (2026-12-01)
 
-Current main, PR, alert and quality receipts, plus phase status and the Phase F follow-up, live in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). GitHub remains authoritative for live issue, PR, alert, check and branch state. This task focuses on #37 acceptance evidence and remaining product workflow gaps below.
+Current main, PR, alert and quality receipts, plus phase status and follow-ups, live in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). GitHub remains authoritative for live issue, PR, alert, check and branch state. This task focuses on #37 acceptance evidence and remaining product workflow gaps below.
 
 ## Non-goals
 

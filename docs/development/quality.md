@@ -16,7 +16,7 @@ program record; current product acceptance is in
 | Docs coverage | `webos/tests/docs-coverage.test.js` | ARCHITECTURE.md Module index must name every file under `src/` |
 | Docs references | `webos/tests/docs-references.test.js` | every backticked repo path in root docs must exist |
 | Registry versions | `webos/tests/registry-versions.test.js` | 13/13 external Craft-app rows match the deployed bundle |
-| E2E sweep | `packaging/e2e/webos-sweep.mjs` | the full sweep runs in CI; `--phase <name>` runs one selected phase with desktop setup, and skipped phases are reported as `SKIP` |
+| E2E sweep | `packaging/e2e/webos-sweep.mjs` | the full sweep runs in CI; targeted `editor-byte-roundtrip` and `offline-reconnect` phases run with desktop setup, and skipped phases are reported as `SKIP` |
 | Shellcheck + Aegis | CI | shell scripts linted; scanner pinned to `aliasfoxkde/aegis` (baseline-gated) |
 | CodeQL | `.github/workflows/codeql.yml` | pinned JavaScript/TypeScript security-extended scan on pull requests, main pushes, and weekly |
 
@@ -27,14 +27,14 @@ quality rules. There was no open PR at the 2026-12-01 baseline, so verify the
 effective CodeQL and code-quality check behavior on the next candidate PR;
 do not infer it only from the ruleset configuration.
 
-Latest verified main receipts (2026-12-01; `4cadbf49ff582d8deffad33005198adad0c48337`):
+Latest verified main receipts (2026-12-01; `8f257046666e782b325086972215f091d8ca2df2`):
 
 - Full CI, including Aegis, lint, tests/coverage, contrast/documentation gates,
-  build and full browser E2E: [run 46764083394](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46764083394)
+  build and full browser E2E: [run 46766364569](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46766364569)
   — passed.
-- CodeQL: [run 46764083539](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46764083539)
+- CodeQL: [run 46766364216](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46766364216)
   — passed.
-- Authenticated open-alert inventory after PR #67 merged: CodeQL 0,
+- Authenticated open-alert inventory at 2026-12-01 23:20 UTC: CodeQL 0,
   Dependabot 0, secret scanning 0. Refresh before each release; alert counts
   are time-sensitive.
 - Production was still serving cache `webos-v3.25.0` and assets

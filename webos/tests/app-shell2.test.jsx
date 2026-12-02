@@ -77,6 +77,27 @@ const iconOf = (id) => document.querySelector(`#icon-grid [data-cm="icon:${id}"]
 /* window.__os is reassigned on every state change — always read FRESH state */
 const osNow = () => window.__os;
 
+describe('network state propagation', () => {
+  it('keeps embedded-app status honest offline and reloads on reconnect', () => {
+    const os = mountApp();
+    act(() => { os.launch('cadcraft'); });
+    const originalFrame = document.querySelector('.win[aria-label="CADCraft"] iframe');
+    expect(originalFrame).toBeTruthy();
+
+    act(() => { window.dispatchEvent(new Event('offline')); });
+    expect(document.querySelector('.win-loading [role="status"]')?.textContent)
+      .toContain('Unavailable offline. Reconnect to load CADCraft.');
+
+    act(() => { window.dispatchEvent(new Event('online')); });
+    const reconnectedFrame = document.querySelector('.win[aria-label="CADCraft"] iframe');
+    expect(reconnectedFrame).not.toBe(originalFrame);
+    expect(document.querySelector('.win-loading')?.textContent).toContain('Starting CADCraft…');
+
+    act(() => { window.dispatchEvent(new Event('online')); });
+    expect(document.querySelector('.win[aria-label="CADCraft"] iframe')).toBe(reconnectedFrame);
+  });
+});
+
 describe('icon menu variants', () => {
   it('a custom app offers Edit + Remove; Remove drops it', async () => {
     const os = mountApp();

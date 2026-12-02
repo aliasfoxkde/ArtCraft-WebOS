@@ -164,6 +164,13 @@ export default function App() {
   const [propsId, setPropsId] = useState(null);
   const [appDlg, setAppDlg] = useState(null); // null | 'new' | app row (edit)
   const [widgetsOpen, setWidgetsOpen] = useState(false);
+  const [network, setNetwork] = useState(() => ({ online: navigator.onLine, reconnects: 0 }));
+  const handleNetworkChange = useCallback((online) => {
+    setNetwork((current) => ({
+      online,
+      reconnects: current.reconnects + (!current.online && online ? 1 : 0),
+    }));
+  }, []);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [openGroupId, setOpenGroupId] = useState(null);
   // First-run welcome: skipped for ?open= deep links (app-first UX), reopenable
@@ -595,7 +602,7 @@ export default function App() {
         </section>
         <div id="windows">
           {os.windows.map((w) =>
-            VIRTUAL[w.appId] ? <VirtualWindow key={w.id} win={w} /> : <Window key={w.id} win={w} />
+            VIRTUAL[w.appId] ? <VirtualWindow key={w.id} win={w} /> : <Window key={w.id} win={w} isOnline={network.online} reconnectEpoch={network.reconnects} />
           )}
         </div>
         <Announcer windows={os.windows} />
@@ -613,6 +620,7 @@ export default function App() {
         openSettings={() => os.launch('settings')}
         toggleWidgets={() => setWidgetsOpen((v) => !v)}
         widgetsOpen={widgetsOpen}
+        onOnlineChange={handleNetworkChange}
       />
       {widgetsOpen && <Sidebar onClose={() => setWidgetsOpen(false)} />}
       {os.mobile && !drawerOpen && (

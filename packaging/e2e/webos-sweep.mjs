@@ -32,7 +32,7 @@ const PHASE_NAMES = [
   'settings-sections', 'settings-appearance-live', 'store-install',
   ...EMBED_PHASES.map(([id]) => `embed-${id}`),
   'firecraft-launch-ready', 'firecraft-open-with', 'state-assertions', 'backup-restore-profile',
-  'mobile-layout', 'window-tiling', 'taskbar-groups', 'persistence',
+  'mobile-layout', 'window-tiling', 'taskbar-groups', 'offline-reconnect', 'persistence',
 ];
 let selection;
 try {
@@ -181,6 +181,10 @@ const centerOf = async (sel) => evalJs(`(() => {
   const b = document.querySelector(${JSON.stringify(sel)})?.getBoundingClientRect();
   return b ? [b.x + b.width / 2, b.y + b.height / 2] : null;
 })()`);
+const ensureNetworkPanelOpen = async () => {
+  if (await evalJs(`!!document.querySelector('.net-pop')`)) return;
+  await clickAt(...(await centerOf('.tray-btn[data-tray="net"]')));
+};
 const typeText = async (text) => { await send('Input.insertText', { text }); };
 const downloadFromFiles = async (filename) => {
   const downloadDir = join(profile, 'downloads');
@@ -1158,7 +1162,77 @@ await phase('taskbar-groups', async () => {
   await assertPoll(`(__os.groups || []).length === 0`, 'groups: the group survived removal');
 });
 
-/* ================ I. persistence across reload ================ */
+/* ================ I. offline local work and external-app recovery ================ */
+await phase('offline-reconnect', async () => {
+  const emulateOffline = async (offline) => send('Network.emulateNetworkConditions', {
+    offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1,
+  });
+  await send('Network.enable');
+  let offline = false;
+  try {
+    await clickAt(...(await centerOf('.tray-btn[data-tray="net"]')));
+    await assertPoll(`document.querySelector('.net-pop')?.textContent.includes('Connected')`, 'network panel did not report Connected');
+
+    await emulateOffline(true);
+    offline = true;
+    await assertPoll(`navigator.onLine === false`, 'browser did not enter offline mode');
+    await assertPoll(`document.querySelector('.net-pop')?.textContent.includes('Offline')`, 'network panel did not report Offline');
+    await assertPoll(`document.querySelectorAll('#icon-grid .desk-icon').length > 0`, 'desktop stopped rendering offline');
+
+    await evalJs(`__os.launch('cadcraft')`);
+    await assertPoll(`document.querySelector('.win[aria-label="CADCraft"] .win-loading')?.textContent.includes('Unavailable offline. Reconnect to load CADCraft.')`, 'embedded app did not explain its offline limitation');
+    await evalJs(`(() => { const frame = document.querySelector('.win[aria-label="CADCraft"] iframe'); if (!frame) throw new Error('embedded app iframe missing'); frame.dataset.sweepMarker = 'offline-frame'; return true; })()`);
+    await shot('offline-external-app');
+
+    await evalJs(`__os.launch('notepad')`);
+    await assertPoll(`!!document.querySelector('.notepad textarea')`, 'Notepad did not open offline');
+    await evalJs(`document.querySelector('.notepad .np-new')?.click()`);
+    await assertPoll(`document.querySelector('.notepad textarea')?.value === ''`, 'new offline note was not ready');
+    const note = 'Offline work stays on this device.';
+    await clickAt(...(await centerOf('.notepad textarea')));
+    await typeText(note);
+    await assertPoll(`document.querySelector('.notepad textarea')?.value === ${JSON.stringify(note)}`, 'Notepad could not edit while offline');
+    // Notepad autosaves after a 400 ms debounce; let that user-visible edit settle before unmounting.
+    await wait(500);
+    await evalJs(`(() => { const win = document.querySelector('.notepad')?.closest('.win'); if (!win) throw new Error('Notepad window missing'); __os.close(win.dataset.id); return true; })()`);
+    await assertPoll(`!document.querySelector('.notepad')`, 'Notepad did not close offline');
+    await evalJs(`__os.launch('notepad')`);
+    await assertPoll(`document.querySelector('.notepad textarea')?.value === ${JSON.stringify(note)}`, 'offline note did not persist after reopening');
+    await shot('offline-local-note');
+
+    await emulateOffline(false);
+    await assertPoll(`navigator.onLine === true`, 'browser did not reconnect');
+    offline = false;
+    // Chromium's CDP network emulation can update navigator.onLine without
+    // delivering the window event. Re-dispatch it so this phase verifies the
+    // same app recovery path the browser normally drives.
+    await evalJs(`window.dispatchEvent(new Event('online'))`);
+    await ensureNetworkPanelOpen();
+    await assertPoll(`document.querySelector('.net-pop')?.textContent.includes('Connected')`, 'network panel did not report Connected after reconnect');
+    await assertPoll(`document.querySelector('.win[aria-label="CADCraft"] iframe')?.dataset.sweepMarker !== 'offline-frame'`, 'embedded app did not retry after reconnect');
+    await assertPoll(`!document.querySelector('.win[aria-label="CADCraft"] .win-loading')`, 'retried embedded app did not finish loading');
+    await evalJs(`(() => { const frame = document.querySelector('.win[aria-label="CADCraft"] iframe'); if (!frame) throw new Error('retried iframe missing'); frame.dataset.loadedMarker = 'preserve-loaded-frame'; return true; })()`);
+    await emulateOffline(true);
+    offline = true;
+    await assertPoll(`navigator.onLine === false`, 'browser did not enter offline mode after embed loaded');
+    await assertPoll(`document.querySelector('.win[aria-label="CADCraft"] [role="status"]')?.textContent.includes('Connection lost. Reconnect to continue using CADCraft.')`, 'loaded embed did not explain its lost connection');
+    await assertPoll(`document.querySelector('.win[aria-label="CADCraft"] [role="status"]')?.parentElement.style.opacity === '1'`, 'loaded embed connection status was hidden');
+    await evalJs(`(() => { const win = document.querySelector('.win[aria-label="CADCraft"]'); if (!win) throw new Error('CADCraft window missing'); __os.focus(win.dataset.id); return true; })()`);
+    await shot('offline-loaded-external-app');
+    await emulateOffline(false);
+    await assertPoll(`navigator.onLine === true`, 'browser did not reconnect after loaded embed went offline');
+    offline = false;
+    await evalJs(`window.dispatchEvent(new Event('online'))`);
+    await ensureNetworkPanelOpen();
+    await assertPoll(`document.querySelector('.net-pop')?.textContent.includes('Connected')`, 'network panel did not report Connected after loaded embed reconnect');
+    await assertPoll(`document.querySelector('.win[aria-label="CADCraft"] iframe')?.dataset.loadedMarker === 'preserve-loaded-frame'`, 'loaded embed state was discarded on reconnect');
+    await shot('reconnected-apps');
+  } finally {
+    if (offline) await emulateOffline(false).catch(() => {});
+  }
+});
+
+/* ================ J. persistence across reload ================ */
 await phase('persistence', async () => {
   await evalJs(`__os.setTheme({ accent: '#ff5a5a' })`);
   await wait(500);

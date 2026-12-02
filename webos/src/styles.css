@@ -162,6 +162,7 @@ input:focus { outline: 1px solid var(--accent); }
   align-items: center; justify-content: center; color: var(--text-dim); font-size: 0.85rem;
   background: var(--paper); z-index: 2;
 }
+.win-loading.offline { color: var(--text); font-size: 0.95rem; font-weight: 600; }
 .win-loading .spin {
   width: 30px; height: 30px; border-radius: 50%;
   border: 3px solid rgba(255,255,255,0.12); border-top-color: var(--win-accent, var(--accent));
