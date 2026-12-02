@@ -20,9 +20,9 @@ Bring the current product acceptance, quality evidence, architecture boundaries,
 - Keep docs indexes, session history and Wiki navigation aligned; publish only after review and link checks.
 - Run full candidate CI/Aegis/CodeQL/dependency review/E2E and verify the deployed asset hashes.
 
-## Latest verified state (2026-12-02; GitHub state refreshed through 2026-12-02 03:38 UTC)
+## Latest verified state (2026-12-02; GitHub state refreshed through 2026-12-02 03:50 UTC)
 
-Current main, PR, alert and quality receipts, plus phase status and follow-ups, live in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). GitHub remains authoritative for live issue, PR, alert, check and branch state. Main is `a33ad8d`; PRs #76–#78 are merged; there are no open PRs, six open product issues (#13, #16, #18, #19, #21, #37), and zero open CodeQL, Dependabot or secret-scanning alerts. Wiki navigation was published at `f23ada1` and rendered links were verified. Production remains v3.25.0. Tag `v3.26.0` was created on main `a33ad8d`; workflow `46803126714` passed CI and CodeQL but Cloudflare rejected the deployment token with 9109 before deployment. No draft release exists.
+Current main, PR, alert and quality receipts, plus phase status and follow-ups, live in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). GitHub remains authoritative for live issue, PR, alert, check and branch state. Main is `a33ad8d`; PRs #76–#78 are merged and PR #79 is open, six open product issues (#13, #16, #18, #19, #21, #37), and zero open CodeQL, Dependabot or secret-scanning alerts. Five original backlog branches remain; the sweep branch was deleted after equality with merged PR #24 was proven. Wiki navigation was published at `f23ada1` and rendered links were verified. Production remains v3.25.0. Tag `v3.26.0` was created on main `a33ad8d`; workflow `46803126714` passed CI and CodeQL but Cloudflare rejected the deployment token with 9109 before deployment. No draft release exists.
 
 ## Non-goals
 

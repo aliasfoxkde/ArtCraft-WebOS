@@ -1,7 +1,7 @@
 # System improvement plan
 
 Status: active; execution started 2026-12-01<br>
-Last reviewed: 2026-12-02 (GitHub state refreshed through 2026-12-02 03:38 UTC)<br>
+Last reviewed: 2026-12-02 (GitHub state refreshed through 2026-12-02 03:50 UTC)<br>
 Owner: repository maintainers<br>
 Index: [Planning index](README.md)<br>
 Initial plan baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
@@ -10,19 +10,19 @@ User request: complete the recommendations in the 2026-12-01 architecture and qu
 
 This plan is a task ledger, not another live GitHub status database. GitHub is authoritative for issues, PRs, alerts, workflows and branch protection. Update dated evidence only after rechecking the source SHA or runtime state.
 
-## Current baseline (main `a33ad8d4621310f3a9ffdb8eaebc1891683fa740`; GitHub state refreshed through 2026-12-02 03:38 UTC)
+## Current baseline (main `a33ad8d4621310f3a9ffdb8eaebc1891683fa740`; GitHub state refreshed through 2026-12-02 03:50 UTC)
 
 | Area | Observed state | Evidence / implication |
 |---|---|---|
-| Main and PRs | Main is `a33ad8d4621310f3a9ffdb8eaebc1891683fa740`; PRs #76–#78 merged; no open PRs | Authenticated GitHub state refreshed 2026-12-02 03:38 UTC |
-| Open issues | #13, #16, #18, #19, #21, #37 | Authenticated issue API, refreshed 2026-12-02 03:38 UTC; #17 remains closed after disposable-profile recovery acceptance and correction of its stale body; #37 remains the P0 local-first MVP |
-| Security alerts | 0 open CodeQL, 0 Dependabot, 0 secret-scanning | All three authenticated GitHub alert APIs returned zero open alerts at 2026-12-02 03:38 UTC. A local locked install reported zero vulnerabilities; the v3.26.0 candidate changed only the project version metadata. |
-| Branch safeguards | Active `Safeguards` ruleset; strict full CI, CodeQL scanning/quality, coverage, PR, deletion, non-fast-forward and linear-history protections remain enabled | Authenticated ruleset `26216868`, refreshed 2026-12-02 03:38 UTC; PRs #76–#78 merged without bypass |
-| CI and CodeQL | PR #78 head `cc3c0a3fae0d0e19c3614903c41bcee810a69a24`: CI/E2E `46801932560`, CodeQL `46801932580` / check `143190737046`, dependency review `46801930389`; post-merge main `a33ad8d`: CI/E2E `46802474735`, CodeQL `46802474760` | Exact-head and post-merge runs passed. CI passed 35/35 full-sweep phases with 0 page errors; Aegis, docs, coverage, targeted Editor, remote-target preview, keyboard Files and offline/reconnect passed. Separate Standards and Spec reviews were clean. |
-| Production | `sw.js` says `webos-v3.25.0`; served JS/CSS remain `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` | `curl` verified `https://artcraft-webos.pages.dev` at 2026-12-02 03:38 UTC still serves v3.25.0 and assets `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css`. Tag `v3.26.0` points to main `a33ad8d`; release workflow `46803126714` passed reusable CI/CodeQL then failed at Cloudflare deploy because the configured API token was rejected (9109). No release or deployment was created. |
+| Main and PRs | Main is `a33ad8d4621310f3a9ffdb8eaebc1891683fa740`; PRs #76–#78 merged; PR #79 is open | Authenticated GitHub state refreshed 2026-12-02 03:50 UTC |
+| Open issues | #13, #16, #18, #19, #21, #37 | Authenticated issue API, refreshed 2026-12-02 03:50 UTC; #17 remains closed after disposable-profile recovery acceptance and correction of its stale body; #37 remains the P0 local-first MVP |
+| Security alerts | 0 open CodeQL, 0 Dependabot, 0 secret-scanning | All three authenticated GitHub alert APIs returned zero open alerts at 2026-12-02 03:50 UTC. A local locked install reported zero vulnerabilities; the v3.26.0 candidate changed only project version metadata. |
+| Branch safeguards | Active `Safeguards` ruleset; strict full CI, CodeQL scanning/quality, coverage, PR, deletion, non-fast-forward and linear-history protections remain enabled | Authenticated ruleset `26216868`, refreshed 2026-12-02 03:50 UTC; PRs #76–#78 merged without bypass; #79 remains subject to required checks |
+| CI and CodeQL | PR #78 head `cc3c0a3fae0d0e19c3614903c41bcee810a69a24`: CI/E2E `46801932560`, CodeQL `46801932580` / check `143190737046`, dependency review `46801930389`; post-merge main `a33ad8d`: CI/E2E `46802474735`, CodeQL `46802474760`; PR #79 head `c73340f6eb348dad4bb524845fd5cf2f81d36dd4`: CI pending, CodeQL `46805196776` / check `143201722014` passed | PR #78 exact-head and post-merge runs passed, including Aegis and 35/35 browser phases. PR #79 full CI is still running at this snapshot. |
+| Production | `sw.js` says `webos-v3.25.0`; served JS/CSS remain `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` | `curl` verified `https://artcraft-webos.pages.dev` at 2026-12-02 03:50 UTC. Tag `v3.26.0` points to main `a33ad8d`; workflow `46803126714` passed reusable CI/CodeQL then failed at Cloudflare deploy because the configured API token was rejected (9109). No release or deployment was created. |
 | Frontend styling and fonts | `webos/src/styles.css` is 1,522 lines across shell, app, persona and mobile rules; fonts use system stacks and there are no `@font-face` assets | Migrate one component-owned style region at a time. Keep system font fallback for offline use; assess platform readability, zoom and responsive wrapping before adding font assets. |
 | Wiki | Enabled; canonical navigation published | Wiki commit `f23ada112772aec36b6aabcf26c0158aa14329a7`; Home and Sidebar links were verified rendered. |
-| Branch backlog | 6 non-main remote branches remain; all are preserved | Authenticated GitHub branches API at 2026-12-02 03:38 UTC. GitHub auto-deleted merged PR branches #76–#78; the six remaining branches are listed below. |
+| Branch backlog | Five original backlog branches remain preserved; PR #79 has one active docs branch | Authenticated GitHub branches API at 2026-12-02 03:50 UTC. `codex/sweep-assertpoll-hardening` was deleted after its tree matched merged PR #24 head `8165a7a`; PRs #23/#24 are merged and no open PR depends on it. |
 | Local workspace | Existing user changes remain in the original worktree | All work stayed in isolated `/var/tmp` worktrees; the original worktree was not edited or reset |
 
 ## Phases and exit criteria
@@ -61,16 +61,16 @@ Keep the six open issues in their existing scope; do not close roadmap requests 
 | #19 — WASM Workbench | Keep open as a separate runtime track. Require an explicit browser WASM host, resource limits and disposable execution boundary; do not claim generic WASI/native support without a pinned runtime. |
 | #13 — platform vision | Keep open as the umbrella roadmap. Convert it into measurable workflow milestones as component issues land; it is not a current MVP acceptance claim. |
 
-Remote branch snapshot (authenticated GitHub API, 2026-12-02 03:38 UTC):
+Remote branch snapshot (authenticated GitHub API, 2026-12-02 03:50 UTC):
 
-- `codex/ai-first-page-agent` — closed PR #20; main's Page Agent coordinator/panel supersede its implementation. No code was recovered from the stale branch, and its old Browser proxy work stays excluded per PR #26. Preserve until its entire diff is explicitly dispositioned.
-- `codex/sweep-assertpoll-hardening` — preserve pending file-level comparison against merged PR #23 and current E2E helpers.
+- `codex/ai-first-page-agent` — closed PR #20. Main now contains a newer Page Agent panel/bridge/coordinator; the branch implementation is older, and its browser-proxy work stays excluded per #26. The branch also has unique AI-first architecture documentation; preserve pending a deliberate docs/commit disposition.
+- `codex/sweep-assertpoll-hardening` — deleted 2026-12-02 after exact tree equality with merged PR #24 head `8165a7a385a6c4bb0faa43602a119a4817c39dce` was verified (tree `89d2ec77107f2bb41ff14c38376f6cee61bdf3b5`); PR #23 and #24 are merged, and there was no open PR dependency.
 - `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` — preserve substantial FireCraft/runtime work; it is not merge-ready and requires clean-checkout build, dependency, documentation and architecture review.
 - `feat/mvp-01-backup-restore` — preserve pending exact comparison with merged #36/#57 and current backup/restore implementation; do not infer full branch equivalence from issue #17 closure.
 - `plan/repository-hygiene-context-graph` — preserve the starting plan branch and its history.
 - `plan/webos-mobile-unkernel-page-agent` — preserve its unique mobile/unkernel/Page Agent planning work until it is reconciled with #37 and the capability architecture.
 
-No remote branch was manually deleted by this pass. GitHub automatically deleted merged PR branches, including #76–#78, after verified merges to `main`.
+No other original backlog branch was deleted. GitHub automatically deleted merged PR branches #76–#78; this pass manually deleted only `codex/sweep-assertpoll-hardening` after the exact tree/merged-PR proof above.
 
 ## Closed pull request dispositions
 
