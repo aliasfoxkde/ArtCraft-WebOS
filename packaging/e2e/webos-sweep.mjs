@@ -356,6 +356,10 @@ await phase('keyboard-files', async () => {
   await tabUntil(`document.activeElement?.closest('.f-preview') && document.activeElement.textContent.trim() === 'Close'`, 12);
   await pressEnter();
   await assertPoll(`!document.querySelector('.f-preview')`, 'keyboard activation did not close the preview');
+
+  await tabUntil(`document.activeElement?.classList.contains('close') && document.activeElement.closest('.win[aria-label="Files"]')`);
+  await pressEnter();
+  await assertPoll(`!document.querySelector('.win[aria-label="Files"]')`, 'keyboard activation did not close Files');
 });
 
 /* ================ B. shell: start menu, calendar, context menu ================ */
