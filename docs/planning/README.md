@@ -1,7 +1,7 @@
 # Planning workspace
 
 Status: active index<br>
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-01 (GitHub state refreshed through 2026-12-02 01:08 UTC)
 
 ## Current plan and evidence
 
