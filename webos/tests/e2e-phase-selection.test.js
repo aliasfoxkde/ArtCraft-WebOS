@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseSweepArgs, shouldRunSweepPhase } from '../../packaging/e2e/phase-selection.js';
 
-const knownPhases = ['boot-welcome', 'app-notepad', 'files-photos-roundtrip', 'persistence'];
+const knownPhases = ['boot-welcome', 'app-notepad', 'files-photos-roundtrip', 'browser-download-to-files', 'persistence'];
 
 describe('E2E sweep phase selection', () => {
   it('keeps the complete sweep as the default', () => {
@@ -23,6 +23,13 @@ describe('E2E sweep phase selection', () => {
 
     expect(knownPhases.filter((phase) => shouldRunSweepPhase(selection, phase)))
       .toEqual(['boot-welcome', 'files-photos-roundtrip']);
+  });
+
+  it('selects the Browser download-to-Files byte round-trip as an isolated phase', () => {
+    const selection = parseSweepArgs(['--phase', 'browser-download-to-files'], knownPhases);
+
+    expect(knownPhases.filter((phase) => shouldRunSweepPhase(selection, phase)))
+      .toEqual(['boot-welcome', 'browser-download-to-files']);
   });
 
   it('rejects missing and unknown phase names', () => {

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } 
 import {
   SEARCH_URL, classify, displayUrl, hostOf, normalizeAddress, titleFor,
 } from './urls.js';
+import { useOS } from '../../os/state.jsx';
 import { canBack, canForward, initialTabs, tabsReducer } from './tabs.js';
 
 /* A Chromium-style browser for WebOS. Tabs with real per-tab history, a smart
@@ -102,6 +103,7 @@ function ExternalPage({ entry }) {
 }
 
 export default function BrowserApp({ args }) {
+  const os = useOS();
   const restore = useMemo(() => loadSession(), []);
   const [state, dispatch] = useReducer(
     tabsReducer,
@@ -283,6 +285,13 @@ export default function BrowserApp({ args }) {
             >↗</button>
           )}
         </div>
+        <button
+          type="button"
+          className="bw-nav bw-files-btn"
+          title="Browser downloads stay on your device until you choose one in Files."
+          aria-label="Open Files to import a download"
+          onClick={() => os.launch('files')}
+        >Files</button>
       </div>
 
       <div className="bw-content" id="bw-panel" role="tabpanel" aria-labelledby={`bw-tab-${tab.id}`}>
