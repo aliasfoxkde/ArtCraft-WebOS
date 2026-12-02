@@ -1,7 +1,7 @@
 # GitHub Wiki publication source
 
 Status: publish-ready source; GitHub Wiki confirmed enabled<br>
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-02
 
 The authenticated `ArtCraft-WebOS.wiki` repository is available. Its current contents were cloned and inspected at the Wiki HEAD recorded in [the closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md). This folder is the canonical source for the Wiki landing page and navigation.
 

@@ -1,7 +1,7 @@
 # Planning workspace
 
 Status: active index<br>
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-02
 
 ## Current plan and evidence
 
