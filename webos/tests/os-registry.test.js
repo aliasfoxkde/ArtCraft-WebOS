@@ -3,7 +3,7 @@
 // catalogs, and the derived exports (APP_INDEX, CATEGORIES, PLUGIN_IDS,
 // allApps/findApp) behave.
 import { describe, it, expect } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   DEFAULT_APPS, STORE_APPS, APP_INDEX, CATEGORIES, PLUGIN_IDS, VIRTUAL_APPS,
@@ -77,6 +77,13 @@ describe('registry data integrity', () => {
     // and taskbar with nothing else catching it
     for (const a of APP_INDEX) {
       expect(existsSync(join(PUB, a.icon)), `${a.id} → ${a.icon}`).toBe(true);
+    }
+  });
+
+  it('every SVG icon declares the SVG namespace', () => {
+    for (const app of APP_INDEX.filter(({ icon }) => icon.endsWith('.svg'))) {
+      const svg = readFileSync(join(PUB, app.icon), 'utf8');
+      expect(svg, `${app.id} → ${app.icon}`).toMatch(/<svg\b[^>]*\bxmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
     }
   });
 
