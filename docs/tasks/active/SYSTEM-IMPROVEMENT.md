@@ -55,7 +55,7 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 
 ## Current evidence
 
-The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) holds the current baseline and phase receipts. PR #69 merged offline/reconnect acceptance; PR #70 merged the keyboard-only Files workflow with exact-head E2E and screenshot review. PR #71 cleared the local transitive `ws` advisory. Issue #17 was reopened while its recovery acceptance was rechecked, then closed after exact-main CI/E2E run 46782385059 passed the disposable-profile recovery matrix. The #37 acceptance map also tracks first-run disclosures, byte-level Notes/Files/Editor flows, screen-reader coverage, recovery, and exact-release verification. Issue #37 remains open until the P0 gaps are verified on the released bundle.
+The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Remaining product gates are manual screen-reader acceptance, recovery feedback on the released build, and exact-release/deployment verification. Issue #37 remains open until its P0 workflows pass on the released bundle.
 
 ## Completion record
 
