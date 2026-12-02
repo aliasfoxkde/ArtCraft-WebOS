@@ -27,7 +27,7 @@ quality rules. The effective merge gate was verified on PRs #70 and #71: both
 passed full CI, CodeQL analysis/checks, and the configured dependency review
 where applicable. Do not infer a check's behavior only from ruleset settings.
 
-Latest verified main receipts (2026-12-02; `810536980f227311c6f6230c1a3844bfb8959545`):
+Latest verified main receipts (`810536980f227311c6f6230c1a3844bfb8959545`; checked 2026-12-01 local / 2026-12-02 UTC):
 
 - Full CI, including Aegis, lint, tests/coverage, contrast/documentation gates,
   build and full browser E2E: [run 46782385059](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46782385059)

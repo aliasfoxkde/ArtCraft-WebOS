@@ -22,6 +22,5 @@ ArtCraft WebOS is a local-first browser/PWA productivity workspace built with Re
 - [Architecture index](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/ARCHITECTURE.md)
 - [Quality index](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/QUALITY.md)
 - [Productivity MVP issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37)
-- [Current system improvement plan](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/planning/SYSTEM-IMPROVEMENT-PLAN.md)
 
 Live issue, PR, branch, security and workflow states are maintained by GitHub. This Wiki is explanatory navigation, not a status source.

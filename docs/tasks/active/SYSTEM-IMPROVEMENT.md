@@ -20,7 +20,7 @@ Bring the current product acceptance, quality evidence, architecture boundaries,
 - Keep docs indexes, session history and Wiki navigation aligned; publish only after review and link checks.
 - Run full candidate CI/Aegis/CodeQL/dependency review/E2E and verify the deployed asset hashes.
 
-## Latest verified state (2026-12-02)
+## Latest verified state (2026-12-01 local; GitHub state refreshed through 2026-12-02 00:55 UTC)
 
 Current main, PR, alert and quality receipts, plus phase status and follow-ups, live in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). GitHub remains authoritative for live issue, PR, alert, check and branch state. This task focuses on #37 acceptance evidence and remaining product workflow gaps below.
 
@@ -67,8 +67,8 @@ Append dated implementation, review, test, merge, deployment and issue receipts 
 
 2026-12-01 — PR #67 merged as `4cadbf49ff582d8deffad33005198adad0c48337`; see the [plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) for exact-head and post-merge run receipts.
 
-2026-12-02 — PR #69 merged as `c38a09bcf50a5d501e1c5ca84efa39da9ecfb88f`. Exact-head CI/E2E run `46774767822` and CodeQL `46774767743` passed; CodeQL check `143097829714` passed. Post-merge main CI/E2E `46775545632` and CodeQL `46775545602` passed. The offline/reconnect screenshots were visually reviewed. #37 remains open for keyboard Files, screen-reader, second-profile, recovery-feedback, and release/deployment acceptance.
+2026-12-01 — PR #69 merged (GitHub merge 2026-12-02 00:03 UTC) as `c38a09bcf50a5d501e1c5ca84efa39da9ecfb88f`. Exact-head CI/E2E run `46774767822` and CodeQL `46774767743` passed; CodeQL check `143097829714` passed. Post-merge main CI/E2E `46775545632` and CodeQL `46775545602` passed. The offline/reconnect screenshots were visually reviewed. #37 remains open for keyboard Files, screen-reader, second-profile, recovery-feedback, and release/deployment acceptance.
 
-2026-12-02 — PR #70 merged as `b28c17c228400bfd12857d9f078304355b20e74f`. Final head `9a659c26ea73f6e755ae16846ac8d4028c802752` passed CI/E2E `46780060374`, CodeQL analysis `46780060422`, and CodeQL check `143116094485`; full sweep and dedicated keyboard Files phase passed. Screenshots were reviewed. Main CI/E2E `46780743623` and CodeQL `46780743480` passed. #37 remains open for screen-reader/manual AT, recovery, second-profile, and release/deployment acceptance.
+2026-12-01 — PR #70 merged (GitHub merge 2026-12-02 UTC) as `b28c17c228400bfd12857d9f078304355b20e74f`. Final head `9a659c26ea73f6e755ae16846ac8d4028c802752` passed CI/E2E `46780060374`, CodeQL analysis `46780060422`, and CodeQL check `143116094485`; full sweep and dedicated keyboard Files phase passed. Screenshots were reviewed. Main CI/E2E `46780743623` and CodeQL `46780743480` passed. #37 remains open for screen-reader/manual AT, recovery, second-profile, and release/deployment acceptance.
 
-2026-12-02 — PR #71 merged as `810536980f227311c6f6230c1a3844bfb8959545`. Final head `9520a50879371e5444f3747751c14bab9268332b` passed CI/E2E `46781427042`, CodeQL analysis `46781427340`, CodeQL check `143120878600`, and dependency review `46781423620`. Main CI/E2E `46782385059` and CodeQL `46782385180` passed. Clean `npm ci` and `npm audit` report zero vulnerabilities; authenticated open GitHub alerts remain zero. Six product issues remain open; production still serves `webos-v3.25.0`, so release deployment is outstanding.
+2026-12-01 — PR #71 merged (GitHub merge 2026-12-02 UTC) as `810536980f227311c6f6230c1a3844bfb8959545`. Final head `9520a50879371e5444f3747751c14bab9268332b` passed CI/E2E `46781427042`, CodeQL analysis `46781427340`, CodeQL check `143120878600`, and dependency review `46781423620`. Main CI/E2E `46782385059` and CodeQL `46782385180` passed. Clean `npm ci` and `npm audit` report zero vulnerabilities; authenticated open GitHub alerts remain zero. Six product issues remain open; production still serves `webos-v3.25.0`, so release deployment is outstanding.

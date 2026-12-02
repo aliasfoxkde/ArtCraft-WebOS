@@ -1,7 +1,7 @@
 # System improvement plan
 
 Status: active; execution started 2026-12-01<br>
-Last reviewed: 2026-12-02<br>
+Last reviewed: 2026-12-01 (GitHub state refreshed through 2026-12-02 00:55 UTC)<br>
 Owner: repository maintainers<br>
 Index: [Planning index](README.md)<br>
 Initial plan baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
@@ -10,7 +10,7 @@ User request: complete the recommendations in the 2026-12-01 architecture and qu
 
 This plan is a task ledger, not another live GitHub status database. GitHub is authoritative for issues, PRs, alerts, workflows and branch protection. Update dated evidence only after rechecking the source SHA or runtime state.
 
-## Current baseline (2026-12-02)
+## Current baseline (2026-12-01 local; GitHub state refreshed through 2026-12-02 00:55 UTC)
 
 | Area | Observed state | Evidence / implication |
 |---|---|---|
@@ -21,7 +21,7 @@ This plan is a task ledger, not another live GitHub status database. GitHub is a
 | CI and CodeQL | Main after #70: CI/E2E `46780743623`, CodeQL `46780743480`; PR #70 exact head `9a659c2`: CI/E2E `46780060374`, CodeQL `46780060422` / check `143116094485`; main after #71: CI/E2E `46782385059`, CodeQL `46782385180`; PR #71 exact head `9520a50`: CI/E2E `46781427042`, CodeQL `46781427340` / check `143120878600`, dependency review `46781423620` | Exact PR-head and post-merge GitHub receipts; these validate source, not deployment |
 | Production | `sw.js` says `webos-v3.25.0`; served JS/CSS are `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` | Live `https://artcraft-webos.pages.dev`; main has subsequent runtime changes since v3.25.0 |
 | Frontend styling and fonts | `webos/src/styles.css` is 1,522 lines across shell, app, persona and mobile rules; fonts use system stacks and there are no `@font-face` assets | Migrate one component-owned style region at a time. Keep system font fallback for offline use; assess platform readability, zoom and responsive wrapping before adding font assets. |
-| Wiki | Enabled; repo Wiki source exists | `docs/wiki/README.md`; publication still pending |
+| Wiki | Enabled; Home and Sidebar were previously published | Existing Wiki commit `48b5bae6a1f47d08762fc7dc6c1f8d805e112a8c` is verified; republish this PR's updated Home/Sidebar after merge and verify rendering |
 | Local workspace | Existing user changes remain in the original worktree | This phase is isolated in `/var/tmp/artcraft-keyboard-files`; leave original changes untouched |
 
 ## Phases and exit criteria
@@ -103,8 +103,8 @@ Append dated receipts here only after corresponding exit criteria pass. The fina
 
 2026-12-01 PR #68 post-merge refresh — docs-only PR #68 merged as `8f257046666e782b325086972215f091d8ca2df2`. Main CI/E2E `46766364569` and CodeQL `46766364216` passed. At 23:20 UTC, authenticated alert APIs returned zero open CodeQL, Dependabot, and secret-scanning alerts; six issues remain open (#13, #16, #18, #19, #21, #37), and PR #69 is the sole open PR. The active Safeguards ruleset still requires full CI, CodeQL scanning/quality, pull request and linear-history rules, and coverage.
 
-2026-12-02 PR #70 completion — merged as `b28c17c228400bfd12857d9f078304355b20e74f`. Final head `9a659c26ea73f6e755ae16846ac8d4028c802752` passed CI/E2E `46780060374` (full sweep, Editor phase, keyboard Files phase, offline/reconnect phase), CodeQL analysis `46780060422`, and CodeQL check `143116094485`. The keyboard phase creates and enters a folder, creates a text file, opens/closes its preview, then closes Files through keyboard activation. Screenshots were inspected. Main CI/E2E `46780743623` and CodeQL `46780743480` passed. A first exact-head run exposed the new phase leaving Files open; the phase now closes its own window. A subsequent targeted run exposed a DOM-element return value in a CDP focus predicate; it now returns a boolean. Both were corrected before final acceptance.
+2026-12-01 PR #70 completion (GitHub receipts through 2026-12-02 UTC) — merged as `b28c17c228400bfd12857d9f078304355b20e74f`. Final head `9a659c26ea73f6e755ae16846ac8d4028c802752` passed CI/E2E `46780060374` (full sweep, Editor phase, keyboard Files phase, offline/reconnect phase), CodeQL analysis `46780060422`, and CodeQL check `143116094485`. The keyboard phase creates and enters a folder, creates a text file, opens/closes its preview, then closes Files through keyboard activation. Screenshots were inspected. Main CI/E2E `46780743623` and CodeQL `46780743480` passed. A first exact-head run exposed the new phase leaving Files open; the phase now closes its own window. A subsequent targeted run exposed a DOM-element return value in a CDP focus predicate; it now returns a boolean. Both were corrected before final acceptance.
 
-2026-12-02 PR #71 completion — merged as `810536980f227311c6f6230c1a3844bfb8959545`. Final head `9520a50879371e5444f3747751c14bab9268332b` passed CI/E2E `46781427042`, CodeQL analysis `46781427340`, CodeQL check `143120878600`, dependency review `46781423620`, and separate Standards/Spec reviews. It updates transitive `ws` from 8.22.0 to 8.23.1 within `happy-dom`'s declared range. Clean `npm ci` and `npm audit` report zero vulnerabilities. Main CI/E2E `46782385059` and CodeQL `46782385180` passed.
+2026-12-01 PR #71 completion (GitHub receipts through 2026-12-02 UTC) — merged as `810536980f227311c6f6230c1a3844bfb8959545`. Final head `9520a50879371e5444f3747751c14bab9268332b` passed CI/E2E `46781427042`, CodeQL analysis `46781427340`, CodeQL check `143120878600`, dependency review `46781423620`, and separate Standards/Spec reviews. It updates transitive `ws` from 8.22.0 to 8.23.1 within `happy-dom`'s declared range. Clean `npm ci` and `npm audit` report zero vulnerabilities. Main CI/E2E `46782385059` and CodeQL `46782385180` passed.
 
-2026-12-02 frontend audit note — `webos/src/styles.css` uses system stacks and has no bundled `@font-face`; several auxiliary labels use `0.62rem`. Modern Web Guidance typography search/retrieval was consulted. The static Impeccable CSS detector could not evaluate element-level rules, and a live local-preview scan timed out; this is not a complete visual or accessibility audit. No UI change was made. Next bounded candidate: inspect one high-traffic shell surface at supported zoom/viewport sizes, then adjust typography only with screenshot evidence. The pre-existing side-tab hook findings in the original dirty worktree remain attribution-unknown; they were not changed or suppressed.
+2026-12-01 frontend audit note — `webos/src/styles.css` uses system stacks and has no bundled `@font-face`; several auxiliary labels use `0.62rem`. Modern Web Guidance typography search/retrieval was consulted. The static Impeccable CSS detector could not evaluate element-level rules, and a live local-preview scan timed out; this is not a complete visual or accessibility audit. No UI change was made. Next bounded candidate: inspect one high-traffic shell surface at supported zoom/viewport sizes, then adjust typography only with screenshot evidence. The pre-existing side-tab hook findings in the original dirty worktree remain attribution-unknown; they were not changed or suppressed.
