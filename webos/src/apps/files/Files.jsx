@@ -84,6 +84,7 @@ export default function FilesApp() {
   const [cwd, setCwd] = useState(ROOT);
   const [tab, setTab] = useState('disk'); // 'disk' | 'device'
   const [all, setAll] = useState([]);
+  const [uploadNotice, setUploadNotice] = useState('');
   const [usage, setUsage] = useState(null);
   const [preview, setPreview] = useState(null); // { rec, url? , text? }
   const previewRef = useModalFocus(preview != null);
@@ -149,8 +150,13 @@ export default function FilesApp() {
   }, [openBlob, os]);
 
   const upload = async (files) => {
-    for (const f of files) await filePut(join(cwd, f.name), f);
-    await refresh();
+    setUploadNotice('');
+    try {
+      for (const f of files) await filePut(join(cwd, f.name), f);
+      await refresh();
+    } catch (error) {
+      setUploadNotice(`Upload failed: ${error?.message || String(error)}`);
+    }
   };
 
   const download = useCallback(async (rec) => {
@@ -483,6 +489,8 @@ export default function FilesApp() {
         )}
         {tab === 'device' && <span>Session-only view — nothing from your disk is uploaded anywhere; Import copies into the WebOS disk.</span>}
       </footer>
+
+      {uploadNotice && <div className="f-upload-notice" role="status" aria-live="polite">{uploadNotice}</div>}
 
       {preview && (
         <div className="f-preview" role="dialog" aria-modal="true" aria-label={preview.rec.name} ref={previewRef} tabIndex={-1}>

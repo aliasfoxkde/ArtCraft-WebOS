@@ -7,6 +7,7 @@ import React from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, act, fireEvent, cleanup } from '@testing-library/react';
 import { OSProvider, useOS } from '../src/os/state.jsx';
+import { filePut } from '../src/os/db.js';
 
 const h = vi.hoisted(() => ({ files: [], kvEntries: [] }));
 const backupApi = vi.hoisted(() => ({
@@ -29,10 +30,10 @@ vi.mock('../src/os/db.js', () => ({
     const r = h.files.find((f) => f.path === path && !f.dir);
     return r ? { blob: r.blob, type: r.type } : null;
   },
-  filePut: async (path, blob, type) => {
+  filePut: vi.fn(async (path, blob, type) => {
     h.files = h.files.filter((f) => f.path !== path && !f.path.startsWith(`${path}/`));
     h.files.push({ path, dir: false, type: type || blob.type || '', size: blob.size, mtime: 1, blob });
-  },
+  }),
   fileDel: async (path) => { h.files = h.files.filter((f) => f.path !== path); },
   fileDelTree: async (path) => { h.files = h.files.filter((f) => f.path !== path && !f.path.startsWith(`${path}/`)); },
   dirPut: async (path) => {
@@ -265,6 +266,17 @@ describe('Files — disk tab', () => {
     mountFiles();
     const input = document.querySelector('input[type="file"][multiple]');
     await act(async () => { fireEvent.change(input, { target: { files: [] } }); });
+    expect(h.files).toHaveLength(0);
+  });
+
+  it('shows an accessible error when storing an uploaded file fails', async () => {
+    mountFiles();
+    vi.mocked(filePut).mockRejectedValueOnce(new Error('quota exceeded'));
+    const input = document.querySelector('input[type="file"][multiple]');
+    const file = new File(['important bytes'], 'download.txt', { type: 'text/plain' });
+    await act(async () => { fireEvent.change(input, { target: { files: [file] } }); });
+
+    expect((await screen.findByRole('status')).textContent).toBe('Upload failed: quota exceeded');
     expect(h.files).toHaveLength(0);
   });
 

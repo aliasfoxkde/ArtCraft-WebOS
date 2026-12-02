@@ -136,7 +136,7 @@
   opacity: 0.4;
   cursor: default;
 }
-[data-backup-controls] [role="status"] {
+[data-backup-controls] [role="status"], .f-upload-notice {
   position: fixed;
   right: 16px;
   bottom: 48px;
