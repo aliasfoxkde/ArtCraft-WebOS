@@ -30,7 +30,7 @@ const EMBED_PHASES = [['cadcraft', 12000], ['photocraft', 12000], ['firecraft', 
 const PHASE_NAMES = [
   'boot-welcome', 'keyboard-files', 'shell-startmenu', 'shell-calendar', 'shell-contextmenu', 'shell-window-mgmt',
   ...PLUGIN_ORDER.map((appId) => `app-${appId}`),
-  'editor-byte-roundtrip',
+  'editor-byte-roundtrip', 'files-photos-roundtrip',
   'settings-sections', 'settings-appearance-live', 'store-install',
   ...EMBED_PHASES.map(([id]) => `embed-${id}`),
   'firecraft-launch-ready', 'firecraft-open-with', 'state-assertions', 'backup-restore-profile',
@@ -647,6 +647,42 @@ await phase('editor-byte-roundtrip', async () => {
   await evalJs(`([...document.querySelectorAll('.win')].forEach((windowElement) => __os.close(windowElement.dataset.id)), true)`);
 });
 
+await phase('files-photos-roundtrip', async () => {
+  const filename = 'photos-roundtrip.png';
+  const pngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==';
+  const expectedBytes = Buffer.from(pngBase64, 'base64');
+
+  await installBackupDbHarness();
+  await evalJs(`(async () => {
+    const bytes = Uint8Array.from(atob(${JSON.stringify(pngBase64)}), (character) => character.charCodeAt(0));
+    const blob = new Blob([bytes], { type: 'image/png' });
+    await window.__sweepBackupDb.write('files', {
+      path: ${JSON.stringify(`/Home/${filename}`)},
+      blob,
+      type: 'image/png',
+      size: bytes.byteLength,
+      mtime: Date.now(),
+    });
+    return true;
+  })()`);
+
+  await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach((win) => __os.close(win.dataset.id)); __os.launch('files'); return true; })()`);
+  const fileSelector = `.f-grid .f-tile[title^=${JSON.stringify(filename)}]`;
+  await assertPoll(`!!document.querySelector(${JSON.stringify(fileSelector)})`, 'Files did not show the Photos round-trip image');
+  await evalJs(`document.querySelector(${JSON.stringify(fileSelector)})?.click()`);
+  await assertPoll(`!!document.querySelector('.ph-canvas[aria-label=${JSON.stringify(filename)}]')`, 'Photos did not load the image opened from Files');
+  await assertPoll(`document.querySelector('.ph-meta')?.textContent.includes('1×1')`, 'Photos did not decode the opened image dimensions');
+  await shot('files-photos-image-open');
+
+  await evalJs(`document.querySelector('.photos button[title="Write edits back to the file in Files"]')?.click()`);
+  await assertPoll(`document.querySelector('.ph-status')?.textContent.includes('saved ${filename} → Files')`, 'Photos did not report saving the opened image');
+  await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach((win) => __os.close(win.dataset.id)); __os.launch('files'); return true; })()`);
+  await assertPoll(`!!document.querySelector('.f-grid')`, 'Files did not reopen after saving the Photos image');
+
+  const savedBytes = await downloadFromFiles(filename);
+  if (!savedBytes.equals(expectedBytes)) throw new Error('Photos round-trip changed the original PNG bytes');
+});
+
 /* ================ D. settings: all 10 sections ================ */
 await phase('settings-sections', async () => {
   await evalJs(`__os.launch('settings')`);
@@ -725,7 +761,7 @@ for (const [id, waitMs] of EMBED_PHASES) {
   });
 }
 
-/* FireCraft: icon launch → bridge ready → iframe verified → open-with → exportPng → Photos */
+/* FireCraft live-host smoke: icon launch → bridge ready → iframe URL → open-with response. */
 if (!shouldRunSweepPhase(selection, 'firecraft-launch-ready')) skip('firecraft-launch-ready', `not selected by --phase ${selection.phase}`);
 else if (!firecraftReachable) skip('firecraft-launch-ready', 'firecraft-web.pages.dev unreachable');
 else await phase('firecraft-launch-ready', async () => {
