@@ -84,6 +84,13 @@ jobs:
           CHROME: /usr/bin/google-chrome
           SWEEP_SHOTS: ${{ runner.temp }}/webos-targeted-phase-shots
 
+      - name: E2E keyboard-only Files workflow
+        if: always()
+        run: node ../packaging/e2e/webos-sweep.mjs --phase keyboard-files
+        env:
+          CHROME: /usr/bin/google-chrome
+          SWEEP_SHOTS: ${{ runner.temp }}/webos-keyboard-files-shots
+
       - name: E2E offline and reconnect workflow
         run: node ../packaging/e2e/webos-sweep.mjs --phase offline-reconnect
         env:
@@ -98,6 +105,7 @@ jobs:
           path: |
             ${{ runner.temp }}/webos-sweep-shots/
             ${{ runner.temp }}/webos-targeted-phase-shots/
+            ${{ runner.temp }}/webos-keyboard-files-shots/
             ${{ runner.temp }}/webos-offline-reconnect-shots/
           if-no-files-found: warn
           retention-days: 3
