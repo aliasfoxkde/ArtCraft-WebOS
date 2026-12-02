@@ -41,10 +41,15 @@ npx wrangler pages deploy dist --project-name artcraft-webos --branch main
 2. `npm run ci` green; `node packaging/e2e/webos-sweep.mjs` PASS.
 3. Create a reviewed PR with release version, HISTORY entry, registry/SW
    pins and any app asset updates. Merge only after required gates pass.
-4. Push the release tag `vX.Y.Z`; the tag-triggered workflow runs the
-   release gates and publishes the release/deployment path configured in
-   `.github/workflows/release.yml`.
-5. Verify served asset hashes and the `sw.js` cache version against the tag.
+4. Push the release tag `vX.Y.Z` only after it points to a reviewed `main`
+   commit. The tag-triggered workflow reruns the shared CI and CodeQL workflows
+   on that exact SHA, checks that the tag matches `package.json`,
+   `src/version.js`, and `public/sw.js`, then deploys to the production Pages
+   branch. It verifies the service-worker cache stamp and byte-compares the
+   deployed JavaScript and CSS bundles before creating the GitHub release.
+5. Inspect the release workflow's CI, CodeQL, deployment, and post-deploy
+   verification receipts. A green PR check alone does not prove that a tagged
+   build was deployed.
 6. Update PROGRESS/HISTORY/SESSIONS with the actual run and deployment receipts.
 
 Do not treat a green build as a release receipt: the exact tag bytes must pass
