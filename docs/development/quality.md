@@ -27,7 +27,7 @@ quality rules. The effective merge gate was verified on PRs #70 and #71: both
 passed full CI, CodeQL analysis/checks, and the configured dependency review
 where applicable. Do not infer a check's behavior only from ruleset settings.
 
-Latest verified main receipts (`810536980f227311c6f6230c1a3844bfb8959545`; checked 2026-12-01 local / 2026-12-02 UTC):
+Latest verified main receipts (`810536980f227311c6f6230c1a3844bfb8959545`; checked 2026-12-01 local / 2026-12-02 01:08 UTC):
 
 - Full CI, including Aegis, lint, tests/coverage, contrast/documentation gates,
   build and full browser E2E: [run 46782385059](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46782385059)
@@ -41,7 +41,7 @@ Latest verified main receipts (`810536980f227311c6f6230c1a3844bfb8959545`; check
 - PR #71 exact-head CI/E2E [run 46781427042](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46781427042),
   CodeQL analysis [run 46781427340](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46781427340),
   CodeQL check `143120878600`, and dependency review `46781423620` passed.
-- Authenticated open-alert inventory at 2026-12-02 00:54 UTC: CodeQL 0,
+- Authenticated open-alert inventory at 2026-12-02 01:08 UTC: CodeQL 0,
   Dependabot 0, secret scanning 0. A clean `npm ci` and `npm audit` after PR
   #71 report zero vulnerabilities. Refresh before each release; alert counts
   are time-sensitive.

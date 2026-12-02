@@ -20,7 +20,7 @@ Bring the current product acceptance, quality evidence, architecture boundaries,
 - Keep docs indexes, session history and Wiki navigation aligned; publish only after review and link checks.
 - Run full candidate CI/Aegis/CodeQL/dependency review/E2E and verify the deployed asset hashes.
 
-## Latest verified state (2026-12-01 local; GitHub state refreshed through 2026-12-02 00:55 UTC)
+## Latest verified state (2026-12-01 local; GitHub state refreshed through 2026-12-02 01:08 UTC)
 
 Current main, PR, alert and quality receipts, plus phase status and follow-ups, live in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). GitHub remains authoritative for live issue, PR, alert, check and branch state. This task focuses on #37 acceptance evidence and remaining product workflow gaps below.
 
@@ -55,7 +55,7 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 
 ## Current evidence
 
-The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) holds the current baseline and phase receipts. PR #69 merged offline/reconnect acceptance; PR #70 merged the keyboard-only Files workflow with exact-head E2E and screenshot review. PR #71 cleared the local transitive `ws` advisory. The #37 acceptance map also tracks first-run disclosures, byte-level Notes/Files/Editor flows, screen-reader coverage, recovery, and exact-release verification. Issue #37 remains open until the P0 gaps are verified on the released bundle.
+The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) holds the current baseline and phase receipts. PR #69 merged offline/reconnect acceptance; PR #70 merged the keyboard-only Files workflow with exact-head E2E and screenshot review. PR #71 cleared the local transitive `ws` advisory. Issue #17 was reopened while its recovery acceptance was rechecked, then closed after exact-main CI/E2E run 46782385059 passed the disposable-profile recovery matrix. The #37 acceptance map also tracks first-run disclosures, byte-level Notes/Files/Editor flows, screen-reader coverage, recovery, and exact-release verification. Issue #37 remains open until the P0 gaps are verified on the released bundle.
 
 ## Completion record
 
@@ -71,4 +71,4 @@ Append dated implementation, review, test, merge, deployment and issue receipts 
 
 2026-12-01 — PR #70 merged (GitHub merge 2026-12-02 UTC) as `b28c17c228400bfd12857d9f078304355b20e74f`. Final head `9a659c26ea73f6e755ae16846ac8d4028c802752` passed CI/E2E `46780060374`, CodeQL analysis `46780060422`, and CodeQL check `143116094485`; full sweep and dedicated keyboard Files phase passed. Screenshots were reviewed. Main CI/E2E `46780743623` and CodeQL `46780743480` passed. #37 remains open for screen-reader/manual AT, recovery, second-profile, and release/deployment acceptance.
 
-2026-12-01 — PR #71 merged (GitHub merge 2026-12-02 UTC) as `810536980f227311c6f6230c1a3844bfb8959545`. Final head `9520a50879371e5444f3747751c14bab9268332b` passed CI/E2E `46781427042`, CodeQL analysis `46781427340`, CodeQL check `143120878600`, and dependency review `46781423620`. Main CI/E2E `46782385059` and CodeQL `46782385180` passed. Clean `npm ci` and `npm audit` report zero vulnerabilities; authenticated open GitHub alerts remain zero. Six product issues remain open; production still serves `webos-v3.25.0`, so release deployment is outstanding.
+2026-12-01 — PR #71 merged (GitHub merge 2026-12-02 UTC) as `810536980f227311c6f6230c1a3844bfb8959545`. Final head `9520a50879371e5444f3747751c14bab9268332b` passed CI/E2E `46781427042`, CodeQL analysis `46781427340`, CodeQL check `143120878600`, and dependency review `46781423620`. Main CI/E2E `46782385059` and CodeQL `46782385180` passed. Clean `npm ci` and `npm audit` report zero vulnerabilities; authenticated open GitHub alerts remain zero. Six product issues remain open; #17 was reopened and closed after disposable-profile acceptance passed in CI/E2E 46782385059; production still serves `webos-v3.25.0`, so release deployment is outstanding.
