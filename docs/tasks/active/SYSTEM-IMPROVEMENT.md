@@ -20,9 +20,9 @@ Bring the current product acceptance, quality evidence, architecture boundaries,
 - Keep docs indexes, session history and Wiki navigation aligned; publish only after review and link checks.
 - Run full candidate CI/Aegis/CodeQL/dependency review/E2E and verify the deployed asset hashes.
 
-## Latest verified state (2026-12-01 local; GitHub state refreshed through 2026-12-02 01:08 UTC)
+## Latest verified state (2026-12-01 local; GitHub state refreshed through 2026-12-02 01:52 UTC)
 
-Current main, PR, alert and quality receipts, plus phase status and follow-ups, live in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). GitHub remains authoritative for live issue, PR, alert, check and branch state. This task focuses on #37 acceptance evidence and remaining product workflow gaps below.
+Current main, PR, alert and quality receipts, plus phase status and follow-ups, live in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). GitHub remains authoritative for live issue, PR, alert, check and branch state. Main is `4eb4e6d`; PRs #72 and #73 are merged; there are no open PRs, six open product issues, and zero open CodeQL, Dependabot or secret-scanning alerts. Wiki navigation was published at `f23ada1` and rendered links were verified.
 
 ## Non-goals
 
@@ -55,7 +55,7 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 
 ## Current evidence
 
-The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Remaining #37 product gates are release-profile workflow checks, user-visible recovery failure feedback on the released build, and deployment verification. Phase C also remains open for manual screen-reader acceptance. Issue #37 remains open until its P0 workflows pass on the released bundle.
+The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Current main's CI-built bundle passes the full core browser workflow sweep, and Files visibly reports quota failure plus successful rollback. Remaining #37 gates are complete app handoff coverage, screen-reader acceptance under Phase C, an explicitly tagged release candidate, and deployment verification. Issue #37 remains open until its P0 workflow and release criteria pass.
 
 ## Completion record
 
@@ -72,3 +72,7 @@ Append dated implementation, review, test, merge, deployment and issue receipts 
 2026-12-01 — PR #70 merged (GitHub merge 2026-12-02 UTC) as `b28c17c228400bfd12857d9f078304355b20e74f`. Final head `9a659c26ea73f6e755ae16846ac8d4028c802752` passed CI/E2E `46780060374`, CodeQL analysis `46780060422`, and CodeQL check `143116094485`; full sweep and dedicated keyboard Files phase passed. Screenshots were reviewed. Main CI/E2E `46780743623` and CodeQL `46780743480` passed. #37 remains open for screen-reader/manual AT, recovery, second-profile, and release/deployment acceptance.
 
 2026-12-01 — PR #71 merged (GitHub merge 2026-12-02 UTC) as `810536980f227311c6f6230c1a3844bfb8959545`. Final head `9520a50879371e5444f3747751c14bab9268332b` passed CI/E2E `46781427042`, CodeQL analysis `46781427340`, CodeQL check `143120878600`, and dependency review `46781423620`. Main CI/E2E `46782385059` and CodeQL `46782385180` passed. Clean `npm ci` and `npm audit` report zero vulnerabilities; authenticated open GitHub alerts remain zero. Six product issues remain open; #17 was reopened and closed after disposable-profile acceptance passed in CI/E2E 46782385059; production still serves `webos-v3.25.0`, so release deployment is outstanding.
+
+2026-12-01 — PR #72 documentation refresh merged as `9bf3fe390b2d508207c7d2861cbe69b331afafa0`; exact-head CI/E2E `46786078448` and CodeQL `46786078439`, then main CI `46786749129` and CodeQL `46786749131`, passed. Issue #17's body was corrected after acceptance to remove stale unmerged/open claims and record its limits. Canonical Wiki Home/Sidebar were published at `f23ada112772aec36b6aabcf26c0158aa14329a7`; rendered Home links to MVP and system plans were verified.
+
+2026-12-01 — PR #73 merged as `4eb4e6d9781ed04cec96730db9ca62f67c30e8d2`. Its exact head `64a9365aa2bbaf4c2ccedcee6744a170ee008eef` passed CI/E2E `46789207069` (35/35 phases, 0 page errors, 57 screenshots), CodeQL `46789207082`, and JavaScript analysis. It adds user-facing evidence that a quota-triggered restore failure displays the quota reason and confirms rollback. Post-merge main CI/E2E `46789832210` and CodeQL `46789832248` passed. GitHub automatically deleted the merged branch. Six non-main remote branches remain preserved pending semantic reconciliation. Production still serves `webos-v3.25.0`; no deployment was made.
