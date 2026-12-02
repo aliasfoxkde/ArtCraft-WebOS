@@ -6,9 +6,9 @@ The application code SHA remains `a24c2bd45de5eb824f710da359b0c2515f339d50`; doc
 
 The FireCraft/WASM runtime branch remains preserved and is not merge-ready: clean-checkout build provisioning fails, its older lockfile has two high and one critical npm audit findings, and review found stale docs. Production still serves an older v3.25.0 bundle and was not redeployed in this remediation. Keep both facts visible as follow-ups; refresh live GitHub state before future action.
 
-## System improvement execution (2026-12-02; in progress)
+## System improvement execution (2026-12-02 UTC; in progress)
 
-Main is `2e78d912696aaef4cc16ccea1c91029d4f476085`; PR #79 recorded the v3.26.0 deployment blocker and branch reconciliation, then merged. Exact-head CI/Aegis/E2E and CodeQL passed (`46806558267`, `46806558348`); post-merge main CI/Aegis/E2E and CodeQL passed (`46807109224`, `46807109389`). Tag `v3.26.0` passed release CI/CodeQL but stopped before deployment when Cloudflare rejected `CLOUDFLARE_API_TOKEN` (9109); production remains v3.25.0. Six issues remain open (#13, #16, #18, #19, #21, #37); authenticated open CodeQL, Dependabot and secret-scanning alerts are zero. Manual screen-reader acceptance, full app handoff coverage, and successful deployment remain open. Current receipts and phase owners are in the [system-improvement plan](SYSTEM-IMPROVEMENT-PLAN.md).
+Main is `9ba03bae94d44316b61ef7f5fced4ee765908428`; PR #80 recorded PR #79 merge receipts and refreshed the baseline. PR #80 exact-head CI/Aegis/E2E and CodeQL passed (`46808165882`, `46808166081`); post-merge main CI/Aegis/E2E and CodeQL passed (`46809044265`, `46809044297`). Tag `v3.26.0` passed release CI/CodeQL but stopped before deployment when Cloudflare rejected `CLOUDFLARE_API_TOKEN` (9109); production remains v3.25.0. Six issues remain open (#13, #16, #18, #19, #21, #37); authenticated open CodeQL, Dependabot and secret-scanning alerts are zero. Manual screen-reader acceptance, full app handoff coverage, and successful deployment remain open. A desktop screenshot audit found the shell’s icon version tags small; responsive follow-up is blocked on reliable mobile screenshot capture. Current receipts and phase owners are in the [system-improvement plan](SYSTEM-IMPROVEMENT-PLAN.md).
 
 ## Historical repository audit (2026-11-30)
 
