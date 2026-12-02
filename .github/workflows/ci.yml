@@ -85,6 +85,30 @@ jobs:
           CHROME: /usr/bin/google-chrome
           SWEEP_SHOTS: ${{ runner.temp }}/webos-targeted-phase-shots
 
+      - name: E2E remote-target smoke path
+        working-directory: .
+        run: |
+          set -euo pipefail
+          webos/node_modules/.bin/vite preview --host 127.0.0.1 --port 4220 --strictPort --bypass-lock &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true; wait "$preview_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:4220/ >/dev/null; then
+              ready=true
+              break
+            fi
+            sleep 0.5
+          done
+          if [ "$ready" != true ]; then
+            echo "Vite preview did not become ready after $attempt attempts for the remote-target smoke." >&2
+            exit 1
+          fi
+          CHROME=/usr/bin/google-chrome \
+            SWEEP_BASE_URL=http://127.0.0.1:4220 \
+            SWEEP_SHOTS="$RUNNER_TEMP/webos-remote-target-shots" \
+            node packaging/e2e/webos-sweep.mjs --phase editor-byte-roundtrip
+
       - name: E2E keyboard-only Files workflow
         if: always()
         run: node ../packaging/e2e/webos-sweep.mjs --phase keyboard-files
@@ -106,6 +130,7 @@ jobs:
           path: |
             ${{ runner.temp }}/webos-sweep-shots/
             ${{ runner.temp }}/webos-targeted-phase-shots/
+            ${{ runner.temp }}/webos-remote-target-shots/
             ${{ runner.temp }}/webos-keyboard-files-shots/
             ${{ runner.temp }}/webos-offline-reconnect-shots/
           if-no-files-found: warn
