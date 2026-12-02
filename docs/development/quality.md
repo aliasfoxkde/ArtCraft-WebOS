@@ -23,22 +23,28 @@ program record; current product acceptance is in
 Application and repository gates run in `.github/workflows/ci.yml` and
 `.gitforce.yml`. CodeQL runs separately. The active GitHub Safeguards ruleset
 requires the full WebOS CI status and configures CodeQL code-scanning and code
-quality rules. The effective merge gate was verified on PRs #70, #71 and #73:
-all passed full CI and CodeQL analysis/checks; dependency review passed when
-applicable. Do not infer a check's behavior only from ruleset settings.
+quality rules. The effective merge gate was verified on PR #76 and its post-merge main checks:
+full CI/Aegis/E2E and CodeQL passed on the exact PR head and main; dependency
+review was not applicable because package manifests and lockfiles did not change.
+Do not infer a check's behavior only from ruleset settings.
 
-Latest verified main receipts (`4eb4e6d9781ed04cec96730db9ca62f67c30e8d2`; checked 2026-12-01 local / 2026-12-02 01:52 UTC):
+Latest verified main receipts (`265009146d776472f2d1e6f932f1fdf2ed659db4`; checked 2026-12-02 02:51 UTC):
 
 - Full CI, including Aegis, lint, tests/coverage, contrast/documentation gates,
-  build and full browser E2E: [run 46789832210](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46789832210)
-  — passed 35/35 phases with 0 page errors; includes backup restore failure UI.
-- CodeQL: [run 46789832248](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46789832248)
+  build and full browser E2E: [run 46798056310](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46798056310)
+  — passed 35/35 phases with 0 page errors.
+- CodeQL: [run 46798056337](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46798056337)
   — passed.
-- PR #73 exact head `64a9365aa2bbaf4c2ccedcee6744a170ee008eef`: full CI/E2E
-  [run 46789207069](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46789207069)
+- PR #76 exact head `84299a1140a6db893956635a0848d30259be63c1`: full CI/E2E
+  [run 46797375853](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46797375853)
   passed 35/35 phases with 0 page errors; CodeQL [run
-  46789207082](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46789207082)
-  and the JavaScript analysis check passed.
+  46797375833](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46797375833)
+  passed. Separate Standards and Spec reviews found no final findings.
+- PR #76 adds a validated-tag release workflow that requires reusable CI and
+  CodeQL success, deploys the exact tested artifact, checks deployed cache and
+  asset bytes, and runs production Editor/backup smoke. It has not run;
+  dependency review must run on a future candidate that changes dependencies.
+
 - PR #70 exact-head CI/E2E [run 46780060374](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46780060374),
   CodeQL analysis [run 46780060422](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46780060422),
   and CodeQL check `143116094485` passed. Its keyboard Files targeted phase
