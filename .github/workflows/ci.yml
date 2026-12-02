@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -34,13 +35,13 @@ jobs:
         run: npm ci
 
       - name: Test Aegis baseline normalization
-        run: node --test ../packaging/tests/aegis-baseline.test.mjs
+        run: node --test ../packaging/tests/aegis-baseline.test.mjs ../packaging/tests/sweep-target.test.mjs
 
       - name: Lint (zero warnings)
         run: npm run lint
 
       - name: Lint E2E selector modules
-        run: webos/node_modules/.bin/eslint --config webos/eslint.config.js --no-ignore packaging/e2e/phase-selection.js packaging/e2e/log-format.js
+        run: webos/node_modules/.bin/eslint --config webos/eslint.config.js --no-ignore packaging/e2e/phase-selection.js packaging/e2e/log-format.js packaging/e2e/sweep-target.js
         working-directory: .
 
       - name: Security scan (Aegis)
@@ -84,6 +85,18 @@ jobs:
           CHROME: /usr/bin/google-chrome
           SWEEP_SHOTS: ${{ runner.temp }}/webos-targeted-phase-shots
 
+      - name: E2E remote-target smoke path
+        working-directory: .
+        run: |
+          set -euo pipefail
+          webos/node_modules/.bin/vite preview webos --host 127.0.0.1 --port 4220 --strictPort --bypass-lock &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true; wait "$preview_pid" 2>/dev/null || true' EXIT
+          CHROME=/usr/bin/google-chrome \
+            SWEEP_BASE_URL=http://127.0.0.1:4220 \
+            SWEEP_SHOTS="$RUNNER_TEMP/webos-remote-target-shots" \
+            node packaging/e2e/webos-sweep.mjs --phase editor-byte-roundtrip
+
       - name: E2E keyboard-only Files workflow
         if: always()
         run: node ../packaging/e2e/webos-sweep.mjs --phase keyboard-files
@@ -105,6 +118,7 @@ jobs:
           path: |
             ${{ runner.temp }}/webos-sweep-shots/
             ${{ runner.temp }}/webos-targeted-phase-shots/
+            ${{ runner.temp }}/webos-remote-target-shots/
             ${{ runner.temp }}/webos-keyboard-files-shots/
             ${{ runner.temp }}/webos-offline-reconnect-shots/
           if-no-files-found: warn
