@@ -26,7 +26,7 @@ import { parseSweepArgs, shouldRunSweepPhase } from './phase-selection.js';
 const PLUGIN_ORDER = ['terminal', 'calc', 'notepad', 'editor', 'files', 'browser', 'taskmgr', 'photos', 'video', 'weather', 'chat'];
 const EMBED_PHASES = [['cadcraft', 12000], ['photocraft', 12000], ['firecraft', 15000], ['youtube', 5000]];
 const PHASE_NAMES = [
-  'boot-welcome', 'shell-startmenu', 'shell-calendar', 'shell-contextmenu', 'shell-window-mgmt',
+  'boot-welcome', 'keyboard-files', 'shell-startmenu', 'shell-calendar', 'shell-contextmenu', 'shell-window-mgmt',
   ...PLUGIN_ORDER.map((appId) => `app-${appId}`),
   'editor-byte-roundtrip',
   'settings-sections', 'settings-appearance-live', 'store-install',
@@ -177,6 +177,22 @@ const clickAt = async (x, y, button = 'left') => {
   for (const t of ['mousePressed', 'mouseReleased'])
     await send('Input.dispatchMouseEvent', { type: t, x, y, button, clickCount: 1, buttons: button === 'left' ? 1 : 2 });
 };
+const pressTab = async () => {
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+};
+const pressEnter = async () => {
+  await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await send('Input.dispatchKeyEvent', { type: 'char', key: 'Enter', text: '\r', unmodifiedText: '\r' });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+};
+const tabUntil = async (condition, maxTabs = 120) => {
+  for (let count = 0; count < maxTabs; count++) {
+    if (await evalJs(condition)) return;
+    await pressTab();
+  }
+  throw new Error(`keyboard focus did not reach target: ${condition}`);
+};
 const centerOf = async (sel) => evalJs(`(() => {
   const b = document.querySelector(${JSON.stringify(sel)})?.getBoundingClientRect();
   return b ? [b.x + b.width / 2, b.y + b.height / 2] : null;
@@ -298,14 +314,48 @@ await phase('boot-welcome', async () => {
   for (const phrase of ['browser profile', 'clearing site data', 'network connection', 'browser credentials']) {
     if (!limits.includes(phrase)) throw new Error(`welcome storage/network disclosure missing: ${phrase}`);
   }
-  await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
-  await send('Input.dispatchKeyEvent', { type: 'char', key: 'Enter', text: '\r', unmodifiedText: '\r' });
-  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+  await pressEnter();
   await assertPoll(`!document.querySelector('.welcome')`, 'Welcome did not close after Enter WebOS');
   await settleAnim();
   await assertPoll(`document.querySelectorAll('#icon-grid .desk-icon').length > 0`, 'desktop icons did not render after entering WebOS');
   await shot('desktop');
   await assertPoll(`!!document.querySelector('#taskbar')`, 'taskbar missing after enter');
+});
+
+/* ================ A2. keyboard-only Files create and preview workflow ================ */
+await phase('keyboard-files', async () => {
+  await tabUntil(`document.activeElement?.id === 'start-btn'`);
+  await pressEnter();
+  await assertPoll(`document.activeElement?.getAttribute('aria-label') === 'Search apps and settings'`, 'Start search did not receive keyboard focus');
+  await send('Input.insertText', { text: 'Files' });
+  await pressEnter();
+  await assertPoll(`!!document.querySelector('.win[aria-label="Files"] .f-grid')`, 'keyboard search did not launch Files');
+  await shot('keyboard-files-launched');
+
+  await tabUntil(`document.activeElement?.classList.contains('f-btn') && document.activeElement.textContent.trim() === 'New folder'`);
+  await pressEnter();
+  await assertPoll(`!!document.querySelector('[aria-label="New folder name"]')`, 'New folder did not open from the keyboard');
+  await send('Input.insertText', { text: 'keyboard-work' });
+  await pressEnter();
+  await assertPoll(`!!document.querySelector('.f-grid .f-tile[title="keyboard-work — folder"]')`, 'keyboard folder creation did not finish');
+
+  await tabUntil(`document.activeElement?.getAttribute('title') === 'keyboard-work — folder'`);
+  await pressEnter();
+  await assertPoll(`document.querySelector('.f-crumbs')?.textContent.includes('keyboard-work')`, 'keyboard activation did not enter the folder');
+  await tabUntil(`document.activeElement?.classList.contains('f-btn') && document.activeElement.textContent.trim() === 'New file'`);
+  await pressEnter();
+  await assertPoll(`!!document.querySelector('[aria-label="New file name"]')`, 'New file did not open from the keyboard');
+  await send('Input.insertText', { text: 'keyboard-note.txt' });
+  await pressEnter();
+  await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^="keyboard-note.txt"]')`, 'keyboard file creation did not finish');
+
+  await tabUntil(`document.activeElement?.getAttribute('title')?.startsWith('keyboard-note.txt')`);
+  await pressEnter();
+  await assertPoll(`!!document.querySelector('.f-preview[role="dialog"][aria-label="keyboard-note.txt"]')`, 'keyboard activation did not open the file preview');
+  await shot('keyboard-files-preview');
+  await tabUntil(`document.activeElement?.closest('.f-preview') && document.activeElement.textContent.trim() === 'Close'`, 12);
+  await pressEnter();
+  await assertPoll(`!document.querySelector('.f-preview')`, 'keyboard activation did not close the preview');
 });
 
 /* ================ B. shell: start menu, calendar, context menu ================ */

@@ -55,7 +55,7 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 
 ## Current evidence
 
-The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) holds the current baseline and phase receipts. Its #37 acceptance map tracks first-run disclosures, byte-level Notes/Files/Editor flows, offline/reconnect, keyboard and screen-reader coverage, recovery, and exact-release verification. Issue #37 remains open until the P0 gaps are verified on the released bundle.
+The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) holds the current baseline and phase receipts. PR #69 merged offline/reconnect acceptance; the current candidate adds a keyboard-only Files workflow. The #37 acceptance map also tracks first-run disclosures, byte-level Notes/Files/Editor flows, screen-reader coverage, recovery, and exact-release verification. Issue #37 remains open until the P0 gaps are verified on the released bundle.
 
 ## Completion record
 
@@ -66,3 +66,5 @@ Append dated implementation, review, test, merge, deployment and issue receipts 
 2026-12-01 — Phase F completed with PR #66; see the [plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) and [session receipt](../../planning/SESSIONS.md). PR #67 merged the Editor byte-roundtrip and exact-head/post-merge CI/E2E and CodeQL passed. #37 remains open pending release-bundle acceptance and the remaining offline, keyboard, assistive-technology, recovery-feedback, second-profile, and deployment evidence.
 
 2026-12-01 — PR #67 merged as `4cadbf49ff582d8deffad33005198adad0c48337`; see the [plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) for exact-head and post-merge run receipts.
+
+2026-12-02 — PR #69 merged as `c38a09bcf50a5d501e1c5ca84efa39da9ecfb88f`. Exact-head CI/E2E run `46774767822` and CodeQL `46774767743` passed; CodeQL check `143097829714` passed. Post-merge main CI/E2E `46775545632` and CodeQL `46775545602` passed. The offline/reconnect screenshots were visually reviewed. #37 remains open for keyboard Files, screen-reader, second-profile, recovery-feedback, and release/deployment acceptance.
