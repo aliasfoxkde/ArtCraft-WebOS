@@ -8,7 +8,7 @@ The FireCraft/WASM runtime branch remains preserved and is not merge-ready: clea
 
 ## System improvement execution (2026-12-02; in progress)
 
-Main is `a33ad8d4621310f3a9ffdb8eaebc1891683fa740`; PR #78 prepared v3.26.0 and passed exact-head plus post-merge CI/E2E, CodeQL and dependency review. Tag `v3.26.0` passed release CI/CodeQL but stopped before deployment when Cloudflare rejected `CLOUDFLARE_API_TOKEN` (9109); production remains v3.25.0. Six issues remain open (#13, #16, #18, #19, #21, #37); authenticated open CodeQL, Dependabot and secret-scanning alerts are zero. Manual screen-reader acceptance, full app handoff coverage, and successful deployment remain open. Current receipts and phase owners are in the [system-improvement plan](SYSTEM-IMPROVEMENT-PLAN.md).
+Main is `2e78d912696aaef4cc16ccea1c91029d4f476085`; PR #79 recorded the v3.26.0 deployment blocker and branch reconciliation, then merged. Exact-head CI/Aegis/E2E and CodeQL passed (`46806558267`, `46806558348`); post-merge main CI/Aegis/E2E and CodeQL passed (`46807109224`, `46807109389`). Tag `v3.26.0` passed release CI/CodeQL but stopped before deployment when Cloudflare rejected `CLOUDFLARE_API_TOKEN` (9109); production remains v3.25.0. Six issues remain open (#13, #16, #18, #19, #21, #37); authenticated open CodeQL, Dependabot and secret-scanning alerts are zero. Manual screen-reader acceptance, full app handoff coverage, and successful deployment remain open. Current receipts and phase owners are in the [system-improvement plan](SYSTEM-IMPROVEMENT-PLAN.md).
 
 ## Historical repository audit (2026-11-30)
 
