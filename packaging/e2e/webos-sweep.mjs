@@ -845,6 +845,22 @@ await phase('state-assertions', async () => {
 });
 
 await phase('backup-restore-profile', async () => {
+  const failPersonaWriteOnce = () => evalJs(`(() => {
+    const original = Storage.prototype.setItem;
+    let failOnce = true;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'webos.persona' && failOnce) {
+        failOnce = false;
+        throw new DOMException('quota exceeded', 'QuotaExceededError');
+      }
+      return original.call(this, key, value);
+    };
+    window.__sweepOriginalSetItem = original;
+  })()`);
+  const restoreStorageSetItem = () => evalJs(`(() => {
+    Storage.prototype.setItem = window.__sweepOriginalSetItem;
+    delete window.__sweepOriginalSetItem;
+  })()`);
   curSubstep = 'open Files';
   await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); __os.launch('files'); return true; })()`);
   await assertPoll(`!!document.querySelector('[data-backup-controls]')`, 'backup: Files toolbar did not mount');
@@ -987,6 +1003,26 @@ await phase('backup-restore-profile', async () => {
     `document.querySelector('[data-backup-controls] [role="status"]')?.textContent.includes('Restore complete')`,
     'backup: Files did not complete the selected archive restore',
   );
+  curSubstep = 'verify Files reports restore failure after rollback';
+  await failPersonaWriteOnce();
+  try {
+    await evalJs(`(() => {
+      const bytes = Uint8Array.from(atob(${JSON.stringify(archiveBase64)}), (char) => char.charCodeAt(0));
+      const file = new File([bytes], 'profile-recovery-failure.json', { type: 'application/json' });
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      const input = document.querySelector('[data-backup-controls] input[type="file"]');
+      input.files = transfer.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      return true;
+    })()`);
+    await assertPoll(
+      `document.querySelector('[data-backup-controls] [role="status"]')?.textContent.includes('Restore failed: Restore failed; the previous WebOS data was restored. quota exceeded')`,
+      'backup: Files did not expose the failed restore and rollback result',
+    );
+  } finally {
+    await restoreStorageSetItem();
+  }
   curSubstep = 'verify restored data';
   const restoredState = await evalJs(`(async () => {
     const sqlite = await __sweepBackupDb.read('kv', 'sqlite.db');
@@ -1051,20 +1087,18 @@ await phase('backup-restore-profile', async () => {
     await __sweepBackupDb.write('kv', Uint8Array.from([8, 9]), 'sqlite.db');
     await __sweepBackupDb.write('files', { path: '/Home/rollback.txt', blob: new Blob(['old']), type: 'text/plain', size: 3, mtime: 1 });
     localStorage.setItem('webos.persona', 'before-quota');
-    const original = Storage.prototype.setItem;
-    let failOnce = true;
-    Storage.prototype.setItem = function (key, value) {
-      if (key === 'webos.persona' && failOnce) { failOnce = false; throw new DOMException('quota exceeded', 'QuotaExceededError'); }
-      return original.call(this, key, value);
-    };
-    try {
-      const backup = await __sweepBackupApi.readBackupFile(new Blob([${JSON.stringify(archiveText)}]));
-      await __sweepBackupApi.restoreBackup(backup);
-      throw new Error('quota failure was not observed');
-    } catch (error) {
-      if (!error.message.includes('previous WebOS data was restored')) throw error;
-    } finally { Storage.prototype.setItem = original; }
   })()`);
+  await failPersonaWriteOnce();
+  try {
+    const quotaResult = await evalJs(`(async () => {
+      try {
+        const backup = await __sweepBackupApi.readBackupFile(new Blob([${JSON.stringify(archiveText)}]));
+        await __sweepBackupApi.restoreBackup(backup);
+        return 'quota failure was not observed';
+      } catch (error) { return error.message; }
+    })()`);
+    if (!quotaResult.includes('previous WebOS data was restored')) throw new Error(`backup: quota failure result was ${quotaResult}`);
+  } finally { await restoreStorageSetItem(); }
   const quotaRollback = await evalJs(`(async () => ({
     sqlite: Array.from(await __sweepBackupDb.read('kv', 'sqlite.db')),
     rollbackFile: await __sweepBackupDb.read('files', '/Home/rollback.txt') !== undefined,
