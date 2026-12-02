@@ -12,7 +12,8 @@
 // Lives in packaging/e2e/ so it survives scratch GC. Build first
 // (cd webos && npm run build), then from the repo root:
 //   node packaging/e2e/webos-sweep.mjs
-// Env overrides: WEBOS_DIR (shell checkout), CHROME, SWEEP_SHOTS, SWEEP_PORT.
+// Env overrides: WEBOS_DIR (shell checkout), CHROME, SWEEP_SHOTS, SWEEP_PORT,
+// and SWEEP_BASE_URL for disposable-profile smoke runs against a deployed site.
 import { mkdtempSync, rmSync, mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -22,6 +23,7 @@ import { formatSweepResult } from './log-format.js';
 import { waitForPageTarget } from './targets.js';
 import { createCdpClient } from './cdp-client.js';
 import { parseSweepArgs, shouldRunSweepPhase } from './phase-selection.js';
+import { resolveSweepTarget } from './sweep-target.js';
 
 const PLUGIN_ORDER = ['terminal', 'calc', 'notepad', 'editor', 'files', 'browser', 'taskmgr', 'photos', 'video', 'weather', 'chat'];
 const EMBED_PHASES = [['cadcraft', 12000], ['photocraft', 12000], ['firecraft', 15000], ['youtube', 5000]];
@@ -51,6 +53,13 @@ if (selection.help) {
 
 const PORT = Number(process.env.SWEEP_PORT || 4219);
 const SHOTS = process.env.SWEEP_SHOTS || '/var/tmp/sweep-shots';
+let SWEEP_TARGET;
+try {
+  SWEEP_TARGET = resolveSweepTarget({ baseUrl: process.env.SWEEP_BASE_URL, port: PORT });
+} catch (error) {
+  console.error(`sweep: ${error.message}`);
+  process.exit(2);
+}
 mkdirSync(SHOTS, { recursive: true });
 
 /* ---- serve dist/ ---- */
@@ -66,14 +75,24 @@ if (!existsSync(join(WEBOS_DIR, 'dist', 'index.html'))) {
   process.exit(2);
 }
 
-const srv = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1',
-  '--port', String(PORT), '--strictPort', '--bypass-lock'],
+let srv = null;
+if (SWEEP_TARGET.mode === 'local') {
+  srv = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1',
+    '--port', String(PORT), '--strictPort', '--bypass-lock'],
   { cwd: WEBOS_DIR, detached: true, stdio: 'pipe' });
-let srvOut = '';
-srv.stdout.on('data', (d) => { srvOut += d; });
-srv.stderr.on('data', (d) => { srvOut += d; });
+}
+let targetReady = false;
 for (let i = 0; i < 40; i++) {
-  try { await fetch(`http://127.0.0.1:${PORT}/`); break; } catch { await new Promise((r) => setTimeout(r, 500)); }
+  try {
+    const response = await fetch(`${SWEEP_TARGET.baseUrl}/`);
+    if (response.ok) { targetReady = true; break; }
+  } catch {}
+  await new Promise((r) => setTimeout(r, 500));
+}
+if (!targetReady) {
+  console.error(`sweep: target did not become available: ${SWEEP_TARGET.baseUrl}`);
+  if (srv) { try { process.kill(-srv.pid, 'SIGKILL'); } catch {} }
+  process.exit(2);
 }
 
 /* ---- chromium ---- */
@@ -297,7 +316,7 @@ if (checksDeployedFirecraft) {
 }
 
 await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
-await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+await send('Page.navigate', { url: `${SWEEP_TARGET.baseUrl}/` });
 await poll(`!!document.querySelector('#start-btn')`, 60000);
 await settleAnim();
 
@@ -474,7 +493,7 @@ const PLUGIN_CHECKS = {
     if (!exported.equals(Buffer.from(noteText))) throw new Error('Notepad export bytes differ from the note text');
     await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); __os.launch('notepad'); return true; })()`);
     await assertPoll(`document.querySelector('.np-title')?.value === ${JSON.stringify(noteTitle)} && document.querySelector('.np-text')?.value === ${JSON.stringify(noteText)}`, 'notepad note did not persist after close and reopen');
-    await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+    await send('Page.navigate', { url: `${SWEEP_TARGET.baseUrl}/` });
     await assertPoll(`!!document.querySelector('#taskbar')`, 'desktop did not return after reloading the Notes workflow', 30000);
     await evalJs(`__os.launch('notepad')`);
     await assertPoll(`document.querySelector('.np-title')?.value === ${JSON.stringify(noteTitle)} && document.querySelector('.np-text')?.value === ${JSON.stringify(noteText)}`, 'notepad note did not survive a full page reload');
@@ -607,7 +626,7 @@ await phase('editor-byte-roundtrip', async () => {
   await evalJs(`[...document.querySelectorAll('.ed-toolbar button')].find((button) => button.textContent.trim() === 'Save')?.click()`);
   await assertPoll(`document.querySelector('.ed-msg')?.textContent.includes('saved ${filename} → Files')`, 'Editor did not report saving to Files');
 
-  await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+  await send('Page.navigate', { url: `${SWEEP_TARGET.baseUrl}/` });
   await assertPoll(`!!document.querySelector('#taskbar')`, 'Desktop did not return after reloading the Editor workflow', 30000);
   if (await evalJs(`!!document.querySelector('.wl-enter')`)) {
     await evalJs(`document.querySelector('.wl-enter').click()`);
@@ -1324,7 +1343,7 @@ await phase('offline-reconnect', async () => {
 await phase('persistence', async () => {
   await evalJs(`__os.setTheme({ accent: '#ff5a5a' })`);
   await wait(500);
-  await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+  await send('Page.navigate', { url: `${SWEEP_TARGET.baseUrl}/` });
   await poll(`!!document.querySelector('#start-btn')`, 60000);
   await wait(800);
   const accent = await evalJs(`getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()`);
@@ -1346,6 +1365,6 @@ console.log(`\nSWEEP: ${fails.length === 0 && errors.length === 0 ? 'PASS' : 'FA
 console.log('screenshots:', shotN, '→', SHOTS);
 
 ws.close(); chr.kill();
-try { process.kill(-srv.pid, 'SIGKILL'); } catch {}
+if (srv) { try { process.kill(-srv.pid, 'SIGKILL'); } catch {} }
 try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch {}
 process.exit(fails.length === 0 && errors.length === 0 ? 0 : 1);

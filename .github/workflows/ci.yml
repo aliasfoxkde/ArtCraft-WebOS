@@ -35,13 +35,13 @@ jobs:
         run: npm ci
 
       - name: Test Aegis baseline normalization
-        run: node --test ../packaging/tests/aegis-baseline.test.mjs
+        run: node --test ../packaging/tests/aegis-baseline.test.mjs ../packaging/tests/sweep-target.test.mjs
 
       - name: Lint (zero warnings)
         run: npm run lint
 
       - name: Lint E2E selector modules
-        run: webos/node_modules/.bin/eslint --config webos/eslint.config.js --no-ignore packaging/e2e/phase-selection.js packaging/e2e/log-format.js
+        run: webos/node_modules/.bin/eslint --config webos/eslint.config.js --no-ignore packaging/e2e/phase-selection.js packaging/e2e/log-format.js packaging/e2e/sweep-target.js
         working-directory: .
 
       - name: Security scan (Aegis)
