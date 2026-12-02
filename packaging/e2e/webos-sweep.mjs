@@ -357,7 +357,7 @@ await phase('keyboard-files', async () => {
   await pressEnter();
   await assertPoll(`!document.querySelector('.f-preview')`, 'keyboard activation did not close the preview');
 
-  await tabUntil(`document.activeElement?.classList.contains('close') && document.activeElement.closest('.win[aria-label="Files"]')`);
+  await tabUntil(`document.activeElement?.classList.contains('close') && !!document.activeElement.closest('.win[aria-label="Files"]')`);
   await pressEnter();
   await assertPoll(`!document.querySelector('.win[aria-label="Files"]')`, 'keyboard activation did not close Files');
 });
