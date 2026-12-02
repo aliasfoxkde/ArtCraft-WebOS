@@ -1,7 +1,7 @@
 # System improvement plan
 
 Status: active; execution started 2026-12-01<br>
-Last reviewed: 2026-12-02 (GitHub, main checks and production refreshed through 2026-12-02 05:19 UTC)<br>
+Last reviewed: 2026-12-02 (GitHub, main checks and production refreshed through 2026-12-02 05:36 UTC)<br>
 Owner: repository maintainers<br>
 Index: [Planning index](README.md)<br>
 Initial plan baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
@@ -10,16 +10,16 @@ User request: complete the recommendations in the 2026-12-01 architecture and qu
 
 This plan is a task ledger, not another live GitHub status database. GitHub is authoritative for issues, PRs, alerts, workflows and branch protection. Update dated evidence only after rechecking the source SHA or runtime state. GitHub timestamps and snapshot times use UTC; the 04:24 UTC refresh was 2026-12-01 22:24 in America/Chicago.
 
-## Current baseline (main `6ae9ee1220ef3df8462c7acea8ed6e41d998ee1d`; GitHub, workflow and production state refreshed through 2026-12-02 05:19 UTC)
+## Current baseline (main `5a0275840c2a9173bbf9a4ae290e8e2201bf1922`; GitHub, workflow and production state refreshed through 2026-12-02 05:36 UTC)
 
 | Area | Observed state | Evidence / implication |
 |---|---|---|
-| Main and PRs | Main is `6ae9ee1220ef3df8462c7acea8ed6e41d998ee1d`; PRs #81–#83 merged; no PRs open | Authenticated GitHub API refreshed 2026-12-02 05:19 UTC |
-| Open issues | #13, #16, #18, #19, #21, #37 | Authenticated issue API, refreshed 2026-12-02 05:19 UTC; #17 remains closed after disposable-profile recovery acceptance; #37 remains the P0 local-first MVP |
-| Security alerts | 0 open CodeQL, 0 Dependabot, 0 secret-scanning | All three authenticated GitHub alert APIs returned zero open alerts at 2026-12-02 05:19 UTC. |
+| Main and PRs | Main is `5a0275840c2a9173bbf9a4ae290e8e2201bf1922`; PR #84 merged; no PRs open | Authenticated GitHub API refreshed 2026-12-02 05:36 UTC |
+| Open issues | #13, #16, #18, #19, #21, #37 | Authenticated issue API, refreshed 2026-12-02 05:36 UTC; #17 remains closed after disposable-profile recovery acceptance; #37 remains the P0 local-first MVP |
+| Security alerts | 0 open CodeQL, 0 Dependabot, 0 secret-scanning | All three authenticated GitHub alert APIs returned zero open alerts at 2026-12-02 05:36 UTC. |
 | Branch safeguards | Active `Safeguards` ruleset with deletion, non-fast-forward, PR, Copilot review, coverage, CodeQL scanning/quality, linear-history and required-status-check rules | Authenticated ruleset `26216868`, refreshed 2026-12-02 05:19 UTC |
-| Branches | Five non-main branches remain: `codex/ai-first-page-agent`, `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27`, `feat/mvp-01-backup-restore`, `plan/repository-hygiene-context-graph`, and `plan/webos-mobile-unkernel-page-agent` | Authenticated branch API refreshed 2026-12-02 05:19 UTC; each remains preserved pending its documented unique-work disposition |
-| CI and CodeQL | PR #83 head `6f39e9730597298e0154b7cafea156c164e0e7f9`: CI/E2E/Aegis `46814333062`, CodeQL `46814332974`; post-merge main `6ae9ee1`: CI/E2E/Aegis `46814997191`, CodeQL `46814997215` | Exact-head and post-merge runs passed. CI includes lint, tests/coverage, Aegis, Shellcheck, docs/contrast gates, build and full plus targeted E2E workflows. |
+| Branches | Five non-main branches remain: `codex/ai-first-page-agent`, `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27`, `feat/mvp-01-backup-restore`, `plan/repository-hygiene-context-graph`, and `plan/webos-mobile-unkernel-page-agent` | Authenticated branch API refreshed 2026-12-02 05:36 UTC; each remains preserved pending its documented unique-work disposition |
+| CI and CodeQL | PR #84 head `ec78b9f885adf20a0fc1a512e51362c45a41e0fd`: CI/E2E/Aegis `46817072451`, CodeQL `46817072205`; post-merge main `5a02758`: CI/E2E/Aegis `46817652260`, CodeQL `46817652175` | Exact-head and post-merge runs passed. CI includes lint, tests/coverage, Aegis, Shellcheck, docs/contrast gates, build and full plus targeted E2E workflows. |
 | Production | `sw.js` still says `webos-v3.25.0` | Live `curl` check at 2026-12-02 05:19 UTC. Tag `v3.26.0` points to main `a33ad8d`; workflow `46803126714` passed reusable CI/CodeQL then failed at Cloudflare deploy because the configured API token was rejected (9109). No release or deployment was created. |
 | Frontend styling and fonts | `webos/src/styles.css` is 1,522 lines across shell, app, persona and mobile rules. Desktop E2E screenshot `02-desktop.png` in run `46807109224` shows 0.72rem app labels and 0.6rem version tags; both look small at 1440px. | No CSS change yet: local 390px screenshot capture timed out, so narrow-width and zoom behavior are unverified. Next: restore a reliable viewport capture, then adjust one label region and compare desktop/mobile screenshots. Keep offline system-font fallback. |
 | Wiki | Enabled; canonical navigation published | Wiki commit `f23ada112772aec36b6aabcf26c0158aa14329a7`; Home and Sidebar links were verified rendered. |
@@ -31,7 +31,7 @@ This plan is a task ledger, not another live GitHub status database. GitHub is a
 | ID | Phase | Dependencies | Exit criteria | Status |
 |---|---|---|---|---|
 | A | Baseline and task ledger | None | Current main, issues, PRs, alerts, safeguards, CI, production and Wiki are recorded with evidence; planning/task indexes point here | Complete (refreshed 2026-12-02; PR #80 merged and post-merge gates passed) |
-| B | Deliver #37 local-first MVP evidence | A | Supported scenario matrix is truthful; clean-profile workflows verify bytes, persistence, recovery, browser/network limits, keyboard path and released bundle; issue closes only if every P0 criterion passes | In progress; main `6ae9ee1` CI/E2E `46814997191` passes the full built-bundle sweep, including Files→Photos byte round-trip, plus targeted Photos, remote-target, keyboard and offline phases. PR #73 covers visible quota/rollback feedback. Tag `v3.26.0` workflow `46803126714` passed CI/CodeQL but Cloudflare rejected the deploy token; production remains v3.25.0. Browser-download-to-Files, deterministic FireCraft handoff and release deployment remain open. |
+| B | Deliver #37 local-first MVP evidence | A | Supported scenario matrix is truthful; clean-profile workflows verify bytes, persistence, recovery, browser/network limits, keyboard path and released bundle; issue closes only if every P0 criterion passes | In progress; main `5a02758` CI/E2E `46817652260` passes the full built-bundle sweep, including Files→Photos byte round-trip, plus targeted Photos, remote-target, keyboard and offline phases. PR #73 covers visible quota/rollback feedback. Tag `v3.26.0` workflow `46803126714` passed CI/CodeQL but Cloudflare rejected the deploy token; production remains v3.25.0. Browser-download-to-Files, deterministic FireCraft handoff and release deployment remain open. |
 | C | Quality and accessibility | A | Fresh quality receipts are easy to find; keyboard/screen-reader and reduced-motion paths have user-facing acceptance coverage in addition to contrast tests | In progress; keyboard Files passes on PR/main; manual screen-reader acceptance remains outstanding. |
 | D | Embedded-app protocol ownership | A | Filesystem and app-RPC contracts are explicit; origin/source/request correlation/teardown tests pass; no protocol behavior changes without contract coverage | Complete: PR #63 merged; exact-head and post-merge CI/E2E and CodeQL passed; independent reviews clean |
 | E | Page Agent lifecycle ownership | D or independent seam confirmation | Start/stop/consent/token/disconnect policy is behind a small coordinator boundary and stale callbacks are covered | Complete: PR #64 merged as `a4ebd21`; exact-head and post-merge CI/E2E and CodeQL passed; independent reviews clean |

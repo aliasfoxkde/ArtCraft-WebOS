@@ -55,7 +55,7 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 
 ## Current evidence
 
-The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Current main's CI-built bundle passes the full core browser workflow sweep, and Files visibly reports quota failure plus successful rollback. Remaining #37 gates are complete app handoff coverage, screen-reader acceptance under Phase C, an explicitly tagged release candidate, and deployment verification. Issue #37 remains open until its P0 workflow and release criteria pass.
+The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Current main's CI-built bundle passes the full core browser workflow sweep, and Files visibly reports quota failure plus successful rollback. Remaining #37 gates are complete app handoff coverage, screen-reader acceptance under Phase C, and deployment plus acceptance of the tagged release candidate. Issue #37 remains open until its P0 workflow and release criteria pass.
 
 ## Completion record
 
