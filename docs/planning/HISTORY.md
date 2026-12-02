@@ -26,6 +26,7 @@ summaries (full notes live on each release page).
 
 | Version | Published | Highlights |
 |---|---|---|
+| v3.26.0 | 2026-12-02 | Candidate: #63–#77 deliver typed embedded-app protocol ownership, Page Agent lifecycle control, a maintained 35-phase browser sweep, keyboard Files and offline/reconnect acceptance, backup restore failure/rollback feedback, dependency remediation, and an exact-artifact tag-release/deployment gate. Not released or deployed until the tagged workflow passes. |
 | v3.5.0 | 2026-10-10 | (tag; pre-release-train work — FX wallpapers, store wave 3) |
 | v3.6.0 | 2026-10-10 | Liquid Glass design language (frost, specular rim, refraction) |
 | v3.7.0 | 2026-10-11 | Chromium-style Browser (tabs reducer, URL intelligence) |

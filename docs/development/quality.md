@@ -23,27 +23,27 @@ program record; current product acceptance is in
 Application and repository gates run in `.github/workflows/ci.yml` and
 `.gitforce.yml`. CodeQL runs separately. The active GitHub Safeguards ruleset
 requires the full WebOS CI status and configures CodeQL code-scanning and code
-quality rules. The effective merge gate was verified on PR #76 and its post-merge main checks:
+quality rules. The effective merge gate was verified on PR #77 and its post-merge main checks:
 full CI/Aegis/E2E and CodeQL passed on the exact PR head and main; dependency
-review was not applicable because package manifests and lockfiles did not change.
-Do not infer a check's behavior only from ruleset settings.
+review was not applicable because the documentation-only PR did not change package
+manifests or lockfiles. Do not infer a check's behavior only from ruleset settings.
 
-Latest verified main receipts (`265009146d776472f2d1e6f932f1fdf2ed659db4`; checked 2026-12-02 02:51 UTC):
+Latest verified main receipts (`72687b95722a507abb8d780724ec8fa1d2ef1652`; checked 2026-12-02 03:08 UTC):
 
 - Full CI, including Aegis, lint, tests/coverage, contrast/documentation gates,
-  build and full browser E2E: [run 46798056310](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46798056310)
+  build and full browser E2E: [run 46799848369](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46799848369)
   — passed 35/35 phases with 0 page errors.
-- CodeQL: [run 46798056337](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46798056337)
+- CodeQL: [run 46799848323](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46799848323)
   — passed.
-- PR #76 exact head `84299a1140a6db893956635a0848d30259be63c1`: full CI/E2E
-  [run 46797375853](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46797375853)
-  passed 35/35 phases with 0 page errors; CodeQL [run
-  46797375833](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46797375833)
-  passed. Separate Standards and Spec reviews found no final findings.
-- PR #76 adds a validated-tag release workflow that requires reusable CI and
+- PR #77 exact head `209596f68ee15959cfad2bbbb4546fcf4f9948a2`: full CI/E2E
+  [run 46799257112](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46799257112)
+  and CodeQL [run 46799257097](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46799257097)
+  passed; CodeQL check `143181696473` passed. Separate Standards and Spec
+  reviews found no findings. PR #77 was documentation-only; dependency review
+  was not applicable.
+- PR #76 added a validated-tag release workflow that requires reusable CI and
   CodeQL success, deploys the exact tested artifact, checks deployed cache and
-  asset bytes, and runs production Editor/backup smoke. It has not run;
-  dependency review must run on a future candidate that changes dependencies.
+  asset bytes, and runs production Editor/backup smoke. The workflow has not run.
 
 - PR #70 exact-head CI/E2E [run 46780060374](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46780060374),
   CodeQL analysis [run 46780060422](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46780060422),
@@ -52,12 +52,12 @@ Latest verified main receipts (`265009146d776472f2d1e6f932f1fdf2ed659db4`; check
 - PR #71 exact-head CI/E2E [run 46781427042](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46781427042),
   CodeQL analysis [run 46781427340](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46781427340),
   CodeQL check `143120878600`, and dependency review `46781423620` passed.
-- Authenticated open-alert inventory at 2026-12-02 01:52 UTC: CodeQL 0,
+- Authenticated open-alert inventory at 2026-12-02 03:08 UTC: CodeQL 0,
   Dependabot 0, secret scanning 0. A clean `npm ci` and `npm audit` after PR
   #71 report zero vulnerabilities. Refresh before each release; alert counts
   are time-sensitive.
 - Production was still serving cache `webos-v3.25.0` and assets
-  `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` at 01:46 UTC. Main contains
+  `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` at 03:08 UTC. Main contains
   later runtime changes, so these CI receipts do not establish that those
   changes are deployed. See [the active system improvement ledger](../planning/SYSTEM-IMPROVEMENT-PLAN.md).
 
