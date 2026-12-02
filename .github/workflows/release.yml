@@ -93,6 +93,7 @@ jobs:
           node --input-type=module <<'NODE'
           import { existsSync, readFileSync } from 'node:fs';
           import { join, normalize } from 'node:path';
+          import { APP_INDEX } from './webos/src/os/registry.js';
 
           const dist = 'webos/dist';
           const manifest = JSON.parse(readFileSync(join(dist, 'manifest.webmanifest'), 'utf8'));
@@ -117,8 +118,14 @@ jobs:
               throw new Error(`Generated PWA asset is missing: ${asset}`);
             }
           }
+          for (const app of APP_INDEX) {
+            const path = normalize(join(dist, app.icon));
+            if (!path.startsWith(`${dist}/`) || !existsSync(path)) {
+              throw new Error(`Generated registry icon is missing for ${app.id}: ${app.icon}`);
+            }
+          }
           if (!existsSync(join(dist, 'sw.js'))) throw new Error('Generated PWA is missing sw.js.');
-          console.log(`Validated PWA manifest and ${assets.length} generated JavaScript/CSS references for ${process.env.RELEASE_TAG}.`);
+          console.log(`Validated PWA manifest, ${assets.length} generated JavaScript/CSS references, and ${APP_INDEX.length} registry icons for ${process.env.RELEASE_TAG}.`);
           NODE
 
           checksum_file="$RUNNER_TEMP/artcraft-webos-${RELEASE_TAG}-SHA256SUMS"
