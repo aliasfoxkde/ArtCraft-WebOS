@@ -672,3 +672,9 @@ floor while this shared checkout already contained broad unrelated dirty
 changes. The full browser sweep stalled before producing its first screenshot
 and was stopped; it needs a clean runner retry. Physical WebGPU hardware
 behavior remains unverified.
+
+Follow-up validation in a clean worktree at `6cae9e5` passed lint and all
+1,477 tests, but coverage missed the branch floor by 0.01 points (94.84% vs
+94.85%). Added a Store-detail regression assertion for entries without
+release metadata to exercise the false side of the optional link. The clean
+coverage gate and E2E sweep must be rerun on this follow-up.

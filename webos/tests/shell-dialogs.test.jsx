@@ -419,6 +419,12 @@ describe('AppStore', () => {
     expect(releases?.getAttribute('href')).toBe('https://github.com/HeyPuter/blender-wasm/releases');
   });
 
+  it('omits the releases link for apps without release metadata', () => {
+    const c = mount(<AppStore />);
+    fireEvent.click(c.container.querySelector('button[title="Globe details"]'));
+    expect(c.container.querySelector('.store-detail').textContent).not.toContain('GitHub releases');
+  });
+
   it('shows a curated banner strip of top-rated runners-up under the hero', () => {
     const c = mount(<AppStore />);
     const banners = [...c.container.querySelectorAll('.store-banner')];
