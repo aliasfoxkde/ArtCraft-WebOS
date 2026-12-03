@@ -50,17 +50,6 @@ Keep the six open issues in their existing scope; do not close roadmap requests 
 | #19 — WASM Workbench | Keep open as a separate runtime track. Require an explicit browser WASM host, resource limits and disposable execution boundary; do not claim generic WASI/native support without a pinned runtime. |
 | #13 — platform vision | Keep open as the umbrella roadmap. Convert it into measurable workflow milestones as component issues land; it is not a current MVP acceptance claim. |
 
-Remote branch snapshot (authenticated GitHub API, 2026-12-02 04:24 UTC):
-
-- `codex/ai-first-page-agent` — closed PR #20. Main now contains a newer Page Agent panel/bridge/coordinator; the branch implementation is older, and its browser-proxy work stays excluded per #26. The branch also has unique AI-first architecture documentation; preserve pending a deliberate docs/commit disposition.
-- `codex/sweep-assertpoll-hardening` — deleted 2026-12-02 after exact tree equality with merged PR #24 head `8165a7a385a6c4bb0faa43602a119a4817c39dce` was verified (tree `89d2ec77107f2bb41ff14c38376f6cee61bdf3b5`); PR #23 and #24 are merged, and there was no open PR dependency.
-- `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` — preserve substantial FireCraft/runtime work; it is not merge-ready and requires clean-checkout build, dependency, documentation and architecture review.
-- `feat/mvp-01-backup-restore` (tip `6e538472`) — focused comparison shows main has the newer allowlisted backup implementation and expanded path/manifest tests. This branch exports every `webos.*` localStorage setting, so its code must not be merged wholesale. Preserve it while reviewing remaining unique docs/commits; do not delete until each unique item has a disposition.
-- `plan/repository-hygiene-context-graph` — preserve the starting plan branch and its history.
-- `plan/webos-mobile-unkernel-page-agent` — preserve its unique mobile/unkernel/Page Agent planning work until it is reconciled with #37 and the capability architecture.
-
-No other original backlog branch was deleted. GitHub automatically deleted merged PR branches #76–#80; this pass manually deleted only `codex/sweep-assertpoll-hardening` after the exact tree/merged-PR proof above.
-
 ## Closed pull request dispositions
 
 Authenticated GitHub shows no open PRs before this documentation follow-up. All 19 closed, unmerged PRs were checked; each now has an explicit maintainer rationale in its PR comments. The active replacements and dispositions are:
@@ -75,7 +64,20 @@ Authenticated GitHub shows no open PRs before this documentation follow-up. All 
 | #9, #29 | Superseded by #35's later grouped SQL.js/fake-indexeddb update. |
 | #15 | Superseded by the consolidated MVP and platform roadmap in #36; no implementation is claimed from the draft. |
 | #20 | Proxy removal shipped in #26 and Page Agent runtime work was recovered/reviewed in #54; its separate AI architecture documentation remains on the preserved branch. |
-| #40 | Out of scope for the WebOS release path: it packages a separate DSC build and one-time cross-repository deployment w, reopens, then compares visible text and Files-downloaded bytes | Current main CI/E2E `46828033559` passed the built-bundle sweep; this does not cover every editor failure path or a tagged release. |
+| #40 | Out of scope for the WebOS release path: it packages a separate DSC build and one-time cross-repository deployment workflow; WebOS deployment remains in #37. |
+
+The preserved branch inventory and unique-work rationale are recorded in the [2026-12-02 state audit](../research/GITHUB-STATE-AUDIT-2026-12-02.md). Reconcile unique work before deleting any branch.
+
+## #37 acceptance evidence map
+
+Do not label a workflow Verified until the exact user-visible behavior, persisted bytes and failure path have a receipt on the release build.
+
+| Workflow | Current evidence | Remaining gap |
+|---|---|---|
+| First run | `boot-welcome` in `packaging/e2e/webos-sweep.mjs` checks keyboard focus, Enter activation and storage/network disclosures; `webos/tests/shell-dialogs.test.jsx` covers component behavior | Current main CI/E2E `46828033559` passed the built-bundle sweep. Manual screen-reader acceptance and tagged release verification remain open. |
+| Notes | `webos/tests/notepad-app.test.jsx` covers edit, autosave, search, rename, Markdown and export; sweep checks autosave, Files UI download bytes, close/reopen and reload persistence | Current main CI/E2E `46828033559` passed the built-bundle sweep; a tagged release has not been verified. |
+| Files | `webos/tests/files-app.test.jsx` covers import/download/backup flows; the sweep creates a folder, imports through the visible Files picker and compares bytes downloaded through the Files action | Current main CI/E2E `46828033559` passed the built-bundle sweep, including keyboard-only Files and backup recovery UI status. A tagged release has not been verified. |
+| Editor | `webos/tests/editor-app.test.jsx` covers file open/save and lost handles; merged sweep phase `editor-byte-roundtrip` creates via Files, opens in Editor, saves, reloads, reopens, then compares visible text and Files-downloaded bytes | Current main CI/E2E `46828033559` passed the built-bundle sweep; this does not cover every editor failure path or a tagged release. |
 | Craft handoff | App launch smoke phases exist; FireCraft open-with/export has a dedicated host-flow phase | No complete supported-app handoff matrix; do not treat launch as integration proof. |
 | Backup / restore | `backup-restore-profile` in `packaging/e2e/webos-sweep.mjs` checks populated settings, notes, SQLite, binary bytes, exclusions, tamper, quota and interrupted rollback; `webos/tests/backup.test.js` covers validation and rollback | PR #36 implementation acceptance passed in exact-main run 46782385059 using a disposable Chromium profile; #17 was closed after file bytes, data, unknown-key preservation, tampering, quota, and interrupted rollback were verified. This does not establish support across every browser. |
 | Offline / reconnect | PR #69 adds `offline-reconnect`: CDP network-offline + reconnect, offline Notes write/reopen persistence, visible Network status, unloaded-embed retry, and visible connection-lost status with loaded-iframe state preservation | PR head `2aee430` passed full CI/E2E `46774767822` (including targeted offline phase); post-merge main `c38a09b` passed CI/E2E `46775545632`. Screenshots `05-offline-loaded-external-app.png`, `06-reconnected-apps.png`, and full-sweep equivalents were visually reviewed. Coverage is not every external app or browser implementation. |

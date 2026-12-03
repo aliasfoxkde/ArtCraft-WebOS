@@ -22,7 +22,6 @@ This dated snapshot preserves the evidence used by the active plan. It is not li
 | Branch backlog | Five original backlog branches remain preserved | Authenticated GitHub branches API refreshed 2026-12-02 06:52 UTC; the PR #86 topic branch was auto-deleted after merge and its local tree matched main. PRs #79 and #80 feature branches were auto-deleted after merge. `codex/sweep-assertpoll-hardening` was deleted after its tree matched merged PR #24 head `8165a7a`; PRs #23/#24 are merged and no open PR depends on it. |
 | Local workspace | Existing user changes remain in the original worktree | All work stayed in isolated `/var/tmp` worktrees; the original worktree was not edited or reset |
 
-
 Remote branch snapshot (authenticated GitHub API, 2026-12-02 04:24 UTC):
 
 - `codex/ai-first-page-agent` — closed PR #20. Main now contains a newer Page Agent panel/bridge/coordinator; the branch implementation is older, and its browser-proxy work stays excluded per #26. The branch also has unique AI-first architecture documentation; preserve pending a deliberate docs/commit disposition.
@@ -33,5 +32,3 @@ Remote branch snapshot (authenticated GitHub API, 2026-12-02 04:24 UTC):
 - `plan/webos-mobile-unkernel-page-agent` — preserve its unique mobile/unkernel/Page Agent planning work until it is reconciled with #37 and the capability architecture.
 
 No other original backlog branch was deleted. GitHub automatically deleted merged PR branches #76–#80; this pass manually deleted only `codex/sweep-assertpoll-hardening` after the exact tree/merged-PR proof above.
-
-
