@@ -84,7 +84,7 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
       <div className="blocked">
         <img src={app.icon} alt="" width="72" height="72" />
         <h3>{app.name}</h3>
-        <p>This app sends <code>X-Frame-Options</code>, so it can&rsquo;t run inside a WebOS window.</p>
+        <p>This app opens outside the WebOS window. Choose a browser tab to continue.</p>
         <button className="btn accent" onClick={() => os.launch('browser', { url: app.url })}>
           Open in the WebOS Browser
         </button>

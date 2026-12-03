@@ -347,7 +347,7 @@ describe('EmbedFrame', () => {
   it('non-embed apps get the honest blocked panel with two real exits', () => {
     const c = mount(<EmbedFrame app={blockedApp} />);
     expect(c.container.querySelector('h3').textContent).toBe('Stubborn Site');
-    expect(c.container.textContent).toContain('X-Frame-Options');
+    expect(c.container.textContent).toContain('opens outside the WebOS window');
     const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
     fireEvent.click(c.container.querySelector('.btn.accent'));
     expect(cur.windows[cur.windows.length - 1].appId).toBe('browser');

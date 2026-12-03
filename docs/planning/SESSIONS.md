@@ -652,3 +652,23 @@ Validation: `npm run ci` green — lint zero warnings, coverage
 Sweep PASS 31/31, 0 page errors. Docs gates green. Remaining: push branch,
 open PR, close #12 on merge; release + deploy is a separate user-facing
 step (v3.25.0).
+
+## 2026-12-03 — Blender Web app catalog integration
+
+Added Blender Web as an optional Creative app in the WebOS App Store. The
+entry launches Puter’s official Blender Web page in an external browser tab,
+ships a local catalog icon, and describes the observed 61 MB initial download
+and WebGPU requirement. No WASM binaries or downloaded builds were copied into
+the repository. The external launch panel and App Store details now describe
+the WebOS launch mode without claiming the host sends a particular framing
+header.
+
+Evidence: the focused registry and shell-window tests passed (61 tests), ESLint
+passed, and the production build passed. Playwright drove the Store detail,
+installed the app, and opened its external-launch panel. The official launcher
+page reported an 88% download of 54/61 MB during inspection. The repository
+coverage gate did not pass: it reported 93.72% statements against the 98.6%
+floor while this shared checkout already contained broad unrelated dirty
+changes. The full browser sweep stalled before producing its first screenshot
+and was stopped; it needs a clean runner retry. Physical WebGPU hardware
+behavior remains unverified.

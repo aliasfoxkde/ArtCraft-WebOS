@@ -152,6 +152,12 @@ export const DEFAULT_APPS = [
 
 export const STORE_APPS = [
   {
+    id: 'blender-web', name: 'Blender Web', tagline: '3D creation suite', version: '1.0.0',
+    url: 'https://developer.puter.com/labs/blender-web/', icon: 'icons/blender-web.svg', accent: '#f97316', embed: false,
+    developer: 'HeyPuter / Blender contributors', category: 'Creative', rating: null, reviews: 0,
+    description: 'Run Blender compiled to WebAssembly with WebGPU rendering in your browser. The official launcher may download about 61 MB before Blender starts; use a browser and graphics device with WebGPU support.',
+  },
+  {
     id: 'globe', name: 'Globe', tagline: 'Interactive 3D globe', version: '1.0',
     url: 'https://globe-52p.pages.dev/', icon: 'icons/globe.svg', accent: '#38bdf8', embed: false,
     developer: 'WebOS Labs', category: 'Tools', rating: 4.2, reviews: 44,

@@ -47,6 +47,18 @@ describe('registry data integrity', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it('offers Blender Web as an external App Store app from its official launcher', () => {
+    const blender = STORE_APPS.find((app) => app.id === 'blender-web');
+    expect(blender).toMatchObject({
+      name: 'Blender Web',
+      url: 'https://developer.puter.com/labs/blender-web/',
+      embed: false,
+      category: 'Creative',
+    });
+    expect(existsSync(join(PUB, blender.icon))).toBe(true);
+    expect(DEFAULT_APPS.some((app) => app.id === blender.id)).toBe(false);
+  });
+
   it('DEFAULT_APPS and STORE_APPS are disjoint (store apps install deliberately)', () => {
     const defIds = new Set(DEFAULT_APPS.map((a) => a.id));
     for (const a of STORE_APPS) expect(defIds.has(a.id), a.id).toBe(false);
