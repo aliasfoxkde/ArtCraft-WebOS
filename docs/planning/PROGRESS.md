@@ -6,9 +6,9 @@ The application code SHA remains `a24c2bd45de5eb824f710da359b0c2515f339d50`; doc
 
 The FireCraft/WASM runtime branch remains preserved and is not merge-ready: clean-checkout build provisioning fails, its older lockfile has two high and one critical npm audit findings, and review found stale docs. Production still serves an older v3.25.0 bundle and was not redeployed in this remediation. Keep both facts visible as follow-ups; refresh live GitHub state before future action.
 
-## System improvement execution (2026-12-02 UTC; in progress)
+## System improvement execution (2026-12-03 UTC; in progress)
 
-Main is `3166adb50f4001239ab1ba25e83d9f912b3474fa` after the docs-only merge of PR #87; exact-head CI/E2E `47216311774`, CodeQL `47216310932`, post-merge CI/E2E `47218067082` and CodeQL `47218067072` passed. PR #88 resets the WebOS source metadata to `0.1.0` and is awaiting exact-head checks. The latest published release remains v3.25.0. Tag v3.26.0 exists, but its release workflow failed at Cloudflare authentication (9109); production still serves `webos-v3.25.0`. No release has been published for v0.1.0. The active acceptance gaps remain screen-reader review, complete app handoff, and release/deployment verification; the [system-improvement plan](SYSTEM-IMPROVEMENT-PLAN.md) owns product acceptance, and the [2026-12-02 state audit](../research/GITHUB-STATE-AUDIT-2026-12-02.md) preserves the dated GitHub and branch evidence.
+Main is `7b5b8470ff21d5652f311a76fa99199c1fc56051` after PR #88 reset the WebOS source version to `0.1.0` and reduced shell version labels to `v0.1.0`. PR #88 exact-head CI/E2E `47219932563` and CodeQL `47219932549`, followed by post-merge CI/E2E `47220792187` and CodeQL `47220792304`, passed. No PRs were open immediately after that merge. The latest published release and production service-worker version remain v3.25.0. Tag v3.26.0 exists, but its release workflow failed at Cloudflare authentication (9109); no v0.1.0 release has been published. Screen-reader acceptance, full app handoff and release/deployment verification remain open. The [system-improvement plan](SYSTEM-IMPROVEMENT-PLAN.md) owns product acceptance, and the [2026-12-02 state audit](../research/GITHUB-STATE-AUDIT-2026-12-02.md) is a historical branch/GitHub snapshot.
 
 ## Historical repository audit (2026-11-30)
 
