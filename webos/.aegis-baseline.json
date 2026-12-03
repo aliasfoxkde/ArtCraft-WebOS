@@ -17684,22 +17684,6 @@
       "stable_id": "aegis-c5cde5d48cab8cae614b0c5d5d7870c7acb058dc754fb2caad31312689504038"
     },
     {
-      "pattern": "slop-em-dash",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/shell/Welcome.jsx",
-        "line": 21,
-        "column": 43
-      },
-      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/Welcome.jsx:21:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-3620ea280604cb1e4e2c9b9d4a426d5545550aa0b3031017f6de91aa44101dcd"
-    },
-    {
       "pattern": "react-missing-key-prop",
       "category": "frameworks",
       "severity": "low",
@@ -22677,14 +22661,14 @@
     "files_scanned": 125,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 834170,
-    "finding_count": 1397,
+    "bytes_scanned": 834076,
+    "finding_count": 1396,
     "suppressed_count": 0,
     "patterns_matched": 501,
     "files_by_extension": {},
     "findings_by_severity": {
       "high": 27,
-      "info": 506,
+      "info": 505,
       "low": 593,
       "medium": 271
     },
@@ -22692,7 +22676,7 @@
       "accessibility": 164,
       "ai-detection": 37,
       "ai-safety": 39,
-      "ai-slop": 504,
+      "ai-slop": 503,
       "cloud-native": 13,
       "code-quality": 171,
       "compliance": 4,
