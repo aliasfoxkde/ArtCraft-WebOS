@@ -427,7 +427,7 @@ export function AboutPanel() {
       <section>
         <h3>About WebOS</h3>
         <dl className="props-grid">
-          <dt>Shell</dt><dd>WebOS {VERSION} (Vite + React, fully client-rendered)</dd>
+          <dt>Shell</dt><dd>v{VERSION}</dd>
           <dt>Persona</dt><dd>{os.persona}</dd>
           <dt>Apps</dt><dd>Bundled plugins + external web apps, installed per browser</dd>
           <dt>Privacy</dt><dd>No analytics, no server-side state, no accounts</dd>

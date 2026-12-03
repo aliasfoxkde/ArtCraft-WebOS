@@ -18,7 +18,7 @@ export default function Welcome({ onEnter }) {
           <img src="icons/logo.svg" alt="" width="44" height="44" />
           <div>
             <h1>ArtCraft WebOS</h1>
-            <p className="dim">v{VERSION} — a browser desktop for the ArtCraft craft apps</p>
+            <p className="dim">v{VERSION}</p>
           </div>
         </header>
 

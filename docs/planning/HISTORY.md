@@ -22,7 +22,8 @@ Quality-program record: [QUALITY-PROGRAM.md](QUALITY-PROGRAM.md).
 
 GitHub releases: https://github.com/aliasfoxkde/ArtCraft-WebOS/releases
 Commits and tags are the primary record; the notes below are one-line
-summaries (full notes live on each release page).
+summaries (full notes live on each release page). WebOS now uses the `v0.x`
+pre-1.0 version line; earlier `v3.x` identifiers remain historical.
 
 | Version | Published | Highlights |
 |---|---|---|
