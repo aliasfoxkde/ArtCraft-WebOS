@@ -52,9 +52,11 @@ describe('registry data integrity', () => {
     expect(blender).toMatchObject({
       name: 'Blender Web',
       url: 'https://developer.puter.com/labs/blender-web/',
+      releasesUrl: 'https://github.com/HeyPuter/blender-wasm/releases',
       embed: false,
       category: 'Creative',
     });
+    expect(blender.description).toMatch(/software-rendering fallback/i);
     expect(existsSync(join(PUB, blender.icon))).toBe(true);
     expect(DEFAULT_APPS.some((app) => app.id === blender.id)).toBe(false);
   });

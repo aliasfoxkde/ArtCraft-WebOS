@@ -411,6 +411,14 @@ describe('AppStore', () => {
     expect(c.container.querySelectorAll('.store-cats .chip').length).toBeGreaterThan(2);
   });
 
+  it('links Blender Web details to its published releases', () => {
+    const c = mount(<AppStore />);
+    fireEvent.click(c.container.querySelector('button[title="Blender Web details"]'));
+    const releases = [...c.container.querySelectorAll('.store-detail a')]
+      .find((link) => link.textContent.includes('GitHub releases'));
+    expect(releases?.getAttribute('href')).toBe('https://github.com/HeyPuter/blender-wasm/releases');
+  });
+
   it('shows a curated banner strip of top-rated runners-up under the hero', () => {
     const c = mount(<AppStore />);
     const banners = [...c.container.querySelectorAll('.store-banner')];

@@ -657,11 +657,11 @@ step (v3.25.0).
 
 Added Blender Web as an optional Creative app in the WebOS App Store. The
 entry launches Puter’s official Blender Web page in an external browser tab,
-ships a local catalog icon, and describes the observed 61 MB initial download
-and WebGPU requirement. No WASM binaries or downloaded builds were copied into
-the repository. The external launch panel and App Store details now describe
-the WebOS launch mode without claiming the host sends a particular framing
-header.
+ships a local catalog icon, links the upstream GitHub releases, and describes
+the observed 61 MB initial download, WebGPU renderer and very slow software
+fallback. No WASM binaries or downloaded builds were copied into the
+repository. The external launch panel and App Store details now describe the
+WebOS launch mode without claiming the host sends a particular framing header.
 
 Evidence: the focused registry and shell-window tests passed (61 tests), ESLint
 passed, and the production build passed. Playwright drove the Store detail,
