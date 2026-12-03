@@ -681,3 +681,13 @@ clean coverage with baseline `39d08cd` showed the new unrated first Store row
 also changed an existing Properties test to select Blender instead of a rated
 app, leaving its rated-display path uncovered. The test now selects a rated
 app, preserving its intended assertions; clean coverage and E2E must be rerun.
+
+The clean CI and browser-sweep results on the later follow-up are recorded in
+the final paragraph.
+
+On `dc8d8be`, clean `npm run ci` passed: ESLint, 95 test files / 1,478 tests,
+coverage at 98.88% statements / 94.86% branches / 98.95% functions / 99.91%
+lines, and production build. The clean Chromium sweep loaded WebOS but stalled
+before its first screenshot, so it was stopped after the boot wait; the
+dedicated Playwright Store install/launch flow passed earlier. Physical WebGPU
+certification remains unverified.
