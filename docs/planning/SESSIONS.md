@@ -676,5 +676,8 @@ behavior remains unverified.
 Follow-up validation in a clean worktree at `6cae9e5` passed lint and all
 1,477 tests, but coverage missed the branch floor by 0.01 points (94.84% vs
 94.85%). Added a Store-detail regression assertion for entries without
-release metadata to exercise the false side of the optional link. The clean
-coverage gate and E2E sweep must be rerun on this follow-up.
+release metadata to exercise the false side of the optional link. Comparing
+clean coverage with baseline `39d08cd` showed the new unrated first Store row
+also changed an existing Properties test to select Blender instead of a rated
+app, leaving its rated-display path uncovered. The test now selects a rated
+app, preserving its intended assertions; clean coverage and E2E must be rerun.

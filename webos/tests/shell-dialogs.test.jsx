@@ -300,7 +300,7 @@ describe('Properties', () => {
   it('installed store apps show the installed kind with Open/Uninstall', () => {
     // Properties only ever opens for VISIBLE apps (desktop/taskbar/titlebar),
     // and uninstalled store apps are not on the desktop — install first.
-    const storeId = STORE_APPS.find((a) => !cur.installed.includes(a.id)).id;
+    const storeId = STORE_APPS.find((a) => a.rating != null && !cur.installed.includes(a.id)).id;
     // mount first, then install in the SAME tree (a fresh provider reads
     // localStorage, and the install only persists from a mounted tree)
     const c = mount(<Properties appId={storeId} onClose={noop} />);
