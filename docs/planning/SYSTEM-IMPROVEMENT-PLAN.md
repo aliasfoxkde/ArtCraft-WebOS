@@ -10,21 +10,9 @@ User request: complete the recommendations in the 2026-12-01 architecture and qu
 
 This plan is a task ledger, not another live GitHub status database. GitHub is authoritative for issues, PRs, alerts, workflows and branch protection. Update dated evidence only after rechecking the source SHA or runtime state. GitHub timestamps and snapshot times use UTC; the 04:24 UTC refresh was 2026-12-01 22:24 in America/Chicago.
 
-## Current baseline (main `44e60e01f3944ab920ce82ee5afe49643e1be899`; GitHub state refreshed 2026-12-02 06:52 UTC; production/Wiki last verified 05:19 UTC)
+## Current evidence
 
-| Area | Observed state | Evidence / implication |
-|---|---|---|
-| Main and PRs | Main is `44e60e01f3944ab920ce82ee5afe49643e1be899`; PR #86 merged; no PRs open | Authenticated GitHub API refreshed 2026-12-02 06:52 UTC |
-| Open issues | #13, #16, #18, #19, #21, #37 | Authenticated issue API, refreshed 2026-12-02 06:52 UTC; #17 remains closed after disposable-profile recovery acceptance; #37 remains the P0 local-first MVP |
-| Security alerts | 0 open CodeQL, 0 Dependabot, 0 secret-scanning | All three authenticated GitHub alert APIs returned zero open alerts at 2026-12-02 06:52 UTC. |
-| Branch safeguards | Active `Safeguards` ruleset with deletion, non-fast-forward, PR, Copilot review, coverage, CodeQL scanning/quality, linear-history and required-status-check rules | Authenticated ruleset `26216868`, refreshed 2026-12-02 06:40 UTC |
-| Branches | Five non-main branches remain: `codex/ai-first-page-agent`, `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27`, `feat/mvp-01-backup-restore`, `plan/repository-hygiene-context-graph`, and `plan/webos-mobile-unkernel-page-agent` | Authenticated branch API refreshed 2026-12-02 06:52 UTC; each remains preserved pending its documented unique-work disposition |
-| CI and CodeQL | PR #86 final head `82e72ec45c6ede459ca90b2d61f21e5856d891f4`: CI/E2E/Aegis `46827398618`, CodeQL `46827398513` / check `143276204241`; post-merge main `44e60e0`: CI/E2E/Aegis `46828033559`, CodeQL `46828033558` / check `143277886145` | Exact-head and post-merge runs passed, including the Browser download-to-Files phase and screenshot artifact. CI includes lint, tests/coverage, Aegis, Shellcheck, docs/contrast gates, build and full plus targeted E2E workflows. |
-| Production | `sw.js` still says `webos-v3.25.0` | Live `curl` check at 2026-12-02 05:19 UTC. Tag `v3.26.0` points to main `a33ad8d`; workflow `46803126714` passed reusable CI/CodeQL then failed at Cloudflare deploy because the configured API token was rejected (9109). No release or deployment was created. |
-| Frontend styling and fonts | `webos/src/styles.css` is 1,522 lines across shell, app, persona and mobile rules. Desktop E2E screenshot `02-desktop.png` in run `46807109224` shows 0.72rem app labels and 0.6rem version tags; both look small at 1440px. | No CSS change yet: local 390px screenshot capture timed out, so narrow-width and zoom behavior are unverified. Next: restore a reliable viewport capture, then adjust one label region and compare desktop/mobile screenshots. Keep offline system-font fallback. |
-| Wiki | Enabled; canonical navigation published | Wiki commit `f23ada112772aec36b6aabcf26c0158aa14329a7`; Home and Sidebar links were verified rendered. |
-| Branch backlog | Five original backlog branches remain preserved | Authenticated GitHub branches API refreshed 2026-12-02 06:52 UTC; the PR #86 topic branch was auto-deleted after merge and its local tree matched main. PRs #79 and #80 feature branches were auto-deleted after merge. `codex/sweep-assertpoll-hardening` was deleted after its tree matched merged PR #24 head `8165a7a`; PRs #23/#24 are merged and no open PR depends on it. |
-| Local workspace | Existing user changes remain in the original worktree | All work stayed in isolated `/var/tmp` worktrees; the original worktree was not edited or reset |
+The dated GitHub, branch, workflow and deployment snapshot is maintained in the [2026-12-02 state audit](../research/GITHUB-STATE-AUDIT-2026-12-02.md). Refresh its sources before taking action; GitHub and production remain authoritative. This plan owns phase status, acceptance criteria and execution order.
 
 ## Phases and exit criteria
 
@@ -87,20 +75,7 @@ Authenticated GitHub shows no open PRs before this documentation follow-up. All 
 | #9, #29 | Superseded by #35's later grouped SQL.js/fake-indexeddb update. |
 | #15 | Superseded by the consolidated MVP and platform roadmap in #36; no implementation is claimed from the draft. |
 | #20 | Proxy removal shipped in #26 and Page Agent runtime work was recovered/reviewed in #54; its separate AI architecture documentation remains on the preserved branch. |
-| #40 | Out of scope for the WebOS release path: it packages a separate DSC build and one-time cross-repository deployment workflow; WebOS deployment remains in #37. |
-
-The five remaining remote branches stay preserved until their complete content is reconciled; this includes the recovered Page Agent work for #20 and the substantial FireCraft/runtime branch. The PR dispositions do not authorize deleting those branch histories.
-
-## #37 acceptance evidence map
-
-Do not label a workflow Verified until the exact user-visible behavior, persisted bytes and failure path have a receipt on the release build.
-
-| Workflow | Current evidence | Remaining gap |
-|---|---|---|
-| First run | `boot-welcome` in `packaging/e2e/webos-sweep.mjs` checks keyboard focus, Enter activation and storage/network disclosures; `webos/tests/shell-dialogs.test.jsx` covers component behavior | Current main CI/E2E `46828033559` passed the built-bundle sweep. Manual screen-reader acceptance and tagged release verification remain open. |
-| Notes | `webos/tests/notepad-app.test.jsx` covers edit, autosave, search, rename, Markdown and export; sweep checks autosave, Files UI download bytes, close/reopen and reload persistence | Current main CI/E2E `46828033559` passed the built-bundle sweep; a tagged release has not been verified. |
-| Files | `webos/tests/files-app.test.jsx` covers import/download/backup flows; the sweep creates a folder, imports through the visible Files picker and compares bytes downloaded through the Files action | Current main CI/E2E `46828033559` passed the built-bundle sweep, including keyboard-only Files and backup recovery UI status. A tagged release has not been verified. |
-| Editor | `webos/tests/editor-app.test.jsx` covers file open/save and lost handles; merged sweep phase `editor-byte-roundtrip` creates via Files, opens in Editor, saves, reloads, reopens, then compares visible text and Files-downloaded bytes | Current main CI/E2E `46828033559` passed the built-bundle sweep; this does not cover every editor failure path or a tagged release. |
+| #40 | Out of scope for the WebOS release path: it packages a separate DSC build and one-time cross-repository deployment w, reopens, then compares visible text and Files-downloaded bytes | Current main CI/E2E `46828033559` passed the built-bundle sweep; this does not cover every editor failure path or a tagged release. |
 | Craft handoff | App launch smoke phases exist; FireCraft open-with/export has a dedicated host-flow phase | No complete supported-app handoff matrix; do not treat launch as integration proof. |
 | Backup / restore | `backup-restore-profile` in `packaging/e2e/webos-sweep.mjs` checks populated settings, notes, SQLite, binary bytes, exclusions, tamper, quota and interrupted rollback; `webos/tests/backup.test.js` covers validation and rollback | PR #36 implementation acceptance passed in exact-main run 46782385059 using a disposable Chromium profile; #17 was closed after file bytes, data, unknown-key preservation, tampering, quota, and interrupted rollback were verified. This does not establish support across every browser. |
 | Offline / reconnect | PR #69 adds `offline-reconnect`: CDP network-offline + reconnect, offline Notes write/reopen persistence, visible Network status, unloaded-embed retry, and visible connection-lost status with loaded-iframe state preservation | PR head `2aee430` passed full CI/E2E `46774767822` (including targeted offline phase); post-merge main `c38a09b` passed CI/E2E `46775545632`. Screenshots `05-offline-loaded-external-app.png`, `06-reconnected-apps.png`, and full-sweep equivalents were visually reviewed. Coverage is not every external app or browser implementation. |

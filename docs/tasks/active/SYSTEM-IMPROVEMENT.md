@@ -22,7 +22,7 @@ Bring the current product acceptance, quality evidence, architecture boundaries,
 
 ## Latest verified state (GitHub state refreshed 2026-12-02 06:52 UTC)
 
-Current main, PR, alert and quality receipts, plus phase status and follow-ups, live in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). GitHub remains authoritative for live issue, PR, alert, check and branch state. Main is `44e60e01f3944ab920ce82ee5afe49643e1be899`; PR #86 is merged and no PRs are open. Six product issues remain open (#13, #16, #18, #19, #21, #37); authenticated CodeQL, Dependabot and secret-scanning alerts are each zero. Five original non-main branches remain preserved pending their documented unique-work dispositions. Wiki Home and Sidebar links were verified after PR #84 at HTTP 200; Wiki commit remains `f23ada1`. Production was last verified at v3.25.0 at 05:19 UTC. Tag `v3.26.0` workflow `46803126714` failed before deployment because Cloudflare rejected the configured Actions token (9109). PR #86 exact-head and post-merge CI/E2E/Aegis and CodeQL receipts are recorded below and in the plan.
+Acceptance criteria and phase status are tracked in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). The dated GitHub, branch and deployment evidence is in the [2026-12-02 state audit](../../research/GITHUB-STATE-AUDIT-2026-12-02.md); refresh GitHub and production before acting. This task record owns the remaining product acceptance work and its historical session notes.
 
 ## Non-goals
 
