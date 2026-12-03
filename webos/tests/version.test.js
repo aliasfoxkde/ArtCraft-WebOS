@@ -7,6 +7,10 @@ describe('version', () => {
     expect(VERSION).toMatch(/^\d+\.\d+\.\d+$/);
   });
 
+  it('stays on the pre-1.0 product version line', () => {
+    expect(VERSION).toMatch(/^0\.\d+\.\d+$/);
+  });
+
   it('matches package.json', () => {
     // vitest's import.meta.url isn't file: scheme — resolve from the project root
     const pkg = JSON.parse(readFileSync(`${process.cwd()}/package.json`, 'utf8'));

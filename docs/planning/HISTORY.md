@@ -22,10 +22,12 @@ Quality-program record: [QUALITY-PROGRAM.md](QUALITY-PROGRAM.md).
 
 GitHub releases: https://github.com/aliasfoxkde/ArtCraft-WebOS/releases
 Commits and tags are the primary record; the notes below are one-line
-summaries (full notes live on each release page).
+summaries (full notes live on each release page). WebOS now uses the `v0.x`
+pre-1.0 version line; earlier `v3.x` identifiers remain historical.
 
 | Version | Published | Highlights |
 |---|---|---|
+| v0.1.0 | Pending | Candidate: reset the WebOS pre-1.0 version sequence; shell version labels show only the version. Not released or deployed. |
 | v3.26.0 | 2026-12-02 | Candidate: #63–#77 deliver typed embedded-app protocol ownership, Page Agent lifecycle control, a maintained 35-phase browser sweep, keyboard Files and offline/reconnect acceptance, backup restore failure/rollback feedback, dependency remediation, and an exact-artifact tag-release/deployment gate. Not released or deployed until the tagged workflow passes. |
 | v3.5.0 | 2026-10-10 | (tag; pre-release-train work — FX wallpapers, store wave 3) |
 | v3.6.0 | 2026-10-10 | Liquid Glass design language (frost, specular rim, refraction) |

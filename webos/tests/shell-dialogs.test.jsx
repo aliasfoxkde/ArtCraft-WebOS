@@ -177,7 +177,7 @@ describe('StartMenu', () => {
 describe('Welcome', () => {
   it('renders brand, version, features and one button per persona', () => {
     const c = mount(<Welcome onEnter={noop} />);
-    expect(c.container.textContent).toContain(`v${VERSION}`);
+    expect(c.container.querySelector('.wl-head .dim').textContent).toBe(`v${VERSION}`);
     expect(c.container.querySelectorAll('.wl-p')).toHaveLength(PERSONAS.length);
     expect(c.container.querySelector('.wl-p.on')).toBeTruthy(); // default persona preselected
   });

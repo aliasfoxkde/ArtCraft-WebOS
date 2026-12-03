@@ -37,6 +37,8 @@ npx wrangler pages deploy dist --project-name artcraft-webos --branch main
 
 ## Release checklist (short form)
 
+WebOS remains on the `0.x` pre-1.0 version line; the next release starts at `v0.1.0`. Earlier `v3.x` identifiers are historical and are not reused or retagged.
+
 1. Version bump ×3: `package.json`, `src/version.js`, `public/sw.js`.
 2. `npm run ci` green; `node packaging/e2e/webos-sweep.mjs` PASS.
 3. Create a reviewed PR with release version, HISTORY entry, registry/SW

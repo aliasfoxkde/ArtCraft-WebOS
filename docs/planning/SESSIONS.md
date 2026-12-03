@@ -1,3 +1,11 @@
+## 2026-12-03 — PR cleanup and WebOS version sequence reset
+
+- Merged docs PR #87 at `3166adb50f4001239ab1ba25e83d9f912b3474fa` after exact-head CI/E2E `47216311774` and CodeQL `47216310932` passed; post-merge CI/E2E `47218067082` and CodeQL `47218067072` passed. GitHub deleted the remote topic branch; the clean local worktree and merged branch were removed.
+- Opened PR #88 to set WebOS package/lock/source/service-worker metadata to `0.1.0`, keep shell versions on the `0.x` line, and show only `v0.1.0` on the Welcome and About version labels. Prior tags and factual Craft-app versions are unchanged.
+- `npm run ci` passed locally (lint, 103 files / 1,595 tests, coverage ratchets and build); focused version/About/Welcome tests passed (66 tests). Full local Chromium sweep completed 30/37 phases and failed; exact-head GitHub CI/E2E is still required. Screenshot `/var/tmp/sweep-shots/31-settings-about.png` was visually inspected and shows the version-only Welcome label.
+- Initial PR CI run `47219252853` found one removed Aegis `slop-em-dash` finding from the deleted Welcome description and no additions; its dependent E2E step also lacked the build after the earlier Aegis step stopped the job. Reviewed the pinned v0.6.6 candidate as a multiset (1 removal, 0 additions), installed the scanner-generated candidate, and verified Aegis scan plus baseline check at 1,396/1,396 with zero movement. Exact-head CI rerun is pending.
+- Production check still serves `webos-v3.25.0`. The v3.26.0 tag workflow failed before release creation because Cloudflare rejected `CLOUDFLARE_API_TOKEN` (9109). Per release safeguards, no tag or deployment was attempted; v0.1.0 remains a candidate until PR #88 is reviewed and the deploy credential is restored.
+
 ## 2026-12-01 — recovery UI acceptance, Wiki sync and live baseline refresh
 
 - Continued from isolated `/var/tmp` worktrees; the original dirty user checkout remained untouched.

@@ -300,7 +300,8 @@ describe('AppsPanel', () => {
 describe('AboutPanel', () => {
   it('shows the shell version + persona; Show welcome dispatches its event', () => {
     const c = mount(<AboutPanel />);
-    expect(c.container.textContent).toContain(`WebOS ${VERSION}`);
+    const shellLabel = [...c.container.querySelectorAll('dt')].find((dt) => dt.textContent === 'Shell');
+    expect(shellLabel.nextElementSibling.textContent).toBe(`v${VERSION}`);
     expect(c.container.textContent).toContain(cur.persona);
     const seen = vi.fn();
     window.addEventListener('webos:welcome', seen);

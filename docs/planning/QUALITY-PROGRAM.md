@@ -185,6 +185,15 @@ result. Its drift check compares the semantic set — (pattern, category,
 severity, file, description) — and ignores the line numbers, so only a shift
 passes:
 
+For an intentional source fix that removes a scanner finding, generate a
+normalized candidate with `packaging/aegis-baseline.sh --candidate <path>`.
+Review semantic additions and removals as a multiset of pattern, category,
+severity, file and description. Every removal must be explained by the source
+change, and there must be no unexplained additions. Install only the generated
+candidate (never edit baseline JSON by hand), then rerun `aegis-scan.sh` and
+`aegis-baseline.sh --check`. Record the semantic difference and evidence in
+the session entry.
+
 ```bash
 diff <(jq -r '.findings[] | [.pattern,.category,.severity,.location.file,.description] | @tsv' .aegis-baseline.json | sort) \
      <(jq -r '.findings[] | [.pattern,.category,.severity,.location.file,.description] | @tsv' /var/tmp/aegis-new-baseline.json | sort)
