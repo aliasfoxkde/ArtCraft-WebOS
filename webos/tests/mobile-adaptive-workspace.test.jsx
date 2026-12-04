@@ -441,12 +441,18 @@ describe('mobile shell surfaces', () => {
     mount(<StatusBar />);
     fireEvent.click(screen.getByRole('button', { name: 'Notifications' }));
     expect(screen.getByRole('dialog', { name: 'Notifications' })).toBeTruthy();
+    fireEvent.pointerDown(screen.getByRole('banner', { name: 'Status bar' }));
+    fireEvent.keyDown(document, { key: 'Enter' });
+    expect(screen.getByRole('dialog', { name: 'Notifications' })).toBeTruthy();
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByRole('dialog', { name: 'Notifications' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Notifications' }));
     const backEvent = new CustomEvent('webos:back', { detail: { handled: false } });
     act(() => window.dispatchEvent(backEvent));
     expect(backEvent.detail.handled).toBe(true);
+    expect(screen.queryByRole('dialog', { name: 'Notifications' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Notifications' }));
+    act(() => window.dispatchEvent(new CustomEvent('webos:back', { detail: null })));
     expect(screen.queryByRole('dialog', { name: 'Notifications' })).toBeNull();
   });
 
@@ -491,6 +497,23 @@ describe('mobile shell surfaces', () => {
     expect(document.querySelector('.sb-noval[title="Offline"]')).toBeTruthy();
   });
 
+  it('shows charging state, clamps battery charge, and labels an unknown network type', async () => {
+    const battery = {
+      level: 1.4, charging: true,
+      addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    };
+    Object.defineProperty(navigator, 'getBattery', { configurable: true, value: vi.fn().mockResolvedValue(battery) });
+    Object.defineProperty(navigator, 'connection', { configurable: true, value: {} });
+    Object.defineProperty(navigator, 'onLine', { configurable: true, value: true });
+    mount(<StatusBar />);
+    await act(async () => { await Promise.resolve(); });
+    const charge = document.querySelector('.sb-battery');
+    expect(charge.title).toBe('Charging');
+    expect(charge.textContent).toContain('140%');
+    expect(charge.querySelector('.sb-battery-fill').style.width).toBe('100%');
+    expect(screen.getByText('—').closest('.sb-net')).toBeTruthy();
+  });
+
   it('explains empty quick apps and opens the full app drawer', () => {
     const close = vi.fn();
     const allApps = vi.fn();
@@ -520,6 +543,7 @@ describe('stylus pointer adapter and radial action wheel', () => {
     expect(pointerSample(event)).toMatchObject({ pointerType: 'pen', pressure: 1, tiltX: -90, tiltY: 25, twist: 359 });
     expect(pointerSamples(event).map(({ x, y }) => [x, y])).toEqual([[10, 15], [12, 18]]);
     expect(pointerSamples({ pointerType: 'touch', clientX: 3, clientY: 4 })).toHaveLength(1);
+    expect(pointerSamples({ pointerType: 'pen', getCoalescedEvents: () => [] })).toHaveLength(1);
     expect(pointerSamples(null)).toEqual([]);
     expect(pointerSample(null)).toBeNull();
   });
@@ -596,6 +620,10 @@ describe('stylus pointer adapter and radial action wheel', () => {
       if (expected) expect(os.windows.some((w) => w.appId === expected)).toBe(true);
       else if (direction === 'left') expect(onBack).toHaveBeenCalledOnce();
     }
+    act(() => { fireEvent.pointerDown(home, { button: 0, pointerId: 1, pointerType: 'touch' }); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(480); });
+    act(() => { fireEvent.pointerUp(home, { pointerId: 1, pointerType: 'touch', clientX: 0, clientY: 0 }); });
+    expect(screen.queryByRole('menu', { name: 'Quick actions' })).toBeNull();
     act(() => { fireEvent.pointerDown(home, { button: 0, pointerId: 1, pointerType: 'touch' }); });
     await act(async () => { await vi.advanceTimersByTimeAsync(480); });
     act(() => { fireEvent.pointerCancel(home, { pointerId: 1, pointerType: 'touch' }); });

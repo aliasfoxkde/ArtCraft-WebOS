@@ -1022,17 +1022,22 @@ Kept main's hardened postMessage origin/window checks and current v0.1.0
 dependency baseline. Added coalesced PointerEvent pen samples and the
 accessible radial Home action wheel; an unrelated pointer-up regression was
 found and fixed by requiring the active pointer id to finish the gesture.
-Focused mobile/bridge/shell tests passed (including 42 tests in
+Focused mobile/bridge/shell tests passed (including 43 tests in
 `mobile-adaptive-workspace.test.jsx`), ESLint passed, and Vite production build
-passed. Full coverage run: 105 files / 1,652 tests passed, but repository
-floors remain unmet (98.61% statements, 94.36% branches, 98.67% functions,
-99.75% lines; required 98.6/94.85/98.8/99.85). No floors were changed.
+passed. Full coverage run: 105 files / 1,656 tests passed, but repository
+floors remain unmet (98.62% statements, 94.52% branches, 98.67% functions,
+99.77% lines; required 98.6/94.85/98.8/99.85). No floors were changed.
 The `mobile-layout` Chromium sweep stalled during DevTools control after
 Chromium opened the built shell; the Playwright CLI snapshot also timed out at
 30 seconds. Processes started for these attempts were stopped. No physical
 device certification is claimed. Opened PR #90 against current `main` after
 commit `7eede18`; exact-head CI run `47280145183` and CodeQL run
-`47280145005` are pending. No merge, release, or Cloudflare deployment was
-attempted. Next: close coverage gaps, rerun focused and full E2E/visual checks,
-then refresh these receipts. The Cloudflare runbook notes GitHub Actions token
-scopes are not verified.
+`47280145005` passed and CI `47280239434` failed: Aegis found 107 new
+semantic findings (including high-severity credential detections requiring
+scanner review), and the failed earlier gate left no build for downstream E2E.
+The generated baseline candidate was inspected but not installed. The pinned
+Blender 5 WASM archive and license were fetched and checksum-verified in the
+ignored `apps/blender-web` directory. No merge, release, or Cloudflare
+deployment was attempted. Next: resolve scanner findings and coverage gaps,
+then rerun full E2E/visual checks. Cloudflare Pages/R2 and GitHub Actions
+credential scopes remain unverified.
