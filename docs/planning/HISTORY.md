@@ -94,3 +94,11 @@ Static Pages deployments only — no compute on the rendering path.
 - E2E tooling (committed, survives scratch GC): `packaging/e2e/webos-sweep.mjs`
   (full-system sweep) and `packaging/e2e/firecraft-embed-probe.mjs`
   (FireCraft bridge probe; `FC_BASE_URL=` for production runs).
+
+## 2026-12-03 — Cloudflare credential procedure
+
+Recorded safe token discovery and validation steps after confirming the local
+`CLOUDFLARE_BUILD_TOKEN` is active while the other two local candidates return
+HTTP 401. The separate GitHub Actions secret and Pages/R2 write scopes remain
+unverified. See [the reusable procedure](../development/cloudflare-deployment-auth.md)
+and [session evidence](SESSIONS.md#2026-12-03--cloudflare-credential-audit).

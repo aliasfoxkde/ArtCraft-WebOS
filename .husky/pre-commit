@@ -2,10 +2,9 @@
 # Shared pre-commit hook (husky v9, installed from webos/package.json's
 # "prepare" script: `cd .. && husky .husky`).
 #
-# It runs eslint over staged JavaScript/TypeScript sources and tests — but only
-# when lintable files under webos/src or webos/tests are staged, so commits
-# that touch only styles, docs or packaging stay fast. The gate matches the CI lint step
-# (eslint . --max-warnings 0) so a commit that passes here passes CI.
+# It lints staged JS/TS source and tests only. Stylesheets are excluded because
+# this repository has no CSS ESLint parser. CI still runs the full
+# `eslint . --max-warnings 0` gate.
 #
 # Husky runs this with `sh -e` from the repository root.
 set -e

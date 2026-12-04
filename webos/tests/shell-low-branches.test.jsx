@@ -82,6 +82,7 @@ describe('EmbedFrame — uncovered branches', () => {
   const embedApp = {
     id: 'my-app', name: 'My App', url: 'https://app.example/',
     icon: 'icons/app.svg', accent: '#aaa', version: '1.0', embed: true,
+    appSource: 'firecraft', // this test app speaks the firecraft protocol
   };
 
   it('handleBridge returning null posts no reply to the frame', async () => {
@@ -91,7 +92,7 @@ describe('EmbedFrame — uncovered branches', () => {
     Object.defineProperty(frame, 'contentWindow', { configurable: true, value: contentWindow });
     const postSpy = contentWindow.postMessage;
 
-    const ev = new MessageEvent('message', { data: { type: 'webos:file-get', id: 1 } });
+    const ev = new MessageEvent('message', { data: { type: 'webos:file-get', id: 1 }, origin: 'https://app.example' });
     Object.defineProperty(ev, 'source', { value: frame.contentWindow });
     fireEvent(window, ev);
     await act(async () => {});
@@ -101,7 +102,7 @@ describe('EmbedFrame — uncovered branches', () => {
   it('an impostor source is ignored entirely — handleBridge never fires', async () => {
     mount(<EmbedFrame app={embedApp} />);
     handleBridge.mockClear();
-    const impostor = new MessageEvent('message', { data: { type: 'webos:file-get', id: 5 } });
+    const impostor = new MessageEvent('message', { data: { type: 'webos:file-get', id: 5 }, origin: 'https://app.example' });
     Object.defineProperty(impostor, 'source', { value: {} }); // not the iframe's window
     fireEvent(window, impostor);
     await act(async () => {});
@@ -118,7 +119,7 @@ describe('EmbedFrame — uncovered branches', () => {
       origin: 'https://attacker.example',
     });
     Object.defineProperty(ev, 'source', { value: frame.contentWindow });
-    await act(async () => { fireEvent(window, ev); });
+    await act(async () => { fireEvent(window, ev); await Promise.resolve(); });
     expect(postToApp).not.toHaveBeenCalled();
     expect(onExportRequest).not.toHaveBeenCalled();
   });
@@ -127,10 +128,12 @@ describe('EmbedFrame — uncovered branches', () => {
     postToApp.mockResolvedValueOnce({ bytes: new ArrayBuffer(4) });
     const c = mount(<EmbedFrame app={embedApp} />);
     const frame = c.container.querySelector('iframe');
+    const appWindow = {};
+    Object.defineProperty(frame, 'contentWindow', { configurable: true, value: appWindow });
     const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' }, origin: 'https://app.example' });
-    Object.defineProperty(ev, 'source', { value: frame.contentWindow });
+    Object.defineProperty(ev, 'source', { value: appWindow });
     // Must not throw despite onExportRequest being absent
-    await act(async () => { fireEvent(window, ev); });
+    await act(async () => { fireEvent(window, ev); await Promise.resolve(); });
     expect(postToApp).toHaveBeenCalled();
   });
 
@@ -139,9 +142,11 @@ describe('EmbedFrame — uncovered branches', () => {
     const onExportRequest = vi.fn();
     const c = mount(<EmbedFrame app={embedApp} onExportRequest={onExportRequest} />);
     const frame = c.container.querySelector('iframe');
+    const appWindow = {};
+    Object.defineProperty(frame, 'contentWindow', { configurable: true, value: appWindow });
     const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' }, origin: 'https://app.example' });
-    Object.defineProperty(ev, 'source', { value: frame.contentWindow });
-    await act(async () => { fireEvent(window, ev); });
+    Object.defineProperty(ev, 'source', { value: appWindow });
+    await act(async () => { fireEvent(window, ev); await Promise.resolve(); });
     expect(onExportRequest).not.toHaveBeenCalled();
   });
 
@@ -151,10 +156,14 @@ describe('EmbedFrame — uncovered branches', () => {
     const onExportRequest = vi.fn();
     const c = mount(<EmbedFrame app={embedApp} onExportRequest={onExportRequest} />);
     const frame = c.container.querySelector('iframe');
+    const appWindow = {};
+    Object.defineProperty(frame, 'contentWindow', { configurable: true, value: appWindow });
     const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' }, origin: 'https://app.example' });
-    Object.defineProperty(ev, 'source', { value: frame.contentWindow });
-    await act(async () => { fireEvent(window, ev); });
-    expect(onExportRequest).toHaveBeenCalledWith(bytes);
+    Object.defineProperty(ev, 'source', { value: appWindow });
+    await act(async () => { fireEvent(window, ev); await Promise.resolve(); });
+    const [delivered] = onExportRequest.mock.calls[0];
+    expect(delivered).toBeInstanceOf(Uint8Array);
+    expect(delivered.length).toBe(8);
   });
 
   it('exportPng delegating a throwing postToApp is swallowed silently', async () => {
@@ -164,6 +173,51 @@ describe('EmbedFrame — uncovered branches', () => {
     const ev = new MessageEvent('message', { data: { source: 'firecraft', type: 'exportPng' }, origin: 'https://app.example' });
     Object.defineProperty(ev, 'source', { value: frame.contentWindow });
     await act(async () => { fireEvent(window, ev); }); // must not throw
+  });
+  it('a type-less correlated reply with bytes is normalized and delivered', async () => {
+    const onMessage = vi.fn();
+    const c = mount(<EmbedFrame app={embedApp} onMessage={onMessage} />);
+    const frame = c.container.querySelector('iframe');
+    const appWindow = {};
+    Object.defineProperty(frame, 'contentWindow', { configurable: true, value: appWindow });
+    const ev = new MessageEvent('message', {
+      data: { source: 'firecraft', bytes: new Uint8Array([1, 2, 3]) },
+      origin: 'https://app.example',
+    });
+    Object.defineProperty(ev, 'source', { value: appWindow });
+    await act(async () => { fireEvent(window, ev); });
+    expect(onMessage).toHaveBeenCalledOnce();
+    const [delivered] = onMessage.mock.calls[0];
+    expect(delivered.bytes).toBeInstanceOf(Uint8Array);
+    expect(delivered.bytes.length).toBe(3);
+  });
+
+  it('a type-less correlated reply with a junk payload is dropped, never forwarded', async () => {
+    const onMessage = vi.fn();
+    const c = mount(<EmbedFrame app={embedApp} onMessage={onMessage} />);
+    const frame = c.container.querySelector('iframe');
+    const ev = new MessageEvent('message', {
+      data: { source: 'firecraft', bytes: [1, 2, 300] },
+      origin: 'https://app.example',
+    });
+    Object.defineProperty(ev, 'source', { value: frame.contentWindow });
+    await act(async () => { fireEvent(window, ev); });
+    expect(onMessage).not.toHaveBeenCalled();
+  });
+
+  it('an unknown type on a known marker is ignored entirely', async () => {
+    handleBridge.mockClear();
+    const onMessage = vi.fn();
+    const c = mount(<EmbedFrame app={embedApp} onMessage={onMessage} />);
+    const frame = c.container.querySelector('iframe');
+    const ev = new MessageEvent('message', {
+      data: { source: 'firecraft', type: 'bogus-type' },
+      origin: 'https://app.example',
+    });
+    Object.defineProperty(ev, 'source', { value: frame.contentWindow });
+    await act(async () => { fireEvent(window, ev); });
+    expect(handleBridge).not.toHaveBeenCalled();
+    expect(onMessage).not.toHaveBeenCalled();
   });
 });
 

@@ -351,32 +351,26 @@ describe('Window', () => {
   });
 
   it('exportPng message triggers SaveDialog with a suggested name', async () => {
-    vi.useFakeTimers();
-    try {
-      const c = mountApp('firecraft');
-      const frame = c.container.querySelector('iframe');
-      // Mock postToApp to return PNG bytes
-      const postToApp = vi.spyOn(await import('../src/os/bridge.js'), 'postToApp')
-        .mockResolvedValueOnce({ bytes: new ArrayBuffer(8) });
-      // Simulate the iframe sending exportPng back to the host
-      const ev = new MessageEvent('message', {
-        data: { source: 'firecraft', type: 'exportPng' },
-        origin: 'https://firecraft-web.pages.dev',
-      });
-      Object.defineProperty(ev, 'source', { value: frame.contentWindow });
-      act(() => { window.dispatchEvent(ev); });
-      // Flush React state updates and timers
-      await act(async () => { vi.runAllTimers(); });
-      postToApp.mockRestore();
-      // SaveDialog portal is rendered into document.body, not the container
-      await act(async () => {});
-      const dialog = document.querySelector('.save-dialog');
-      expect(dialog).toBeTruthy();
-      const inputVal = dialog.querySelector('input')?.value || '';
-      expect(inputVal).toMatch(/^firecraft-export-\d+\.png$/);
-    } finally {
-      vi.useRealTimers();
-    }
+    const c = mountApp('firecraft');
+    const frame = c.container.querySelector('iframe');
+    const appWindow = {};
+    Object.defineProperty(frame, 'contentWindow', { configurable: true, value: appWindow });
+    const postToApp = vi.spyOn(await import('../src/os/bridge.js'), 'postToApp')
+      .mockResolvedValueOnce({ bytes: new ArrayBuffer(8) });
+    const ev = new MessageEvent('message', {
+      data: { source: 'firecraft', type: 'exportPng' },
+      origin: 'https://firecraft-web.pages.dev',
+    });
+    Object.defineProperty(ev, 'source', { value: appWindow });
+    await act(async () => {
+      window.dispatchEvent(ev);
+      await Promise.resolve();
+    });
+    expect(postToApp).toHaveBeenCalledOnce();
+    postToApp.mockRestore();
+    const dialog = document.querySelector('.save-dialog');
+    expect(dialog).toBeTruthy();
+    expect(dialog.querySelector('input')?.value).toMatch(/^firecraft-export-\d+\.png$/u);
   });
 });
 
@@ -393,7 +387,7 @@ describe('EmbedFrame', () => {
   it('non-embed apps get the honest blocked panel with two real exits', () => {
     const c = mount(<EmbedFrame app={blockedApp} />);
     expect(c.container.querySelector('h3').textContent).toBe('Stubborn Site');
-    expect(c.container.textContent).toContain('X-Frame-Options');
+    expect(c.container.textContent).toContain('opens outside the WebOS window');
     const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
     fireEvent.click(c.container.querySelector('.btn.accent'));
     expect(cur.windows[cur.windows.length - 1].appId).toBe('browser');
@@ -411,6 +405,17 @@ describe('EmbedFrame', () => {
     expect(onLoaded).not.toHaveBeenCalled();
     fireEvent.load(frame);
     expect(onLoaded).toHaveBeenCalledOnce();
+  });
+
+  it('grants WebGPU to Blender only and can disable its bridge', () => {
+    const blender = { ...embedApp, id: 'blender-web', bridge: false };
+    const addListener = vi.spyOn(window, 'addEventListener');
+    const blenderFrame = mount(<EmbedFrame app={blender} />).container.querySelector('iframe');
+    expect(blenderFrame.getAttribute('allow')).toContain('webgpu');
+    expect(addListener.mock.calls.some(([name]) => name === 'message')).toBe(false);
+    addListener.mockRestore();
+    const regularFrame = mount(<EmbedFrame app={embedApp} />).container.querySelector('iframe');
+    expect(regularFrame.getAttribute('allow')).not.toContain('webgpu');
   });
 
   it('an embed frame renders no dead error fallback (React never fires iframe error)', () => {

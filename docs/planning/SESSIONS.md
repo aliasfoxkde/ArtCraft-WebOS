@@ -1013,3 +1013,24 @@ Pushed correction `14301d447a10a703b1147b685c70a468b2df1344` to PR #86. Required
 ## 2026-12-02 — PR #86 merged and post-merge verified
 
 PR #86 final head `82e72ec45c6ede459ca90b2d61f21e5856d891f4` merged by squash as `44e60e01f3944ab920ce82ee5afe49643e1be899`. Exact-head CI/Aegis/E2E `46827398618`, CodeQL `46827398513` / required CodeQL check `143276204241`; post-merge CI/Aegis/E2E `46828033559`, CodeQL `46828033558` / check `143277886145`. The browser-download-to-Files byte round-trip passed; screenshot artifact was inspected. GitHub auto-deleted the PR branch. Before deleting the local topic branch, its tree matched main exactly (`bae8ce00b1150abd22342f55ca429c08e9d90e4b`), with no remaining PR dependency. Authenticated GitHub refresh at 06:52 UTC found six open issues (#13, #16, #18, #19, #21, #37), no open PRs, and zero open CodeQL, Dependabot and secret-scanning alerts. Active Safeguards remains in place; five original backlog branches remain preserved. Production was last verified at v3.25.0 at 05:19 UTC; no deployment was attempted in this slice. Issue #37 stays open for deterministic FireCraft handoff, manual screen-reader acceptance and deployment/release criteria.
+
+## 2026-12-04 — Mobile workspace and Blender integration
+
+Created `integration/mobile-blender-release` from current `origin/main` and
+integrated the preserved mobile adaptive workspace / Blender WASM branch.
+Kept main's hardened postMessage origin/window checks and current v0.1.0
+dependency baseline. Added coalesced PointerEvent pen samples and the
+accessible radial Home action wheel; an unrelated pointer-up regression was
+found and fixed by requiring the active pointer id to finish the gesture.
+Focused mobile/bridge/shell tests passed (including 42 tests in
+`mobile-adaptive-workspace.test.jsx`), ESLint passed, and Vite production build
+passed. Full coverage run: 105 files / 1,652 tests passed, but repository
+floors remain unmet (98.61% statements, 94.36% branches, 98.67% functions,
+99.75% lines; required 98.6/94.85/98.8/99.85). No floors were changed.
+The `mobile-layout` Chromium sweep stalled during DevTools control after
+Chromium opened the built shell; the Playwright CLI snapshot also timed out at
+30 seconds. Processes started for these attempts were stopped. No physical
+device certification is claimed. No PR exists, and no merge, release, or
+Cloudflare deployment was attempted. Next: close coverage gaps, rerun focused
+and full E2E/visual checks, then commit/push and open a reviewable PR. The
+Cloudflare runbook notes GitHub Actions token scopes are not verified.

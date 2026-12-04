@@ -23,8 +23,16 @@ import { resolveTheme } from './os/themes.js';
 import FxWallpaper from './shell/FxWallpaper.jsx';
 import WaterWallpaper from './shell/WaterWallpaper.jsx';
 import CompositeWallpaper from './shell/CompositeWallpaper.jsx';
+import StatusBar from './shell/StatusBar.jsx';
+import MobileNav from './shell/MobileNav.jsx';
+import useEdgeSwipes from './shell/EdgeSwipes.jsx';
+import { QuickSettings, QuickAppsDrawer } from './shell/Drawers.jsx';
+import Discover from './shell/Discover.jsx';
+import NotesAI from './shell/NotesAI.jsx';
+import ScreenDots from './shell/ScreenDots.jsx';
+import TopSearchBar from './shell/TopSearchBar.jsx';
+import RecentApps from './shell/RecentApps.jsx';
 import LensFilters from './os/LensFilters.jsx';
-
 /* Virtual apps that render in-window instead of an iframe. */
 const VIRTUAL = {
   store: { name: 'App Store', render: () => <AppStore /> },
@@ -171,7 +179,9 @@ export default function App() {
       reconnects: current.reconnects + (!current.online && online ? 1 : 0),
     }));
   }, []);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawer, setDrawer] = useState(null); // null | 'top' | 'bottom' | 'left' | 'right'
+  const [allApps, setAllApps] = useState(false); // the full-screen app drawer
+  const [switcherOpen, setSwitcherOpen] = useState(false); // recent-apps overlay
   const [openGroupId, setOpenGroupId] = useState(null);
   // First-run welcome: skipped for ?open= deep links (app-first UX), reopenable
   // from Settings → About via the webos:welcome event.
@@ -198,6 +208,32 @@ export default function App() {
     else setHalted(true);
   };
 
+  /* -- mobile/Android-style shell -- */
+  const overlayOpen = !!drawer || allApps || switcherOpen || startOpen || !!openGroupId || !!propsId || !!appDlg || widgetsOpen;
+  const overlays = overlayOpen || welcome || halted;
+  const closeTopOverlay = useCallback(() => {
+    if (drawer) { setDrawer(null); return true; }
+    if (switcherOpen) { setSwitcherOpen(false); return true; }
+    if (allApps) { setAllApps(false); return true; }
+    if (startOpen) { setStartOpen(false); return true; }
+    if (openGroupId) { setOpenGroupId(null); return true; }
+    if (widgetsOpen) { setWidgetsOpen(false); return true; }
+    if (propsId) { setPropsId(null); return true; }
+    if (appDlg) { setAppDlg(null); return true; }
+    return false;
+  }, [drawer, allApps, switcherOpen, startOpen, openGroupId, widgetsOpen, propsId, appDlg]);
+
+  useEdgeSwipes({
+    enabled: !overlays,
+    overlayOpen: overlays,
+    onEdge: (edge) => setDrawer((cur) => (cur === edge ? null : edge)),
+    onScreenSwipe: (dir) => {
+      const next = dir === 'next' ? activeIndex + 1 : activeIndex - 1;
+      if (next < 0 || next >= screens.length) return;
+      os.setActiveScreen(screens[next].id);
+    },
+  });
+
   /* Desktop flow: loose apps + group tiles arranged by the saved order.
      `desktop.order` stores app ids AND group ids; grouped apps are hidden
      from the grid — they live inside their group tile. */
@@ -207,16 +243,23 @@ export default function App() {
     return m;
   }, [os.groups]);
   const desktopApps = os.apps;
-  const entries = useMemo(() => {
+  const entriesFor = useCallback((order) => {
     const known = new Map(os.groups.map((g) => [g.id, { kind: 'group', id: g.id, group: g }]));
     desktopApps.forEach((a) => { if (!memberOf.has(a.id)) known.set(a.id, { kind: 'app', id: a.id, app: a }); });
     const out = [];
     const seen = new Set();
     const put = (e) => { if (e && !seen.has(e.id)) { seen.add(e.id); out.push(e); } };
-    os.order.forEach((id) => put(known.get(id)));
+    order.forEach((id) => put(known.get(id)));
     known.forEach((e) => put(e));
     return out;
-  }, [desktopApps, os.groups, os.order, memberOf]);
+  }, [desktopApps, os.groups, memberOf]);
+
+  // Multi-screen (Android-style): each screen owns its icon order.
+  const screens = os.screens || [{ id: 'screen-home', name: 'Home', order: [] }];
+  const activeIndex = Math.max(0, screens.findIndex((s) => s.id === os.activeScreenId));
+  const activeScreen = screens[activeIndex] || screens[0];
+  const entries = entriesFor(activeScreen?.order || []);
+  const entriesByScreen = new Map(screens.map((s) => [s.id, entriesFor(s.order || [])]));
 
   const togglePin = useCallback((appId) => {
     const cur = os.taskbar.pinned || [];
@@ -469,7 +512,7 @@ export default function App() {
         document.querySelector('#task-apps')?.classList.toggle('drop-hint', overTaskbar);
       }
       if (overTaskbar) return; // hovering the bar: pin on drop, don't reorder
-      const icons = [...document.querySelectorAll('#icon-grid .desk-icon')];
+      const icons = [...document.querySelectorAll(`#screens-track > .screen-page:nth-child(${activeIndex + 1}) .icon-grid .desk-icon`)];
       const hit = (n) => {
         const r = n.getBoundingClientRect();
         return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
@@ -502,7 +545,7 @@ export default function App() {
       window.removeEventListener('pointerup', up);
       el.classList.remove('dragging');
       document.querySelector('#task-apps')?.classList.remove('drop-hint');
-      document.querySelector('#icon-grid .desk-icon.drop-hint')?.classList.remove('drop-hint');
+      document.querySelector(`#screens-track > .screen-page:nth-child(${activeIndex + 1}) .icon-grid .desk-icon.drop-hint`)?.classList.remove('drop-hint');
       if (moved && overGroup) { os.groupAdd(overGroup, id); swallow(); return; }
       if (moved && overTaskbar) {
         // Insert by hovered pinned slot when one is under the pointer.
@@ -564,9 +607,14 @@ export default function App() {
       )}
       {wp && <div id="wallpaper" aria-hidden="true" style={wp} />}
       <LensFilters />
+      {os.mobile && <StatusBar />}
+      {!os.mobile && <TopSearchBar onOpen={() => setStartOpen(true)} />}
       <main id="desktop" data-cm="desktop">
-        <section id="icon-grid" aria-label="Applications">
-          {entries.map((e) => (e.kind === 'group' ? (
+        <div id="screens-track" style={{ transform: `translateX(-${activeIndex * 100}%)` }}>
+          {screens.map((s, i) => (
+            <section key={s.id} className="screen-page" aria-label={s.name} aria-hidden={i !== activeIndex}>
+              <section className="icon-grid" id={i === activeIndex ? 'icon-grid' : undefined} aria-label="Applications">
+                {(entriesByScreen.get(s.id) || []).map((e) => (e.kind === 'group' ? (
             <button
               key={e.id}
               className="desk-icon group-tile"
@@ -598,8 +646,11 @@ export default function App() {
               <span className="lbl">{e.app.name}</span>
               <span className="ver">v{e.app.version}{newTab(e.app) ? ' ↗' : ''}</span>
             </button>
-          )))}
-        </section>
+                )))}
+              </section>
+            </section>
+          ))}
+        </div>
         <div id="windows">
           {os.windows.map((w) =>
             VIRTUAL[w.appId] ? <VirtualWindow key={w.id} win={w} /> : <Window key={w.id} win={w} isOnline={network.online} reconnectEpoch={network.reconnects} />
@@ -607,6 +658,8 @@ export default function App() {
         </div>
         <Announcer windows={os.windows} />
       </main>
+      {!os.mobile && <ScreenDots />}
+      {os.mobile && <MobileNav onMenu={closeTopOverlay} onDrawer={() => setAllApps(true)} onSwitcher={() => setSwitcherOpen(true)} />}
       <StartMenu
         open={startOpen}
         onClose={() => setStartOpen(false)}
@@ -623,15 +676,20 @@ export default function App() {
         onOnlineChange={handleNetworkChange}
       />
       {widgetsOpen && <Sidebar onClose={() => setWidgetsOpen(false)} />}
-      {os.mobile && !drawerOpen && (
-        <button id="home-fab" onClick={() => setDrawerOpen(true)} title="All apps" aria-label="All apps">
+      {os.mobile && !drawer && !allApps && !switcherOpen && (
+        <button id="home-fab" onClick={() => setDrawer('bottom')} title="Quick apps" aria-label="Quick apps">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
             <rect x="3.5" y="3.5" width="7.4" height="7.4" rx="1.6" /><rect x="13.1" y="3.5" width="7.4" height="7.4" rx="1.6" />
             <rect x="3.5" y="13.1" width="7.4" height="7.4" rx="1.6" /><rect x="13.1" y="13.1" width="7.4" height="7.4" rx="1.6" />
           </svg>
         </button>
       )}
-      {drawerOpen && <MobileDrawer onClose={() => setDrawerOpen(false)} />}
+      {drawer === 'top' && <QuickSettings onClose={() => setDrawer(null)} />}
+      {drawer === 'bottom' && <QuickAppsDrawer onClose={() => setDrawer(null)} onAllApps={() => { setDrawer(null); setAllApps(true); }} />}
+      {drawer === 'left' && <NotesAI onClose={() => setDrawer(null)} />}
+      {drawer === 'right' && <Discover onClose={() => setDrawer(null)} />}
+      {allApps && <MobileDrawer onClose={() => setAllApps(false)} />}
+      {switcherOpen && <RecentApps onClose={() => setSwitcherOpen(false)} />}
       {propsId && <Properties appId={propsId} onClose={() => setPropsId(null)} />}
       {openGroupId && <GroupPopup groupId={openGroupId} onClose={() => setOpenGroupId(null)} />}
       {appDlg && <AddApp app={appDlg === 'new' ? null : appDlg} onClose={() => setAppDlg(null)} />}
