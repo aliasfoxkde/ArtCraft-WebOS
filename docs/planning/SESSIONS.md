@@ -1032,12 +1032,14 @@ Chromium opened the built shell; the Playwright CLI snapshot also timed out at
 30 seconds. Processes started for these attempts were stopped. No physical
 device certification is claimed. Opened PR #90 against current `main` after
 commit `7eede18`; exact-head CI run `47280145183` and CodeQL run
-`47280145005` passed and CI `47280239434` failed: Aegis found 107 new
-semantic findings (including high-severity credential detections requiring
-scanner review), and the failed earlier gate left no build for downstream E2E.
-The generated baseline candidate was inspected but not installed. The pinned
-Blender 5 WASM archive and license were fetched and checksum-verified in the
-ignored `apps/blender-web` directory. No merge, release, or Cloudflare
+`47280145005` and latest CodeQL `47281150168` passed; latest CI
+`47281150172` failed at Aegis. It found 107 new semantic findings (including
+high-severity credential detections requiring scanner review), and the failed
+earlier gate left no build for downstream E2E. The generated baseline
+candidate was inspected but not installed. The pinned Blender 5 WASM archive
+and license were fetched and checksum-verified in ignored `apps/blender-web`.
+Read-only Wrangler checks confirm the `craftweb` R2 bucket and existing
+`artcraft-webos` Pages project; no `blender-web-webos` project exists yet.
+Pages/R2 write permission was not verified. No merge, release, or Cloudflare
 deployment was attempted. Next: resolve scanner findings and coverage gaps,
-then rerun full E2E/visual checks. Cloudflare Pages/R2 and GitHub Actions
-credential scopes remain unverified.
+then rerun full E2E/visual checks before deployment.
