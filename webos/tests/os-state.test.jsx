@@ -348,7 +348,8 @@ describe('desktop groups + order', () => {
     mount();
     act6((o) => o.setOrder(['video', 'terminal']));
     expect(cur.desktop.sort).toBe('custom');
-    expect(stored('desktop.order')).toEqual(['video', 'terminal']);
+    const screens = stored('screens');
+    expect(screens.screens.find((s) => s.id === screens.activeScreenId).order).toEqual(['video', 'terminal']);
     act6((o) => o.install('globe'));
     act6((o) => o.sortDesktop());
     expect(cur.desktop.sort).toBe('name');

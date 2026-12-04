@@ -1,7 +1,8 @@
 // File-storage bridge: path containment, trust checks, request dispatch.
 import { describe, it, expect, vi } from 'vitest';
 import {
-  appRoot, appOrigin, safeJoin, handleBridge, bridgeRequest, postToApp, MAX_SAVE,
+  appRoot, appOrigin, appSource, appBytePayload, isValidAppEvent, validateAppEnvelope,
+  validateAppDocument, safeJoin, handleBridge, bridgeRequest, postToApp, MAX_SAVE, MAX_APP_BYTES,
 } from '../src/os/bridge.js';
 
 const APP = { id: 'wordcraft', url: 'https://wordcraft-web.pages.dev/' };
@@ -301,5 +302,69 @@ describe('bridge — residual defensive arms', () => {
     await expect(p).rejects.toThrow('postToApp timeout (firecraft)');
     expect(removeSpy).toHaveBeenCalledWith('message', expect.any(Function));
     removeSpy.mockRestore();
+  });
+});
+
+describe('app-protocol validation', () => {
+  const frameWindow = {};
+  const event = { origin: new URL(APP.url).origin, source: frameWindow };
+
+  it('selects the declared app marker or falls back to the app id', () => {
+    expect(appSource({ id: 'my-app', appSource: 'firecraft' })).toBe('firecraft');
+    expect(appSource({ id: 'my-app', appSource: ' ' })).toBe('my-app');
+    expect(appSource({ id: '', appSource: '' })).toBeNull();
+    expect(appSource(null)).toBeNull();
+  });
+
+  it('requires the configured origin and exact app frame', () => {
+    expect(isValidAppEvent(event, APP, frameWindow)).toBe(true);
+    expect(isValidAppEvent({ ...event, origin: 'https://evil.example' }, APP, frameWindow)).toBe(false);
+    expect(isValidAppEvent({ ...event, source: {} }, APP, frameWindow)).toBe(false);
+    expect(isValidAppEvent(event, APP, null)).toBe(false);
+    expect(isValidAppEvent(event, { ...APP, url: '' }, frameWindow)).toBe(false);
+  });
+
+  it('normalizes supported byte containers and rejects malformed values', () => {
+    expect(appBytePayload(new Uint8Array([1, 2]))).toBeInstanceOf(Uint8Array);
+    expect(appBytePayload(new ArrayBuffer(2)).byteLength).toBe(2);
+    expect(appBytePayload(new Uint16Array([1])).byteLength).toBe(2);
+    expect(appBytePayload([1, 2])).toBeInstanceOf(Uint8Array);
+    expect(appBytePayload([])).toBeNull();
+    expect(appBytePayload([1, 300])).toBeNull();
+    expect(appBytePayload('nope')).toBeNull();
+    expect(appBytePayload(null)).toBeNull();
+    expect(appBytePayload(42)).toBeNull();
+  });
+
+  it('checks payload size before reading oversized plain arrays', () => {
+    expect(appBytePayload(new Uint8Array(MAX_APP_BYTES + 1))).toBeNull();
+    expect(appBytePayload(new Uint8Array(16), 16)).not.toBeNull();
+    let indexedReads = 0;
+    const oversized = new Proxy(new Array(17).fill(0), {
+      get(target, key, receiver) {
+        if (/^\\d+$/u.test(String(key))) indexedReads++;
+        return Reflect.get(target, key, receiver);
+      },
+    });
+    expect(appBytePayload(oversized, 16)).toBeNull();
+    expect(indexedReads).toBe(0);
+  });
+
+  it('accepts only known app envelope sources and types', () => {
+    expect(validateAppEnvelope({ source: 'firecraft', type: 'ready' }, 'firecraft')).not.toBeNull();
+    expect(validateAppEnvelope({ source: 'firecraft' }, 'firecraft')).not.toBeNull();
+    expect(validateAppEnvelope({ source: 'firecraft', type: 'unknown' }, 'firecraft')).toBeNull();
+    expect(validateAppEnvelope({ source: 'other', type: 'ready' }, 'firecraft')).toBeNull();
+    expect(validateAppEnvelope(null, 'firecraft')).toBeNull();
+  });
+
+  it('validates document type, source and byte size together', () => {
+    const bytes = new Uint8Array([1, 2]);
+    expect(validateAppDocument({ source: 'firecraft', type: 'document', bytes }, 'firecraft')).toBeInstanceOf(Uint8Array);
+    expect(validateAppDocument({ source: 'firecraft', bytes }, 'firecraft')).toBeInstanceOf(Uint8Array);
+    expect(validateAppDocument({ source: 'firecraft', type: 'bad', bytes }, 'firecraft')).toBeNull();
+    expect(validateAppDocument({ source: 'evil', type: 'document', bytes }, 'firecraft')).toBeNull();
+    expect(validateAppDocument({ source: 'firecraft', bytes: new Uint8Array(17) }, 'firecraft', 16)).toBeNull();
+    expect(MAX_SAVE).toBe(MAX_APP_BYTES);
   });
 });

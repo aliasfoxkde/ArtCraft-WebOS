@@ -17,15 +17,57 @@ const TYPES = new Set(['webos:file-list', 'webos:file-open', 'webos:file-save', 
 // Single-file save cap — generous for settings/docs, hostile-blob-proof.
 export const MAX_SAVE = 64 * 1024 * 1024;
 
+// App document replies and notifications share the 64 MiB bridge limit.
+export const MAX_APP_BYTES = MAX_SAVE;
+export const APP_MESSAGE_TYPES = new Set(['ready', 'opened', 'applied', 'png', 'document', 'exportPng']);
+
 export const appRoot = (appId) => `/Apps/${appId}`;
 
 export function appOrigin(url) {
+  if (typeof url !== 'string' || !url.trim()) return null;
   try {
     const origin = new URL(url, window.location.href).origin;
     return origin === 'null' ? null : origin;
   } catch {
     return null;
   }
+}
+
+export function appSource(app) {
+  if (!app || typeof app !== 'object') return null;
+  const declared = typeof app.appSource === 'string' ? app.appSource.trim() : '';
+  if (declared) return declared;
+  return typeof app.id === 'string' && app.id ? app.id : null;
+}
+
+export function isValidAppEvent(event, app, frameWindow) {
+  if (!app || !frameWindow || !event || typeof event !== 'object') return false;
+  const origin = appOrigin(app.url);
+  return Boolean(origin && event.origin === origin && event.source === frameWindow);
+}
+
+export function appBytePayload(bytes, maxBytes = MAX_APP_BYTES) {
+  if (bytes == null) return null;
+  let u8;
+  if (bytes instanceof Uint8Array) u8 = bytes;
+  else if (bytes instanceof ArrayBuffer) u8 = new Uint8Array(bytes);
+  else if (ArrayBuffer.isView(bytes)) u8 = new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  else if (Array.isArray(bytes)) {
+    if (!bytes.length || bytes.length > maxBytes) return null;
+    if (!bytes.every((b) => Number.isInteger(b) && b >= 0 && b <= 255)) return null;
+    u8 = new Uint8Array(bytes);
+  } else return null;
+  return u8.byteLength > 0 && u8.byteLength <= maxBytes ? u8 : null;
+}
+
+export function validateAppEnvelope(data, expectedSource) {
+  if (!data || typeof data !== 'object' || !expectedSource || data.source !== expectedSource) return null;
+  return data.type === undefined || APP_MESSAGE_TYPES.has(data.type) ? data : null;
+}
+
+export function validateAppDocument(data, expectedSource, maxBytes = MAX_APP_BYTES) {
+  const envelope = validateAppEnvelope(data, expectedSource);
+  return envelope ? appBytePayload(envelope.bytes, maxBytes) : null;
 }
 
 /* Join a relative name onto the app root. Returns the absolute store path,

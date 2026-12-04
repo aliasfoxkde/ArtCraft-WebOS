@@ -1,7 +1,7 @@
 # Task index
 
 Status: active index<br>
-Last reviewed: 2026-12-02
+Last reviewed: 2026-12-04
 
 Use this page to route to actionable work. Detailed acceptance criteria live with each task; GitHub issues remain authoritative for issue state and discussion.
 
@@ -13,6 +13,10 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 - [Closeout audit](research/GITHUB-STATE-AUDIT-2026-12-01.md) — dated PR, issue, alert, ruleset, workflow, branch, Wiki and deployment evidence.
 - [System improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md) — current baseline and phased execution ledger for product, quality, architecture, frontend, docs and release work.
 - [System improvement task](tasks/active/SYSTEM-IMPROVEMENT.md) — acceptance criteria, proposed behavior seams and current evidence.
+
+## Current integration candidate
+
+- Mobile adaptive workspace and Blender WASM app integration is in progress on `integration/mobile-blender-release`, based on current `origin/main`. Coverage floors and browser E2E remain blocking; see [session evidence](planning/SESSIONS.md#2026-12-04--mobile-workspace-and-blender-integration). No release or deployment has been made.
 
 ## Existing product work
 
