@@ -1,5 +1,21 @@
 # Progress — ArtCraft WebOS
 
+## Active deployment work (2026-12-03)
+
+Blender Web is integrated as the upstream Blender 5 WebAssembly app in a
+cross-origin WebOS window. The verified release and isolated Pages/R2 publish
+pipeline are documented in [the Blender runtime session](SESSIONS.md#2026-12-03--blender-web-wasm-runtime-integration).
+Production is still pending: the 2026-12-03 release workflow failed with
+Cloudflare API error 9109. A local audit found `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ALL_ACCESS_TOKEN` return HTTP 401, while `CLOUDFLARE_BUILD_TOKEN`
+is active and accepted by Wrangler identity lookup. Its Pages/R2 write scopes
+and the independent GitHub Actions secret value remain unverified. Follow
+[the credential procedure](../development/cloudflare-deployment-auth.md)
+before the next publish. Headless browser verified app-window install and
+WASM/asset download but has no WebGPU adapter. Current full CI coverage
+ratchets also fail on this shared checkout; see the session record for exact
+rates and focused passing checks.
+
 ## Current repository audit (2026-11-30)
 
 The old snapshot below is historical and must not be read as live GitHub state. A fresh repository-wide inventory is recorded in [research/GITHUB-STATE-AUDIT-2026-11-30.md](../research/GITHUB-STATE-AUDIT-2026-11-30.md). At that audit there were 7 open issues and 9 open PRs; main head was d08d2d11f6c5. The latest observed main scheduled CodeQL run on Nov 30 passed; latest observed push CI/CodeQL on Nov 23 passed. Open PRs still had dependency, scanner and CodeQL version failures. Security alert counts were not available through the audit connector and remain unverified. The active execution order is [REMEDIATION-HILLCLIMB.md](REMEDIATION-HILLCLIMB.md); use the GitHub API/UI to refresh before acting.

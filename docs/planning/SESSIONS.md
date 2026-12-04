@@ -685,9 +685,58 @@ app, preserving its intended assertions; clean coverage and E2E must be rerun.
 The clean CI and browser-sweep results on the later follow-up are recorded in
 the final paragraph.
 
+## 2026-12-03 — Blender Web WASM runtime integration
+
+Supersedes the catalog-only launch behavior above. Blender Web now runs on
+the separate `blender-web-webos.pages.dev` origin and opens in a resizable
+WebOS app window. This keeps upstream HTML and JavaScript isolated from the
+shell origin. Added a pinned fetch script for HeyPuter release `1.0.0`
+(`blender8.tar.gz`); verified
+SHA-256 `58e1f2b3a6b658094a08a243216201deaf4844e907686c504e6a3bf8bfbdcba4`
+against GitHub release metadata. The fetched build contains the real Blender
+5 WebAssembly payload (`blender.wasm.zst`) and compressed app assets
+(`assets.tar.zst`), plus the upstream GPL-2.0 license. These ignored release
+artifacts are not committed. A dedicated Pages Worker serves the two large
+compressed payloads from versioned R2 keys, with byte-range support and no
+shared caching; static app files deploy to the separate Blender Pages project.
+
+Browser automation installed Blender from the App Store and opened its local
+cross-origin test app window (`127.0.0.1:5191` from the WebOS shell at
+`127.0.0.1:5192`). The runtime fetched and decompressed the 63 MiB asset
+bundle and 153 MiB WASM; this headless browser reported no WebGPU adapter, so
+rendering did not start. The visually inspected screenshot is at
+`/var/tmp/blender-webos-validation/blender-webos-blender.png`.
+
+Production deployment is not complete: `npx wrangler whoami` failed with
+Cloudflare API error 9109 (invalid access token) before any upload or Pages
+deployment. Rerun `packaging/publish-blender-web.sh` with valid Cloudflare
+credentials. The full non-coverage suite passed with 1,493 tests; focused
+registry/worker tests, lint, and build passed.
+The final coverage-mode rerun also hit a failure in the unrelated
+`tests/capture-apps.test.jsx` Pen interaction assertion; the full non-coverage
+suite passed before and after that rerun.
+`npm run ci` ran 1,489 tests but coverage ratchets failed (93.72% statements,
+88.31% branches, 93.46% functions, 95.24% lines) on this shared checkout with
+unrelated dirty mobile changes; the thresholds were not changed.
+
 On `dc8d8be`, clean `npm run ci` passed: ESLint, 95 test files / 1,478 tests,
 coverage at 98.88% statements / 94.86% branches / 98.95% functions / 99.91%
 lines, and production build. The clean Chromium sweep loaded WebOS but stalled
 before its first screenshot, so it was stopped after the boot wait; the
 dedicated Playwright Store install/launch flow passed earlier. Physical WebGPU
 certification remains unverified.
+
+## 2026-12-03 — Cloudflare credential audit
+
+Corrected the earlier assumption that no usable Cloudflare credential was
+available. The local environment contains three token variables: the values
+under `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ALL_ACCESS_TOKEN` each received
+HTTP 401 from Cloudflare's token verification endpoint. The value under
+`CLOUDFLARE_BUILD_TOKEN` received HTTP 200 with active status and was accepted
+by `npx wrangler whoami` when mapped to `CLOUDFLARE_API_TOKEN`.
+
+This verifies local token validity and account recognition only. Pages/R2
+write scope and the separate GitHub Actions `CLOUDFLARE_API_TOKEN` secret
+were not inspected; no secret values were printed or changed, and no deploy
+was attempted. Added the reusable procedure at
+[`../development/cloudflare-deployment-auth.md`](../development/cloudflare-deployment-auth.md).

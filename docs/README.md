@@ -17,6 +17,7 @@ This is the documentation entrypoint. The documentation is organized as a contex
 | development/setup.md | Local environment and commands |
 | development/quality.md | Required tests, CI and quality gates |
 | development/release.md | Versioning, packaging and deployment |
+| development/cloudflare-deployment-auth.md | Safe credential discovery and Cloudflare auth checks |
 | architecture/overview.md | Shell architecture |
 | architecture/bridge.md | App-to-shell bridge |
 | planning/webos-apps/ARCHITECTURE.md | Enforced source-module index |

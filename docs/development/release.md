@@ -24,7 +24,31 @@ packaging/fetch-apps.sh --app firecraft # one app
 - Adopting new upstream versions = registry rows + `fetch-apps.sh` list +
   `sw.js` cache-name bump, verified by `tests/registry-versions.test.js`.
 
+## Blender Web WASM app
+
+Blender Web runs at `blender-web-webos.pages.dev` and opens inside a WebOS app
+window as a cross-origin iframe. Keeping upstream HTML and scripts on a
+separate origin prevents them from accessing WebOS shell storage. Fetch the
+pinned HeyPuter Blender 5 build (GitHub release `1.0.0`, asset
+`blender8.tar.gz`) and deploy both Pages projects plus the large compressed
+runtime assets with:
+
+```bash
+packaging/fetch-blender-web.sh
+packaging/publish-blender-web.sh
+```
+
+The fetch script verifies the upstream SHA-256 and keeps the build under the
+ignored `apps/` directory. The app's Pages Worker serves `assets.tar.zst`
+(34 MiB) and `blender.wasm.zst` (24.6 MiB) from versioned keys in the
+`craftweb` R2 bucket, with byte-range support and no shared caching. The
+upstream GPL-2.0 license and corresponding source link ship beside the app.
+
 ## Site deploy
+
+Before deploying, follow [the Cloudflare credential procedure](cloudflare-deployment-auth.md).
+It distinguishes local environment tokens from the GitHub Actions secret used
+by the release workflow.
 
 ```bash
 cd webos && npm run build
