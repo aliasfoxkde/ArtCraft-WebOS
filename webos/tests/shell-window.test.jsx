@@ -316,6 +316,7 @@ describe('Window', () => {
       // Simulate the iframe sending exportPng back to the host
       const ev = new MessageEvent('message', {
         data: { source: 'firecraft', type: 'exportPng' },
+        origin: 'https://firecraft-web.pages.dev',
       });
       Object.defineProperty(ev, 'source', { value: frame.contentWindow });
       act(() => { window.dispatchEvent(ev); });
@@ -367,6 +368,17 @@ describe('EmbedFrame', () => {
     expect(onLoaded).toHaveBeenCalledOnce();
   });
 
+  it('grants WebGPU to Blender while keeping other embeds on the standard feature set', () => {
+    const blender = { ...embedApp, id: 'blender-web', url: 'https://blender-web-webos.pages.dev/', bridge: false };
+    const addListener = vi.spyOn(window, 'addEventListener');
+    const blenderFrame = mount(<EmbedFrame app={blender} />).container.querySelector('iframe');
+    expect(blenderFrame.getAttribute('allow')).toContain('webgpu');
+    expect(addListener.mock.calls.some(([eventName]) => eventName === 'message')).toBe(false);
+    addListener.mockRestore();
+    const regularFrame = mount(<EmbedFrame app={embedApp} />).container.querySelector('iframe');
+    expect(regularFrame.getAttribute('allow')).not.toContain('webgpu');
+  });
+
   it('an embed frame renders no dead error fallback (React never fires iframe error)', () => {
     const c = mount(<EmbedFrame app={embedApp} />);
     const frame = c.container.querySelector('iframe');
@@ -381,7 +393,7 @@ describe('EmbedFrame', () => {
     const postSpy = vi.spyOn(frame.contentWindow, 'postMessage').mockImplementation(() => {});
 
     // a sibling frame impersonating the app is ignored outright
-    const impostor = new MessageEvent('message', { data: { type: 'webos:file-get', id: 7 } });
+    const impostor = new MessageEvent('message', { data: { type: 'webos:file-get', id: 7 }, origin: 'https://friendly.example' });
     Object.defineProperty(impostor, 'source', { value: {} });
     fireEvent(window, impostor);
     await act(async () => {});
@@ -389,7 +401,7 @@ describe('EmbedFrame', () => {
     expect(postSpy).not.toHaveBeenCalled();
 
     // the frame itself gets its request served and the reply posted back
-    const real = new MessageEvent('message', { data: { type: 'webos:file-list', id: 8 } });
+    const real = new MessageEvent('message', { data: { type: 'webos:file-list', id: 8 }, origin: 'https://friendly.example' });
     Object.defineProperty(real, 'source', { value: frame.contentWindow });
     fireEvent(window, real);
     await act(async () => {});

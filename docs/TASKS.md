@@ -22,7 +22,7 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 | Capability-scoped AI copilot | Issue #18 | planning/AI-FIRST-ARCHITECTURE.md where present; issue #18 |
 | WASM Workbench | Issue #19 | Issue #19; distinguish wasm32 web apps from WASI and native |
 | Onboarding/persona flow | Issue #16 | Issue #16 and existing Welcome/persona modules |
-| Blender Web app catalog integration | User request (Dec 3, 2026) | [Session evidence](planning/SESSIONS.md#2026-12-03--blender-web-app-catalog-integration) |
+| Blender Web in-window WASM runtime | User request (Dec 3, 2026) | [Runtime and deployment evidence](planning/SESSIONS.md#2026-12-03--blender-web-wasm-runtime-integration) |
 
 ## Task record rules
 

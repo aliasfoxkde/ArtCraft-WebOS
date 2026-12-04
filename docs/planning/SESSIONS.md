@@ -740,3 +740,24 @@ write scope and the separate GitHub Actions `CLOUDFLARE_API_TOKEN` secret
 were not inspected; no secret values were printed or changed, and no deploy
 was attempted. Added the reusable procedure at
 [`../development/cloudflare-deployment-auth.md`](../development/cloudflare-deployment-auth.md).
+
+## 2026-12-03 — Mobile workspace implementation and commit preparation
+
+Implemented compact mobile shell bars, safe-area-aware drawers, mobile screen
+selection, recent-app and notification surfaces, edge-swipe navigation,
+mobile Back handling, and supporting account/backup/notification/screen/sensor
+modules. Added tests for those behaviors and hardened bridge payload size
+checks and backup credential filtering. The viewport now opts into display
+cutouts. The automatic first-gesture fullscreen behavior was removed; users
+can still invoke fullscreen through the explicit setting.
+
+Validation on this worktree: focused mobile and shell tests passed (88/88);
+ESLint passed; `git diff --check`, Shellcheck for the Blender scripts, and
+`node --check packaging/blender-web-worker.js` passed. Full `npm run ci`
+passed all 97 test files / 1,532 tests but failed the existing coverage floors:
+98.57% statements (98.6 required), 94.32% branches (94.85 required), 98.62%
+functions (98.8 required), and 99.76% lines (99.85 required). Floors were not
+lowered. Production build passed separately. Browser sweep automation stalled
+before producing its first screenshot, so no E2E pass or physical-device
+certification is claimed. Blender production publish remains blocked on
+verified Pages/R2 credentials.

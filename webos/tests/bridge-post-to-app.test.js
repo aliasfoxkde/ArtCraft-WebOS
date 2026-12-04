@@ -9,9 +9,13 @@ function makeFrame() {
     removeEventListener: (evt, _h) => { delete handlers[evt]; },
     postMessage: vi.fn(),
   };
-  const frame = { contentWindow };
-  const fire = (data, source = 'firecraft') =>
-    handlers['message']?.({ data: { ...data, source } });
+  const frame = { contentWindow, src: 'https://app.example/' };
+  const fire = (data, source = 'firecraft', opts = {}) =>
+    handlers['message']?.({
+      data: { ...data, source },
+      source: opts.eventSource ?? contentWindow,
+      origin: opts.origin ?? 'https://app.example',
+    });
   return { frame, contentWindow, fire };
 }
 
@@ -58,5 +62,39 @@ describe('postToApp', () => {
     fire({ requestId: 'wrong-id', ok: true }, 'firecraft');
     fire({ requestId: sentId, ok: true }, 'firecraft');
     await expect(p).resolves.toMatchObject({ ok: true });
+  });
+  it('posts to the app exact origin, never "*"', async () => {
+    const { frame, contentWindow } = makeFrame();
+    const p = postToApp(frame, { type: 'ping' }, 'firecraft', 50);
+    await expect(p).rejects.toThrow('timeout'); // no reply ever lands
+    expect(contentWindow.postMessage).toHaveBeenCalledWith(
+      expect.objectContaining({ source: 'webos-host', type: 'ping' }),
+      'https://app.example',
+    );
+  });
+
+  it('refuses to send when the frame origin cannot be pinned', async () => {
+    const { contentWindow } = makeFrame();
+    await expect(postToApp({ contentWindow }, { type: 'ping' }, 'firecraft', 1000))
+      .rejects.toThrow('cannot pin');
+    expect(contentWindow.postMessage).not.toHaveBeenCalled();
+  });
+
+  it('ignores replies whose origin is not the app origin', async () => {
+    const { frame, contentWindow, fire } = makeFrame();
+    let sentId;
+    contentWindow.postMessage.mockImplementation((msg) => { sentId = msg.requestId; });
+    const p = postToApp(frame, { type: 'ping' }, 'firecraft', 50);
+    fire({ requestId: sentId, ok: true }, 'firecraft', { origin: 'https://evil.example' });
+    await expect(p).rejects.toThrow('timeout');
+  });
+
+  it('ignores replies from a window other than the exact iframe window', async () => {
+    const { frame, contentWindow, fire } = makeFrame();
+    let sentId;
+    contentWindow.postMessage.mockImplementation((msg) => { sentId = msg.requestId; });
+    const p = postToApp(frame, { type: 'ping' }, 'firecraft', 50);
+    fire({ requestId: sentId, ok: true }, 'firecraft', { eventSource: {} });
+    await expect(p).rejects.toThrow('timeout');
   });
 });

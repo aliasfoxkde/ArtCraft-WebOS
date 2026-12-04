@@ -14,8 +14,8 @@ import { join } from 'node:path';
 
 const REPO = join(import.meta.dirname, '..', '..');
 const SIBLING_EXCLUDED = new Set(['node_modules', 'dist', 'coverage', 'apps', 'zed',
-  'lapce-ide', 'BrowserInBrowser', 'r2-blobs', 'zips', 'docs', 'packaging', 'webos', '.git']);
-const WALK_SKIP = new Set(['node_modules', 'dist', 'coverage', 'target', '.git']);
+  'lapce-ide', 'BrowserInBrowser', 'r2-blobs', 'zips', 'docs', 'packaging', 'webos', '.git', '.worktrees']);
+const WALK_SKIP = new Set(['node_modules', 'dist', 'coverage', 'target', '.git', '.worktrees']);
 
 // one-time index of every existing repo-relative path (this repo's tree plus
 // each craft sibling's tree), so reference checks are Set lookups instead of
@@ -57,7 +57,7 @@ const walk = (dir) => {
       if (['node_modules', 'dist', 'coverage'].includes(e.name)) continue;
       if (dir === REPO && ['cadcraft', 'designcraft', 'gridcraft', 'lightcraft', 'pdfcraft',
         'photocraft', 'vectorcraft', 'wordcraft', 'apps', 'zed', 'lapce-ide',
-        'BrowserInBrowser', 'r2-blobs', 'zips', '.git'].includes(e.name)) continue;
+        'BrowserInBrowser', 'r2-blobs', 'zips', '.git', '.worktrees'].includes(e.name)) continue;
       walk(p);
     } else if (e.name.endsWith('.md')) mdFiles.push(p);
   }

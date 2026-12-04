@@ -51,8 +51,9 @@
 
 <script type="module">
   // Minimal bridge client: one postMessage per request, matched by requestId.
-  // Embedded apps on OTHER origins do exactly this (targeting window.parent);
-  // this fixture is same-origin, so it also works when opened in a plain tab.
+  // Embedded apps on OTHER origins target the host window with the HOST's
+  // exact origin; this fixture is same-origin, so it also works when opened
+  // in a plain tab.
   const out = document.getElementById('out');
   const listEl = document.getElementById('files');
   const nameEl = document.getElementById('name');
@@ -68,6 +69,7 @@
       }, 3000);
       const onMsg = (event) => {
         const r = event.data;
+        if (event.origin !== window.location.origin) return; // only accept host replies
         if (!r || r.source !== 'webos-host' || r.requestId !== requestId) return;
         clearTimeout(timer);
         window.removeEventListener('message', onMsg);
@@ -75,7 +77,7 @@
         else reject(new Error(r.error ?? 'bridge error'));
       };
       window.addEventListener('message', onMsg);
-      window.parent.postMessage({ source: 'webos-app', requestId, type, ...payload }, '*');
+      window.parent.postMessage({ source: 'webos-app', requestId, type, ...payload }, window.location.origin);
     });
   }
 

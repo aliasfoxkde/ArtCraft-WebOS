@@ -2,19 +2,21 @@
 
 ## Active deployment work (2026-12-03)
 
-Blender Web is integrated as the upstream Blender 5 WebAssembly app in a
-cross-origin WebOS window. The verified release and isolated Pages/R2 publish
-pipeline are documented in [the Blender runtime session](SESSIONS.md#2026-12-03--blender-web-wasm-runtime-integration).
-Production is still pending: the 2026-12-03 release workflow failed with
+Blender Web is integrated in source as the upstream Blender 5 WebAssembly app
+in a cross-origin WebOS window. Fetch and isolated Pages/R2 publish scripts
+are implemented, but production deployment is not verified; the earlier
+2026-12-03 publish attempt failed with
 Cloudflare API error 9109. A local audit found `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ALL_ACCESS_TOKEN` return HTTP 401, while `CLOUDFLARE_BUILD_TOKEN`
 is active and accepted by Wrangler identity lookup. Its Pages/R2 write scopes
 and the independent GitHub Actions secret value remain unverified. Follow
 [the credential procedure](../development/cloudflare-deployment-auth.md)
-before the next publish. Headless browser verified app-window install and
-WASM/asset download but has no WebGPU adapter. Current full CI coverage
-ratchets also fail on this shared checkout; see the session record for exact
-rates and focused passing checks.
+before the next publish. A prior headless browser session installed the app
+and downloaded the WASM/assets but had no WebGPU adapter. In this checkout,
+mobile shell surfaces and behavior tests are in progress. Radial wheel,
+PointerEvent stylus adapter, complete visual-viewport/orientation behavior,
+physical-device certification, and a successful end-to-end browser sweep
+remain open. See the session record for current validation results.
 
 ## Current repository audit (2026-11-30)
 
@@ -60,7 +62,7 @@ of every working session. Plan-of-record for open work:
 
 ## Open (ordered; atomic tasks in HANDOFF.md)
 
-- [ ] **P17** Integration and mobile platform plan — audit and phased implementation plan recorded in [INTEGRATION-MOBILE-AGENT-PLAN.md](INTEGRATION-MOBILE-AGENT-PLAN.md). Runtime implementation has not started; the five requested agent skills are installed under [../../.agents/skills/](../../.agents/skills/).
+- [ ] **P17** Integration and mobile platform plan — audit and phased implementation plan recorded in [INTEGRATION-MOBILE-AGENT-PLAN.md](INTEGRATION-MOBILE-AGENT-PLAN.md). Mobile shell bars, drawers, navigation, screen selection and edge-swipe behavior are implemented in the current unmerged branch; full device adaptation, radial wheel, stylus input and physical certification remain open. The five requested agent skills are installed under [../../.agents/skills/](../../.agents/skills/).
 
 - [ ] **P15/P16** OSS-readiness refinements in
       [OSS-READINESS-PLAN.md](OSS-READINESS-PLAN.md) — dependency-review

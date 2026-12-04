@@ -1,7 +1,8 @@
 // File-storage bridge: path containment, trust checks, request dispatch.
 import { describe, it, expect, vi } from 'vitest';
 import {
-  appRoot, appOrigin, safeJoin, handleBridge, bridgeRequest, postToApp, MAX_SAVE,
+  appRoot, appOrigin, appSource, appBytePayload, safeJoin, handleBridge, bridgeRequest,
+  postToApp, isValidAppEvent, validateAppEnvelope, validateAppDocument, MAX_SAVE, MAX_APP_BYTES,
 } from '../src/os/bridge.js';
 
 const APP = { id: 'wordcraft', url: 'https://wordcraft-web.pages.dev/' };
@@ -145,7 +146,7 @@ describe('dispatch', () => {
 describe('bridgeRequest', () => {
   it('resolves the matching reply and ignores unrelated messages', async () => {
     const win = { postMessage: vi.fn() };
-    const p = bridgeRequest(win, { type: 'webos:file-list' }, 500);
+    const p = bridgeRequest(win, { type: 'webos:file-list' }, 500, 'https://webos.example');
     expect(win.postMessage).toHaveBeenCalledTimes(1);
     const sent = win.postMessage.mock.calls[0][0];
     expect(sent).toMatchObject({ source: 'webos-app', type: 'webos:file-list' });
@@ -158,7 +159,7 @@ describe('bridgeRequest', () => {
 
   it('rejects ok:false replies with the error text', async () => {
     const win = { postMessage: vi.fn() };
-    const p = bridgeRequest(win, { type: 'webos:file-open', path: 'x' }, 500);
+    const p = bridgeRequest(win, { type: 'webos:file-open', path: 'x' }, 500, 'https://webos.example');
     const { requestId } = win.postMessage.mock.calls[0][0];
     window.dispatchEvent(new MessageEvent('message', { data: { source: 'webos-host', requestId, ok: false, error: 'not found' } }));
     await expect(p).rejects.toThrow('not found');
@@ -167,7 +168,7 @@ describe('bridgeRequest', () => {
   it('times out when no reply ever lands, and stops listening', async () => {
     vi.useFakeTimers();
     const removeSpy = vi.spyOn(window, 'removeEventListener');
-    const p = bridgeRequest({ postMessage: vi.fn() }, { type: 'webos:file-list' }, 50);
+    const p = bridgeRequest({ postMessage: vi.fn() }, { type: 'webos:file-list' }, 50, 'https://webos.example');
     const assertion = expect(p).rejects.toThrow('bridge timeout');
     await vi.advanceTimersByTimeAsync(60);
     await assertion;
@@ -175,9 +176,18 @@ describe('bridgeRequest', () => {
     vi.useRealTimers();
     removeSpy.mockRestore();
   });
+
+  it('refuses to send when the target origin cannot be pinned', async () => {
+    const win = { postMessage: vi.fn() };
+    await expect(bridgeRequest(win, { type: 'webos:file-list' }, 100)).rejects.toThrow('unpinned origin');
+    await expect(bridgeRequest(win, { type: 'webos:file-list' }, 100, '')).rejects.toThrow('unpinned origin');
+    expect(win.postMessage).not.toHaveBeenCalled();
+  });
 });
 
 describe('bridge — residual defensive arms', () => {
+  const APP_SRC = 'https://app.example/';
+  const APP_ORIGIN = 'https://app.example';
   function makeFrame() {
     const handlers = {};
     const contentWindow = {
@@ -185,9 +195,13 @@ describe('bridge — residual defensive arms', () => {
       removeEventListener: (evt, _h) => { delete handlers[evt]; },
       postMessage: vi.fn(),
     };
-    const frame = { contentWindow };
-    const fire = (data, source = 'firecraft') =>
-      handlers['message']?.({ data: { ...data, source } });
+    const frame = { contentWindow, src: APP_SRC };
+    const fire = (data, source = 'firecraft', opts = {}) =>
+      handlers['message']?.({
+        data: { ...data, source },
+        source: opts.eventSource ?? contentWindow,
+        origin: opts.origin ?? APP_ORIGIN,
+      });
     return { frame, contentWindow, fire };
   }
 
@@ -223,7 +237,7 @@ describe('bridge — residual defensive arms', () => {
 
   it('bridgeRequest rejects with the generic message when ok is falsy without error', async () => {
     const win = { postMessage: vi.fn() };
-    const p = bridgeRequest(win, { type: 'webos:file-list' }, 500);
+    const p = bridgeRequest(win, { type: 'webos:file-list' }, 500, 'https://webos.example');
     const { requestId } = win.postMessage.mock.calls[0][0];
     window.dispatchEvent(new MessageEvent('message', { data: { source: 'webos-host', requestId, ok: false } }));
     await expect(p).rejects.toThrow('bridge error');
@@ -239,7 +253,7 @@ describe('bridge — residual defensive arms', () => {
       vi.stubGlobal('crypto', { ...globalThis.crypto, randomUUID: undefined });
     }
     const win = { postMessage: vi.fn() };
-    const p = bridgeRequest(win, { type: 'webos:file-list' }, 500);
+    const p = bridgeRequest(win, { type: 'webos:file-list' }, 500, 'https://webos.example');
     const sent = win.postMessage.mock.calls[0][0];
     expect(sent.requestId).toMatch(/^req-[a-z0-9]+$/u); // Math.random slice: no dashes after the prefix
     window.dispatchEvent(new MessageEvent('message', { data: { source: 'webos-host', requestId: sent.requestId, ok: true, payload: 1 } }));
@@ -261,5 +275,84 @@ describe('bridge — residual defensive arms', () => {
     fire({ requestId: 'nope', ok: true }, 'firecraft'); // wrong id
     fire({ requestId: sentId, ok: false }, 'firecraft'); // ok:false with no error → source fallback
     await expect(p).rejects.toThrow('firecraft error');
+  });
+});
+
+
+describe('app-protocol validation', () => {
+  const FAKE_WIN = {};
+  const FAKE_EVENT = { origin: ORIGIN, source: FAKE_WIN };
+
+  it('appSource prefers the declared marker and falls back to the app id', () => {
+    expect(appSource({ id: 'my-app', appSource: 'firecraft' })).toBe('firecraft');
+    expect(appSource({ id: 'my-app' })).toBe('my-app');
+    expect(appSource({ id: 'my-app', appSource: '  ' })).toBe('my-app');
+    expect(appSource({ id: '', })).toBeNull();
+    expect(appSource(null)).toBeNull();
+  });
+
+  it('isValidAppEvent passes only this app’s origin AND this app’s iframe window', () => {
+    expect(isValidAppEvent(FAKE_EVENT, APP, FAKE_WIN)).toBe(true);
+    // wrong origin
+    expect(isValidAppEvent({ ...FAKE_EVENT, origin: 'https://evil.example' }, APP, FAKE_WIN)).toBe(false);
+    // wrong source window
+    expect(isValidAppEvent({ ...FAKE_EVENT, source: {} }, APP, FAKE_WIN)).toBe(false);
+    // no frame window
+    expect(isValidAppEvent(FAKE_EVENT, APP, null)).toBe(false);
+    // no origin from the app url
+    expect(isValidAppEvent(FAKE_EVENT, { id: 'x', url: '' }, FAKE_WIN)).toBe(false);
+  });
+
+  it('appBytePayload normalizes byte containers and rejects junk', () => {
+    expect(appBytePayload(new Uint8Array([1, 2, 3]))).toBeInstanceOf(Uint8Array);
+    expect(appBytePayload(new ArrayBuffer(4)).byteLength).toBe(4);
+    expect(appBytePayload(new Uint16Array([0x1234])).byteLength).toBe(2);
+    expect(appBytePayload([1, 2, 3])).toBeInstanceOf(Uint8Array);
+    expect(appBytePayload([])).toBeNull();
+    expect(appBytePayload([1, 300])).toBeNull();
+    expect(appBytePayload('nope')).toBeNull();
+    expect(appBytePayload(null)).toBeNull();
+    expect(appBytePayload(42)).toBeNull();
+  });
+
+  it('appBytePayload rejects payloads over the cap', () => {
+    const over = new Uint8Array(MAX_APP_BYTES + 1);
+    expect(appBytePayload(over)).toBeNull();
+    expect(appBytePayload(over, 16)).toBeNull();
+    expect(appBytePayload(new Uint8Array(16), 16)).not.toBeNull();
+    let indexedReads = 0;
+    const oversizedArray = new Proxy(new Array(17).fill(0), {
+      get(target, key, receiver) {
+        if (/^\\d+$/.test(String(key))) indexedReads++;
+        return Reflect.get(target, key, receiver);
+      },
+    });
+    expect(appBytePayload(oversizedArray, 16)).toBeNull();
+    expect(indexedReads).toBe(0);
+  });
+
+  it('validateAppEnvelope rejects bad source and unknown types', () => {
+    expect(validateAppEnvelope({ source: 'firecraft', type: 'ready' }, 'firecraft')).not.toBeNull();
+    expect(validateAppEnvelope({ source: 'firecraft', type: 'bogus' }, 'firecraft')).toBeNull();
+    expect(validateAppEnvelope({ source: 'firecraft' }, 'firecraft')).not.toBeNull(); // type-less reply
+    expect(validateAppEnvelope({ source: 'other', type: 'ready' }, 'firecraft')).toBeNull();
+    expect(validateAppEnvelope({ type: 'ready' }, 'firecraft')).toBeNull(); // missing source tag
+    expect(validateAppEnvelope(null, 'firecraft')).toBeNull();
+    expect(validateAppEnvelope({ source: 'firecraft', type: 'ready' }, '')).toBeNull();
+  });
+
+  it('validateAppDocument validates source, type and payload size together', () => {
+    const bytes = new Uint8Array([1, 2, 3]);
+    expect(validateAppDocument({ source: 'firecraft', type: 'document', bytes }, 'firecraft'))
+      .toBeInstanceOf(Uint8Array);
+    // type-less reply with bytes is acceptable
+    expect(validateAppDocument({ source: 'firecraft', bytes }, 'firecraft')).toBeInstanceOf(Uint8Array);
+    // oversized payload rejected even with a valid envelope
+    const over = new Uint8Array(MAX_APP_BYTES + 1);
+    expect(validateAppDocument({ source: 'firecraft', type: 'png', bytes: over }, 'firecraft')).toBeNull();
+    // unknown type rejected
+    expect(validateAppDocument({ source: 'firecraft', type: 'bogus', bytes }, 'firecraft')).toBeNull();
+    // wrong source rejected
+    expect(validateAppDocument({ source: 'evil', type: 'document', bytes }, 'firecraft')).toBeNull();
   });
 });

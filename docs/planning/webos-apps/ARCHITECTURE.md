@@ -210,7 +210,7 @@ set of files on disk, so a new module cannot land undocumented and a
 deleted one cannot leave a stale row. Per-area detail lives in the
 sections above and below; this index is the complete file-level map.
 
-- `src/App.jsx` — desktop root: window list, icon drag-reorder, context menus, properties dialog, widget sidebar, mobile drawer, deep links
+- `src/App.jsx` — desktop root: multi-screen layout, window list, per-screen icon drag-reorder, context menus, properties dialog, widget sidebar, mobile shell, screen dots/top search, deep links
 - `src/main.jsx` — Vite entry: mounts the desktop into #root under the root ErrorBoundary
 - `src/styles.css` — shell chrome stylesheet (desktop, windows, taskbar, popups, persona skins); the desktop label block is parsed by tests/contrast-audit.test.js
 - `src/version.js` — single VERSION constant shown in the UI (bump alongside package.json and public/sw.js)
@@ -294,6 +294,11 @@ sections above and below; this index is the complete file-level map.
 - `src/apps/weather/manifest.js` — Weather plugin manifest (id, name, icon, default window size)
 - `src/apps/weather/weather.css` — Weather window styles (theme tokens only)
 - `src/os/LensFilters.jsx` — SVG filter chain that renders the lens displacement maps for the Liquid Glass refraction
+- `src/os/account.js` — local account identity (WebCrypto signup/login, no external services, local-only session)
+- `src/os/accountBackup.js` — cross-device encrypted preferences backup (AES-GCM-256 over a base64 envelope; credentials never export)
+- `src/os/notifications.js` — in-shell notification log (persisted, capped, no analytics); apps dispatch via `webos:notify`
+- `src/os/screens.js` — desktop screens: per-screen ordered icon lists, multi-screen migration/add/remove, Home 1..N naming
+- `src/os/sensors.js` — honest device status readers (battery/network/clock) — null when the browser doesn't expose the API
 - `src/os/bridge.js` — postMessage app-storage bridge (private /Apps/<id>/ folders) and the dev-driver bridge (evalAsync envelope, screenshots)
 - `src/os/db.js` — IndexedDB virtual disk (fileGet/filePut/fileList/…) shared by Files, Terminal and the bridge
 - `src/os/format.js` — shared byte/duration/number formatting helpers
@@ -311,6 +316,16 @@ sections above and below; this index is the complete file-level map.
 - `src/shell/Calendar.jsx` — tray calendar popup (month navigation, today highlight, day selection)
 - `src/shell/CompositeWallpaper.jsx` — renders the composited wallpaper layer from wpcompose specs (base, pattern, effect, floats)
 - `src/shell/ContextMenu.jsx` — global right-click system (data-cm="kind:arg" targets; the item builder is read at dispatch time via a ref mirror)
+- `src/shell/Discover.jsx` — Discover drawer (right): weather (honest fetch), storage, recents, coming-soon tiles
+- `src/shell/Drawers.jsx` — top/bottom drawers shell + QuickSettings (volume, fullscreen, theme) + QuickApps (recent apps)
+- `src/shell/EdgeSwipes.jsx` — document-level mobile gesture layer (edge swipes → drawers, horizontal swipe → screen switch)
+- `src/shell/MobileNav.jsx` — mobile bottom navigation (back / home / apps / switcher) with Android-like go-home semantics
+- `src/shell/NotesAI.jsx` — Notes & AI drawer (left): recent notes + honest AI-chat tile (no fake model)
+- `src/shell/NotificationPanel.jsx` — notification dropdown (persisted, per-item removal, clear-all)
+- `src/shell/RecentApps.jsx` — mobile switcher overlay (open windows, tap to focus + restore, close to kill)
+- `src/shell/ScreenDots.jsx` — desktop screen dots (one per Home screen + add)
+- `src/shell/StatusBar.jsx` — mobile top status bar (clock/battery/network/bell — '—' when unavailable)
+- `src/shell/TopSearchBar.jsx` — desktop search pill (opens Start menu with search focused)
 - `src/shell/EmbedFrame.jsx` — iframe host for plugin/external apps: bridge wiring, load-timeout honesty panel, file-storage glue
 - `src/shell/ErrorBoundary.jsx` — render-crash containment: soft per-window card + hard root boundary (a rejected lazy import never blanks the desktop)
 - `src/shell/FxWallpaper.jsx` — canvas FX wallpaper layer (pointer parallax, reduced-motion gates) sharing the wallpaper slot

@@ -29,7 +29,7 @@ describe('registry data integrity', () => {
       expect(a.description.length, `${a.id} description`).toBeGreaterThan(20);
       expect(a.rating === null || (a.rating >= 0 && a.rating <= 5), `${a.id} rating range`).toBe(true);
       expect(a.reviews, `${a.id} reviews`).toBeGreaterThanOrEqual(0);
-      expect(a.url, `${a.id} url`).toMatch(/^(https?:\/\/|bridge-demo\.html)/);
+      expect(a.url, `${a.id} url`).toMatch(/^(https?:\/\/|bridge-demo\.html|\/apps\/blender-web\/)/);
       expect(typeof a.embed, `${a.id} embed`).toBe('boolean');
     }
   });
@@ -47,16 +47,17 @@ describe('registry data integrity', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('offers Blender Web as an external App Store app from its official launcher', () => {
+  it('offers the isolated Blender WASM runtime as an in-window app', () => {
     const blender = STORE_APPS.find((app) => app.id === 'blender-web');
     expect(blender).toMatchObject({
       name: 'Blender Web',
-      url: 'https://developer.puter.com/labs/blender-web/',
+      url: import.meta.env.VITE_BLENDER_WEB_URL || 'https://blender-web-webos.pages.dev/',
       releasesUrl: 'https://github.com/HeyPuter/blender-wasm/releases',
-      embed: false,
+      embed: true,
+      bridge: false,
       category: 'Creative',
     });
-    expect(blender.description).toMatch(/software-rendering fallback/i);
+    expect(blender.description).toMatch(/WebAssembly/i);
     expect(existsSync(join(PUB, blender.icon))).toBe(true);
     expect(DEFAULT_APPS.some((app) => app.id === blender.id)).toBe(false);
   });
