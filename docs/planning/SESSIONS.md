@@ -1030,7 +1030,9 @@ floors remain unmet (98.61% statements, 94.36% branches, 98.67% functions,
 The `mobile-layout` Chromium sweep stalled during DevTools control after
 Chromium opened the built shell; the Playwright CLI snapshot also timed out at
 30 seconds. Processes started for these attempts were stopped. No physical
-device certification is claimed. No PR exists, and no merge, release, or
-Cloudflare deployment was attempted. Next: close coverage gaps, rerun focused
-and full E2E/visual checks, then commit/push and open a reviewable PR. The
-Cloudflare runbook notes GitHub Actions token scopes are not verified.
+device certification is claimed. Opened PR #90 against current `main` after
+commit `7eede18`; exact-head CI run `47280145183` and CodeQL run
+`47280145005` are pending. No merge, release, or Cloudflare deployment was
+attempted. Next: close coverage gaps, rerun focused and full E2E/visual checks,
+then refresh these receipts. The Cloudflare runbook notes GitHub Actions token
+scopes are not verified.
