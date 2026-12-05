@@ -116,3 +116,5 @@ and [session evidence](SESSIONS.md#2026-12-03--cloudflare-credential-audit).
 
 - Implemented local camera/voice capture, desktop groups and typeahead, Files navigation/filter improvements, mobile lifecycle fixes, and Blender deployment project correction on PR #90. Upstream Craft builds already come from GitHub release archives without forks; direct browser loading is blocked by ZIP/CORS constraints. Worker/R2 per-app subdomains remain the candidate to avoid the Pages project ceiling while preserving origin isolation.
 - Local CI passed (1,679 tests and coverage ratchets). Aegis candidate reviewed; browser visual pass, current PR checks, release and deployment remain outstanding. See [the active task](../tasks/active/WEBOS-APP-EXPERIENCE.md) and [hosting audit](../research/CRAFT-RELEASE-HOSTING-2026-12-05.md).
+
+- Follow-up: exact PR head `7bbfa04` passed CodeQL and all CI gates except two live FireCraft bridge checks (35/37 browser phases pass). The 390×844 screenshots and drawer geometry are verified; the mobile sheet footer overlap is fixed. Cloudflare write credentials remain unavailable; PR #90 stays open and no release/deployment occurred.
