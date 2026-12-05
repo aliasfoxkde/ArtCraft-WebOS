@@ -1286,9 +1286,15 @@ await phase('backup-restore-profile', async () => {
 // webos/scripts/screenshot-drive.mjs drove these by hand. They are automated
 // here so the coverage does not depend on a person remembering to run it.
 await phase('mobile-layout', async () => {
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 390, height: 844, deviceScaleFactor: 1, mobile: true,
+  });
+  await assertPoll(`window.innerWidth === 390 && window.innerHeight === 844`, 'mobile: browser viewport did not switch to 390×844');
   await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); return true; })()`);
   await evalJs(`__os.setUiMode('mobile')`);
   await wait(700);
+  const overflow = await evalJs(`document.documentElement.scrollWidth > window.innerWidth`);
+  if (overflow) throw new Error('mobile: shell overflows the 390px viewport horizontally');
   await assertPoll(`!!document.querySelector('#home-fab')`, 'mobile: no FAB in the dock');
   await shot('mobile-fab');
   await evalJs(`document.querySelector('#home-fab').click()`);
@@ -1305,6 +1311,9 @@ await phase('mobile-layout', async () => {
   await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); return true; })()`);
   await evalJs(`__os.setUiMode('auto')`);
   await wait(500);
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 1440, height: 900, deviceScaleFactor: 1, mobile: false,
+  });
 });
 
 await phase('window-tiling', async () => {

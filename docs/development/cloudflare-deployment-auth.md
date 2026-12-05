@@ -82,11 +82,11 @@ hash and service-worker cache version.
 
 ## Verified environment evidence
 
-On 2026-12-03, `CLOUDFLARE_API_TOKEN` and
-`CLOUDFLARE_ALL_ACCESS_TOKEN` were present but returned HTTP 401 from token
-verification. `CLOUDFLARE_BUILD_TOKEN` was also present, returned HTTP 200 with
-active status, and was accepted by `wrangler whoami` when mapped to
-`CLOUDFLARE_API_TOKEN`. This proves the local build token is active and
-associated with a Cloudflare account; its Pages/R2 write scopes and the
-GitHub Actions secret value were not verified. No deployment was attempted as
-part of this credential check.
+On 2026-12-05, `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ALL_ACCESS_TOKEN` returned HTTP 401 from token verification.
+`CLOUDFLARE_BUILD_TOKEN` returned HTTP 200 with active status and was accepted
+by `wrangler whoami` when mapped to `CLOUDFLARE_API_TOKEN`; it can list Pages
+projects and R2 inventory. Its Pages/R2 write scopes remain unverified; token
+metadata inspection returned 9109. The GitHub Actions secret value was not
+read or changed. No deployment was attempted because write access is not
+proven.
