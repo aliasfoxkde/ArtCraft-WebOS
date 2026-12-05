@@ -70,8 +70,8 @@ webos/src/
     ├── components.js         component barrel (imported by shell/Window.jsx)
     ├── browser/   Chromium-style tabs + history + address bar (tabs.js urls.js
     │              BrowserApp.jsx);
-    │              four-mode render stack — embed / direct frame / same-origin
-    │              Pages-Function proxy / honest hand-off (see BROWSER.md)
+    │              official embeds, permitted cross-origin frames, and
+    │              honest external hand-off (see docs/architecture/browser.md)
     ├── terminal/  { manifest.js, Terminal.jsx }
     ├── video/     { manifest.js, VideoApp.jsx }
     ├── files/     virtual-disk file manager (list/upload/rename/delete, device view
@@ -92,6 +92,10 @@ webos/src/
     │   ├── manifest.js api.js (geocode + forecast + WMO map) WeatherApp.jsx
     │   └── WxIcon.jsx      SVG glyphs — own module so the sidebar doesn't pull
     │                        the app chunk into the shell bundle
+    ├── camera/       Camera.jsx + manifest.js
+    ├── recorder/     Recorder.jsx + manifest.js
+    ├── media-capture/ MediaCapture.jsx + media-capture.css — user-triggered
+    │                   camera stills and microphone recordings saved locally
     └── calculator/
         ├── manifest.js
         ├── Calculator.jsx    mode tabs + provider
@@ -216,6 +220,12 @@ sections above and below; this index is the complete file-level map.
 - `src/version.js` — single VERSION constant shown in the UI (bump alongside package.json and public/sw.js)
 - `src/apps/components.js` — React component map for bundled plugins, keyed by app id — kept separate from manifests.js so the registry can import app data without pulling the component graph
 - `src/apps/manifests.js` — bundled plugin manifests (data only, no React), merged into the registry
+- `src/apps/camera/Camera.jsx` — camera UI wrapper for locally saved still capture
+- `src/apps/camera/manifest.js` — Camera plugin metadata with app identity, icon and window size
+- `src/apps/media-capture/MediaCapture.jsx` — user-triggered camera/microphone capture, local file save, permission errors and transcript captions
+- `src/apps/media-capture/media-capture.css` — responsive layout and controls for camera and recorder views
+- `src/apps/recorder/Recorder.jsx` — Voice Recorder UI wrapper for local audio capture
+- `src/apps/recorder/manifest.js` — Voice Recorder plugin metadata with app identity and window size
 - `src/apps/browser/BrowserApp.jsx` — browser window UI: tabs, per-site embed classification, history, reload
 - `src/apps/browser/manifest.js` — Browser plugin manifest (id, name, icon, default window size)
 - `src/apps/browser/tabs.js` — pure tab/window reducer (open/close/activate, per-tab history, mode overrides) unit-tested without a DOM
@@ -297,8 +307,6 @@ sections above and below; this index is the complete file-level map.
 - `src/apps/weather/manifest.js` — Weather plugin manifest (id, name, icon, default window size)
 - `src/apps/weather/weather.css` — Weather window styles (theme tokens only)
 - `src/os/LensFilters.jsx` — SVG filter chain that renders the lens displacement maps for the Liquid Glass refraction
-- `src/os/account.js` — local account identity (WebCrypto signup/login, no external services, local-only session)
-- `src/os/accountBackup.js` — cross-device encrypted preferences backup (AES-GCM-256 over a base64 envelope; credentials never export)
 - `src/os/notifications.js` — in-shell notification log (persisted, capped, no analytics); apps dispatch via `webos:notify`
 - `src/os/screens.js` — desktop screens: per-screen ordered icon lists, multi-screen migration/add/remove, Home 1..N naming
 - `src/os/sensors.js` — honest device status readers (battery/network/clock) — null when the browser doesn't expose the API

@@ -88,8 +88,8 @@ function StoreDetail({ app, onBack }) {
         <dt>Version</dt><dd>{app.version}</dd>
         <dt>Developer</dt><dd>{app.developer}</dd>
         <dt>Runs</dt><dd>{app.embed ? 'Inside WebOS (embedded)' : 'Outside WebOS (external launch)'}</dd>
-        <dt>Source</dt><dd><a href={app.url} target="_blank" rel="noopener noreferrer">{sourceHost(app.url)} ↗</a></dd>
-        {app.releasesUrl && <><dt>Releases</dt><dd><a href={app.releasesUrl} target="_blank" rel="noopener noreferrer">GitHub releases ↗</a></dd></>}
+        <dt>Source</dt><dd><a href={app.url} target="_blank" rel="noopener noreferrer">{sourceHost(app.url)} ↗ <span className="visually-hidden">(opens in a new tab)</span></a></dd>
+        {app.releasesUrl && <><dt>Releases</dt><dd><a href={app.releasesUrl} target="_blank" rel="noopener noreferrer">GitHub releases ↗ <span className="visually-hidden">(opens in a new tab)</span></a></dd></>}
         <dt>Storage</dt><dd>{installed ? 'Uses this browser’s local storage only' : 'Nothing installed yet'}</dd>
       </dl>
       {installed ? (

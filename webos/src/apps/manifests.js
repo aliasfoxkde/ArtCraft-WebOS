@@ -14,5 +14,7 @@ import notepad from './notepad/manifest.js';
 import taskmgr from './taskmgr/manifest.js';
 import snippet from './snippet/manifest.js';
 import cast from './cast/manifest.js';
+import camera from './camera/manifest.js';
+import recorder from './recorder/manifest.js';
 
-export const PLUGIN_APPS = [browser, terminal, video, calc, editor, weather, files, chat, photos, notepad, taskmgr, snippet, cast];
+export const PLUGIN_APPS = [browser, terminal, video, calc, editor, weather, files, chat, photos, notepad, taskmgr, snippet, cast, camera, recorder];

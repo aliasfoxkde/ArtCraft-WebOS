@@ -76,6 +76,7 @@ input:focus { outline: 1px solid var(--accent); }
 }
 .desk-icon:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--chrome-line); }
 .desk-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.desk-icon[data-key-selected="true"] { outline: 2px solid var(--accent); outline-offset: -2px; }
 .desk-icon img { width: 52px; height: 52px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.5)); }
 /* labels sit raw on the wallpaper, so contrast must not depend on it: the
    scrim pill guarantees ≥7:1 (AAA) over any background, light or dark */

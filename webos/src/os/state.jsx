@@ -74,10 +74,16 @@ const DEFAULT_UI = { scale: 1, anim: true, transparency: 1, radius: '', blur: ''
 // Out-of-the-box Start pins; users re-pin freely (StartMenu tiles, App.jsx
 // "Pin to Start"). Filtered to apps that actually exist at render time, so a
 // stale id (uninstalled mid-session) never renders a dead tile.
-export const DEFAULT_START_PINS = ['photocraft', 'vectorcraft', 'gridcraft', 'wordcraft', 'files', 'terminal', 'chat', 'chatgpt'];
+export const DEFAULT_START_PINS = ['photocraft', 'vectorcraft', 'gridcraft', 'wordcraft', 'files', 'terminal', 'calc'];
 const DEFAULT_TASKBAR = { position: 'bottom', align: 'left', iconSize: 'md', autohide: false, labels: true, clock24: false, showDate: true, pinned: [], startPins: [...DEFAULT_START_PINS] };
 const DEFAULT_WIDGETS = { enabled: ['weather', 'clock', 'battery', 'events', 'notes', 'storage', 'chat'] };
 const DEFAULT_DESKTOP = { iconSize: 'md', gap: 'normal', sort: 'custom' };
+const DEFAULT_GROUPS = [
+  { id: 'grp-office', name: 'Office', appIds: ['deckcraft', 'wordcraft', 'gridcraft'] },
+  { id: 'grp-productivity', name: 'Productivity', appIds: ['soundcraft', 'effectcraft', 'vectorcraft', 'lightcraft', 'designcraft', 'photocraft'] },
+  { id: 'grp-design', name: 'Design', appIds: ['cadcraft', 'solidcraft'] },
+  { id: 'grp-system', name: 'System', appIds: ['files', 'terminal', 'snippet', 'photos', 'editor', 'weather', 'calc', 'notepad', 'mail', 'browser', 'camera', 'recorder'] },
+];
 const DEFAULT_VOLUME = { level: 0.7, muted: false };
 // Screen saver: kind off|starfield|aurora|waves|mesh|matrix|photos|clock
 // ('tide'/'rain' are pre-rename aliases),
@@ -143,6 +149,11 @@ const withOrder = (state, order) => {
 
 const initial = () => {
   const { screens, activeScreenId } = loadScreens();
+  const savedGroups = load('groups', null);
+  const groups = Array.isArray(savedGroups) ? savedGroups : DEFAULT_GROUPS.map((group) => ({
+    ...group,
+    appIds: group.appIds.filter((id) => APP_INDEX.some((app) => app.id === id)),
+  }));
   return {
   installed: loadInstalled(),
   userApps: load('userapps', []), // custom apps added via right-click → Add app…
@@ -152,7 +163,7 @@ const initial = () => {
   theme: { ...DEFAULT_THEME, ...load('theme', {}) },
   ui: { ...DEFAULT_UI, ...load('ui', {}) },
   events: load('events', {}),
-  groups: load('groups', []), // desktop icon groups: [{ id, name, appIds }]
+  groups, // desktop icon groups: [{ id, name, appIds }]
   screens,
   activeScreenId,
   order: orderOf(screens, activeScreenId),

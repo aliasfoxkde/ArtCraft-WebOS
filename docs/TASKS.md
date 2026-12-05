@@ -1,7 +1,7 @@
 # Task index
 
 Status: active index<br>
-Last reviewed: 2026-12-04
+Last reviewed: 2026-12-05
 
 Use this page to route to actionable work. Detailed acceptance criteria live with each task; GitHub issues remain authoritative for issue state and discussion.
 
@@ -19,6 +19,8 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 - Mobile adaptive workspace and Blender WASM app integration is in progress on `integration/mobile-blender-release`, based on current `origin/main`. Coverage floors and browser E2E remain blocking; see [session evidence](planning/SESSIONS.md#2026-12-04--mobile-workspace-and-blender-integration). No release or deployment has been made.
 
 ## Existing product work
+
+- [WebOS app experience](tasks/active/WEBOS-APP-EXPERIENCE.md) — app grouping, local capture, Files filtering, desktop typeahead, browser/mobile validation, and release hosting audit.
 
 | Workstream | GitHub source | Plan/reference |
 |---|---|---|

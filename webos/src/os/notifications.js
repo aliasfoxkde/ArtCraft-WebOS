@@ -5,6 +5,18 @@
    and stores them. No analytics, no third party. */
 export const NOTIFICATIONS_KEY = 'webos.notifications';
 export const MAX_NOTIFICATIONS = 30;
+let fallbackId = 0;
+
+function notificationId() {
+  if (typeof globalThis.crypto?.randomUUID === 'function') return globalThis.crypto.randomUUID();
+  const bytes = new Uint8Array(16);
+  if (globalThis.crypto?.getRandomValues) {
+    globalThis.crypto.getRandomValues(bytes);
+    return [...bytes].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+  }
+  fallbackId += 1;
+  return `${Date.now().toString(36)}-${fallbackId.toString(36)}`;
+}
 
 export function loadNotifications() {
   try {
@@ -25,7 +37,7 @@ export function saveNotifications(list) {
 export function pushNotification(list, { title, body = '', appId = null } = {}) {
   if (!title || typeof title !== 'string') return list;
   const next = [
-    { id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`, title, body: String(body || ''), appId: appId || null, at: Date.now() },
+    { id: notificationId(), title, body: String(body || ''), appId: appId || null, at: Date.now() },
     ...list,
   ].slice(0, MAX_NOTIFICATIONS);
   return next;

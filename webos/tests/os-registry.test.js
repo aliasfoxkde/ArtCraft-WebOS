@@ -51,7 +51,7 @@ describe('registry data integrity', () => {
     const blender = STORE_APPS.find((app) => app.id === 'blender-web');
     expect(blender).toMatchObject({
       name: 'Blender Web',
-      url: import.meta.env.VITE_BLENDER_WEB_URL || 'https://blender-web-webos.pages.dev/',
+      url: import.meta.env.VITE_BLENDER_WEB_URL || 'https://blender-wasm.pages.dev/',
       releasesUrl: 'https://github.com/HeyPuter/blender-wasm/releases',
       embed: true,
       bridge: false,
@@ -65,6 +65,15 @@ describe('registry data integrity', () => {
   it('DEFAULT_APPS and STORE_APPS are disjoint (store apps install deliberately)', () => {
     const defIds = new Set(DEFAULT_APPS.map((a) => a.id));
     for (const a of STORE_APPS) expect(defIds.has(a.id), a.id).toBe(false);
+  });
+
+  it('keeps cross-origin services in Store and points SculptGL at its requested host', () => {
+    for (const id of ['music', 'youtube', 'discord', 'spotify', 'chatgpt']) {
+      expect(STORE_APPS.some((app) => app.id === id), id).toBe(true);
+      expect(DEFAULT_APPS.some((app) => app.id === id), id).toBe(false);
+    }
+    expect(STORE_APPS.find((app) => app.id === 'sculptgl').url).toBe('https://sculptgl-255.pages.dev/');
+    expect(STORE_APPS.find((app) => app.id === 'svgedit').url).toBe('https://svgedit-8ia.pages.dev/');
   });
 
   it('plugin manifests are defaults, not store entries', () => {

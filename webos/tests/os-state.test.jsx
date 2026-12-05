@@ -24,6 +24,7 @@ const stored = (k) => JSON.parse(localStorage.getItem(`webos.${k}`));
 
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem('webos.groups', JSON.stringify([]));
   cleanup();
   document.body.className = '';
   document.body.style.cssText = '';
@@ -43,6 +44,49 @@ describe('initial state + persistence load', () => {
     expect(cur.volume).toEqual({ level: 0.7, muted: false });
     expect(cur.saver.kind).toBe('off');
     expect(cur.widgets.enabled).toEqual(WIDGET_IDS);
+  });
+
+  it('seeds the requested desktop groups once with only registered apps', () => {
+    localStorage.removeItem('webos.groups');
+    mount();
+    expect(cur.groups.map(({ name }) => name)).toEqual(['Office', 'Productivity', 'Design', 'System']);
+    expect(cur.groups.find(({ name }) => name === 'Office').appIds).toEqual(['deckcraft', 'wordcraft', 'gridcraft']);
+    expect(localStorage.getItem('webos.groups')).toBeNull();
+  });
+
+  it('restores a saved home screen and falls back when its active id is stale', () => {
+    const screens = [
+      { id: 'screen-home', name: 'Home', order: ['files'] },
+      { id: 'screen-work', name: 'Work', order: ['calc'] },
+    ];
+    localStorage.setItem('webos.screens', JSON.stringify({ screens, activeScreenId: 'screen-work' }));
+    mount();
+    expect(cur.activeScreenId).toBe('screen-work');
+    expect(cur.order).toEqual(['calc']);
+    cleanup();
+    localStorage.setItem('webos.screens', JSON.stringify({ screens, activeScreenId: 'removed-screen' }));
+    mount();
+    expect(cur.activeScreenId).toBe('screen-home');
+    expect(cur.order).toEqual(['files']);
+  });
+
+  it('keeps the final home screen when asked to remove it', () => {
+    mount();
+    const initial = cur.screens;
+    act6((os) => os.removeScreen('screen-home'));
+    expect(cur.screens).toEqual(initial);
+  });
+
+  it('ignores empty notifications and repairs malformed legacy home-screen data', () => {
+    mount();
+    act6((os) => os.notify(null));
+    act(() => { document.dispatchEvent(new CustomEvent('webos:notify', { detail: null })); });
+    expect(cur.notifications).toEqual([]);
+    cleanup();
+    localStorage.setItem('webos.desktop.order', JSON.stringify('not-an-order'));
+    mount();
+    expect(cur.order).toEqual([]);
+    expect(cur.screens).toHaveLength(1);
   });
 
   it('the installed-list migration resets the legacy default catalog, keeps live lists', () => {
@@ -328,6 +372,7 @@ describe('state guards', () => {
 
 describe('desktop groups + order', () => {
   it('groups add/rename/remove, with order following add/remove', () => {
+    localStorage.setItem('webos.groups', JSON.stringify([]));
     mount();
     act6((o) => o.addGroup({ id: 'grp1', name: 'Games', appIds: ['g2048'] }));
     expect(cur.groups).toEqual([{ id: 'grp1', name: 'Games', appIds: ['g2048'] }]);

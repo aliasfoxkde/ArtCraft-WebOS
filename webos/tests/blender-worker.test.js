@@ -4,7 +4,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import worker from '../../packaging/blender-web-worker.js';
 
-const SITE = 'https://blender-web-webos.pages.dev';
+const SITE = 'https://blender-wasm.pages.dev';
 const request = (path, init = {}) => new Request(`${SITE}${path}`, init);
 
 describe('isolated Blender Pages Worker', () => {

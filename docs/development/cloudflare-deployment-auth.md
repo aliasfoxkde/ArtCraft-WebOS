@@ -57,10 +57,10 @@ CLOUDFLARE_API_TOKEN="$CLOUDFLARE_BUILD_TOKEN" npx wrangler whoami
 
 Keep the terminal output private because Wrangler may display account or user
 identity. A successful token verification or `whoami` is not sufficient to
-claim deployment access. Confirm the token grants the required account-scoped
-Pages write permission; Blender runtime publishing also needs write access to
-the `craftweb` R2 bucket. Never grant broader access just to clear a failed
-deploy.
+claim deployment access. Confirm the token grants account-scoped Pages write
+permission for `artcraft-webos` and the existing `blender-wasm` project, plus
+object read/write access to the `craftweb` R2 bucket. Never grant broader
+access just to clear a failed deploy.
 
 ## GitHub Actions and local deployments
 

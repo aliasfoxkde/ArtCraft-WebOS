@@ -183,6 +183,8 @@ export default function App() {
   const [allApps, setAllApps] = useState(false); // the full-screen app drawer
   const [switcherOpen, setSwitcherOpen] = useState(false); // recent-apps overlay
   const [openGroupId, setOpenGroupId] = useState(null);
+  const [keyboardSelection, setKeyboardSelection] = useState(null);
+  const typeahead = useRef({ letter: '', at: 0 });
   // First-run welcome: skipped for ?open= deep links (app-first UX), reopenable
   // from Settings → About via the webos:welcome event.
   const [welcome, setWelcome] = useState(() =>
@@ -260,6 +262,28 @@ export default function App() {
   const activeScreen = screens[activeIndex] || screens[0];
   const entries = entriesFor(activeScreen?.order || []);
   const entriesByScreen = new Map(screens.map((s) => [s.id, entriesFor(s.order || [])]));
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (os.mobile || overlays || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target;
+      if (target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName || '')) return;
+      if (event.key.length !== 1 || !/[a-z0-9]/i.test(event.key)) return;
+      const now = Date.now();
+      const letter = now - typeahead.current.at < 900 && typeahead.current.letter === event.key.toLocaleLowerCase()
+        ? typeahead.current.letter : event.key.toLocaleLowerCase();
+      typeahead.current = { letter, at: now };
+      const candidates = entries.filter((entry) => (entry.kind === 'app' ? entry.app.name : entry.group.name).toLocaleLowerCase().startsWith(letter));
+      if (!candidates.length) return;
+      const current = candidates.findIndex((entry) => entry.id === keyboardSelection);
+      const next = candidates[(current + 1) % candidates.length];
+      setKeyboardSelection(next.id);
+      document.querySelector(`[data-desktop-entry="${CSS.escape(next.id)}"]`)?.focus();
+      event.preventDefault();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [entries, keyboardSelection, overlays, os.mobile]);
 
   const togglePin = useCallback((appId) => {
     const cur = os.taskbar.pinned || [];
@@ -540,9 +564,19 @@ export default function App() {
       drag.current = { order: ids };
       os.setOrder(ids);
     };
+    const cancel = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', cancel);
+      el.classList.remove('dragging');
+      document.querySelector('#task-apps')?.classList.remove('drop-hint');
+      document.querySelector(`#screens-track > .screen-page:nth-child(${activeIndex + 1}) .icon-grid .desk-icon.drop-hint`)?.classList.remove('drop-hint');
+      drag.current = null;
+    };
     const up = (ev) => {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', cancel);
       el.classList.remove('dragging');
       document.querySelector('#task-apps')?.classList.remove('drop-hint');
       document.querySelector(`#screens-track > .screen-page:nth-child(${activeIndex + 1}) .icon-grid .desk-icon.drop-hint`)?.classList.remove('drop-hint');
@@ -568,6 +602,7 @@ export default function App() {
     };
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', cancel);
   };
 
   const iconClick = (id) => {
@@ -618,6 +653,8 @@ export default function App() {
             <button
               key={e.id}
               className="desk-icon group-tile"
+              data-desktop-entry={e.id}
+              data-key-selected={keyboardSelection === e.id ? 'true' : undefined}
               data-gid={e.id}
               data-cm={`group:${e.id}`}
               onPointerDown={(ev) => beginIconDrag(ev, e.id)}
@@ -637,6 +674,8 @@ export default function App() {
             <button
               key={e.id}
               className="desk-icon"
+              data-desktop-entry={e.id}
+              data-key-selected={keyboardSelection === e.id ? 'true' : undefined}
               data-cm={`icon:${e.id}`}
               onPointerDown={(ev) => beginIconDrag(ev, e.id)}
               onClick={() => iconClick(e.id)}

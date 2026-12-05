@@ -33,6 +33,7 @@ const ctx2d = () => new Proxy({}, {
 
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem('webos.groups', JSON.stringify([]));
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function mt() { return rectOf(this); });
   Reflect.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
     value: (type) => (type === '2d' ? ctx2d() : null), configurable: true, writable: true,
@@ -277,6 +278,21 @@ describe('icon drag machine', () => {
     drag(iconOf('calc'), 10, 1150, 300, 2010); // down into the taskbar band
     expect(osNow().taskbar.pinned).toContain('calc');
     expect(osNow().windows).toHaveLength(0); // no launch, no reorder
+  });
+
+  it('cancels an interrupted drag without pinning or reordering the app', () => {
+    const os = setup();
+    act(() => { os.setOrder(['calc', 'editor', 'files']); });
+    const before = osNow().order;
+    const icon = iconOf('editor');
+    press(icon, 'pointerdown', 10, 1150);
+    press(window, 'pointermove', 10, 1160);
+    press(window, 'pointercancel', 10, 1160);
+    press(window, 'pointermove', 300, 2010);
+    press(window, 'pointerup', 300, 2010);
+    expect(osNow().order).toEqual(before);
+    expect(osNow().taskbar.pinned).not.toContain('editor');
+    expect(icon.classList.contains('dragging')).toBe(false);
   });
 
   it('the click after a real drag is swallowed (no accidental launch)', () => {

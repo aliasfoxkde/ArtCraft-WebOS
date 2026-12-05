@@ -79,7 +79,7 @@ export function QuickAppsDrawer({ onClose, onAllApps }) {
       <div className="qa-pins">
         {pins.map((app) => (
           <button key={app.id} className="qa-app" onClick={() => { onClose(); os.launch(app.id); }} title={app.name}>
-            <img src={app.icon} alt="" />
+            <img src={app.icon} alt="" width="42" height="42" />
             <span className="qa-lbl">{app.name}</span>
           </button>
         ))}

@@ -428,6 +428,8 @@ describe('AppStore', () => {
     const releases = [...c.container.querySelectorAll('.store-detail a')]
       .find((link) => link.textContent.includes('GitHub releases'));
     expect(releases?.getAttribute('href')).toBe('https://github.com/HeyPuter/blender-wasm/releases');
+    expect(releases?.textContent).toContain('opens in a new tab');
+    expect(c.getByRole('link', { name: /GitHub releases.*opens in a new tab/ })).toBe(releases);
   });
 
   it('omits the releases link for apps without release metadata', () => {

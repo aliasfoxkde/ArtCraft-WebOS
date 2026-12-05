@@ -24,7 +24,7 @@ export default function RecentApps({ onClose }) {
                 className="ra-tile"
                 onClick={() => { os.minimize(w.id, true); os.focus(w.id); onClose(); }}
               >
-                <img src={app?.icon || ''} alt="" />
+                <img src={app?.icon || ''} alt="" width="44" height="44" />
                 <span className="ra-name">{app?.name || w.appId}</span>
                 <span className="ra-meta">{w.min ? 'Minimized' : 'Running'}</span>
               </button>

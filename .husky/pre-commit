@@ -14,7 +14,12 @@ cd "$root"
 
 staged_src="$(git diff --cached --name-only | grep -E '^webos/(src|tests)/.*\.(js|jsx|mjs|cjs|ts|tsx|mts|cts)$' | sed 's|^webos/||' | tr '\n' ' ')"
 
-if [ -z "$staged_src" ]; then
+set --
+for file in $staged_src; do
+  [ -f "$file" ] && set -- "$@" "$file"
+done
+
+if [ "$#" -eq 0 ]; then
   echo "webos: no source or test changes staged — skipping eslint"
   exit 0
 fi
@@ -25,4 +30,4 @@ if [ ! -f "$root/webos/node_modules/.bin/eslint" ]; then
 fi
 
 cd "$root/webos"
-node node_modules/.bin/eslint $staged_src --max-warnings 0
+node node_modules/.bin/eslint "$@" --max-warnings 0

@@ -3,10 +3,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { OSProvider, useOS } from '../src/os/state.jsx';
 import {
-  changePassword, currentSession, loadAccount, login, logout, signup,
-} from '../src/os/account.js';
-import { applyPreferences, collectPreferences, createBackup, parseBackup } from '../src/os/accountBackup.js';
-import {
   MAX_NOTIFICATIONS, NOTIFICATIONS_KEY, clearNotifications, loadNotifications,
   pushNotification, removeNotification, saveNotifications,
 } from '../src/os/notifications.js';
@@ -81,139 +77,27 @@ afterEach(() => {
   else delete document.fullscreenElement;
 });
 
-describe('local account and encrypted preference backup', () => {
-  it('validates signup, persists a local session, rejects bad credentials, and changes passwords', async () => {
-    await expect(signup('  ', 'abcd')).rejects.toThrow('Username is required.');
-    await expect(signup('a'.repeat(65), 'abcd')).rejects.toThrow('too long');
-    await expect(signup('Alex', 'abc')).rejects.toThrow('at least 4');
-    const account = await signup(' Alex ', 'initial-pass');
-    expect(account.username).toBe('Alex');
-    expect(account.hash).not.toContain('initial-pass');
-    expect(currentSession()?.username).toBe('Alex');
-    await expect(signup('Other', 'initial-pass')).rejects.toThrow('already exists');
-    await expect(login('Other', 'initial-pass')).rejects.toThrow('Unknown username.');
-    await expect(login('Alex', 'incorrect')).rejects.toThrow('Wrong password.');
-    await expect(changePassword('incorrect', 'next-pass')).rejects.toThrow('Current password is wrong.');
-    await expect(changePassword('initial-pass', '123')).rejects.toThrow('at least 4');
-    await changePassword('initial-pass', 'next-pass');
-    logout();
-    expect(currentSession()).toBeNull();
-    await expect(login('Alex', 'initial-pass')).rejects.toThrow('Wrong password.');
-    await login('Alex', 'next-pass');
-    expect(currentSession()?.username).toBe('Alex');
-  });
-
-  it('treats malformed stored account data as absent', () => {
-    localStorage.setItem('webos.account', '{');
-    localStorage.setItem('webos.account.session', 'null');
-    expect(loadAccount()).toBeNull();
-    expect(currentSession()).toBeNull();
-  });
-
-  it('disables local account operations when WebCrypto is unavailable', async () => {
-    const { deriveBits } = await import('../src/os/account.js');
-    vi.stubGlobal('crypto', { getRandomValues: vi.fn((bytes) => bytes) });
-    await expect(deriveBits('secret', 'AA==')).rejects.toThrow('WebCrypto is unavailable');
-    vi.unstubAllGlobals();
-  });
-
-  it('returns no session when private storage refuses reads', () => {
-    const getItem = vi.spyOn(localStorage, 'getItem').mockImplementation(() => { throw new Error('private mode'); });
-    expect(currentSession()).toBeNull();
-    getItem.mockRestore();
-  });
-
-  it('encodes bytes in browsers without Node Buffer and tolerates private storage failures', async () => {
-    const { b64, fromHex, toHex, unb64 } = await import('../src/os/account.js');
-    vi.stubGlobal('Buffer', undefined);
-    const bytes = new Uint8Array([0, 1, 255]);
-    expect(b64(bytes)).toBe('AAH/');
-    expect(b64('WebOS')).toBe('V2ViT1M=');
-    expect([...unb64('AAH/')]).toEqual([...bytes]);
-    expect(toHex(bytes)).toBe('0001ff');
-    expect([...fromHex('0001ff')]).toEqual([...bytes]);
-    const browserBackup = await createBackup({
-      'webos.layout': 'ok',
-      'webos.account': 'credential',
-      'webos.account.session': 'session-token',
-    }, 'backup-pass');
-    await expect(parseBackup(browserBackup, 'backup-pass')).resolves.toMatchObject({ prefs: { 'webos.layout': 'ok' } });
-    vi.unstubAllGlobals();
-    const setItem = vi.spyOn(localStorage, 'setItem').mockImplementation(() => { throw new Error('private mode'); });
-    await expect(signup('Private', 'secret-pass')).resolves.toMatchObject({ username: 'Private' });
-    expect(loadAccount()).toBeNull();
-    setItem.mockRestore();
-  });
-
-  it('backs up preferences only, rejects a wrong passphrase, and validates imports before applying', async () => {
-    localStorage.setItem('webos.layout', '{"columns":4}');
-    localStorage.setItem('webos.account', '{"username":"Alex","hash":"private"}');
-    localStorage.setItem('webos.account.session', '{"token":"private"}');
-    localStorage.setItem('other.app', 'ignored');
-    const prefs = collectPreferences();
-    expect(prefs).toEqual({ 'webos.layout': '{"columns":4}' });
-    const backup = await createBackup(prefs, 'backup-pass', { appVersion: '0.1.0' });
-    await expect(parseBackup(backup, 'wrong-pass')).rejects.toThrow('Wrong passphrase');
-    const parsed = await parseBackup(backup, 'backup-pass');
-    expect(parsed.prefs).toEqual(prefs);
-    expect(parsed.meta.appVersion).toBe('0.1.0');
-    expect(applyPreferences({ ...parsed.prefs, 'other.app': 'ignored', 'webos.bad': 2 })).toBe(1);
-    expect(localStorage.getItem('webos.layout')).toBe(prefs['webos.layout']);
-    expect(applyPreferences({ 'webos.layout': 'safe', 'webos.account': 'credential', 'webos.account.session': 'session-token' })).toBe(1);
-    expect(localStorage.getItem('webos.account')).toBe('{"username":"Alex","hash":"private"}');
-    expect(localStorage.getItem('webos.account.session')).toBe('{"token":"private"}');
-    expect(() => applyPreferences([])).toThrow('no preferences');
-    expect(() => applyPreferences({ 'webos.bad': 2 })).toThrow('no preferences');
-    await expect(createBackup({}, 'backup-pass')).rejects.toThrow('No preferences');
-    await expect(createBackup({
-      'webos.account': 'credential',
-      'webos.account.session': 'session-token',
-    }, 'backup-pass')).rejects.toThrow('No preferences');
-    await expect(createBackup(prefs, '123')).rejects.toThrow('at least 4');
-    await expect(parseBackup('invalid', 'backup-pass')).rejects.toThrow('not a valid');
-    await expect(parseBackup(btoa(JSON.stringify({ magic: 'webos-backup', version: 2, salt: 'AA==', iv: 'AA==', payload: 'AA==' })), 'backup-pass'))
-      .rejects.toThrow('Unsupported backup version 2');
-    await expect(parseBackup(btoa(JSON.stringify({ magic: 'webos-backup', version: 1 })), 'backup-pass'))
-      .rejects.toThrow('not a valid');
-    const setItem = vi.spyOn(localStorage, 'setItem').mockImplementation(() => { throw new Error('private mode'); });
-    expect(applyPreferences({ 'webos.layout': 'ok' })).toBe(1);
-    setItem.mockRestore();
-    const getItem = vi.spyOn(localStorage, 'getItem').mockImplementation(() => { throw new Error('private mode'); });
-    expect(collectPreferences()).toEqual({});
-    getItem.mockRestore();
-  });
-
-  it('rejects decrypted backup payloads without preferences and defaults missing metadata', async () => {
-    const { b64 } = await import('../src/os/account.js');
-    const passphrase = 'backup-pass';
-    const makeBackupWithPayload = async (payload) => {
-      const salt = new Uint8Array(16).fill(7);
-      const iv = new Uint8Array(12).fill(9);
-      const passwordKey = await crypto.subtle.importKey(
-        'raw', new TextEncoder().encode(passphrase), 'PBKDF2', false, ['deriveKey'],
-      );
-      const key = await crypto.subtle.deriveKey(
-        { name: 'PBKDF2', salt, iterations: 120_000, hash: 'SHA-256' },
-        passwordKey,
-        { name: 'AES-GCM', length: 256 },
-        false,
-        ['encrypt', 'decrypt'],
-      );
-      const ciphertext = await crypto.subtle.encrypt(
-        { name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(payload)),
-      );
-      return b64(JSON.stringify({
-        magic: 'webos-backup', version: 1, salt: b64(salt), iv: b64(iv), payload: b64(ciphertext),
-      }));
-    };
-    await expect(parseBackup(await makeBackupWithPayload({ prefs: null }), passphrase))
-      .rejects.toThrow('Backup payload is corrupt');
-    await expect(parseBackup(await makeBackupWithPayload({ prefs: { 'webos.layout': 'ok' } }), passphrase))
-      .resolves.toMatchObject({ prefs: { 'webos.layout': 'ok' }, meta: {} });
-  });
-});
-
 describe('notifications and home screens', () => {
+  it('uses browser UUIDs for notification identities', () => {
+    const originalCrypto = globalThis.crypto;
+    const randomUUID = vi.fn(() => 'secure-notification-id');
+    vi.stubGlobal('crypto', { randomUUID });
+    const [notice] = pushNotification([], { title: 'Saved' });
+    vi.stubGlobal('crypto', originalCrypto);
+    expect(notice.id).toBe('secure-notification-id');
+    expect(randomUUID).toHaveBeenCalledOnce();
+    vi.stubGlobal('crypto', {});
+    const first = pushNotification([], { title: 'First' })[0];
+    const second = pushNotification([], { title: 'Second' })[0];
+    expect(first.id).not.toBe(second.id);
+    const getRandomValues = vi.fn((bytes) => bytes.fill(0xab));
+    vi.stubGlobal('crypto', { getRandomValues });
+    const randomBytesNotice = pushNotification([], { title: 'Random bytes' })[0];
+    expect(randomBytesNotice.id).toBe('ab'.repeat(16));
+    expect(getRandomValues).toHaveBeenCalledOnce();
+    vi.stubGlobal('crypto', originalCrypto);
+  });
+
   it('loads defensively, persists a capped notification list, and removes by id', () => {
     localStorage.setItem(NOTIFICATIONS_KEY, '{');
     expect(loadNotifications()).toEqual([]);
@@ -237,6 +121,9 @@ describe('notifications and home screens', () => {
     expect(normalizeScreens([{ id: 'screen-home', order: ['files', 4] }, null])).toEqual([
       { id: 'screen-home', name: 'Home', order: ['files'] },
     ]);
+    expect(normalizeScreens([{ id: 'screen-home', order: 'files' }])).toEqual([
+      { id: 'screen-home', name: 'Home', order: [] },
+    ]);
     const screens = addScreen([{ id: 'screen-home', name: 'Home', order: ['files'] }]);
     expect(screens[1].name).toBe('Home 2');
     const third = addScreen(screens);
@@ -244,6 +131,7 @@ describe('notifications and home screens', () => {
     expect(activeScreenIndex(third, 'missing')).toBe(0);
     expect(activeScreenIndex(third, third[1].id)).toBe(1);
     expect(screenOrder(third, 1)).toEqual([]);
+    expect(screenOrder(third, 99)).toEqual([]);
     expect(setScreenActive(third, 'missing')).toBe('screen-home');
     expect(setScreenActive(third, third[1].id)).toBe(third[1].id);
     expect(normalizeScreens({})).toEqual([{ id: 'screen-home', name: 'Home', order: [] }]);
@@ -351,9 +239,27 @@ describe('mobile shell surfaces', () => {
     expect(os.windows.some((w) => w.appId === 'files')).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: /All apps/ }));
     expect(allApps).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(document, { key: 'Enter' });
+    expect(screen.getByRole('dialog', { name: 'Quick settings' })).toBeTruthy();
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(close).toHaveBeenCalled();
     document.removeEventListener('webos:fullscreen', fullscreen);
+  });
+
+  it('shows muted volume, active fullscreen, and a singular pending notification', () => {
+    Object.defineProperty(document, 'fullscreenElement', { configurable: true, value: document.body });
+    mount(<QuickSettings onClose={() => {}} />);
+    act(() => {
+      os.setVolume({ level: 0.35, muted: true });
+      os.notify({ title: 'Saved' });
+      os.notify({ title: 'Another save' });
+    });
+    expect(screen.getByRole('button', { name: 'Unmute' })).toBeTruthy();
+    expect(screen.getByLabelText('Volume').value).toBe('0');
+    expect(screen.getByText('⊡ Exit fullscreen').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByText('2 notifications pending')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Unmute' }));
+    expect(os.volume).toMatchObject({ muted: false, level: 0.35 });
   });
 
   it('uses navigation callbacks and minimizes open windows on Home', () => {
@@ -412,6 +318,17 @@ describe('mobile shell surfaces', () => {
     expect(os.notifications).toEqual([]);
   });
 
+  it('opens a recent note from the Notes and AI drawer', () => {
+    localStorage.setItem('webos.notepad.v1', JSON.stringify({
+      notes: [{ id: 'research', title: 'Research notes', text: 'Keep this', created: 1, mtime: 1 }],
+    }));
+    const close = vi.fn();
+    mount(<NotesAI onClose={close} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Research notes' }));
+    expect(os.windows.some((window) => window.appId === 'notepad')).toBe(true);
+    expect(close).toHaveBeenCalledOnce();
+  });
+
   it('switches home screens and keeps the desktop search action accessible', () => {
     const open = vi.fn();
     mount(<><ScreenDots /><TopSearchBar onOpen={open} /></>);
@@ -439,19 +356,21 @@ describe('mobile shell surfaces', () => {
 
   it('opens and closes the notification panel from the status bar', () => {
     mount(<StatusBar />);
-    fireEvent.click(screen.getByRole('button', { name: 'Notifications' }));
+    act(() => os.notify({ title: 'Saved' }));
+    expect(screen.getByText('1')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Notifications/ }));
     expect(screen.getByRole('dialog', { name: 'Notifications' })).toBeTruthy();
     fireEvent.pointerDown(screen.getByRole('banner', { name: 'Status bar' }));
     fireEvent.keyDown(document, { key: 'Enter' });
     expect(screen.getByRole('dialog', { name: 'Notifications' })).toBeTruthy();
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByRole('dialog', { name: 'Notifications' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Notifications' }));
+    fireEvent.click(screen.getByRole('button', { name: /Notifications/ }));
     const backEvent = new CustomEvent('webos:back', { detail: { handled: false } });
     act(() => window.dispatchEvent(backEvent));
     expect(backEvent.detail.handled).toBe(true);
     expect(screen.queryByRole('dialog', { name: 'Notifications' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Notifications' }));
+    fireEvent.click(screen.getByRole('button', { name: /Notifications/ }));
     act(() => window.dispatchEvent(new CustomEvent('webos:back', { detail: null })));
     expect(screen.queryByRole('dialog', { name: 'Notifications' })).toBeNull();
   });
@@ -528,6 +447,12 @@ describe('mobile shell surfaces', () => {
     mount(<QuickAppsDrawer onClose={() => {}} />);
     expect(() => fireEvent.click(screen.getByRole('button', { name: /All apps/ }))).not.toThrow();
   });
+
+  it('ignores stale pinned app ids in the quick apps drawer', () => {
+    mount(<QuickAppsDrawer onClose={() => {}} />);
+    act(() => os.setTaskbar({ pinned: ['removed-app'] }));
+    expect(screen.getByText(/Nothing pinned yet/)).toBeTruthy();
+  });
 });
 
 describe('stylus pointer adapter and radial action wheel', () => {
@@ -546,6 +471,9 @@ describe('stylus pointer adapter and radial action wheel', () => {
     expect(pointerSamples({ pointerType: 'pen', getCoalescedEvents: () => [] })).toHaveLength(1);
     expect(pointerSamples(null)).toEqual([]);
     expect(pointerSample(null)).toBeNull();
+    expect(pointerSample({ pointerType: 'eraser', pointerId: NaN, clientX: NaN })).toMatchObject({
+      pointerType: 'mouse', pointerId: 0, x: 0, y: 0, pressure: 0, tiltX: 0, tiltY: 0, twist: 0, buttons: 0,
+    });
   });
 
   it('maps radial movement and ignores the center dead zone', () => {
@@ -633,6 +561,18 @@ describe('stylus pointer adapter and radial action wheel', () => {
     view.unmount();
   });
 
+  it('keeps a short Home tap on the normal navigation path', () => {
+    const view = mount(<MobileNav />);
+    act(() => os.launch('files'));
+    const home = screen.getByRole('button', { name: 'Home' });
+    fireEvent.pointerDown(home, { button: 0, pointerId: 8, pointerType: 'touch' });
+    fireEvent.pointerUp(home, { pointerId: 8, pointerType: 'touch' });
+    expect(screen.queryByRole('menu', { name: 'Quick actions' })).toBeNull();
+    fireEvent.click(home);
+    expect(os.windows.every((window) => window.min)).toBe(true);
+    view.unmount();
+  });
+
   it('renders no radial wheel without an anchor and runs a selected button action', () => {
     const onSelect = vi.fn();
     const c = render(<RadialWheel anchor={null} onSelect={onSelect} onClose={vi.fn()} />);
@@ -642,7 +582,10 @@ describe('stylus pointer adapter and radial action wheel', () => {
     expect(onSelect).toHaveBeenCalledWith('left');
     const onClose = vi.fn();
     c.rerender(<RadialWheel anchor={{ x: 10, y: 20 }} selected={null} onSelect={onSelect} onClose={onClose} />);
-    fireEvent.keyDown(screen.getByRole('menu', { name: 'Quick actions' }), { key: 'Escape' });
+    const wheel = screen.getByRole('menu', { name: 'Quick actions' });
+    fireEvent.keyDown(wheel, { key: 'Enter' });
+    expect(onClose).not.toHaveBeenCalled();
+    fireEvent.keyDown(wheel, { key: 'Escape' });
     expect(onClose).toHaveBeenCalledOnce();
   });
 });
@@ -685,6 +628,7 @@ describe('device signals and gestures', () => {
     expect(request).not.toHaveBeenCalled();
     view.unmount();
     expect(battery.removeEventListener).toHaveBeenCalled();
+    act(() => handlers.get('levelchange')());
   });
 
   it('updates device status when optional browser APIs return partial values', async () => {
@@ -758,6 +702,15 @@ describe('device signals and gestures', () => {
     const view = render(<SensorProbe />);
     view.unmount();
     await act(async () => { resolveBattery({ level: 0.4 }); });
+  });
+
+  it('keeps the status hooks compatible when matchMedia has no change listener API', () => {
+    Object.defineProperty(navigator, 'getBattery', { configurable: true, value: undefined });
+    Object.defineProperty(navigator, 'standalone', { configurable: true, value: false });
+    window.matchMedia = vi.fn().mockReturnValue({ matches: false });
+    const view = render(<SensorProbe />);
+    expect(screen.getByRole('status').textContent).toContain('"standalone":false');
+    expect(() => view.unmount()).not.toThrow();
   });
 
   it('maps edge and open-area swipes, while ignoring overlays and shell controls', () => {

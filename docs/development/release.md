@@ -30,12 +30,12 @@ packaging/fetch-apps.sh --app firecraft # one app
 
 ## Blender Web WASM app
 
-Blender Web runs at `blender-web-webos.pages.dev` and opens inside a WebOS app
+Blender Web runs at `blender-wasm.pages.dev` and opens inside a WebOS app
 window as a cross-origin iframe. Keeping upstream HTML and scripts on a
-separate origin prevents them from accessing WebOS shell storage. Fetch the
-pinned HeyPuter Blender 5 build (GitHub release `1.0.0`, asset
-`blender8.tar.gz`) and deploy both Pages projects plus the large compressed
-runtime assets with:
+separate origin prevents them from accessing WebOS shell storage. The existing
+Pages project is reused; do not create a second Blender Pages project. Fetch
+the pinned HeyPuter Blender 5 build (GitHub release `1.0.0`, asset
+`blender8.tar.gz`) and publish the app and compressed runtime assets with:
 
 ```bash
 packaging/fetch-blender-web.sh
@@ -43,7 +43,9 @@ packaging/publish-blender-web.sh
 ```
 
 The fetch script verifies the upstream SHA-256 and keeps the build under the
-ignored `apps/` directory. The app's Pages Worker serves `assets.tar.zst`
+ignored `apps/` directory. The publish script updates only the existing
+`blender-wasm` project; the shell is deployed only by the tagged release
+workflow. The app's Pages Worker serves `assets.tar.zst`
 (34 MiB) and `blender.wasm.zst` (24.6 MiB) from versioned keys in the
 `craftweb` R2 bucket, with byte-range support and no shared caching. The
 upstream GPL-2.0 license and corresponding source link ship beside the app.
@@ -51,13 +53,12 @@ upstream GPL-2.0 license and corresponding source link ship beside the app.
 ## Site deploy
 
 Before deploying, follow [the Cloudflare credential procedure](cloudflare-deployment-auth.md).
-It distinguishes local environment tokens from the GitHub Actions secret used
-by the release workflow.
+The release workflow publishes both the shell and the pinned Blender app from
+the same reviewed tag; its credential needs Pages deploy and `craftweb` R2
+write access.
 
-```bash
-cd webos && npm run build
-npx wrangler pages deploy dist --project-name artcraft-webos --branch main
-```
+Manual production deployment is not the release path. The release workflow
+deploys the tested shell artifact and the checksum-verified Blender Web build.
 
 ## Release checklist (short form)
 

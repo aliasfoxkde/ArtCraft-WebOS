@@ -1,3 +1,11 @@
+## 2026-12-05 — WebOS app experience and upstream hosting audit
+
+- Implemented the requested first-run app groups, Store-only defaults for unavailable cross-origin services, camera and local voice recording, Files filters/quick navigation, desktop typeahead, mobile lifecycle fixes, Blender project-name correction, and supporting documentation/tests on PR #90.
+- Upstream hosting audit confirms the Craft apps already consume upstream GitHub Web/WASM release ZIPs without source forks. Direct in-browser ZIP loading is not viable (archive MIME and no CORS); per-app origins preserve iframe storage/security boundaries. A single Worker/R2 host with per-app subdomains is the consolidation target, but zone/Worker write permissions are unverified. Current versions remain manually pinned; next improvement is a scheduled version-bump PR that checks release assets and updates both registry and fetch pins.
+- Local `npm run ci` passed: lint, 106 files / 1,679 tests, 98.78% statements, 94.89% branches, 98.98% functions, 99.85% lines, and build. `git diff --check`, Shellcheck, and actionlint passed before the latest documentation/baseline edits; rerun final gates.
+- Aegis v0.6.6 candidate has 1,508 findings vs. 1,396 existing; 115 semantic additions, 215 fingerprint moves, and no high/critical additions. Medium findings were source-reviewed as false positives or lifecycle-cleaned listeners; the generated normalized candidate was installed (never hand-edited). Re-run scan and baseline check.
+- Browser sweep and Playwright CLI both stalled before screenshot/interaction evidence. Browser/mobile visual acceptance remains open. PR #90 exact-head checks are stale (CI failed; CodeQL passed); push the reviewed head and require current CI/E2E and CodeQL before merge. No deployment, release, merge, or physical-device certification occurred.
+
 ## 2026-12-03 — PR cleanup and WebOS version sequence reset
 
 - Merged docs PR #87 at `3166adb50f4001239ab1ba25e83d9f912b3474fa` after exact-head CI/E2E `47216311774` and CodeQL `47216310932`; post-merge CI/E2E `47218067082` and CodeQL `47218067072` passed. GitHub deleted the remote topic branch, and the clean local worktree and branch were removed.
@@ -1043,3 +1051,29 @@ Read-only Wrangler checks confirm the `craftweb` R2 bucket and existing
 Pages/R2 write permission was not verified. No merge, release, or Cloudflare
 deployment was attempted. Next: resolve scanner findings and coverage gaps,
 then rerun full E2E/visual checks before deployment.
+## 2026-12-05 — App experience and release-hosting audit
+
+Continued PR #90 on `integration/mobile-blender-release`. Added grouped
+first-run desktop defaults, removed non-working cross-origin services from
+defaults, added user-triggered local Camera and Voice Recorder apps, improved
+Files search/type filters/quick links, and added keyboard desktop typeahead.
+Corrected recorded-audio file extensions to match the browser's actual media
+type; focused tests pass (78 app-shell, Files, and media-capture tests).
+
+`npm run build` passed. Full `npm run ci` passed lint and all 1,670 tests, but
+coverage remains below the enforced floors: 98.68% statements, 94.59% branches,
+98.86% functions, 99.84% lines (minimum 98.6/94.85/98.8/99.85). Do not lower
+the floors. The local Chromium sweep opened the built shell and confirmed
+`firecraft-web.pages.dev` was reachable, then stalled before any phase or
+screenshot. No browser E2E or visual pass is claimed.
+
+The verified `CLOUDFLARE_BUILD_TOKEN` works when explicitly mapped for
+Wrangler. Read-only inventory found 99 Pages projects, 13 Craft app projects,
+the existing `blender-wasm` project, and the `craftweb` R2 bucket. The default
+Cloudflare token is invalid; the `cyopsys.com` zone API returns 403. No DNS,
+R2 object, Pages project, Worker, release, or deployment was changed. GitHub
+release archives cannot be loaded directly by a browser; prefer a one-Worker/
+R2 host with isolated per-app subdomains after scoped zone/write access and
+runtime compatibility are verified. Exact PR #90 checks must be refreshed;
+the older Aegis run reports three high-severity credential heuristics in local
+password hashing code, and the baseline must not be edited to silence them.

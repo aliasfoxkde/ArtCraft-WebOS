@@ -5,6 +5,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP="$ROOT/apps/blender-web/dist"
 DEPLOY="$(mktemp -d "${TMPDIR:-/var/tmp}/blender-web-deploy.XXXXXX")"
+PROJECT="${BLENDER_WEB_PAGES_PROJECT:-blender-wasm}"
+WRANGLER_VERSION="4.171.0"
 trap 'rm -rf "$DEPLOY"' EXIT
 
 "$ROOT/packaging/fetch-blender-web.sh"
@@ -18,8 +20,8 @@ cp "$ROOT/packaging/blender-web-worker.js" "$DEPLOY/dist/_worker.js"
 cp "$ROOT/packaging/blender-web-routes.json" "$DEPLOY/dist/_routes.json"
 cp "$ROOT/apps/blender-web/LICENSE" "$DEPLOY/dist/LICENSE"
 cp "$ROOT/apps/blender-web/SOURCE.txt" "$DEPLOY/dist/SOURCE.txt"
-cat > "$DEPLOY/wrangler.toml" <<'TOML'
-name = "blender-web-webos"
+cat > "$DEPLOY/wrangler.toml" <<TOML
+name = "$PROJECT"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-10-09"
 
@@ -29,11 +31,7 @@ bucket_name = "craftweb"
 TOML
 
 for asset in assets.tar.zst blender.wasm.zst; do
-  npx wrangler r2 object put "craftweb/blender-web/1.0.0/$asset" --file "$APP/$asset" --remote
+  npx --yes "wrangler@$WRANGLER_VERSION" r2 object put "craftweb/blender-web/1.0.0/$asset" --file "$APP/$asset" --remote
 done
 cd "$DEPLOY"
-npx wrangler pages deploy dist --project-name blender-web-webos --branch main
-
-cd "$ROOT/webos"
-VITE_BLENDER_WEB_URL=https://blender-web-webos.pages.dev/ npm run build
-npx wrangler pages deploy dist --project-name artcraft-webos --branch main
+npx --yes "wrangler@$WRANGLER_VERSION" pages deploy dist --project-name "$PROJECT" --branch main

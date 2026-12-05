@@ -14,7 +14,9 @@ ArtCraft WebOS is a useful prototype that runs in a modern web browser. It
 provides a desktop-like shell with windows, a taskbar, an app launcher,
 settings, and a virtual Files disk. It hosts a collection of bundled
 ArtCraft creative apps and includes a terminal with WebAssembly-based
-utilities. See the [app guide](docs/getting-started/apps.md) and
+utilities, camera capture, and a local voice recorder. The desktop groups
+apps into Office, Productivity, Design, and System folders. See the
+[app guide](docs/getting-started/apps.md) and
 [current app registry](docs/reference/craft-apps.md) for details.
 
 You can try it without installing anything at
