@@ -758,6 +758,10 @@ body[data-mode="mobile"] #start-btn { display: none; } /* the FAB drawer replace
   background: rgba(7, 9, 13, 0.9); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
   animation: win-in 0.18s ease;
 }
+body[data-mode="mobile"] #drawer {
+  top: calc(30px + env(safe-area-inset-top, 0px));
+  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+}
 .drawer-head { display: flex; gap: 10px; align-items: center; }
 .drawer-head input { flex: 1; min-width: 0; }
 .drawer-grid {

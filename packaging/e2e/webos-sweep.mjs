@@ -1303,6 +1303,13 @@ await phase('mobile-layout', async () => {
   await evalJs(`document.querySelector('.qa-all').click()`);
   await wait(300);
   await assertPoll(`document.querySelectorAll('.drawer-app').length > 0`, 'mobile: the drawer lists no apps');
+  const drawerCoversChrome = await evalJs(`(() => {
+    const drawer = document.querySelector('#drawer')?.getBoundingClientRect();
+    const status = document.querySelector('.sb')?.getBoundingClientRect();
+    const nav = document.querySelector('.mn')?.getBoundingClientRect();
+    return !drawer || !status || !nav || drawer.top < status.bottom || drawer.bottom > nav.top;
+  })()`);
+  if (drawerCoversChrome) throw new Error('mobile: All Apps sheet overlaps the status or navigation bar');
   await shot('mobile-drawer');
   await evalJs(`[...document.querySelectorAll('.drawer-app')].find(b => b.textContent.includes('Terminal'))?.click()`);
   await wait(900);
