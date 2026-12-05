@@ -1,7 +1,7 @@
 # System improvement plan
 
 Status: active; execution started 2026-12-01<br>
-Last reviewed: 2026-12-02 (GitHub, main checks and alerts refreshed through 2026-12-02 06:52 UTC; production/Wiki last verified 05:19 UTC)<br>
+Last reviewed: 2026-12-05 for the active app-experience integration; older GitHub/production snapshots remain dated and must be refreshed before release actions<br>
 Owner: repository maintainers<br>
 Index: [Planning index](README.md)<br>
 Initial plan baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
@@ -13,6 +13,28 @@ This plan is a task ledger, not another live GitHub status database. GitHub is a
 ## Current evidence
 
 The dated GitHub, branch, workflow and deployment snapshot is maintained in the [2026-12-02 state audit](../research/GITHUB-STATE-AUDIT-2026-12-02.md). Refresh its sources before taking action; GitHub and production remain authoritative. This plan owns phase status, acceptance criteria and execution order.
+
+### 2026-12-05 app experience and release-hosting update
+
+The app-experience candidate adds first-run desktop groups, local camera and
+voice recording, Files search/type filters/quick folders, and keyboard app
+typeahead. Existing calculator modes and Browser capabilities were documented
+without duplicating those modules. GitHub release ZIPs are not directly
+loadable as browser apps; the current fetch pipeline already consumes upstream
+releases without source forks, but versions remain pinned. Cloudflare lists 99
+Pages projects, including 13 Craft app projects and Blender. A Worker/R2 host
+with per-app subdomains is the consolidation path; the configured build token
+can list Pages/R2 but the `cyopsys.com` zone API returns 403, so DNS and Worker
+write access are unverified. See the
+[hosting audit](../research/CRAFT-RELEASE-HOSTING-2026-12-05.md).
+
+Local `npm run build` passed. Focused tests passed. Full `npm run ci` remains
+below existing coverage floors (98.68/94.59/98.86/99.84 against
+98.6/94.85/98.8/99.85); lint and all 1,670 tests pass. The local Chromium sweep
+reached the shell but stalled before completing phases or screenshots. PR #90
+still has a failed Aegis gate, including three high-severity credential
+heuristic findings in local password hashing; review the scanner finding
+without editing the baseline. No merge, release, or deployment is claimed.
 
 ## Phases and exit criteria
 

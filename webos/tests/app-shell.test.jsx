@@ -10,8 +10,12 @@ import App from '../src/App.jsx';
 import { OSProvider } from '../src/os/state.jsx';
 
 beforeEach(() => {
+  Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1024 });
+  Object.defineProperty(window, 'innerHeight', { configurable: true, value: 768 });
   localStorage.clear();
   localStorage.setItem('webos.welcomed', 'true'); // most tests: straight to the desktop
+  localStorage.setItem('webos.groups', JSON.stringify([])); // isolate legacy loose-icon tests from first-run grouping
+  localStorage.setItem('webos.uiMode', JSON.stringify('desktop'));
   history.replaceState(null, '', '/');
   cleanup();
   document.body.innerHTML = '';
@@ -90,13 +94,80 @@ describe('App — first run and deep links', () => {
 });
 
 describe('App — desktop icons and windows', () => {
+  it('opens the start menu from the desktop search pill', () => {
+    mount();
+    act(() => osNow().setUiMode('desktop'));
+    const search = screen.getByRole('button', { name: 'Search apps and settings' });
+    expect(search.classList.contains('tb-search')).toBe(true);
+    fireEvent.click(search);
+    expect(screen.getByRole('dialog', { name: 'Start menu' })).toBeTruthy();
+  });
+
   it('clicking a desktop icon launches its app window', () => {
     mount();
+    act(() => osNow().setUiMode('desktop'));
+    expect(screen.getByRole('button', { name: 'Search apps and settings' })).toBeTruthy();
     fireEvent.click(screen.getByTitle(/^Calculator — /));
     expect(osNow().windows.map((w) => w.appId)).toEqual(['calc']);
     const win = document.querySelector('.win[data-id]');
     expect(win).toBeTruthy();
     expect(win.getAttribute('aria-label')).toBe('Calculator');
+  });
+
+  it('typing a desktop app initial focuses its icon and Enter opens it', () => {
+    mount();
+    fireEvent.keyDown(document, { key: 'f' });
+    const icon = document.querySelector('[data-desktop-entry="firecraft"]');
+    expect(document.activeElement).toBe(icon);
+    expect(icon.dataset.keySelected).toBe('true');
+    fireEvent.click(icon);
+    expect(osNow().windows.map((w) => w.appId)).toContain('firecraft');
+  });
+
+  it('typeahead cycles repeated initials and ignores modifiers, edit fields, misses and overlays', () => {
+    mount();
+    fireEvent.keyDown(document, { key: 'f' });
+    expect(document.activeElement.dataset.desktopEntry).toBe('firecraft');
+    fireEvent.keyDown(document, { key: 'f' });
+    expect(document.activeElement.dataset.desktopEntry).toBe('files');
+    fireEvent.keyDown(document, { key: 'f', ctrlKey: true });
+    expect(document.activeElement.dataset.desktopEntry).toBe('files');
+    fireEvent.keyDown(document, { key: 'f', metaKey: true });
+    fireEvent.keyDown(document, { key: 'f', altKey: true });
+    expect(document.activeElement.dataset.desktopEntry).toBe('files');
+    const input = document.createElement('input');
+    document.body.append(input);
+    input.focus();
+    fireEvent.keyDown(input, { key: 'w' });
+    expect(document.activeElement).toBe(input);
+    input.remove();
+    const editable = document.createElement('div');
+    editable.contentEditable = 'true';
+    document.body.append(editable);
+    editable.focus();
+    fireEvent.keyDown(editable, { key: 'w' });
+    expect(document.activeElement).toBe(editable);
+    editable.remove();
+    document.querySelector('[data-key-selected="true"]').focus();
+    fireEvent.keyDown(document, { key: 'z' });
+    fireEvent.keyDown(document, { key: '?' });
+    fireEvent.keyDown(document, { key: 'Shift' });
+    fireEvent.keyDown(document, { key: 'ArrowLeft' });
+    expect(document.querySelector('[data-key-selected="true"]').dataset.desktopEntry).toBe('files');
+    act(() => { window.dispatchEvent(new CustomEvent('webos:welcome')); });
+    fireEvent.keyDown(document, { key: 'f' });
+    expect(document.activeElement.closest('[role="dialog"]')).toBeTruthy();
+  });
+
+  it('shows the first-run groups and lets keyboard typeahead select a group', () => {
+    localStorage.removeItem('webos.groups');
+    mount();
+    const office = document.querySelector('[data-desktop-entry="grp-office"]');
+    expect(office).toBeTruthy();
+    fireEvent.keyDown(document, { key: 'o' });
+    expect(document.activeElement).toBe(office);
+    fireEvent.click(office);
+    expect(document.querySelector('[role="dialog"]')).toBeTruthy();
   });
 
   it('Meta+Arrow tiles the focused window; Down minimizes when untiled', () => {
@@ -143,6 +214,44 @@ describe('App — desktop icons and windows', () => {
     await act(async () => { osNow().setUi({ focusHover: true }); });
     fireEvent.pointerOver(calcEl);
     expect(osNow().focused).toBe(calc.id);
+  });
+});
+
+describe('App — mobile navigation surfaces', () => {
+  it('opens and closes every edge drawer and mobile app overlay', () => {
+    mount();
+    act(() => osNow().setUiMode('mobile'));
+    expect(screen.queryByRole('button', { name: 'Search apps and settings' })).toBeNull();
+    expect(screen.getByRole('banner', { name: 'Status bar' })).toBeTruthy();
+    fireEvent.keyDown(document, { key: 'f' });
+    expect(document.activeElement.dataset.desktopEntry).toBeUndefined();
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 400 });
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 });
+
+    const swipe = (x1, y1, x2, y2) => {
+      fireEvent.pointerDown(document.body, { button: 0, clientX: x1, clientY: y1 });
+      fireEvent.pointerUp(document.body, { button: 0, clientX: x2, clientY: y2 });
+    };
+    const close = () => fireEvent.click(document.querySelector('[role="dialog"] .close'));
+    swipe(200, 0, 200, 100);
+    expect(screen.getByRole('dialog', { name: 'Quick settings' })).toBeTruthy();
+    close();
+    swipe(0, 400, 100, 400);
+    expect(screen.getByRole('dialog', { name: 'Notes & AI' })).toBeTruthy();
+    close();
+    swipe(400, 400, 300, 400);
+    expect(screen.getByRole('dialog', { name: 'Discover' })).toBeTruthy();
+    close();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Quick apps' }));
+    expect(screen.getByRole('dialog', { name: 'Quick apps' })).toBeTruthy();
+    close();
+    fireEvent.click(screen.getByRole('button', { name: 'All apps' }));
+    expect(screen.getByRole('dialog', { name: 'All apps' })).toBeTruthy();
+    close();
+    fireEvent.click(screen.getByRole('button', { name: 'Recent apps' }));
+    expect(screen.getByRole('dialog', { name: 'Recent apps' })).toBeTruthy();
+    close();
   });
 });
 

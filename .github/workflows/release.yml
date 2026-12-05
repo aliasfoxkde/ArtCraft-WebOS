@@ -136,6 +136,37 @@ jobs:
         working-directory: webos
         run: npm sbom --omit=dev --sbom-format=spdx --sbom-type=application > "$RUNNER_TEMP/artcraft-webos-${GITHUB_REF_NAME}-sbom.spdx.json"
 
+      - name: Deploy the checksum-verified Blender Web app to its existing Pages project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BLENDER_WEB_PAGES_PROJECT: blender-wasm
+        run: packaging/publish-blender-web.sh
+
+      - name: Verify the deployed Blender app and byte-range runtime assets
+        env:
+          BLENDER_URL: https://blender-wasm.pages.dev
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' local_file; do
+            relative_path="${local_file#apps/blender-web/dist/}"
+            deployed_file="$RUNNER_TEMP/blender-static-$(basename "$local_file")"
+            curl --fail --silent --show-error "$BLENDER_URL/$relative_path" --output "$deployed_file"
+            cmp "$local_file" "$deployed_file"
+          done < <(find apps/blender-web/dist -type f ! -name 'assets.tar.zst' ! -name 'blender.wasm.zst' -print0)
+          for asset in assets.tar.zst blender.wasm.zst; do
+            expected_size="$(stat -c %s "apps/blender-web/dist/$asset")"
+            headers="$RUNNER_TEMP/blender-${asset}.headers"
+            body="$RUNNER_TEMP/blender-${asset}.range"
+            status="$(curl --silent --show-error --output "$body" --dump-header "$headers" \
+              --write-out '%{http_code}' --header 'Range: bytes=0-1023' "$BLENDER_URL/$asset")"
+            [ "$status" = 206 ] || { echo "$asset range request returned HTTP $status" >&2; exit 1; }
+            grep -Eiq '^content-type: application/zstd' "$headers"
+            grep -Eiq "^content-range: bytes 0-1023/$expected_size" "$headers"
+            [ "$(wc -c < "$body")" -eq 1024 ]
+          done
+          echo "Blender Web entry document and both byte-range runtime assets verified."
+
       - name: Deploy the tagged source to the production Pages branch
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:

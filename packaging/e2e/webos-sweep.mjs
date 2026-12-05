@@ -409,12 +409,11 @@ await phase('shell-startmenu', async () => {
   await evalJs(`(() => {
     const q = document.querySelector('[aria-label="Search apps and settings"]');
     if (!q) throw new Error('start search input missing');
-    const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-    set.call(q, 'calc');
-    q.dispatchEvent(new Event('input', { bubbles: true }));
+    q.focus();
     return true;
   })()`);
-  await wait(400);
+  await typeText('calc');
+  await assertPoll(`document.querySelectorAll('.sm-results .sm-app, .sm-item').length > 0`, 'start search returned no hits for calc');
   const hits = await evalJs(`document.querySelectorAll('.sm-results .sm-app, .sm-item').length`);
   if (!hits) throw new Error('start search returned no hits for calc');
   await shot('start-search');
@@ -821,6 +820,12 @@ await phase('store-install', async () => {
 /* ================ F. external embeds + FireCraft bridge ================ */
 for (const [id, waitMs] of EMBED_PHASES) {
   await phase(`embed-${id}`, async () => {
+    // Cross-origin Store apps are deliberately no longer preinstalled. The
+    // smoke must follow the same explicit install path as a fresh-profile user.
+    if (id === 'youtube' && !await evalJs(`__os.apps.some(a => a.id === 'youtube')`)) {
+      await evalJs(`__os.install('youtube')`);
+      await assertPoll(`__os.apps.some(a => a.id === 'youtube')`, 'Store-only YouTube did not install');
+    }
     await evalJs(`__os.launch(${JSON.stringify(id)})`);
     await poll(`document.querySelectorAll('.win').length >= 1`, 8000);
     await wait(waitMs);
@@ -926,6 +931,7 @@ await phase('state-assertions', async () => {
 
   // two launches register in the reducer AND in the DOM
   await evalJs(`__os.launch('notepad')`);
+  if (!await poll(`__os.windows.length === 1`, 8000)) throw new Error('state: first launch did not register a window');
   await evalJs(`__os.launch('calc')`);
   if (!await poll(`__os.windows.length === 2`, 8000)) throw new Error('state: two launches did not register two windows');
   const apps = await evalJs(`__os.windows.map(w => w.appId).sort().join(',')`);
@@ -1280,14 +1286,30 @@ await phase('backup-restore-profile', async () => {
 // webos/scripts/screenshot-drive.mjs drove these by hand. They are automated
 // here so the coverage does not depend on a person remembering to run it.
 await phase('mobile-layout', async () => {
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 390, height: 844, deviceScaleFactor: 1, mobile: true,
+  });
+  await assertPoll(`window.innerWidth === 390 && window.innerHeight === 844`, 'mobile: browser viewport did not switch to 390×844');
   await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); return true; })()`);
   await evalJs(`__os.setUiMode('mobile')`);
   await wait(700);
+  const overflow = await evalJs(`document.documentElement.scrollWidth > window.innerWidth`);
+  if (overflow) throw new Error('mobile: shell overflows the 390px viewport horizontally');
   await assertPoll(`!!document.querySelector('#home-fab')`, 'mobile: no FAB in the dock');
   await shot('mobile-fab');
   await evalJs(`document.querySelector('#home-fab').click()`);
   await wait(500);
+  await assertPoll(`!!document.querySelector('.qa-all')`, 'mobile: quick apps drawer did not expose All apps');
+  await evalJs(`document.querySelector('.qa-all').click()`);
+  await wait(300);
   await assertPoll(`document.querySelectorAll('.drawer-app').length > 0`, 'mobile: the drawer lists no apps');
+  const drawerCoversChrome = await evalJs(`(() => {
+    const drawer = document.querySelector('#drawer')?.getBoundingClientRect();
+    const status = document.querySelector('.sb')?.getBoundingClientRect();
+    const nav = document.querySelector('.mn')?.getBoundingClientRect();
+    return !drawer || !status || !nav || drawer.top < status.bottom || drawer.bottom > nav.top;
+  })()`);
+  if (drawerCoversChrome) throw new Error('mobile: All Apps sheet overlaps the status or navigation bar');
   await shot('mobile-drawer');
   await evalJs(`[...document.querySelectorAll('.drawer-app')].find(b => b.textContent.includes('Terminal'))?.click()`);
   await wait(900);
@@ -1296,6 +1318,9 @@ await phase('mobile-layout', async () => {
   await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); return true; })()`);
   await evalJs(`__os.setUiMode('auto')`);
   await wait(500);
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 1440, height: 900, deviceScaleFactor: 1, mobile: false,
+  });
 });
 
 await phase('window-tiling', async () => {

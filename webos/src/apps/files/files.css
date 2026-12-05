@@ -30,6 +30,9 @@
 .f-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
 .f-btn:disabled { opacity: 0.4; cursor: default; }
 .f-btn.primary { border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent); }
+.f-search, .f-filter { min-width: 0; max-width: 180px; border: 1px solid var(--chrome-line); border-radius: 8px; padding: 5px 8px; color: var(--text); background: rgba(255, 255, 255, 0.06); font: inherit; }
+.f-search { width: clamp(110px, 20vw, 190px); }
+.f-filter option { color: #111827; }
 
 .f-crumbs {
   display: flex; align-items: center; gap: 2px; flex-wrap: wrap;
@@ -86,6 +89,14 @@
   display: flex; gap: 10px; align-items: center;
   padding: 6px 12px; border-top: 1px solid var(--chrome-line);
   font-size: 0.66rem; color: var(--text-dim);
+}
+
+@media (max-width: 640px) {
+  .f-bar { flex-wrap: wrap; }
+  .f-spring { display: none; }
+  .f-search { flex: 1 1 130px; }
+  .f-filter { flex: 1 1 110px; }
+  .f-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
 }
 
 /* preview overlay */

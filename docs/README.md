@@ -46,7 +46,7 @@ This is the documentation entrypoint. The documentation is organized as a contex
 
 ## Current work
 
-The repository-remediation closeout is recorded in research/GITHUB-STATE-AUDIT-2026-12-01.md. The active system/product improvement work is tracked in planning/SYSTEM-IMPROVEMENT-PLAN.md; production is behind the current main build and issue #37 remains open until exact-release workflows are verified. The 2026-11-30 inventory is historical. GitHub remains authoritative for live status.
+The repository-remediation closeout is recorded in research/GITHUB-STATE-AUDIT-2026-12-01.md. The active system/product improvement work is tracked in planning/SYSTEM-IMPROVEMENT-PLAN.md; production is behind the current main build and issue #37 remains open until exact-release workflows are verified. The [Craft release hosting audit](research/CRAFT-RELEASE-HOSTING-2026-12-05.md) records direct GitHub asset limitations and a safe Pages-project consolidation path. The 2026-11-30 inventory is historical. GitHub remains authoritative for live status.
 
 Agent skills: read the local workflow skills in [../.agents/skills/README.md](../.agents/skills/README.md).
 

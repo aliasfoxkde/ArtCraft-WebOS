@@ -7,7 +7,8 @@ const postToAppMock = vi.fn();
 const filePutMock = vi.fn().mockResolvedValue(undefined);
 const fileGetMock = vi.fn().mockResolvedValue(null);
 
-vi.mock('../src/os/bridge.js', () => ({
+vi.mock('../src/os/bridge.js', async (importOriginal) => ({
+  ...(await importOriginal()),
   postToApp: (...args) => postToAppMock(...args),
 }));
 

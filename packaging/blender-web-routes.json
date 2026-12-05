@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/assets.tar.zst", "/blender.wasm.zst"],
+  "exclude": []
+}
