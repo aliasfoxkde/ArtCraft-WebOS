@@ -5,7 +5,7 @@
 - Added `packaging/audit-upstream-apps.py` to emit a read-only JSON inventory, plus the upstream-first adoption policy, curated support queue and active task record. OBS Rust (`obs-rust/obs-studio`) is listed for a Web/WASM support request; latest release is native-only and repository is not marked a fork.
 - `npm run ci` passed: lint, 103 test files / 1,595 tests, coverage floors and production build. `npm ci` reported zero vulnerabilities. The full browser sweep started preview and Chromium, then stalled before phase output; it was stopped after several minutes. The local shell iframe flow is not verified. The upstream Paint.RS route response has no CSP or X-Frame-Options header.
 - Standards review found the registry initially claimed iframe support before that flow was verified. Paint.RS now uses the external handoff (`embed: false`) until shell E2E confirms embedding; the optional Store entry remains available.
-- No binaries were downloaded into the repository, no forks created, and no maintainer tickets filed. Review and upstream request selection remain open. No release, deployment, merge or PR creation is claimed.
+- No binaries were downloaded into the repository, no forks created, and no maintainer tickets filed. Review and upstream request selection remain open. No release, deployment or merge occurred.
 
 ## 2026-12-03 — PR cleanup and WebOS version sequence reset
 
