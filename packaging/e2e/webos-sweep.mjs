@@ -899,9 +899,9 @@ else await phase('firecraft-launch-ready', async () => {
       const frame = document.querySelector('.win iframe');
       return { pingAttempts: frame?.dataset.firecraftPingAttempts ?? 'missing',
         pingAcknowledged: frame?.dataset.firecraftPingAcknowledged === 'true',
-        url: frame?.src ?? null, messages: window.__fcBridge || [] };
+        messageTypes: (window.__fcBridge || []).map((message) => message.type ?? 'correlated-reply') };
     })()`);
-    throw new Error(`FireCraft ping acknowledgment or ready signal never arrived: ${JSON.stringify(diagnostics)}`);
+    throw new Error(`FireCraft handshake failed after ${diagnostics.pingAttempts} pings; ack=${diagnostics.pingAcknowledged}; messages=[${diagnostics.messageTypes.join(',')}]`);
   }
   // Verify iframe src
   const src = await evalJs(`document.querySelector('.win iframe')?.src || ''`);
