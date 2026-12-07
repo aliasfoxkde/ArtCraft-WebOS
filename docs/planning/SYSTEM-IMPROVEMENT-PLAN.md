@@ -45,7 +45,11 @@ WASM (12,970,939 bytes, SHA-256
 official v0.3.16 web ZIP. Its `index.html` also differs (live 3,897 bytes,
 release ZIP 2,269 bytes), despite identical `version.json` content. This is
 evidence of Pages/release asset drift; it does not yet identify which build
-step or cache produced the live files. CI is the source for exact-head gates;
+step or cache produced the live files. A Playwright CLI visit also found that
+the live page registers `./sw.js`, but `/sw.js` returns the SPA fallback
+(`200 text/html`), so the browser rejects the service worker and has no active
+registration. The official ZIP has no `sw.js`, and its index does not contain
+this registration. CI is the source for exact-head gates;
 do not merge until both FireCraft phases pass. A GitHub
 release ZIP is not a direct browser URL: WebOS embeds the upstream Pages app,
 which tracks upstream deployments without maintaining a source fork or
