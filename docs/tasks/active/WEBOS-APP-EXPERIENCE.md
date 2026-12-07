@@ -34,9 +34,35 @@ Direct browser loading of GitHub release ZIP assets is blocked by archive format
 
 ## Current evidence
 
+### Audit refresh — 2026-12-07
+
+FireCraft published immutable v0.3.16 at upstream commit
+`49e1ebfa2d523ccc9c6d389b05535aa00b9ab988`; its production `version.json`
+now reports that release. The registry, fetch list and injected PWA cache
+version are advanced to 0.3.16. The browser sweep checks the live metadata
+against the registry pin, and the open-with assertion recognizes the
+documented `opened` notification. The previous local Chrome attempt did not
+produce a valid run (welcome setup failed and a CDP evaluation timed out); it
+is not acceptance evidence. Candidate PR #90 must pass current exact-head CI,
+including both deployed FireCraft bridge phases, before merge.
+
+The GitHub release ZIP remains unsuitable as a direct iframe URL: the WebOS
+embeds the upstream static Pages app, which can track upstream deployment
+without a WebOS source fork or additional Pages project. This keeps runtime
+updates upstream-owned, while the CI version check exposes drift between the
+declared pin and deployed stable origin.
+
+The Aegis 0.6.6 scan still reports 1,508 accepted findings. A normalized
+candidate changed only `bytes_scanned` by one byte after the version pin grew;
+the generated candidate was installed and both scan and baseline checks pass.
+Credential verification on 2026-12-07 returned HTTP 401 for the local
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ALL_ACCESS_TOKEN`; the local
+`CLOUDFLARE_BUILD_TOKEN` is active, but Pages/R2 write access is not verified.
+The Actions secret was not read or changed, and no deployment was attempted.
+
 `npm run ci` passes locally: lint, 106 test files / 1,679 tests, coverage 98.78% statements, 94.89% branches, 98.98% functions and 99.85% lines, plus production build. Aegis v0.6.6 candidate matches the source at 1,508 findings; its generated normalized baseline passes both `aegis-scan.sh` and `aegis-baseline.sh --check`. The 115 semantic additions were reviewed; none are high/critical. Medium items were checked against source: the camera preview is muted with no audio track; photo canvases are transient and never mounted; the listeners flagged are removed by their effect cleanup. Other accepted additions are scanner heuristics (including keyed React maps, currency matching on weather formatting and chart matching on a paged container) or informational style/size observations.
 
-`git diff --check`, Shellcheck and actionlint pass. PR #90 head `7bbfa04c70573540ef2109b95ade617a5429f636` passed CodeQL and all CI gates through build, then failed the GitHub browser sweep at 35/37 phases only on live FireCraft bridge readiness and open-with. The public FireCraft origin serves the app but does not complete the documented messages; the pinned upstream release is v0.2.3. Store-only YouTube install, the mobile drawer flow, offline state, two-window state, and all other sweep phases pass. The 390×844 screenshots were reviewed: the All Apps footer is now above the bottom navigation, and the sweep asserts the drawer bounds and horizontal overflow. Aegis remains at 1,508 findings with zero semantic additions; the generated baseline and both local gates pass. Direct local Playwright/Chromium automation stalls before navigation, so GitHub CI is the real-browser evidence. `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ALL_ACCESS_TOKEN` return HTTP 401; `CLOUDFLARE_BUILD_TOKEN` is active but write scope is unverified. The active credential cannot safely update the existing `firecraft-web` project or deploy the shell. Physical-device certification remains open. PR #90 is unmerged; no release or deployment is claimed.
+At prior PR #90 head `7bbfa04c70573540ef2109b95ade617a5429f636`, CI reached 35/37 phases and failed only the live FireCraft bridge readiness/open-with checks; that run observed an older deployed app and WebOS pin. The mobile drawer, offline state, two-window state, and other phases passed. Its 390×844 screenshots were reviewed. Aegis was unchanged at 1,508 findings and its baseline gates passed. This is historical evidence; the current candidate must rerun the full browser sweep. The local headless browser remains unreliable in this host environment (desktop setup did not reach its expected welcome surface and CDP evaluation timed out); those attempts are not acceptance evidence. Physical-device certification remains open.
 
 ### 2026-12-07 audit refresh
 

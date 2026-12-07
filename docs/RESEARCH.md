@@ -1,7 +1,7 @@
 # Research index
 
 Status: active index<br>
-Last reviewed: 2026-12-05
+Last reviewed: 2026-12-07
 
 Research stores dated evidence and analysis before a decision is accepted into a plan. Clearly separate observed facts, interpretation, unknowns and recommendations.
 

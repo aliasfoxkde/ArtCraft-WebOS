@@ -17,6 +17,19 @@ Plan: [System improvement plan](../planning/SYSTEM-IMPROVEMENT-PLAN.md)
 
 ## Evidence
 
+### Follow-up — FireCraft stable release — 2026-12-07
+
+The upstream [v0.3.16 release](https://github.com/aliasfoxkde/FireCraft/releases/tag/v0.3.16)
+states its production Pages origin now serves the merged editor. A live request
+to `https://firecraft-web.pages.dev/version.json` returned version `0.3.16`
+and commit `49e1ebfa2d523ccc9c6d389b05535aa00b9ab988`. This confirms that
+WebOS's existing stable iframe URL can consume the upstream deployment without
+maintaining a source fork or provisioning a new Pages project. It does not
+make the GitHub ZIP a directly executable browser URL; the browser still loads
+the separately hosted static app. The WebOS candidate now checks the stable
+origin's reported version against its registry pin and exercises ready/open-
+with behavior in the browser sweep. That exact-head sweep remains required.
+
 - `packaging/fetch-apps.sh` — upstream organization/repository and version list; checksum and extraction behavior.
 - `packaging/r2-publish.sh` — current per-app Pages Worker/R2 process for oversized WASM assets.
 - `webos/src/os/registry.js` — current app hostnames and pinned display versions.

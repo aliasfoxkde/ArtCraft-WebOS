@@ -323,13 +323,29 @@ const skip = (name, why) => results.push({ phase: name, ok: true, skipped: true,
 // deploy being up. Targeted runs check reachability only when selecting one
 // of these phases.
 let firecraftReachable = false;
+let firecraftVersion = null;
+let expectedFirecraftVersion = null;
+let firecraftMetadataError = null;
 const checksDeployedFirecraft = selection.phase === null
   || ['firecraft-launch-ready', 'firecraft-open-with'].includes(selection.phase);
 if (checksDeployedFirecraft) {
+  const registry = readFileSync(join(WEBOS_DIR, 'src/os/registry.js'), 'utf8');
+  expectedFirecraftVersion = registry.match(/id:\s*'firecraft'[^}]*version:\s*'([^']+)'/)?.[1] ?? null;
   try {
     const ctl = AbortSignal.timeout(8000);
-    const r = await fetch('https://firecraft-web.pages.dev/', { signal: ctl, redirect: 'follow' });
-    firecraftReachable = r.ok || r.status < 500;
+    const r = await fetch('https://firecraft-web.pages.dev/version.json', { signal: ctl, redirect: 'follow' });
+    firecraftReachable = r.status < 500;
+    if (!r.ok) firecraftMetadataError = `version.json returned HTTP ${r.status}`;
+    else {
+      let release;
+      try { release = await r.json(); }
+      catch { firecraftMetadataError = 'version.json is not valid JSON'; }
+      firecraftVersion = release?.version ?? null;
+      if (!firecraftMetadataError && !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(firecraftVersion ?? '')) {
+        firecraftMetadataError = `version.json has invalid version ${firecraftVersion ?? '(missing)'}`;
+      }
+      console.log(`FireCraft deployed release: ${firecraftVersion ?? 'unavailable'}; registry expects ${expectedFirecraftVersion ?? 'no pin'} (${release?.commit ?? 'no commit metadata'})`);
+    }
   } catch { firecraftReachable = false; }
   console.log(`firecraft-web.pages.dev reachable: ${firecraftReachable}`);
 }
@@ -852,6 +868,10 @@ for (const [id, waitMs] of EMBED_PHASES) {
 if (!shouldRunSweepPhase(selection, 'firecraft-launch-ready')) skip('firecraft-launch-ready', `not selected by --phase ${selection.phase}`);
 else if (!firecraftReachable) skip('firecraft-launch-ready', 'firecraft-web.pages.dev unreachable');
 else await phase('firecraft-launch-ready', async () => {
+  if (firecraftMetadataError) throw new Error(`FireCraft release metadata invalid: ${firecraftMetadataError}`);
+  if (firecraftVersion !== expectedFirecraftVersion) {
+    throw new Error(`FireCraft release mismatch: deployed ${firecraftVersion}, registry expects ${expectedFirecraftVersion}`);
+  }
   await evalJs(`(() => {
     const icons = [...document.querySelectorAll('.desk-icon')];
     const fc = icons.find((n) => (n.textContent || '').includes('FireCraft'));
@@ -880,6 +900,10 @@ else await phase('firecraft-launch-ready', async () => {
 if (!shouldRunSweepPhase(selection, 'firecraft-open-with')) skip('firecraft-open-with', `not selected by --phase ${selection.phase}`);
 else if (!firecraftReachable) skip('firecraft-open-with', 'firecraft-web.pages.dev unreachable');
 else await phase('firecraft-open-with', async () => {
+  if (firecraftMetadataError) throw new Error(`FireCraft release metadata invalid: ${firecraftMetadataError}`);
+  if (firecraftVersion !== expectedFirecraftVersion) {
+    throw new Error(`FireCraft release mismatch: deployed ${firecraftVersion}, registry expects ${expectedFirecraftVersion}`);
+  }
   // Seed the VFS with a minimal PNG at the path the Files app would
   // reference. The record is written straight into the 'files' object store
   // of the 'webos' IndexedDB (see src/os/db.js) — importing the module by
@@ -913,8 +937,8 @@ else await phase('firecraft-open-with', async () => {
   await poll(`document.querySelectorAll('.win iframe').length >= 1`, 8000);
   await wait(3000); // wasm boot + document open
   const fired = await evalJs(`window.__fcBridge || []`).catch(() => []);
-  // Either 'ready' (document opened and app ready) or 'applied' (document opened + an operation applied)
-  const opened = fired.some((m) => m.type === 'ready' || m.type === 'applied');
+  // `opened` is the documented reply; `ready` and `applied` also prove the app handled the launch.
+  const opened = fired.some((m) => m.type === 'opened' || m.type === 'ready' || m.type === 'applied');
   await shot('firecraft-open-with');
   await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); return true; })()`);
   if (!opened) throw new Error('FireCraft did not respond to open-with path argument');

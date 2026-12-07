@@ -16,26 +16,41 @@ The dated GitHub, branch, workflow and deployment snapshot is maintained in the 
 
 ### 2026-12-07 system audit and execution order
 
-1. **P0 — restore release eligibility.** PR #90's only failing phases are the
-   live FireCraft `ready` and `open-with` bridge checks. Validate the intended
-   host contract and publish a compatible FireCraft build to the existing
-   project; then rerun the full sweep on the exact PR head. Do not mask these
-   assertions or ship a broken bridge.
+#### FireCraft bridge correction follow-up
+
+The upstream stable `firecraft-web.pages.dev/version.json` currently reports
+FireCraft 0.3.16 at commit `49e1ebfa2d523ccc9c6d389b05535aa00b9ab988`.
+The WebOS candidate updates its registry/fetch/PWA pins to 0.3.16, validates
+deployed version metadata against the local pin, and recognizes FireCraft's
+documented `opened` reply in open-with. Local lint, app-version sync tests,
+build and full `npm run ci` pass. Local Chrome's targeted bridge sweep is
+inconclusive because desktop welcome setup fails and CDP evaluation times
+out; current exact-head GitHub browser CI is the acceptance gate. Do not merge
+until both FireCraft phases pass. A GitHub release ZIP is not a direct browser
+URL: WebOS embeds the upstream Pages app, which tracks upstream deployments
+without maintaining a source fork or provisioning another Pages project.
+
+
+1. **P0 — complete FireCraft bridge acceptance.** Upstream production now
+   reports v0.3.16. PR #90 advances the aligned pins and fixes the open-with
+   assertion to accept the documented `opened` reply. Its current-head full
+   browser sweep must pass both FireCraft phases; do not merge or mask an
+   assertion until that evidence exists.
 2. **P0 — recover the release path.** The latest published GitHub release is
    v3.25.0; the v3.26.0 tag run failed at Cloudflare authentication and
-   production still serves the v3.25.0 JS/CSS bundles. Revalidate the Actions
-   secret through the release workflow after an administrator updates it, then
-   rerun the exact tagged workflow and confirm deployed bytes/checksums before
-   publishing.
-3. **P1 — complete exact-head validation and integration.** PR #90 remains
-   open at `7776142267e502e9497b9d5855ff1b3ba7d25808`. Its mobile drawer and
-   application E2E phases passed; two FireCraft bridge phases failed. PRs #91
-   and #92 have green CI/CodeQL and should be resolved first, one at a time,
-   with main refreshed after each merge.
-4. **P1 — close the keyboard accessibility gap.** The modern-web scan found
-   six IME-sensitive Enter handlers. This branch now centralizes Safari-safe
-   composition detection and guards chat, save, calculator, annotation,
-   group rename and app search. Tests and exact-head CI remain pending.
+   production still serves the v3.25.0 JS/CSS bundles. Current local
+   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ALL_ACCESS_TOKEN` verify as HTTP 401;
+   `CLOUDFLARE_BUILD_TOKEN` is active but its Pages/R2 write scopes remain
+   unverified. The release workflow's GitHub secret was not read or changed.
+   Follow the credential runbook before any deployment attempt.
+3. **P1 — complete exact-head integration.** PR #91 merged as main commit
+   `a45d4b323c8029129ad14a260d56d39abafd5519`. PR #90 and dependency PR #92
+   are open and behind; current main CI is red on the same two FireCraft
+   phases. Refresh main after each protected merge; do not merge while main
+   is red.
+4. **P1 — close the keyboard accessibility gap.** The IME guard now lives in
+   PR #90 and has focused and full local test coverage. Confirm it remains
+   green on the exact PR head alongside the mobile experience changes.
 5. **P2 — finish physical-device acceptance.** CI Chromium run `47577723834`
    passed Browser interaction, Browser-download-to-Files and mobile layout;
    screenshots for the Browser window, 390×844 drawer and mobile app were
