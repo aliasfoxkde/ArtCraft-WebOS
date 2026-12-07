@@ -129,4 +129,4 @@ and [session evidence](SESSIONS.md#2026-12-03--cloudflare-credential-audit).
 
 - Fixed FireCraft startup by retrying correlated pings until both the request-ID reply and `ready: true` are observed; duplicate ready notifications restore only once per iframe load. Browser sweep now verifies both handshake signals and successful open-with.
 - Made Aegis baseline drift comparison stable for aggregate file-size/comment-ratio measurements while preserving finding identity and strict descriptions elsewhere; regression tests cover dynamic and ordinary findings.
-- Local WebOS CI passed (1,682 tests, all coverage floors); packaging tests, Aegis, Shellcheck and syntax checks passed. Exact-head browser checks and release/deployment remain pending.
+- Local WebOS CI passed (1,684 tests, all coverage floors); packaging tests, Aegis, Shellcheck and syntax checks passed. Fedora Chromium full sweep on `94d31e0` passed 35/37 phases; FireCraft launch-ready/open-with failed without page errors. The FireCraft app rendered. A diagnostic follow-up is in progress; release/deployment remains blocked on current protected checks and valid write credentials.

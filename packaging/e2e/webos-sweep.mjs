@@ -913,7 +913,9 @@ else await phase('firecraft-launch-ready', async () => {
       for (const child of node?.childFrames ?? []) collectFrames(child);
     };
     collectFrames(frameTree.frameTree);
-    console.error(`FireCraft E2E diagnostic: ${JSON.stringify({ ...diagnostics, frameUrls })}`);
+    const targets = (await fetch(`http://127.0.0.1:${wsPort}/json/list`).then((response) => response.json()))
+      .map(({ type, url, title }) => ({ type, url, title }));
+    console.error(`FireCraft E2E diagnostic: ${JSON.stringify({ ...diagnostics, frameUrls, targets })}`);
     throw new Error(`FireCraft handshake failed after ${diagnostics.pingAttempts} pings; ack=${diagnostics.pingAcknowledged}; directProbe=${diagnostics.probeReplied}; messages=[${diagnostics.messageTypes.join(',')}]; frames=[${frameUrls.join(',')}]`);
   }
   // Verify iframe src
