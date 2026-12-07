@@ -23,16 +23,36 @@ FireCraft 0.3.16 at commit `49e1ebfa2d523ccc9c6d389b05535aa00b9ab988`.
 The WebOS candidate updates its registry/fetch/PWA pins to 0.3.16, validates
 deployed version metadata against the local pin, sends the required `ping` on
 iframe load, and recognizes FireCraft's documented `opened` reply in
-open-with. Fedora Chromium confirmed that FireCraft sends `ready` only in
-response to `ping`. The host now retries with a bounded budget and requires
-both the correlated ping reply and `ready: true`; the browser sweep asserts
-both. Restore now runs once per iframe load even if retries yield duplicate
-ready notifications. Local Chrome's targeted bridge sweep is
-inconclusive because desktop welcome setup fails and CDP evaluation times
-out; current exact-head GitHub browser CI is the acceptance gate. Do not merge
-until both FireCraft phases pass. A GitHub release ZIP is not a direct browser
-URL: WebOS embeds the upstream Pages app, which tracks upstream deployments
-without maintaining a source fork or provisioning another Pages project.
+open-with. The host retries with a bounded budget and requires both the
+correlated ping reply and `ready: true`; restore runs once per iframe load.
+Fedora Chromium on WebOS PR #90 confirms the browser loads the upstream
+0.3.16 page, renders its canvas, and delivers a correctly marked `ping` event
+from the parent window to the FireCraft iframe. However, no correlated reply
+or notification returns after ten retries or a direct probe. The served
+version metadata reports commit
+`49e1ebfa2d523ccc9c6d389b05535aa00b9ab988`; its tagged source contains the
+host listener, ping dispatch and ready notification path. The remaining
+failure is therefore an unresolved deployed-artifact/runtime mismatch, not a
+version-pin mismatch or a host postMessage delivery failure. The live JS
+(`/firecraft.js`, 160,187 bytes, SHA-256
+`c1c98ec7eedf32e05ddf1ca520752263a8d090d42f3dd83ac10fffab20ddee94`) and
+WASM (`/firecraft_bg.wasm`, 13,772,001 bytes, SHA-256
+`f5d1021320637eda73dd950bb1d0b353d7bc099b642d4a71e21488397ee05a5a`) differ
+from the corresponding JS (84,433 bytes, SHA-256
+`63649ed88be4304be98c31d71531ac0e088cd47954e09d2cf223c134da16ba0a`) and
+WASM (12,970,939 bytes, SHA-256
+`dde52d2c124f823513b47fcaf9987da7155c2d3a829c33943ca2ec2606e4661f`) in the
+official v0.3.16 web ZIP. Its `index.html` also differs (live 3,897 bytes,
+release ZIP 2,269 bytes), despite identical `version.json` content. This is
+evidence of Pages/release asset drift; it does not yet identify which build
+step or cache produced the live files. CI is the source for exact-head gates;
+do not merge until both FireCraft phases pass. A GitHub
+release ZIP is not a direct browser URL: WebOS embeds the upstream Pages app,
+which tracks upstream deployments without maintaining a source fork or
+provisioning another Pages project. Next action: verify deployed JS/WASM bytes
+against the v0.3.16 release package at every Pages deploy, then reproduce the
+bridge smoke against those exact bytes with FireCraft maintainers before
+changing either contract.
 
 
 1. **P0 — complete FireCraft bridge acceptance.** Upstream production now
