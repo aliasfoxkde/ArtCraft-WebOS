@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
 import { CalcError, evaluateExpression, formatNumber } from './engine/index.js';
+import { isImeComposing } from '../../os/keyboard.js';
 
 // Calculator-wide state: entry, live preview, history tape, memory register,
 // angle mode and precision. Preferences + history persist under webos.calc.*.
@@ -179,7 +180,7 @@ export function useCalcHotkeys(enabled, { equals, clear }) {
     const h = (e) => {
       const tag = e.target?.tagName;
       if (tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (e.key === 'Enter') { e.preventDefault(); equals(); }
+      if (e.key === 'Enter' && !isImeComposing(e)) { e.preventDefault(); equals(); }
       else if (e.key === 'Escape') { e.preventDefault(); clear(); }
     };
     window.addEventListener('keydown', h);

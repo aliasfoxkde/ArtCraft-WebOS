@@ -20,6 +20,7 @@ webos/src/
 │                             properties dialog, widget sidebar, mobile drawer, deep links
 ├── styles.css                shell chrome only (desktop, windows, taskbar, popups)
 ├── os/                       OS core — no UI
+│   ├── keyboard.js           keyboard event compatibility helpers (IME composition)
 │   ├── registry.js           app data: external defaults, store apps, plugin manifests,
 │   │                         VIRTUAL_APPS (store/settings singletons); every row carries
 │   │                         description/developer/category/rating
@@ -314,6 +315,7 @@ sections above and below; this index is the complete file-level map.
 - `src/os/backup.js` — validates schema-v1 user backups, hashes payloads, snapshots approved WebOS state, and rolls back failed restores
 - `src/os/db.js` — IndexedDB virtual disk (fileGet/filePut/fileList/…) shared by Files, Terminal and the bridge
 - `src/os/format.js` — shared byte/duration/number formatting helpers
+- `src/os/keyboard.js` — keyboard event compatibility helpers, including IME-safe Enter handling
 - `src/os/lens.js` — pure lens displacement-map math (SDF shapes, band neutrality, stable filter ids)
 - `src/os/pointerInput.js` — PointerEvent samples, coalesced pen input, and radial direction selection
 - `src/os/personas.js` — persona registry (id → theme preset + accent + taskbar side), applied to <body data-persona>

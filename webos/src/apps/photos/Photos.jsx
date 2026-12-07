@@ -6,6 +6,7 @@
 // rotate/flip and markup are lossless redraws; the crop and adjustments
 // bake then.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { isImeComposing } from '../../os/keyboard.js';
 import { fileGet, filePut, fileList } from '../../os/db.js';
 import { fmtBytes } from '../../os/format.js';
 import { useOS } from '../../os/state.jsx';
@@ -416,7 +417,7 @@ export default function Photos({ args } = {}) {
                 placeholder="Type…"
                 onChange={(e) => setTextDraft({ ...textDraft, value: e.target.value })}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter') commitText();
+                  if (e.key === 'Enter' && !isImeComposing(e)) commitText();
                   else if (e.key === 'Escape') setTextDraft(null);
                   e.stopPropagation(); // don't drive the viewer's shortcuts
                 }}

@@ -82,6 +82,14 @@ describe('SaveDialog', () => {
     expect(save).toHaveBeenCalledWith('export.png');
   });
 
+  it('does not save while Enter is confirming an IME composition', () => {
+    const save = vi.fn();
+    render(<SaveDialog suggestedName="export.png" onSave={save} onCancel={noop} />);
+    const input = screen.getByDisplayValue('export.png');
+    fireEvent.keyDown(input, { key: 'Enter', keyCode: 229 });
+    expect(save).not.toHaveBeenCalled();
+  });
+
   it('uses untitled.png when name is blank', () => {
     const save = vi.fn();
     render(<SaveDialog suggestedName="" onSave={save} onCancel={noop} />);

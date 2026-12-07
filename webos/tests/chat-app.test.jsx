@@ -61,6 +61,15 @@ describe('Chat adapter seam', () => {
     expect(saved[1].text).toBe('The adapter failed — quota gone');
   });
 
+  it('keeps an IME confirmation Enter from sending a partial chat message', () => {
+    const c = render(<ChatApp />);
+    type(c, 'kana');
+    const input = c.container.querySelector('[aria-label="Chat message"]');
+    fireEvent.keyDown(input, { key: 'Enter', keyCode: 229 });
+    expect(c.container.querySelectorAll('.c-msg')).toHaveLength(0);
+    expect(localStorage.getItem('webos.chat.history')).toBeNull();
+  });
+
   it('a working adapter streams chunks and saves the message once, complete', async () => {
     localStorage.setItem('webos.chat.adapter', 'tiny');
     const c = render(<ChatApp />);

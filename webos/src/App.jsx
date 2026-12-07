@@ -17,6 +17,7 @@ import Screensaver from './shell/Screensaver.jsx';
 import { startMoveDrag } from './shell/winDrag.js';
 import { zoneRect } from './os/snap.js';
 import { PLUGIN_IDS } from './os/registry.js';
+import { isImeComposing } from './os/keyboard.js';
 import { wallpaperLayer, isFx } from './os/wallpapers.js';
 import { resolveParams } from './os/waterfx.js';
 import { resolveTheme } from './os/themes.js';
@@ -140,7 +141,7 @@ function GroupPopup({ groupId, onClose }) {
             value={name}
             aria-label="Group name"
             onChange={(e) => setName(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !isImeComposing(e)) e.currentTarget.blur(); }}
             onBlur={() => os.renameGroup(group.id, name.trim() || group.name)}
           />
           <button className="gp-x" onClick={onClose} title="Close">✕</button>

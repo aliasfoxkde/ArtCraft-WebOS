@@ -118,3 +118,9 @@ and [session evidence](SESSIONS.md#2026-12-03--cloudflare-credential-audit).
 - Local CI passed (1,679 tests and coverage ratchets). Aegis candidate reviewed; browser visual pass, current PR checks, release and deployment remain outstanding. See [the active task](../tasks/active/WEBOS-APP-EXPERIENCE.md) and [hosting audit](../research/CRAFT-RELEASE-HOSTING-2026-12-05.md).
 
 - Follow-up: exact PR head `7bbfa04` passed CodeQL and all CI gates except two live FireCraft bridge checks (35/37 browser phases pass). The 390×844 screenshots and drawer geometry are verified; the mobile sheet footer overlap is fixed. Cloudflare write credentials remain unavailable; PR #90 stays open and no release/deployment occurred.
+
+## 2026-12-07 — audit refresh and keyboard input fix
+
+- Refreshed PR, security, release and production state. GitHub APIs report zero open CodeQL, Dependabot and secret-scanning alerts; `npm audit` reports no vulnerabilities. Active Safeguards remains enabled.
+- Fixed IME-confirmation Enter handling in six shell/app input flows and added chat and Save As regressions. Full local suite reports 1,681 tests passing with coverage floors intact.
+- PR #90 remains unmerged because the deployed FireCraft host fails `ready` and `open-with` bridge checks. GitHub's latest release is v3.25.0; the v3.26.0 release workflow failed Cloudflare authentication, and production still serves the v3.25.0 bundles. No publish/deploy claim.

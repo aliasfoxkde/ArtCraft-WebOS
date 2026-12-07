@@ -1,7 +1,7 @@
 # System improvement plan
 
 Status: active; execution started 2026-12-01<br>
-Last reviewed: 2026-12-05 for the active app-experience integration; older GitHub/production snapshots remain dated and must be refreshed before release actions<br>
+Last reviewed: 2026-12-07; current PR, alerts, release and production were refreshed<br>
 Owner: repository maintainers<br>
 Index: [Planning index](README.md)<br>
 Initial plan baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
@@ -13,6 +13,52 @@ This plan is a task ledger, not another live GitHub status database. GitHub is a
 ## Current evidence
 
 The dated GitHub, branch, workflow and deployment snapshot is maintained in the [2026-12-02 state audit](../research/GITHUB-STATE-AUDIT-2026-12-02.md). Refresh its sources before taking action; GitHub and production remain authoritative. This plan owns phase status, acceptance criteria and execution order.
+
+### 2026-12-07 system audit and execution order
+
+1. **P0 — restore release eligibility.** PR #90's only failing phases are the
+   live FireCraft `ready` and `open-with` bridge checks. Validate the intended
+   host contract and publish a compatible FireCraft build to the existing
+   project; then rerun the full sweep on the exact PR head. Do not mask these
+   assertions or ship a broken bridge.
+2. **P0 — recover the release path.** The latest published GitHub release is
+   v3.25.0; the v3.26.0 tag run failed at Cloudflare authentication and
+   production still serves the v3.25.0 JS/CSS bundles. Revalidate the Actions
+   secret through the release workflow after an administrator updates it, then
+   rerun the exact tagged workflow and confirm deployed bytes/checksums before
+   publishing.
+3. **P1 — complete exact-head validation and integration.** PR #90 remains
+   open at `7776142267e502e9497b9d5855ff1b3ba7d25808`. Its mobile drawer and
+   application E2E phases passed; two FireCraft bridge phases failed. PRs #91
+   and #92 have green CI/CodeQL and should be resolved first, one at a time,
+   with main refreshed after each merge.
+4. **P1 — close the keyboard accessibility gap.** The modern-web scan found
+   six IME-sensitive Enter handlers. This branch now centralizes Safari-safe
+   composition detection and guards chat, save, calculator, annotation,
+   group rename and app search. Tests and exact-head CI remain pending.
+5. **P2 — finish physical-device acceptance.** CI Chromium run `47577723834`
+   passed Browser interaction, Browser-download-to-Files and mobile layout;
+   screenshots for the Browser window, 390×844 drawer and mobile app were
+   inspected. Local Playwright still stalls before navigation. Physical-device
+   certification is outstanding; verify touch, keyboard, zoom and narrow
+   landscape behavior before broad release promotion.
+6. **P2 — maintain upstream app currency without forks.** Current release
+   archives are consumed without source forks, but pins are advanced manually.
+   Add a scheduled, checksum-verifying PR generator for upstream release
+   changes. Keep publication pinned to reviewed source versions; do not serve
+   GitHub ZIP archives directly in a browser.
+7. **P3 — optimize hosting only with verified access.** Pages inventory was
+   99 projects on Dec 5. Explore one Worker/R2 host with per-app origins only
+   after wildcard DNS and Worker/R2 write permissions are verified and
+   isolation, rollback and cache behavior are tested. Blender runtime R2 keys
+   are versioned internally but public routes stay stable, so the Worker uses
+   `no-store` to prevent stale WASM after updates. Add versioned public URLs
+   before enabling long-lived immutable caching. Do not migrate blindly.
+
+The 2026-12-07 snapshot found 0 open CodeQL, Dependabot and secret-scanning
+alerts; active Safeguards still requires full CI, CodeQL and coverage. `npm audit`
+reports zero current vulnerabilities. Exact evidence and limitations are in the
+active [app experience task](../tasks/active/WEBOS-APP-EXPERIENCE.md).
 
 ### 2026-12-05 app experience and release-hosting update
 
