@@ -279,7 +279,7 @@ export const STORE_APPS = [
   },
   {
     id: 'paintrs', name: 'Paint.RS', tagline: 'Raster image editor', version: '0.8.0',
-    url: 'https://playground.daijro.dev/paint-rs/', icon: 'icons/paintrs.svg', accent: '#f74c00', embed: true,
+    url: 'https://playground.daijro.dev/paint-rs/', icon: 'icons/paintrs.svg', accent: '#f74c00', embed: false,
     developer: 'daijro', category: 'Photo', rating: null, reviews: 0,
     description: 'An open-source Paint.NET-style image editor. The maintainer-linked browser build reports upstream release v0.8.0; its WebAssembly release is published by the canonical upstream project.',
   },
