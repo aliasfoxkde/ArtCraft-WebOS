@@ -31,14 +31,14 @@ export function createCdpClient(socket, {
     else request.resolve(message.result);
   };
 
-  const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
     const id = ++nextId;
     const timer = setTimer(() => {
       pending.delete(id);
       reject(new Error(`CDP ${method} timed out after ${commandTimeoutMs / 1000} seconds`));
     }, commandTimeoutMs);
     pending.set(id, { resolve, reject, timer });
-    socket.send(JSON.stringify({ id, method, params }));
+    socket.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
   });
 
   const waitForProtocolEvent = (method, timeoutMs = 8000) => new Promise((resolve, reject) => {

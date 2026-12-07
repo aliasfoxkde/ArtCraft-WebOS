@@ -915,7 +915,29 @@ else await phase('firecraft-launch-ready', async () => {
     collectFrames(frameTree.frameTree);
     const targets = (await fetch(`http://127.0.0.1:${wsPort}/json/list`).then((response) => response.json()))
       .map(({ type, url, title }) => ({ type, url, title }));
-    console.error(`FireCraft E2E diagnostic: ${JSON.stringify({ ...diagnostics, frameUrls, targets })}`);
+    const firecraftTarget = (await fetch(`http://127.0.0.1:${wsPort}/json/list`).then((response) => response.json()))
+      .find(({ type, url }) => type === 'iframe' && url.includes('firecraft-web.pages.dev'));
+    let iframeDiagnostic = null;
+    if (firecraftTarget) {
+      const { sessionId } = await send('Target.attachToTarget', { targetId: firecraftTarget.id, flatten: true });
+      const pageState = await send('Runtime.evaluate', {
+        expression: '({ href: location.href, readyState: document.readyState, title: document.title, canvasCount: document.querySelectorAll("canvas").length })',
+        returnByValue: true,
+      }, sessionId);
+      await send('Runtime.evaluate', {
+        expression: `window.__webosPingEvents = []; addEventListener('message', (event) => window.__webosPingEvents.push({ source: event.data?.source, type: event.data?.type, requestId: event.data?.requestId, parent: event.source === parent }));`,
+        returnByValue: true,
+      }, sessionId);
+      await evalJs(`window.__sendToFirecraft({ source: 'webos-host', requestId: '${probeId}-frame-observed', type: 'ping' })`);
+      await wait(500);
+      const observed = await send('Runtime.evaluate', {
+        expression: 'window.__webosPingEvents',
+        returnByValue: true,
+      }, sessionId);
+      iframeDiagnostic = { state: pageState.result.value, receivedPingEvents: observed.result.value };
+      await send('Target.detachFromTarget', { sessionId });
+    }
+    console.error(`FireCraft E2E diagnostic: ${JSON.stringify({ ...diagnostics, frameUrls, targets, iframeDiagnostic })}`);
     throw new Error(`FireCraft handshake failed after ${diagnostics.pingAttempts} pings; ack=${diagnostics.pingAcknowledged}; directProbe=${diagnostics.probeReplied}; messages=[${diagnostics.messageTypes.join(',')}]; frames=[${frameUrls.join(',')}]`);
   }
   // Verify iframe src
