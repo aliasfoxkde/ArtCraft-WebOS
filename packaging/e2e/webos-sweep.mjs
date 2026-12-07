@@ -895,13 +895,18 @@ else await phase('firecraft-launch-ready', async () => {
     await wait(500);
   }
   if (!fired) {
+    const probeId = 'webos-sweep-ping-probe';
+    await evalJs(`window.__sendToFirecraft({ source: 'webos-host', requestId: '${probeId}', type: 'ping' })`);
+    await wait(1500);
     const diagnostics = await evalJs(`(() => {
       const frame = document.querySelector('.win iframe');
+      const messages = window.__fcBridge || [];
       return { pingAttempts: frame?.dataset.firecraftPingAttempts ?? 'missing',
         pingAcknowledged: frame?.dataset.firecraftPingAcknowledged === 'true',
-        messageTypes: (window.__fcBridge || []).map((message) => message.type ?? 'correlated-reply') };
+        probeReplied: messages.some((message) => message.requestId === '${probeId}'),
+        messageTypes: messages.map((message) => message.type ?? 'correlated-reply') };
     })()`);
-    throw new Error(`FireCraft handshake failed after ${diagnostics.pingAttempts} pings; ack=${diagnostics.pingAcknowledged}; messages=[${diagnostics.messageTypes.join(',')}]`);
+    throw new Error(`FireCraft handshake failed after ${diagnostics.pingAttempts} pings; ack=${diagnostics.pingAcknowledged}; directProbe=${diagnostics.probeReplied}; messages=[${diagnostics.messageTypes.join(',')}]`);
   }
   // Verify iframe src
   const src = await evalJs(`document.querySelector('.win iframe')?.src || ''`);
