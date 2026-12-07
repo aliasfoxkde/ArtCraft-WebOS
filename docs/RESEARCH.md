@@ -7,6 +7,7 @@ Research stores dated evidence and analysis before a decision is accepted into a
 
 ## Current investigations
 
+- [Upstream app candidates and Web/WASM support](reference/upstream-app-candidates.md) — living catalog, fork provenance, release evidence and maintainer-first adoption policy.
 - [GitHub and release state audit — 2026-12-02](research/GITHUB-STATE-AUDIT-2026-12-02.md) — dated issue/PR, alert, branch, workflow and deployment evidence; not live status.
 - [GitHub state audit — 2026-11-30](research/GITHUB-STATE-AUDIT-2026-11-30.md) — current open issues/PRs, Actions outcomes, Aegis and branch inventory. This is a snapshot, not live status.
 - [Integration and mobile research](planning/INTEGRATION-MOBILE-AGENT-PLAN.md) — Unkernel and Page Agent design constraints and mobile UX recommendations.

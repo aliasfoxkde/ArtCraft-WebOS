@@ -1,3 +1,11 @@
+## 2026-12-07 — upstream app audit and optional Paint.RS entry
+
+- Added the maintainer-linked Paint.RS `v0.8.0` browser app to `STORE_APPS` only. Playwright opened the app route, confirmed the visible `v0.8.0` release label and canvas, and recorded one blocked Cloudflare telemetry beacon; the app bundle itself loaded. The upstream release includes `paintrs-web-0.8.0.zip` (122,619,030 bytes).
+- Audited the live OpenPlayground catalog and every repository in `artcraft-candidates` against GitHub repository metadata and latest release assets. Resolved candidate forks to canonical parent repositories and recorded which latest releases have no named Web/WASM assets.
+- Added `packaging/audit-upstream-apps.py` to emit a read-only JSON inventory, plus the upstream-first adoption policy, curated support queue and active task record. OBS Rust (`obs-rust/obs-studio`) is listed for a Web/WASM support request; latest release is native-only and repository is not marked a fork.
+- `npm run ci` passed: lint, 103 test files / 1,595 tests, coverage floors and production build. `npm ci` reported zero vulnerabilities. The full browser sweep started preview and Chromium, then stalled before phase output; it was stopped after several minutes. The local shell iframe flow is not verified. The upstream Paint.RS route response has no CSP or X-Frame-Options header.
+- No binaries were downloaded into the repository, no forks created, and no maintainer tickets filed. Review and upstream request selection remain open. No release, deployment, merge or PR creation is claimed.
+
 ## 2026-12-03 — PR cleanup and WebOS version sequence reset
 
 - Merged docs PR #87 at `3166adb50f4001239ab1ba25e83d9f912b3474fa` after exact-head CI/E2E `47216311774` and CodeQL `47216310932`; post-merge CI/E2E `47218067082` and CodeQL `47218067072` passed. GitHub deleted the remote topic branch, and the clean local worktree and branch were removed.

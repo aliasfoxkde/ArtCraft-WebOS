@@ -13,6 +13,7 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 - [Closeout audit](research/GITHUB-STATE-AUDIT-2026-12-01.md) — dated PR, issue, alert, ruleset, workflow, branch, Wiki and deployment evidence.
 - [System improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md) — current baseline and phased execution ledger for product, quality, architecture, frontend, docs and release work.
 - [System improvement task](tasks/active/SYSTEM-IMPROVEMENT.md) — acceptance criteria, proposed behavior seams and current evidence.
+- [Upstream app adoption](tasks/active/UPSTREAM-APP-ADOPTION.md) — maintain an upstream-only candidate queue, request Web/WASM support and add validated apps to the optional Store.
 
 ## Existing product work
 

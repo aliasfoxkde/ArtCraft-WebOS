@@ -277,6 +277,12 @@ export const STORE_APPS = [
     developer: 'Ivan Kutskir', category: 'Photo', rating: 4.7, reviews: 421,
     description: 'A full photo editor that opens PSD, XCF, Sketch and RAW files in the browser — layers, masks, filters, and PSD-compatible export. Free with ads.',
   },
+  {
+    id: 'paintrs', name: 'Paint.RS', tagline: 'Raster image editor', version: '0.8.0',
+    url: 'https://playground.daijro.dev/paint-rs/', icon: 'icons/paintrs.svg', accent: '#f74c00', embed: true,
+    developer: 'daijro', category: 'Photo', rating: null, reviews: 0,
+    description: 'An open-source Paint.NET-style image editor. The maintainer-linked browser build reports upstream release v0.8.0; its WebAssembly release is published by the canonical upstream project.',
+  },
   // -- fourth wave (3.8.0): same frame-embeddability probe as above. Piskel
   //    (Apache-2.0), BeepBox, CyberChef (Apache-2.0, GCHQ), Graphviz Online
   //    (MIT). All client-side and keyless.

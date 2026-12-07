@@ -26,6 +26,8 @@ The shell hosts a compatible app in an `EmbedFrame` (iframe). If a site blocks f
 
 The external Craft catalogue is separate from WebOS's **13 bundled first-party plugins** (Browser, Calculator, Chat, Editor, Files, Notepad, Photos, Task Manager, Terminal, Video, Weather, Snippet and Cast).
 
+New upstream candidates are tracked separately from installed apps in the [upstream app queue](../reference/upstream-app-candidates.md). A listing or released Web/WASM archive does not automatically make an app a default; candidates are reviewed for an upstream launch URL, framing, data behavior and local-first fit before an optional Store entry.
+
 ## Updating
 
 New upstream release builds are adopted through `packaging/fetch-apps.sh` and the registry/version workflow. Do not hand-edit downloaded app artifacts into the repository. Version/source/deployment details are maintained in [the registry reference](../reference/craft-apps.md) and verified by tests.

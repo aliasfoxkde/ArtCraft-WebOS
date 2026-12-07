@@ -5,6 +5,7 @@ Last reviewed: 2026-12-02
 
 ## Plan of record
 
+- [Upstream app candidates](reference/upstream-app-candidates.md) and [adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md) — upstream-only discovery, Web/WASM support requests, optional Store review and fork cleanup policy.
 - [Repository remediation hill climb](planning/REMEDIATION-HILLCLIMB.md) — canonical sequence for issues, PRs, GitHub Security and Quality, branches and documentation.
 - [2026-12-01 remediation closeout audit](research/GITHUB-STATE-AUDIT-2026-12-01.md) — exact GitHub, check, alert, branch, Wiki and production receipts.
 - [System improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md) — current evidence baseline and ordered implementation ledger for product, quality, architecture, frontend, docs and release work.

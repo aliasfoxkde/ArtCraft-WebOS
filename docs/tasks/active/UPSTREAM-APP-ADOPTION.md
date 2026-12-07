@@ -1,0 +1,45 @@
+# Upstream app adoption and Web/WASM support
+
+**Status:** in progress<br>
+**Owner:** WebOS maintainers<br>
+**Source:** user request to audit OpenPlayground and `artcraft-candidates`, use upstream repositories, add Paint.RS, and track apps without Web/WASM releases.<br>
+**Canonical list and policy:** [Upstream app candidates](../../reference/upstream-app-candidates.md)
+
+## Objective
+
+Keep a curated, evidence-backed queue of upstream apps that may fit WebOS. Avoid ongoing fork maintenance. Ask maintainers to publish browser builds; submit focused upstream PRs when a request is insufficient, then delete temporary contribution forks after the change is accepted or closed.
+
+## Scope
+
+- Audit canonical upstream ownership, branch, license, release and release asset evidence from OpenPlayground and the `artcraft-candidates` organization.
+- Keep a reusable read-only audit command and date-stamped curation notes.
+- Track Web/WASM support requests and their upstream issue/PR URLs as they are filed.
+- Add validated candidates to the optional Store first; evaluate default installation independently.
+- Add OBS Studio Rust as a future candidate, pending upstream Web/WASM support.
+
+## Non-goals
+
+- Maintaining forks or publishing custom builds for unrelated upstream apps.
+- Automatically installing an app because it appears in a catalog or has a Web ZIP.
+- Downloading app binaries into this repository or serving remote HTML under the WebOS origin.
+- Filing maintainer issues or PRs without an explicit request to send them.
+
+## Acceptance
+
+- [x] Record upstream-first policy and fork cleanup lifecycle.
+- [x] Add Paint.RS as an optional Store app with its canonical repository/release documented.
+- [x] Audit source and release evidence from both discovery sources; resolve forks to parent repositories.
+- [x] Add OBS Studio Rust to the support-request queue with its native-only latest release evidence.
+- [x] Add a repeatable audit script that emits JSON and does not mutate repositories or app registrations.
+- [ ] Verify Paint.RS through the WebOS Store and iframe in browser E2E.
+- [ ] File maintainer requests for selected no-Web/WASM candidates and record issue links.
+- [ ] Re-audit release assets and hosted URLs before any additional app enters the Store.
+- [ ] Revisit default-app eligibility only after separate product review and browser evidence.
+
+## Evidence and next actions
+
+- Browser automation opened the maintainer-linked Paint.RS page; its UI reports `v0.8.0`, shows the app canvas and has a single blocked Cloudflare telemetry beacon in console output.
+- The browser route response has no CSP or X-Frame-Options header. A local WebOS E2E run started Chromium but stalled before its first phase/screenshot; iframe launch in the shell is not yet claimed as verified.
+- `obs-rust/obs-studio` is not marked as a GitHub fork. Latest release `obs-studio-rust-v1.0.0` contains native platform packages and no Web/WASM-named asset.
+- Candidate inventory and source links are in [the canonical list](../../reference/upstream-app-candidates.md). Generated API output was kept outside the repository.
+- Next: select the highest-value upstream apps for support requests; create narrowly scoped upstream tickets only when explicitly authorized, then track their response and any focused PR.

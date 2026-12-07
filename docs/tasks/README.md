@@ -7,6 +7,7 @@ Last reviewed: 2026-12-01 (GitHub state refreshed through 2026-12-02 01:08 UTC)
 
 - active/REPOSITORY-REMEDIATION.md — issue/PR/security/branch/docs cleanup execution checklist.
 - active/SYSTEM-IMPROVEMENT.md — active product, quality, frontend, Wiki and release acceptance ledger.
+- active/UPSTREAM-APP-ADOPTION.md — upstream-only app discovery, Web/WASM support requests and Store review.
 - docs/TASKS.md — task index and product backlog routing.
 - GitHub issues — authoritative for product issue state and discussion.
 
