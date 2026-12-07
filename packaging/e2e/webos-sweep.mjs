@@ -913,6 +913,7 @@ else await phase('firecraft-launch-ready', async () => {
       for (const child of node?.childFrames ?? []) collectFrames(child);
     };
     collectFrames(frameTree.frameTree);
+    console.error(`FireCraft E2E diagnostic: ${JSON.stringify({ ...diagnostics, frameUrls })}`);
     throw new Error(`FireCraft handshake failed after ${diagnostics.pingAttempts} pings; ack=${diagnostics.pingAcknowledged}; directProbe=${diagnostics.probeReplied}; messages=[${diagnostics.messageTypes.join(',')}]; frames=[${frameUrls.join(',')}]`);
   }
   // Verify iframe src
