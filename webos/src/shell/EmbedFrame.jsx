@@ -74,6 +74,7 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
       for (let attempt = 0; attempt < FIRECRAFT_PING_ATTEMPTS
         && generation === firecraftPingGeneration.current
         && !(firecraftReadyReceived.current && firecraftPingAcknowledged.current); attempt += 1) {
+        frameAtStart.dataset.firecraftPingAttempts = String(attempt + 1);
         try {
           await postToApp(frameAtStart, { type: 'ping' }, expectedSource, FIRECRAFT_PING_TIMEOUT_MS);
           if (generation !== firecraftPingGeneration.current || frame.current !== frameAtStart) return;
@@ -97,7 +98,10 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
     firecraftReadyReceived.current = false;
     firecraftPingAcknowledged.current = false;
     firecraftRestoreStarted.current = false;
-    if (frame.current) delete frame.current.dataset.firecraftPingAcknowledged;
+    if (frame.current) {
+      delete frame.current.dataset.firecraftPingAcknowledged;
+      frame.current.dataset.firecraftPingAttempts = '0';
+    }
     pingLoadedFireCraft();
   };
   useEffect(() => {

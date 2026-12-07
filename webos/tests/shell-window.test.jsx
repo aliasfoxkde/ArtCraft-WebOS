@@ -438,6 +438,7 @@ describe('EmbedFrame', () => {
     expect(postToApp).toHaveBeenCalledTimes(2);
     expect(postToApp).toHaveBeenLastCalledWith(frame, { type: 'ping' }, 'firecraft', 1500);
     expect(frame.dataset.firecraftPingAcknowledged).toBe('true');
+    expect(frame.dataset.firecraftPingAttempts).toBe('2');
     expect(onMessage).toHaveBeenCalledWith(expect.objectContaining({ type: 'ready', ok: true }), frame);
     postToApp.mockRestore();
   });

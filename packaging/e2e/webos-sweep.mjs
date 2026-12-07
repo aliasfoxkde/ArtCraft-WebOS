@@ -894,7 +894,15 @@ else await phase('firecraft-launch-ready', async () => {
     if (pingAcknowledged && msgs.some((m) => m.type === 'ready' && m.ok === true)) { fired = true; break; }
     await wait(500);
   }
-  if (!fired) throw new Error('FireCraft ping acknowledgment or ready signal never arrived');
+  if (!fired) {
+    const diagnostics = await evalJs(`(() => {
+      const frame = document.querySelector('.win iframe');
+      return { pingAttempts: frame?.dataset.firecraftPingAttempts ?? 'missing',
+        pingAcknowledged: frame?.dataset.firecraftPingAcknowledged === 'true',
+        url: frame?.src ?? null, messages: window.__fcBridge || [] };
+    })()`);
+    throw new Error(`FireCraft ping acknowledgment or ready signal never arrived: ${JSON.stringify(diagnostics)}`);
+  }
   // Verify iframe src
   const src = await evalJs(`document.querySelector('.win iframe')?.src || ''`);
   if (!src.includes('firecraft-web.pages.dev')) throw new Error(`unexpected iframe src: ${src}`);

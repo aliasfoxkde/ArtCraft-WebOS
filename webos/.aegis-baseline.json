@@ -16492,14 +16492,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 128,
+        "line": 132,
         "column": 13
       },
       "description": "Generic variable names detected (common in AI code)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "generic-variable-names:src/shell/EmbedFrame.jsx:128:55000df3ebbcd80ff8358ca1710b81c1ba35a9188c697175f2f466720eae66be",
-      "stable_id": "aegis-fa93b9b3159dd270cc2626ae677bedc963f8a789dfd852ab66a4b4368178f370"
+      "fingerprint": "generic-variable-names:src/shell/EmbedFrame.jsx:132:55000df3ebbcd80ff8358ca1710b81c1ba35a9188c697175f2f466720eae66be",
+      "stable_id": "aegis-2cfbb9ed1b25728981533e11045edf6aeaf5d89a1359de486ba86e56cb7144dc"
     },
     {
       "pattern": "slop-em-dash",
@@ -16508,14 +16508,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 138,
+        "line": 142,
         "column": 34
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/EmbedFrame.jsx:138:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-e231874612494dbd6a88f13f6765966537bb3299e835d821efdbf869aaa76c53"
+      "fingerprint": "slop-em-dash:src/shell/EmbedFrame.jsx:142:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-663b36ffb6706b0f9b16fa5e47fd34327cf97999db0ec85dba819a1fc7bcfb34"
     },
     {
       "pattern": "event-listener-leak",
@@ -16524,14 +16524,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 153,
+        "line": 157,
         "column": 12
       },
       "description": "Event listener added without removeEventListener",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "event-listener-leak:src/shell/EmbedFrame.jsx:153:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
-      "stable_id": "aegis-c27e5154856901d293f2f86f9c196035de61d4cddbbdf806561a6a9f99c2dc6f"
+      "fingerprint": "event-listener-leak:src/shell/EmbedFrame.jsx:157:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
+      "stable_id": "aegis-95bfb365c97b143c9934e7d433aa1f1127ec3096fd948a9d397a66e0aa91fe54"
     },
     {
       "pattern": "slop-em-dash",
@@ -24463,7 +24463,7 @@
     "files_scanned": 147,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 913821,
+    "bytes_scanned": 913966,
     "finding_count": 1508,
     "suppressed_count": 0,
     "patterns_matched": 553,
