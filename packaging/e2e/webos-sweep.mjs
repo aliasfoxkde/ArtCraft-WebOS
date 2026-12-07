@@ -906,7 +906,14 @@ else await phase('firecraft-launch-ready', async () => {
         probeReplied: messages.some((message) => message.requestId === '${probeId}'),
         messageTypes: messages.map((message) => message.type ?? 'correlated-reply') };
     })()`);
-    throw new Error(`FireCraft handshake failed after ${diagnostics.pingAttempts} pings; ack=${diagnostics.pingAcknowledged}; directProbe=${diagnostics.probeReplied}; messages=[${diagnostics.messageTypes.join(',')}]`);
+    const frameTree = await send('Page.getFrameTree');
+    const frameUrls = [];
+    const collectFrames = (node) => {
+      if (node?.frame?.url) frameUrls.push(node.frame.url);
+      for (const child of node?.childFrames ?? []) collectFrames(child);
+    };
+    collectFrames(frameTree.frameTree);
+    throw new Error(`FireCraft handshake failed after ${diagnostics.pingAttempts} pings; ack=${diagnostics.pingAcknowledged}; directProbe=${diagnostics.probeReplied}; messages=[${diagnostics.messageTypes.join(',')}]; frames=[${frameUrls.join(',')}]`);
   }
   // Verify iframe src
   const src = await evalJs(`document.querySelector('.win iframe')?.src || ''`);
