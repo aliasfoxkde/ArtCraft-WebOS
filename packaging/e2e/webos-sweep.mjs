@@ -194,14 +194,25 @@ let firecraftVersionVerified = false;
 const verifyFireCraftRelease = async () => {
   if (firecraftVersionVerified) return;
   if (!expectedFirecraftVersion) throw new Error('FireCraft version is missing from the registry');
-  const response = await evalJs(`(async () => {
-    const r = await fetch('https://firecraft-web.pages.dev/version.json', { cache: 'no-store' });
-    return { status: r.status, ok: r.ok, body: await r.text() };
-  })()`);
-  if (!response.ok) throw new Error(`FireCraft version.json returned HTTP ${response.status}`);
   let release;
-  try { release = JSON.parse(response.body); }
-  catch { throw new Error('FireCraft version.json is not valid JSON in the browser'); }
+  let lastMetadataError;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const response = await evalJs(`(async () => {
+        const r = await fetch('https://firecraft-web.pages.dev/version.json', { cache: 'no-store' });
+        return { status: r.status, ok: r.ok, body: await r.text() };
+      })()`);
+      if (!response.ok) throw new Error(`FireCraft version.json returned HTTP ${response.status}`);
+      release = JSON.parse(response.body);
+      break;
+    } catch (error) {
+      lastMetadataError = error;
+      if (attempt < 2) await wait(300 * (attempt + 1));
+    }
+  }
+  if (!release) {
+    throw new Error(`FireCraft version.json unavailable after 3 attempts: ${lastMetadataError?.message ?? 'invalid response'}`);
+  }
   const version = release?.version;
   if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(version ?? '')) {
     throw new Error(`FireCraft version.json has invalid version ${version ?? '(missing)'}`);
