@@ -49,7 +49,10 @@ step or cache produced the live files. A Playwright CLI visit also found that
 the live page registers `./sw.js`, but `/sw.js` returns the SPA fallback
 (`200 text/html`), so the browser rejects the service worker and has no active
 registration. The official ZIP has no `sw.js`, and its index does not contain
-this registration. CI is the source for exact-head gates;
+this registration. The exact-head GitHub runner receives HTML from
+`/version.json` on both FireCraft phases, even after three no-cache retries;
+Fedora receives the expected JSON. This points to inconsistent Pages/CDN
+routing across environments. CI is the source for exact-head gates;
 do not merge until both FireCraft phases pass. A GitHub
 release ZIP is not a direct browser URL: WebOS embeds the upstream Pages app,
 which tracks upstream deployments without maintaining a source fork or
