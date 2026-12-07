@@ -41,7 +41,13 @@ FireCraft published immutable v0.3.16 at upstream commit
 now reports that release. The registry, fetch list and injected PWA cache
 version are advanced to 0.3.16. The browser sweep checks the live metadata
 against the registry pin, and the open-with assertion recognizes the
-documented `opened` notification. The previous local Chrome attempt did not
+documented `opened` notification. Fedora Chromium confirmed that FireCraft
+sends `ready` only in response to `ping`; WebOS previously waited without
+sending the request. EmbedFrame now retries the ping until it sees both the
+correlated reply and `ready: true`, with a focused regression test. The
+browser sweep requires both signals, and duplicate ready notifications cannot
+restore twice. The previous local
+Chrome attempt did not
 produce a valid run (welcome setup failed and a CDP evaluation timed out); it
 is not acceptance evidence. Candidate PR #90 must pass current exact-head CI,
 including both deployed FireCraft bridge phases, before merge.

@@ -181,16 +181,21 @@ packaging/aegis-baseline.sh --check    # verify the committed baseline is curren
 
 The script scans with the **pinned** binary, refuses to install a baseline
 whose finding set changed beyond line shifts, and re-runs the gate on the
-result. Its drift check compares the semantic set — (pattern, category,
-severity, file, description) — and ignores the line numbers, so only a shift
-passes:
+result. Its drift check compares pattern, category, severity and file, plus
+the description for ordinary findings, while ignoring line numbers. The
+`file-size-outlier` and `comment-ratio-outlier` descriptions include aggregate
+measurements that shift when unrelated source files are added, so only those
+two descriptions are normalized; the findings themselves still must match.
+Regression coverage proves changed measurements pass while changed finding
+identity and ordinary descriptions fail.
 
 For an intentional source fix that removes a scanner finding, generate a
 normalized candidate with `packaging/aegis-baseline.sh --candidate <path>`.
 Review semantic additions and removals as a multiset of pattern, category,
-severity, file and description. Every removal must be explained by the source
-change, and there must be no unexplained additions. Install only the generated
-candidate (never edit baseline JSON by hand), then rerun `aegis-scan.sh` and
+severity and file, plus description for non-statistical findings. Every
+removal must be explained by the source change, and there must be no
+unexplained additions. Install only the generated candidate (never edit
+baseline JSON by hand), then rerun `aegis-scan.sh` and
 `aegis-baseline.sh --check`. Record the semantic difference and evidence in
 the session entry.
 

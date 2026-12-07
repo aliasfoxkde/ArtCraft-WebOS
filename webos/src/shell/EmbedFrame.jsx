@@ -1,14 +1,17 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { fileGet, filePut, fileDel, fileList } from '../os/db.js';
 import { appOrigin, appSource, appBytePayload, isValidAppEvent, validateAppEnvelope, handleBridge, postToApp } from '../os/bridge.js';
 import { useOS } from '../os/state.jsx';
 
 /* FireCraft autosave: after each 'applied' reply, debounce and save the
    document bytes to /Apps/firecraft/autosave.fw.png via the Files disk.
-   On launch, if the file exists, open it first (on 'ready' reply).
+   On launch, if the file exists, open it after the host ping receives 'ready'.
    Toggle: localStorage key 'webos.firecraft.autosave' (default true). */
 const AUTOSAVE_KEY = 'webos.firecraft.autosave';
 const AUTOSAVE_PATH = '/Apps/firecraft/autosave.fw.png';
+const FIRECRAFT_PING_ATTEMPTS = 10;
+const FIRECRAFT_PING_RETRY_DELAY_MS = 500;
+const FIRECRAFT_PING_TIMEOUT_MS = FIRECRAFT_PING_RETRY_DELAY_MS * 3;
 let _debounceTimer = null;
 
 export function firecraftAutosave(frame, source = 'firecraft') {
@@ -49,9 +52,54 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
   // iframes (it traps only `load`), so such a handler would be dead code.
   // Embed failures are handled by the honest blocked panel for non-embed apps.
   const frame = useRef(null);
+  const frameLoaded = useRef(false);
+  const bridgeListenerReady = useRef(false);
+  const firecraftReadyReceived = useRef(false);
+  const firecraftPingAcknowledged = useRef(false);
+  const firecraftRestoreStarted = useRef(false);
+  const firecraftPingGeneration = useRef(0);
   const os = useOS();
   const embed = Boolean(app.embed && app.url);
   const bridgeEnabled = app.bridge !== false;
+  const expectedSource = appSource(app);
+  const pingLoadedFireCraft = useCallback(() => {
+    if (!frameLoaded.current || !bridgeListenerReady.current
+      || (firecraftReadyReceived.current && firecraftPingAcknowledged.current)
+      || !embed || !bridgeEnabled || expectedSource !== 'firecraft') return;
+    const generation = ++firecraftPingGeneration.current;
+    const frameAtStart = frame.current;
+    const handshake = async () => {
+      // FireCraft may finish WASM startup after the iframe load event. Retry
+      // until both the correlated reply and ready notification arrive, with a fixed budget.
+      for (let attempt = 0; attempt < FIRECRAFT_PING_ATTEMPTS
+        && generation === firecraftPingGeneration.current
+        && !(firecraftReadyReceived.current && firecraftPingAcknowledged.current); attempt += 1) {
+        try {
+          await postToApp(frameAtStart, { type: 'ping' }, expectedSource, FIRECRAFT_PING_TIMEOUT_MS);
+          if (generation !== firecraftPingGeneration.current || frame.current !== frameAtStart) return;
+          firecraftPingAcknowledged.current = true;
+          frameAtStart.dataset.firecraftPingAcknowledged = 'true';
+          if (firecraftReadyReceived.current) return;
+        } catch {
+          // Retry while waiting for FireCraft's separate ready notification.
+        }
+        if (attempt < FIRECRAFT_PING_ATTEMPTS - 1
+          && !(firecraftReadyReceived.current && firecraftPingAcknowledged.current)) {
+          await new Promise((resolve) => setTimeout(resolve, FIRECRAFT_PING_RETRY_DELAY_MS));
+        }
+      }
+    };
+    void handshake();
+  }, [embed, bridgeEnabled, expectedSource]);
+  const handleLoad = (event) => {
+    onLoaded?.(event);
+    frameLoaded.current = true;
+    firecraftReadyReceived.current = false;
+    firecraftPingAcknowledged.current = false;
+    firecraftRestoreStarted.current = false;
+    if (frame.current) delete frame.current.dataset.firecraftPingAcknowledged;
+    pingLoadedFireCraft();
+  };
   useEffect(() => {
     if (!embed || !bridgeEnabled) return undefined;
     const onMsg = async (event) => {
@@ -59,14 +107,20 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
       // anything acts on it.
       if (!isValidAppEvent(event, app, frame.current?.contentWindow)) return;
       const fd = event.data;
-      const expectedSource = appSource(app);
       // Remote-app protocol messages (FireCraft-style): served only when the
       // declared source marker matches, and never on the file-bridge path.
       if (fd?.source && expectedSource && fd.source === expectedSource) {
         const envelope = validateAppEnvelope(fd, expectedSource);
         if (!envelope) return; // unknown type on a known marker -> ignore
         if (envelope.type === 'applied') firecraftAutosave(frame.current, expectedSource);
-        if (envelope.type === 'ready') firecraftRestore(frame.current, args?.path, expectedSource);
+        if (envelope.type === 'ready' && envelope.ok === true) {
+          firecraftReadyReceived.current = true;
+          if (firecraftPingAcknowledged.current) firecraftPingGeneration.current += 1;
+          if (!firecraftRestoreStarted.current) {
+            firecraftRestoreStarted.current = true;
+            firecraftRestore(frame.current, args?.path, expectedSource);
+          }
+        }
         // exportPng: delegate to the onExportRequest callback so the window layer
         // can show a save-dialog before writing to the Files disk.
         if (envelope.type === 'exportPng') {
@@ -97,8 +151,14 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
       if (reply && appOriginPinned) frame.current?.contentWindow?.postMessage(reply, appOriginPinned);
     };
     window.addEventListener('message', onMsg);
-    return () => window.removeEventListener('message', onMsg);
-  }, [embed, bridgeEnabled, app, onMessage, args, onExportRequest]);
+    bridgeListenerReady.current = true;
+    pingLoadedFireCraft();
+    return () => {
+      bridgeListenerReady.current = false;
+      firecraftPingGeneration.current += 1;
+      window.removeEventListener('message', onMsg);
+    };
+  }, [embed, bridgeEnabled, app, expectedSource, onMessage, args, onExportRequest, pingLoadedFireCraft]);
 
   if (!embed) {
     return (
@@ -125,7 +185,7 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
         allow={app.id === 'blender-web'
           ? 'fullscreen; clipboard-read; clipboard-write; camera; microphone; autoplay; webgpu'
           : 'fullscreen; clipboard-read; clipboard-write; camera; microphone; autoplay'}
-        onLoad={onLoaded}
+        onLoad={handleLoad}
       />
     </div>
   );

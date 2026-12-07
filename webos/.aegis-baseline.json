@@ -16443,14 +16443,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 26,
+        "line": 29,
         "column": 6
       },
       "description": "Magic number detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "magic-number:src/shell/EmbedFrame.jsx:26:15197cf7214b58e67cae565e573ffd9aa44bcb81f8ee5d7185dfe8da0a16ef43",
-      "stable_id": "aegis-38d6d9a98d74038f84be3acd9236f6b3425a52f3973c58eb76ab1e31fb181c71"
+      "fingerprint": "magic-number:src/shell/EmbedFrame.jsx:29:15197cf7214b58e67cae565e573ffd9aa44bcb81f8ee5d7185dfe8da0a16ef43",
+      "stable_id": "aegis-3cf8ad8c03e65f103a02ad7150105bc92490bac05d733624c9c75b3de2012aea"
     },
     {
       "pattern": "x-frame-options",
@@ -16459,15 +16459,15 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 41,
+        "line": 44,
         "column": 23
       },
       "description": "X-Frame-Options header detected",
       "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "x-frame-options:src/shell/EmbedFrame.jsx:41:8dc7783322ff9aac99d062f379b85ac37538ce182e849dbe869dba227b719d4d",
-      "stable_id": "aegis-2ceca3abe92de8b3ff5411a60283db9ed1f6eafcb739349cb67d3ab6f1cfd6c4"
+      "fingerprint": "x-frame-options:src/shell/EmbedFrame.jsx:44:8dc7783322ff9aac99d062f379b85ac37538ce182e849dbe869dba227b719d4d",
+      "stable_id": "aegis-ef5391a72e10ae5d0f748582141bca6f736c4c4b9eb8f5a15f37eef5a6be6585"
     },
     {
       "pattern": "slop-em-dash",
@@ -16476,14 +16476,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 48,
+        "line": 51,
         "column": 42
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/EmbedFrame.jsx:48:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-0781007ea400b6637aa4c21485e9587c052580d2639b750591be5216110dac76"
+      "fingerprint": "slop-em-dash:src/shell/EmbedFrame.jsx:51:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-85683300b17565efe396979cd4a0b9e50f4b27cee5ee06f186c1d1690ae95e0c"
     },
     {
       "pattern": "generic-variable-names",
@@ -16492,14 +16492,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 74,
+        "line": 128,
         "column": 13
       },
       "description": "Generic variable names detected (common in AI code)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "generic-variable-names:src/shell/EmbedFrame.jsx:74:55000df3ebbcd80ff8358ca1710b81c1ba35a9188c697175f2f466720eae66be",
-      "stable_id": "aegis-d7977306315e3378aa573db4679864519c3a1705ab6591837bc3773b21684579"
+      "fingerprint": "generic-variable-names:src/shell/EmbedFrame.jsx:128:55000df3ebbcd80ff8358ca1710b81c1ba35a9188c697175f2f466720eae66be",
+      "stable_id": "aegis-fa93b9b3159dd270cc2626ae677bedc963f8a789dfd852ab66a4b4368178f370"
     },
     {
       "pattern": "slop-em-dash",
@@ -16508,14 +16508,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 84,
+        "line": 138,
         "column": 34
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/EmbedFrame.jsx:84:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-5e2c575ebf396cfd9490fa0bcc99ea4cf6baf52cfcc34658382f716634aa5582"
+      "fingerprint": "slop-em-dash:src/shell/EmbedFrame.jsx:138:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-e231874612494dbd6a88f13f6765966537bb3299e835d821efdbf869aaa76c53"
     },
     {
       "pattern": "event-listener-leak",
@@ -16524,14 +16524,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 99,
+        "line": 153,
         "column": 12
       },
       "description": "Event listener added without removeEventListener",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "event-listener-leak:src/shell/EmbedFrame.jsx:99:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
-      "stable_id": "aegis-25c108fb5bc5a0c4fb22db9bbac351151348ce34dd6276be3e6c600b93bf8201"
+      "fingerprint": "event-listener-leak:src/shell/EmbedFrame.jsx:153:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
+      "stable_id": "aegis-c27e5154856901d293f2f86f9c196035de61d4cddbbdf806561a6a9f99c2dc6f"
     },
     {
       "pattern": "slop-em-dash",
@@ -19657,7 +19657,7 @@
         "line": 1,
         "column": 0
       },
-      "description": "At 1102 lines this file is 4.6 standard deviations above the 68 .jsx mean of 174. Size outliers are where generated dumps and unsplit modules accumulate.",
+      "description": "At 1102 lines this file is 4.6 standard deviations above the 68 .jsx mean of 175. Size outliers are where generated dumps and unsplit modules accumulate.",
       "tags": [],
       "kind": "statistical",
       "fingerprint": "file-size-outlier:src/shell/settings/Appearance.jsx:1:c885ed142322df4574eb5aba86cc8a8fd89658161e034605df4c151ab4662f98",
@@ -24463,7 +24463,7 @@
     "files_scanned": 147,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 910921,
+    "bytes_scanned": 913821,
     "finding_count": 1508,
     "suppressed_count": 0,
     "patterns_matched": 553,

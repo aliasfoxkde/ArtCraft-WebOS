@@ -407,6 +407,83 @@ describe('EmbedFrame', () => {
     expect(onLoaded).toHaveBeenCalledOnce();
   });
 
+  it('keeps retrying until the correlated reply even when ready arrives first', async () => {
+    const app = APP_INDEX.find((entry) => entry.id === 'firecraft');
+    const onMessage = vi.fn();
+    localStorage.setItem('webos.firecraft.autosave', 'false');
+    const c = mount(<EmbedFrame app={app} onMessage={onMessage} />);
+    const frame = c.container.querySelector('iframe');
+    const appWindow = { postMessage: vi.fn() };
+    Object.defineProperty(frame, 'contentWindow', { configurable: true, value: appWindow });
+    const dispatchReady = () => {
+      const ready = new MessageEvent('message', {
+        data: { source: 'firecraft', type: 'ready', ok: true },
+        origin: 'https://firecraft-web.pages.dev',
+      });
+      Object.defineProperty(ready, 'source', { value: appWindow });
+      window.dispatchEvent(ready);
+    };
+    const postToApp = vi.spyOn(await import('../src/os/bridge.js'), 'postToApp')
+      .mockImplementationOnce(() => {
+        dispatchReady();
+        return Promise.reject(new Error('FireCraft has not completed the correlated reply yet'));
+      })
+      .mockImplementationOnce(() => Promise.resolve({ ok: true, requestId: 'correlated-test-reply' }));
+
+    await act(async () => {
+      fireEvent.load(frame);
+      await new Promise((resolve) => setTimeout(resolve, 600));
+    });
+
+    expect(postToApp).toHaveBeenCalledTimes(2);
+    expect(postToApp).toHaveBeenLastCalledWith(frame, { type: 'ping' }, 'firecraft', 1500);
+    expect(frame.dataset.firecraftPingAcknowledged).toBe('true');
+    expect(onMessage).toHaveBeenCalledWith(expect.objectContaining({ type: 'ready', ok: true }), frame);
+    postToApp.mockRestore();
+  });
+
+  it('ignores a correlated ping reply after its iframe unmounts', async () => {
+    const app = APP_INDEX.find((entry) => entry.id === 'firecraft');
+    localStorage.setItem('webos.firecraft.autosave', 'false');
+    const c = mount(<EmbedFrame app={app} />);
+    const frame = c.container.querySelector('iframe');
+    let resolvePing;
+    const postToApp = vi.spyOn(await import('../src/os/bridge.js'), 'postToApp')
+      .mockImplementationOnce(() => new Promise((resolve) => { resolvePing = resolve; }));
+
+    fireEvent.load(frame);
+    expect(postToApp).toHaveBeenCalledOnce();
+    c.unmount();
+    await act(async () => { resolvePing({ ok: true, requestId: 'late-reply' }); });
+
+    expect(frame.dataset.firecraftPingAcknowledged).toBeUndefined();
+    postToApp.mockRestore();
+  });
+
+  it('stops FireCraft ping retries at the configured bound', async () => {
+    vi.useFakeTimers();
+    try {
+      const app = APP_INDEX.find((entry) => entry.id === 'firecraft');
+      localStorage.setItem('webos.firecraft.autosave', 'false');
+      const c = mount(<EmbedFrame app={app} />);
+      const frame = c.container.querySelector('iframe');
+      const postToApp = vi.spyOn(await import('../src/os/bridge.js'), 'postToApp')
+        .mockRejectedValue(new Error('FireCraft did not acknowledge ping'));
+
+      await act(async () => {
+        fireEvent.load(frame);
+        await vi.runAllTimersAsync();
+      });
+
+      expect(postToApp).toHaveBeenCalledTimes(10);
+      expect(frame.dataset.firecraftPingAcknowledged).toBeUndefined();
+      postToApp.mockRestore();
+      c.unmount();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('grants WebGPU to Blender only and can disable its bridge', () => {
     const blender = { ...embedApp, id: 'blender-web', bridge: false };
     const addListener = vi.spyOn(window, 'addEventListener');

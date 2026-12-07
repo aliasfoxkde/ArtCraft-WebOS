@@ -26,9 +26,12 @@ and commit `49e1ebfa2d523ccc9c6d389b05535aa00b9ab988`. This confirms that
 WebOS's existing stable iframe URL can consume the upstream deployment without
 maintaining a source fork or provisioning a new Pages project. It does not
 make the GitHub ZIP a directly executable browser URL; the browser still loads
-the separately hosted static app. The WebOS candidate now checks the stable
-origin's reported version against its registry pin and exercises ready/open-
-with behavior in the browser sweep. That exact-head sweep remains required.
+the separately hosted static app. Release source inspection and Fedora
+Chromium reproduction found that FireCraft sends `ready` in response to a
+`ping`; WebOS had no initial ping. The candidate now checks stable-origin
+metadata against the registry, retries the ping until the correlated reply
+and `ready: true` are observed, restores at most once per iframe load, and
+exercises successful open-with. Exact-head browser acceptance remains required.
 
 - `packaging/fetch-apps.sh` — upstream organization/repository and version list; checksum and extraction behavior.
 - `packaging/r2-publish.sh` — current per-app Pages Worker/R2 process for oversized WASM assets.

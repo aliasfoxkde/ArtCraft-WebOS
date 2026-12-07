@@ -190,6 +190,28 @@ const evalJs = async (expr) => {
     || r.exceptionDetails.exception?.description || r.exceptionDetails.text || 'eval failed');
   return r.result.value;
 };
+let firecraftVersionVerified = false;
+const verifyFireCraftRelease = async () => {
+  if (firecraftVersionVerified) return;
+  if (!expectedFirecraftVersion) throw new Error('FireCraft version is missing from the registry');
+  const response = await evalJs(`(async () => {
+    const r = await fetch('https://firecraft-web.pages.dev/version.json', { cache: 'no-store' });
+    return { status: r.status, ok: r.ok, body: await r.text() };
+  })()`);
+  if (!response.ok) throw new Error(`FireCraft version.json returned HTTP ${response.status}`);
+  let release;
+  try { release = JSON.parse(response.body); }
+  catch { throw new Error('FireCraft version.json is not valid JSON in the browser'); }
+  const version = release?.version;
+  if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(version ?? '')) {
+    throw new Error(`FireCraft version.json has invalid version ${version ?? '(missing)'}`);
+  }
+  console.log(`FireCraft deployed release: ${version}; registry expects ${expectedFirecraftVersion} (${release.commit ?? 'no commit metadata'})`);
+  if (version !== expectedFirecraftVersion) {
+    throw new Error(`FireCraft release mismatch: deployed ${version}, registry expects ${expectedFirecraftVersion}`);
+  }
+  firecraftVersionVerified = true;
+};
 let shotN = 0;
 const shot = async (name) => {
   const r = await send('Page.captureScreenshot', { format: 'png' });
@@ -323,9 +345,7 @@ const skip = (name, why) => results.push({ phase: name, ok: true, skipped: true,
 // deploy being up. Targeted runs check reachability only when selecting one
 // of these phases.
 let firecraftReachable = false;
-let firecraftVersion = null;
 let expectedFirecraftVersion = null;
-let firecraftMetadataError = null;
 const checksDeployedFirecraft = selection.phase === null
   || ['firecraft-launch-ready', 'firecraft-open-with'].includes(selection.phase);
 if (checksDeployedFirecraft) {
@@ -333,19 +353,8 @@ if (checksDeployedFirecraft) {
   expectedFirecraftVersion = registry.match(/id:\s*'firecraft'[^}]*version:\s*'([^']+)'/)?.[1] ?? null;
   try {
     const ctl = AbortSignal.timeout(8000);
-    const r = await fetch('https://firecraft-web.pages.dev/version.json', { signal: ctl, redirect: 'follow' });
+    const r = await fetch('https://firecraft-web.pages.dev/', { signal: ctl, redirect: 'follow' });
     firecraftReachable = r.status < 500;
-    if (!r.ok) firecraftMetadataError = `version.json returned HTTP ${r.status}`;
-    else {
-      let release;
-      try { release = await r.json(); }
-      catch { firecraftMetadataError = 'version.json is not valid JSON'; }
-      firecraftVersion = release?.version ?? null;
-      if (!firecraftMetadataError && !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(firecraftVersion ?? '')) {
-        firecraftMetadataError = `version.json has invalid version ${firecraftVersion ?? '(missing)'}`;
-      }
-      console.log(`FireCraft deployed release: ${firecraftVersion ?? 'unavailable'}; registry expects ${expectedFirecraftVersion ?? 'no pin'} (${release?.commit ?? 'no commit metadata'})`);
-    }
   } catch { firecraftReachable = false; }
   console.log(`firecraft-web.pages.dev reachable: ${firecraftReachable}`);
 }
@@ -868,10 +877,7 @@ for (const [id, waitMs] of EMBED_PHASES) {
 if (!shouldRunSweepPhase(selection, 'firecraft-launch-ready')) skip('firecraft-launch-ready', `not selected by --phase ${selection.phase}`);
 else if (!firecraftReachable) skip('firecraft-launch-ready', 'firecraft-web.pages.dev unreachable');
 else await phase('firecraft-launch-ready', async () => {
-  if (firecraftMetadataError) throw new Error(`FireCraft release metadata invalid: ${firecraftMetadataError}`);
-  if (firecraftVersion !== expectedFirecraftVersion) {
-    throw new Error(`FireCraft release mismatch: deployed ${firecraftVersion}, registry expects ${expectedFirecraftVersion}`);
-  }
+  await verifyFireCraftRelease();
   await evalJs(`(() => {
     const icons = [...document.querySelectorAll('.desk-icon')];
     const fc = icons.find((n) => (n.textContent || '').includes('FireCraft'));
@@ -880,14 +886,15 @@ else await phase('firecraft-launch-ready', async () => {
   })()`);
   await poll(`document.querySelectorAll('.win iframe').length >= 1`, 8000);
   await wait(2000); // wasm boot
-  // Wait for bridge ready signal (up to 20 s for wasm init)
+  // Require both FireCraft's ready notification and the host's correlated ping reply.
   let fired = false;
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 60; i++) {
     const msgs = await evalJs('window.__fcBridge || []').catch(() => []);
-    if (msgs.some((m) => m.type === 'ready')) { fired = true; break; }
+    const pingAcknowledged = await evalJs(`Boolean(document.querySelector('.win iframe[data-firecraft-ping-acknowledged="true"]'))`);
+    if (pingAcknowledged && msgs.some((m) => m.type === 'ready' && m.ok === true)) { fired = true; break; }
     await wait(500);
   }
-  if (!fired) throw new Error('FireCraft bridge ready signal never arrived');
+  if (!fired) throw new Error('FireCraft ping acknowledgment or ready signal never arrived');
   // Verify iframe src
   const src = await evalJs(`document.querySelector('.win iframe')?.src || ''`);
   if (!src.includes('firecraft-web.pages.dev')) throw new Error(`unexpected iframe src: ${src}`);
@@ -900,10 +907,7 @@ else await phase('firecraft-launch-ready', async () => {
 if (!shouldRunSweepPhase(selection, 'firecraft-open-with')) skip('firecraft-open-with', `not selected by --phase ${selection.phase}`);
 else if (!firecraftReachable) skip('firecraft-open-with', 'firecraft-web.pages.dev unreachable');
 else await phase('firecraft-open-with', async () => {
-  if (firecraftMetadataError) throw new Error(`FireCraft release metadata invalid: ${firecraftMetadataError}`);
-  if (firecraftVersion !== expectedFirecraftVersion) {
-    throw new Error(`FireCraft release mismatch: deployed ${firecraftVersion}, registry expects ${expectedFirecraftVersion}`);
-  }
+  await verifyFireCraftRelease();
   // Seed the VFS with a minimal PNG at the path the Files app would
   // reference. The record is written straight into the 'files' object store
   // of the 'webos' IndexedDB (see src/os/db.js) — importing the module by
@@ -933,15 +937,14 @@ else await phase('firecraft-open-with', async () => {
     });
     return true;
   })()`);
+  await evalJs('window.__fcBridge = []');
   await evalJs(`__os.launch('firecraft', { path: '/Apps/firecraft/sweep-test.fw.png' })`);
   await poll(`document.querySelectorAll('.win iframe').length >= 1`, 8000);
-  await wait(3000); // wasm boot + document open
-  const fired = await evalJs(`window.__fcBridge || []`).catch(() => []);
-  // `opened` is the documented reply; `ready` and `applied` also prove the app handled the launch.
-  const opened = fired.some((m) => m.type === 'opened' || m.type === 'ready' || m.type === 'applied');
+  const opened = await poll(`(window.__fcBridge || []).some(m => m.type === 'opened' && m.ok === true)`, 30000);
+  const fired = await evalJs('window.__fcBridge || []').catch(() => []);
   await shot('firecraft-open-with');
   await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); return true; })()`);
-  if (!opened) throw new Error('FireCraft did not respond to open-with path argument');
+  if (!opened) throw new Error(`FireCraft did not open the provided file successfully: ${JSON.stringify(fired.slice(-4))}`);
 });
 
 /* ================ G. internal state (not just pixels) ================ */

@@ -81,7 +81,7 @@ fi
 # change: only the line numbers may move. Anything else is new or removed
 # content and needs a human decision, not a regeneration.
 sem() {
-  jq -r '.findings[] | [.pattern,.category,.severity,.location.file,.description] | @tsv' "$1" | sort
+  node "$HERE/aegis-semantic.mjs" "$1"
 }
 SEMANTIC_DIFF="$WORK_DIR/aegis-semantic-diff-$$.txt"
 if [ -f "$BASELINE" ]; then

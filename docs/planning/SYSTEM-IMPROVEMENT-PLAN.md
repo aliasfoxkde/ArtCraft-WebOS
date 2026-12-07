@@ -21,9 +21,13 @@ The dated GitHub, branch, workflow and deployment snapshot is maintained in the 
 The upstream stable `firecraft-web.pages.dev/version.json` currently reports
 FireCraft 0.3.16 at commit `49e1ebfa2d523ccc9c6d389b05535aa00b9ab988`.
 The WebOS candidate updates its registry/fetch/PWA pins to 0.3.16, validates
-deployed version metadata against the local pin, and recognizes FireCraft's
-documented `opened` reply in open-with. Local lint, app-version sync tests,
-build and full `npm run ci` pass. Local Chrome's targeted bridge sweep is
+deployed version metadata against the local pin, sends the required `ping` on
+iframe load, and recognizes FireCraft's documented `opened` reply in
+open-with. Fedora Chromium confirmed that FireCraft sends `ready` only in
+response to `ping`. The host now retries with a bounded budget and requires
+both the correlated ping reply and `ready: true`; the browser sweep asserts
+both. Restore now runs once per iframe load even if retries yield duplicate
+ready notifications. Local Chrome's targeted bridge sweep is
 inconclusive because desktop welcome setup fails and CDP evaluation times
 out; current exact-head GitHub browser CI is the acceptance gate. Do not merge
 until both FireCraft phases pass. A GitHub release ZIP is not a direct browser

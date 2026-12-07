@@ -124,3 +124,9 @@ and [session evidence](SESSIONS.md#2026-12-03--cloudflare-credential-audit).
 - Refreshed PR, security, release and production state. GitHub APIs report zero open CodeQL, Dependabot and secret-scanning alerts; `npm audit` reports no vulnerabilities. Active Safeguards remains enabled.
 - Fixed IME-confirmation Enter handling in six shell/app input flows and added chat and Save As regressions. Full local suite reports 1,681 tests passing with coverage floors intact.
 - PR #90 remains unmerged because the deployed FireCraft host fails `ready` and `open-with` bridge checks. GitHub's latest release is v3.25.0; the v3.26.0 release workflow failed Cloudflare authentication, and production still serves the v3.25.0 bundles. No publish/deploy claim.
+
+## 2026-12-07 — FireCraft bridge handshake and baseline stability
+
+- Fixed FireCraft startup by retrying correlated pings until both the request-ID reply and `ready: true` are observed; duplicate ready notifications restore only once per iframe load. Browser sweep now verifies both handshake signals and successful open-with.
+- Made Aegis baseline drift comparison stable for aggregate file-size/comment-ratio measurements while preserving finding identity and strict descriptions elsewhere; regression tests cover dynamic and ordinary findings.
+- Local WebOS CI passed (1,682 tests, all coverage floors); packaging tests, Aegis, Shellcheck and syntax checks passed. Exact-head browser checks and release/deployment remain pending.
