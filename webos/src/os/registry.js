@@ -277,12 +277,6 @@ export const STORE_APPS = [
     developer: 'Ivan Kutskir', category: 'Photo', rating: 4.7, reviews: 421,
     description: 'A full photo editor that opens PSD, XCF, Sketch and RAW files in the browser — layers, masks, filters, and PSD-compatible export. Free with ads.',
   },
-  {
-    id: 'paintrs', name: 'Paint.RS', tagline: 'Raster image editor', version: '0.8.0',
-    url: 'https://playground.daijro.dev/paint-rs/', icon: 'icons/paintrs.svg', accent: '#f74c00', embed: false,
-    developer: 'daijro', category: 'Photo', rating: null, reviews: 0,
-    description: 'An open-source Paint.NET-style image editor. The maintainer-linked browser build reports upstream release v0.8.0; its WebAssembly release is published by the canonical upstream project.',
-  },
   // -- fourth wave (3.8.0): same frame-embeddability probe as above. Piskel
   //    (Apache-2.0), BeepBox, CyberChef (Apache-2.0, GCHQ), Graphviz Online
   //    (MIT). All client-side and keyless.
@@ -369,6 +363,12 @@ export const STORE_APPS = [
     url: 'bridge-demo.html', icon: 'icons/custom.svg', accent: '#38bdf8', embed: true,
     developer: 'ArtCraft', category: 'Tools', rating: null, reviews: 0,
     description: 'Developer fixture for the WebOS file-storage bridge: a same-origin page that lists, saves, opens and deletes files under /Apps/bridge-demo/ via the webos:file-* postMessage protocol. Useful as a working reference for embedding your own app.',
+  },
+  {
+    id: 'paintrs', name: 'Paint.RS', tagline: 'Raster image editor', version: '0.8.0',
+    url: 'https://playground.daijro.dev/paint-rs/', icon: 'icons/paintrs.svg', accent: '#f74c00', embed: false,
+    developer: 'daijro', category: 'Photo', rating: null, reviews: 0,
+    description: 'Paint.NET style image editor with layers, brushes and filters. Upstream release v0.8.0 includes a browser build.',
   },
 ];
 

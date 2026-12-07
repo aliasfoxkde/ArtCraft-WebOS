@@ -11371,7 +11371,7 @@
       "reference": "https://chartjs.org/docs/latest/general/accessibility.html",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "chart-accessibility:src/os/registry.js:91:85aba12830a1ba94c1156dea8dd9ce65ef9c5ffe384768b886db8db7b4fca7d9",
+      "fingerprint": "chart-accessibility:src/os/registry.js:91:e1bb3a5c4085a45d4718cf5986d3e11d5708f89b18ea69d9b8d625fb059cfe2e",
       "stable_id": "aegis-934123126a87a9009efde18abd7b005737c7d8cec6f51f985b41fd1bdb6b49fd"
     },
     {
@@ -11992,14 +11992,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 388,
+        "line": 394,
         "column": 29
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:388:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-a876a5d65d3174834a37debefef4da170dc8784c54dcd00419a2f16b44499ed4"
+      "fingerprint": "slop-em-dash:src/os/registry.js:394:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-6272c572eea27ee12ef29e12549867ea7812373411ccb5d59f258603c43399b4"
     },
     {
       "pattern": "slop-em-dash",
@@ -22661,7 +22661,7 @@
     "files_scanned": 125,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 834076,
+    "bytes_scanned": 834487,
     "finding_count": 1396,
     "suppressed_count": 0,
     "patterns_matched": 501,
