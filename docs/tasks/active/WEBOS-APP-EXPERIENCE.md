@@ -18,7 +18,7 @@ Improve the everyday app experience while preserving local-first behavior, cross
 - [x] Calculator's existing scientific, graphing, programmer and converter capabilities are documented rather than duplicated.
 - [x] Files offers current-folder search, media/document type filters and quick folder navigation.
 - [x] Typing a character on the desktop focuses the next matching visible app or group; editable controls and open overlays are not intercepted.
-- [ ] Current Browser/mobile UI receives a real-browser interaction and visual pass; improve only gaps proven by that pass.
+- [x] Current Browser/mobile UI receives a real-browser interaction and visual pass; improve only gaps proven by that pass.
 - [x] README, user guide, source module index, Wiki source and session ledger describe verified behavior; publish the Wiki after merge.
 - [ ] Required CI/Aegis/CodeQL/E2E gates pass on the exact PR head; merge only after required checks.
 - [ ] Release and Cloudflare deployment are verified from the exact merged release artifact.
