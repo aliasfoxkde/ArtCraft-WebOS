@@ -133,6 +133,7 @@ Classes from the current scan requiring explicit note:
 | chart-accessibility | LensFilters.jsx:17 (SVG canvas) | False positive. Not a chart; Aegis pattern trips on canvas usage. |
 | mobile-optimization | LensFilters.jsx:97-98 | Acceptable. Canvas-based filter ops; mobile responsiveness is a UI concern not testable in a headless environment. |
 | role-play-override | themes.js:300 (CSS var name) | False positive. Aegis pattern trips on substring "role" in CSS variable names. |
+| file-size-outlier | `Appearance.jsx` → `terminal/wasi.js` (2026-12-08 generated candidate) | Informational aggregate metric moved when source files changed. The pinned scanner reported 1508 findings before and after; no code-finding identity changed. The final candidate recorded 11 line-sensitive fingerprint moves and no semantic changes (SHA-256 `9c63e7526097ec344e05e07a85bc0a23d992cce8e2f7ccd20f5024a82af57931`). |
 
 All other findings are in the baseline and accepted. The Aegis baseline was
 regenerated 2026-10-21.
@@ -181,16 +182,21 @@ packaging/aegis-baseline.sh --check    # verify the committed baseline is curren
 
 The script scans with the **pinned** binary, refuses to install a baseline
 whose finding set changed beyond line shifts, and re-runs the gate on the
-result. Its drift check compares the semantic set — (pattern, category,
-severity, file, description) — and ignores the line numbers, so only a shift
-passes:
+result. Its drift check compares pattern, category, severity and file, plus
+the description for ordinary findings, while ignoring line numbers. The
+`file-size-outlier` and `comment-ratio-outlier` descriptions include aggregate
+measurements that shift when unrelated source files are added, so only those
+two descriptions are normalized; the findings themselves still must match.
+Regression coverage proves changed measurements pass while changed finding
+identity and ordinary descriptions fail.
 
 For an intentional source fix that removes a scanner finding, generate a
 normalized candidate with `packaging/aegis-baseline.sh --candidate <path>`.
 Review semantic additions and removals as a multiset of pattern, category,
-severity, file and description. Every removal must be explained by the source
-change, and there must be no unexplained additions. Install only the generated
-candidate (never edit baseline JSON by hand), then rerun `aegis-scan.sh` and
+severity and file, plus description for non-statistical findings. Every
+removal must be explained by the source change, and there must be no
+unexplained additions. Install only the generated candidate (never edit
+baseline JSON by hand), then rerun `aegis-scan.sh` and
 `aegis-baseline.sh --check`. Record the semantic difference and evidence in
 the session entry.
 

@@ -22,8 +22,11 @@ program record; current product acceptance is in
 
 Application and repository gates run in `.github/workflows/ci.yml` and
 `.gitforce.yml`. CodeQL runs separately. The active GitHub Safeguards ruleset
-requires the full WebOS CI status and configures CodeQL code-scanning and code
-quality rules. The effective merge gate was verified on PR #78 and its post-merge main checks:
+requires the full WebOS CI status; CodeQL runs on PRs but is not currently a
+required ruleset status. The ruleset does not currently enable separate
+code-scanning, code-quality, dedicated coverage-restriction, or automatic
+Copilot-review rules. The coverage ratchet remains part of required WebOS CI.
+The effective merge gate was verified on PR #78 and its post-merge main checks:
 full CI/Aegis/E2E and CodeQL passed on the exact PR head and main; dependency
 review also passed because the candidate changed package version metadata. Do not
 infer a check's behavior only from ruleset settings.

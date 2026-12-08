@@ -1,7 +1,7 @@
 # System improvement plan
 
 Status: active; execution started 2026-12-01<br>
-Last reviewed: 2026-12-02 (GitHub, main checks and alerts refreshed through 2026-12-02 06:52 UTC; production/Wiki last verified 05:19 UTC)<br>
+Last reviewed: 2026-12-08; current PR, ruleset, release and production were refreshed<br>
 Owner: repository maintainers<br>
 Index: [Planning index](README.md)<br>
 Initial plan baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
@@ -10,11 +10,159 @@ User request: complete the recommendations in the 2026-12-01 architecture and qu
 
 This plan is a task ledger, not another live GitHub status database. GitHub is authoritative for issues, PRs, alerts, workflows and branch protection. Update dated evidence only after rechecking the source SHA or runtime state. GitHub timestamps and snapshot times use UTC; the 04:24 UTC refresh was 2026-12-01 22:24 in America/Chicago.
 
+### 2026-12-08 safeguards and release refresh
+
+The active `Safeguards` ruleset (ID `26216868`) currently requires a pull
+request, linear history, deletion/non-fast-forward protection, and the full
+`webos — lint, test, coverage gate, contrast audit, build, e2e` status. CodeQL
+runs separately but is not a required ruleset status. Separate code-scanning,
+code-quality, dedicated coverage-restriction and automatic Copilot-review
+rules are disabled. PR #90 remains open; its exact-head run `48019123879`
+passed lint, Aegis, docs coverage, contrast, tests/coverage and build, then
+failed E2E in both FireCraft bridge phases (35/37; zero page errors). CodeQL
+passed. Production and latest release remain v3.25.0; no release or deployment
+is authorized by a red required CI gate. See the [current session receipt](SESSIONS.md#2026-12-08--guard-and-release-preflight).
+
 ## Current evidence
 
 The dated GitHub, branch, workflow and deployment snapshot is maintained in the [2026-12-02 state audit](../research/GITHUB-STATE-AUDIT-2026-12-02.md). Refresh its sources before taking action; GitHub and production remain authoritative. This plan owns phase status, acceptance criteria and execution order.
 
+### 2026-12-07 system audit and execution order
+
+#### FireCraft bridge correction follow-up
+
+The upstream stable `firecraft-web.pages.dev/version.json` currently reports
+FireCraft 0.3.16 at commit `49e1ebfa2d523ccc9c6d389b05535aa00b9ab988`.
+The WebOS candidate updates its registry/fetch/PWA pins to 0.3.16, validates
+deployed version metadata against the local pin, sends the required `ping` on
+iframe load, and recognizes FireCraft's documented `opened` reply in
+open-with. The host retries with a bounded budget and requires both the
+correlated ping reply and `ready: true`; restore runs once per iframe load.
+Fedora Chromium on WebOS PR #90 confirms the browser loads the upstream
+0.3.16 page, renders its canvas, and delivers a correctly marked `ping` event
+from the parent window to the FireCraft iframe. However, no correlated reply
+or notification returns after ten retries or a direct probe. The served
+version metadata reports commit
+`49e1ebfa2d523ccc9c6d389b05535aa00b9ab988`; its tagged source contains the
+host listener, ping dispatch and ready notification path. The remaining
+failure is therefore an unresolved deployed-artifact/runtime mismatch, not a
+version-pin mismatch or a host postMessage delivery failure. The live JS
+(`/firecraft.js`, 160,187 bytes, SHA-256
+`c1c98ec7eedf32e05ddf1ca520752263a8d090d42f3dd83ac10fffab20ddee94`) and
+WASM (`/firecraft_bg.wasm`, 13,772,001 bytes, SHA-256
+`f5d1021320637eda73dd950bb1d0b353d7bc099b642d4a71e21488397ee05a5a`) differ
+from the corresponding JS (84,433 bytes, SHA-256
+`63649ed88be4304be98c31d71531ac0e088cd47954e09d2cf223c134da16ba0a`) and
+WASM (12,970,939 bytes, SHA-256
+`dde52d2c124f823513b47fcaf9987da7155c2d3a829c33943ca2ec2606e4661f`) in the
+official v0.3.16 web ZIP. Its `index.html` also differs (live 3,897 bytes,
+release ZIP 2,269 bytes), despite identical `version.json` content. This is
+evidence of Pages/release asset drift; it does not yet identify which build
+step or cache produced the live files. A Playwright CLI visit also found that
+the live page registers `./sw.js`, but `/sw.js` returns the SPA fallback
+(`200 text/html`), so the browser rejects the service worker and has no active
+registration. The official ZIP has no `sw.js`, and its index does not contain
+this registration. The exact-head GitHub runner receives HTML from
+`/version.json` on both FireCraft phases, even after three no-cache retries.
+A normal cached request from the integration runner returned v0.3.16 with
+`Age: 180125`, while three cache-busted requests with `Cache-Control:
+no-cache` returned the HTML app shell. The aged edge response masks a broken
+live root path; do not treat cached metadata as deployed-version evidence. CI
+is the source for exact-head gates; do not merge until both FireCraft phases
+pass. A GitHub
+release ZIP is not a direct browser URL: WebOS embeds the upstream Pages app,
+which tracks upstream deployments without maintaining a source fork or
+provisioning another Pages project. Next action: verify deployed JS/WASM bytes
+against the v0.3.16 release package at every Pages deploy, then reproduce the
+bridge smoke against those exact bytes with FireCraft maintainers before
+changing either contract.
+
+
+1. **P0 — complete FireCraft bridge acceptance.** The WebOS registry and
+   immutable upstream release pin v0.3.16, but the live root deployment does
+   not reliably serve its version metadata or match release assets. PR #90
+   advances the aligned pins and fixes the open-with assertion to accept the
+   documented `opened` reply. Its current-head full
+   browser sweep must pass both FireCraft phases; do not merge or mask an
+   assertion until that evidence exists.
+2. **P0 — recover the release path.** The latest published GitHub release is
+   v3.25.0; the v3.26.0 tag run failed at Cloudflare authentication and
+   production still serves the v3.25.0 JS/CSS bundles. Current local
+   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ALL_ACCESS_TOKEN` verify as HTTP 401;
+   `CLOUDFLARE_BUILD_TOKEN` is active but its Pages/R2 write scopes remain
+   unverified. The release workflow's GitHub secret was not read or changed.
+   Follow the credential runbook before any deployment attempt.
+3. **P1 — complete exact-head integration.** PR #91 merged as main commit
+   `a45d4b323c8029129ad14a260d56d39abafd5519`. PR #90 and dependency PR #92
+   are open and behind; current main CI is red on the same two FireCraft
+   phases. Refresh main after each protected merge; do not merge while main
+   is red.
+4. **P1 — close the keyboard accessibility gap.** The IME guard now lives in
+   PR #90 and has focused and full local test coverage. Confirm it remains
+   green on the exact PR head alongside the mobile experience changes.
+5. **P2 — finish physical-device acceptance.** CI Chromium run `47577723834`
+   passed Browser interaction, Browser-download-to-Files and mobile layout;
+   screenshots for the Browser window, 390×844 drawer and mobile app were
+   inspected. Local Playwright still stalls before navigation. Physical-device
+   certification is outstanding; verify touch, keyboard, zoom and narrow
+   landscape behavior before broad release promotion.
+6. **P2 — maintain upstream app currency without forks.** Current release
+   archives are consumed without source forks, but pins are advanced manually.
+   Add a scheduled, checksum-verifying PR generator for upstream release
+   changes. Keep publication pinned to reviewed source versions; do not serve
+   GitHub ZIP archives directly in a browser.
+7. **P3 — optimize hosting only with verified access.** Pages inventory was
+   99 projects on Dec 5. Explore one Worker/R2 host with per-app origins only
+   after wildcard DNS and Worker/R2 write permissions are verified and
+   isolation, rollback and cache behavior are tested. Blender runtime R2 keys
+   are versioned internally but public routes stay stable, so the Worker uses
+   `no-store` to prevent stale WASM after updates. Add versioned public URLs
+   before enabling long-lived immutable caching. Do not migrate blindly.
+
+The 2026-12-07 alert snapshot found 0 open CodeQL, Dependabot and
+secret-scanning alerts. The ruleset refresh on 2026-12-08 confirms full WebOS
+CI (including coverage) is required; CodeQL runs separately but is not a
+required ruleset status. `npm audit` reported zero vulnerabilities in the
+2026-12-07 snapshot. Exact evidence and limitations are in the active
+[app experience task](../tasks/active/WEBOS-APP-EXPERIENCE.md).
+
+### 2026-12-05 app experience and release-hosting update
+
+The app-experience candidate adds first-run desktop groups, local camera and
+voice recording, Files search/type filters/quick folders, and keyboard app
+typeahead. Existing calculator modes and Browser capabilities were documented
+without duplicating those modules. GitHub release ZIPs are not directly
+loadable as browser apps; the current fetch pipeline already consumes upstream
+releases without source forks, but versions remain pinned. Cloudflare lists 99
+Pages projects, including 13 Craft app projects and Blender. A Worker/R2 host
+with per-app subdomains is the consolidation path; the configured build token
+can list Pages/R2 but the `cyopsys.com` zone API returns 403, so DNS and Worker
+write access are unverified. See the
+[hosting audit](../research/CRAFT-RELEASE-HOSTING-2026-12-05.md).
+
+Local `npm run build` passed. Focused tests passed. Full `npm run ci` remains
+below existing coverage floors (98.68/94.59/98.86/99.84 against
+98.6/94.85/98.8/99.85); lint and all 1,670 tests pass. The local Chromium sweep
+reached the shell but stalled before completing phases or screenshots. PR #90
+still has a failed Aegis gate, including three high-severity credential
+heuristic findings in local password hashing; review the scanner finding
+without editing the baseline. No merge, release, or deployment is claimed.
+
 ## Phases and exit criteria
+
+## User-requested hill-climb quality rubric
+
+Score every user-facing improvement from 0–10 on each dimension below. A slice may ship only when every dimension is at least 8/10, its weighted score is at least 8/10, and no critical correctness, data-loss, accessibility or scope-claim defect remains. A passing unit test does not substitute for evidence at the user's actual workflow boundary.
+
+| Dimension | Weight | Evidence expected |
+|---|---:|---|
+| Correctness and recovery | 30% | Persisted bytes/state round-trip; relevant quota, permission, cancellation and failure paths; no silent data loss |
+| User workflow and clarity | 25% | User completes the intended task without hidden prerequisites; visible success/failure and actionable next step |
+| Device, input and accessibility | 20% | Required viewport sizes/orientations; keyboard and touch parity; focus and live announcements; no clipped or unreachable controls |
+| Fit, finish and performance | 15% | Responsive layout, stable state transitions, reasonable latency, no console/page errors or avoidable regressions |
+| Scope, documentation and evidence | 10% | Local-first boundaries and exclusions are accurate; focused docs updated; receipts match the exact tested build |
+
+Record the score, evidence, untested boundaries and owner in the relevant task record. Mark the slice accepted only after the full proof for its risk level is complete; if one dimension falls below 8, fix it or leave the slice open. Scores never waive repository CI, review or release gates.
 
 | ID | Phase | Dependencies | Exit criteria | Status |
 |---|---|---|---|---|

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef } from 'react';
 import { allApps, findApp, DEFAULT_APPS, APP_INDEX, STORE_APPS, VIRTUAL_APPS } from './registry.js';
 import { zoneRect } from './snap.js';
 import { personaOf } from './personas.js';
@@ -8,6 +8,8 @@ import {
 import {
   normalizeComposite, upsertComposite, removeComposite,
 } from './wpcompose.js';
+import { normalizeScreens, addScreen as addScreenModel, removeScreen as removeScreenModel } from './screens.js';
+import { loadNotifications, saveNotifications, pushNotification, removeNotification as removeNotificationModel } from './notifications.js';
 
 /* ---------- persistence helpers ---------- */
 function load(key, fallback) {
@@ -72,10 +74,16 @@ const DEFAULT_UI = { scale: 1, anim: true, transparency: 1, radius: '', blur: ''
 // Out-of-the-box Start pins; users re-pin freely (StartMenu tiles, App.jsx
 // "Pin to Start"). Filtered to apps that actually exist at render time, so a
 // stale id (uninstalled mid-session) never renders a dead tile.
-export const DEFAULT_START_PINS = ['photocraft', 'vectorcraft', 'gridcraft', 'wordcraft', 'files', 'terminal', 'chat', 'chatgpt'];
+export const DEFAULT_START_PINS = ['photocraft', 'vectorcraft', 'gridcraft', 'wordcraft', 'files', 'terminal', 'calc'];
 const DEFAULT_TASKBAR = { position: 'bottom', align: 'left', iconSize: 'md', autohide: false, labels: true, clock24: false, showDate: true, pinned: [], startPins: [...DEFAULT_START_PINS] };
 const DEFAULT_WIDGETS = { enabled: ['weather', 'clock', 'battery', 'events', 'notes', 'storage', 'chat'] };
 const DEFAULT_DESKTOP = { iconSize: 'md', gap: 'normal', sort: 'custom' };
+const DEFAULT_GROUPS = [
+  { id: 'grp-office', name: 'Office', appIds: ['deckcraft', 'wordcraft', 'gridcraft'] },
+  { id: 'grp-productivity', name: 'Productivity', appIds: ['soundcraft', 'effectcraft', 'vectorcraft', 'lightcraft', 'designcraft', 'photocraft'] },
+  { id: 'grp-design', name: 'Design', appIds: ['cadcraft', 'solidcraft'] },
+  { id: 'grp-system', name: 'System', appIds: ['files', 'terminal', 'snippet', 'photos', 'editor', 'weather', 'calc', 'notepad', 'mail', 'browser', 'camera', 'recorder'] },
+];
 const DEFAULT_VOLUME = { level: 0.7, muted: false };
 // Screen saver: kind off|starfield|aurora|waves|mesh|matrix|photos|clock
 // ('tide'/'rain' are pre-rename aliases),
@@ -111,7 +119,42 @@ const withAlpha = (color, f) => {
   return `rgba(${parts[0]}, ${parts[1]}, ${parts[2]}, ${a.toFixed(3)})`;
 };
 
-const initial = () => ({
+/* -- multi-screen desktop (Android-style) --
+   One `screens` key holds the full list; `order` is the active screen's
+   order (a flat field kept for every existing consumer). Screens persist
+   one save per mutation, in the reducer. */
+function loadScreens() {
+  const raw = load('screens', null);
+  const legacyOrder = load('desktop.order', []);
+  let screens;
+  let activeScreenId;
+  if (raw && Array.isArray(raw.screens) && raw.screens.length) {
+    screens = normalizeScreens(raw.screens);
+    activeScreenId = raw.activeScreenId && screens.some((s) => s.id === raw.activeScreenId) ? raw.activeScreenId : screens[0].id;
+  } else {
+    screens = normalizeScreens([{ id: 'screen-home', name: 'Home', order: Array.isArray(legacyOrder) ? legacyOrder : [] }]);
+    activeScreenId = screens[0].id;
+  }
+  return { screens, activeScreenId };
+}
+function persistScreens(screens, activeScreenId) {
+  save('screens', { screens: screens.map((s) => ({ id: s.id, name: s.name, order: s.order })), activeScreenId });
+}
+const orderOf = (screens, activeScreenId) => normalizeScreens(screens).find((s) => s.id === activeScreenId)?.order ?? [];
+const withOrder = (state, order) => {
+  const screens = state.screens.map((s) => (s.id === state.activeScreenId ? { ...s, order } : s));
+  persistScreens(screens, state.activeScreenId);
+  return { ...state, screens, order };
+};
+
+const initial = () => {
+  const { screens, activeScreenId } = loadScreens();
+  const savedGroups = load('groups', null);
+  const groups = Array.isArray(savedGroups) ? savedGroups : DEFAULT_GROUPS.map((group) => ({
+    ...group,
+    appIds: group.appIds.filter((id) => APP_INDEX.some((app) => app.id === id)),
+  }));
+  return {
   installed: loadInstalled(),
   userApps: load('userapps', []), // custom apps added via right-click → Add app…
   userThemes: load('userthemes', []).map(normalizeUserTheme).filter(Boolean),
@@ -120,8 +163,11 @@ const initial = () => ({
   theme: { ...DEFAULT_THEME, ...load('theme', {}) },
   ui: { ...DEFAULT_UI, ...load('ui', {}) },
   events: load('events', {}),
-  groups: load('groups', []), // desktop icon groups: [{ id, name, appIds }]
-  order: load('desktop.order', []),
+  groups, // desktop icon groups: [{ id, name, appIds }]
+  screens,
+  activeScreenId,
+  order: orderOf(screens, activeScreenId),
+  notifications: loadNotifications(),
   volume: { ...DEFAULT_VOLUME, ...load('volume', {}) },
   saver: { ...DEFAULT_SAVER, ...load('saver', {}) },
   widgets: { ...DEFAULT_WIDGETS, ...load('widgets', {}) },
@@ -134,7 +180,8 @@ const initial = () => ({
   focused: null,
   seq: 1,
   recents: load('recents', []), // most-recently launched app ids (start menu)
-});
+  };
+};
 
 // Settings-object actions share one code path: patch a slice + persist.
 const patched = (state, key, patch) => {
@@ -293,14 +340,13 @@ function reducer(state, action) {
       save('taskbar', taskbar);
       const groups = withoutApp(state.groups, action.appId);
       save('groups', groups);
-      return {
+      return withOrder({
         ...state,
         installed,
         taskbar,
         groups,
         windows: state.windows.filter((w) => w.appId !== action.appId),
-        order: state.order.filter((id) => id !== action.appId),
-      };
+      }, state.order.filter((id) => id !== action.appId));
     }
 
     /* -- user-created apps (right-click → Add app…) -- */
@@ -321,14 +367,13 @@ function reducer(state, action) {
       save('taskbar', taskbar);
       const groups = withoutApp(state.groups, action.appId);
       save('groups', groups);
-      return {
+      return withOrder({
         ...state,
         userApps,
         taskbar,
         groups,
         windows: state.windows.filter((w) => w.appId !== action.appId),
-        order: state.order.filter((id) => id !== action.appId),
-      };
+      }, state.order.filter((id) => id !== action.appId));
     }
 
     /* -- desktop icon groups (right-click desktop → New group; drag an icon
@@ -336,7 +381,7 @@ function reducer(state, action) {
     case 'addGroup': {
       const groups = [...state.groups, action.group];
       save('groups', groups);
-      return { ...state, groups, order: [...state.order, action.group.id] };
+      return withOrder({ ...state, groups }, [...state.order, action.group.id]);
     }
     case 'renameGroup': {
       const groups = state.groups.map((g) => (g.id === action.id ? { ...g, name: action.name } : g));
@@ -346,7 +391,7 @@ function reducer(state, action) {
     case 'removeGroup': {
       const groups = state.groups.filter((g) => g.id !== action.id);
       save('groups', groups);
-      return { ...state, groups, order: state.order.filter((id) => id !== action.id) };
+      return withOrder({ ...state, groups }, state.order.filter((id) => id !== action.id));
     }
     case 'groupAdd': {
       const groups = state.groups.map((g) =>
@@ -420,9 +465,9 @@ function reducer(state, action) {
 
     /* -- desktop icon order -- */
     case 'setOrder': {
-      const order = action.order;
-      save('desktop.order', order);
-      return { ...state, order, desktop: { ...state.desktop, sort: 'custom' } };
+      const desktop = { ...state.desktop, sort: 'custom' };
+      save('desktop', desktop);
+      return withOrder({ ...state, desktop }, action.order);
     }
     case 'sortDesktop': {
       const byName = [...state.installed, ...DEFAULT_APPS.map((a) => a.id)]
@@ -433,8 +478,7 @@ function reducer(state, action) {
       const desktop = { ...state.desktop, sort: 'name' };
       save('desktop', desktop);
       const order = [...byName, ...state.groups.map((g) => g.id)];
-      save('desktop.order', order);
-      return { ...state, order, desktop };
+      return withOrder({ ...state, desktop }, order);
     }
 
     /* -- OS persona (skin via body[data-persona] + one-shot defaults) -- */
@@ -479,6 +523,46 @@ function reducer(state, action) {
     }
     case 'setMobile':
       return state.mobile === action.mobile ? state : { ...state, mobile: action.mobile };
+
+    /* -- multi-screen desktop -- */
+    case 'setActiveScreen': {
+      const id = action.id && state.screens.some((s) => s.id === action.id) ? action.id : state.screens[0].id;
+      if (id === state.activeScreenId) return state;
+      const screens = state.screens;
+      persistScreens(screens, id);
+      return { ...state, activeScreenId: id, order: orderOf(screens, id) };
+    }
+    case 'addScreen': {
+      const screens = addScreenModel(state.screens);
+      const newId = screens[screens.length - 1].id;
+      persistScreens(screens, newId);
+      return { ...state, screens, activeScreenId: newId, order: [] };
+    }
+    case 'removeScreen': {
+      if (state.screens.length <= 1) return state;
+      const screens = removeScreenModel(state.screens, action.id);
+      let activeScreenId = state.activeScreenId;
+      if (activeScreenId === action.id) activeScreenId = screens[0].id;
+      persistScreens(screens, activeScreenId);
+      return { ...state, screens, activeScreenId, order: orderOf(screens, activeScreenId) };
+    }
+
+    /* -- notifications (persisted, capped) -- */
+    case 'notify': {
+      const list = pushNotification(state.notifications, action.notif || {});
+      saveNotifications(list);
+      return { ...state, notifications: list };
+    }
+    case 'clearNotifications': {
+      saveNotifications([]);
+      return { ...state, notifications: [] };
+    }
+    case 'removeNotification': {
+      const list = removeNotificationModel(state.notifications, action.id);
+      saveNotifications(list);
+      return { ...state, notifications: list };
+    }
+
     default:
       return state;
   }
@@ -492,6 +576,20 @@ const autoMobile = () => coarse() || window.innerWidth < 700;
 
 export function OSProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, undefined, initial);
+  const closeGuards = useRef(new Map());
+  const registerCloseGuard = useCallback((id, guard) => {
+    const key = String(id);
+    closeGuards.current.set(key, guard);
+    return () => {
+      if (closeGuards.current.get(key) === guard) closeGuards.current.delete(key);
+    };
+  }, []);
+  const closeWindow = useCallback((id) => {
+    const guard = closeGuards.current.get(String(id));
+    if (guard && guard() === false) return false;
+    dispatch({ type: 'close', id });
+    return true;
+  }, [dispatch]);
 
   // Desktop app list: defaults + installed store apps + user-created apps,
   // arranged by the saved order (unarranged ids keep registry order at the end).
@@ -507,7 +605,8 @@ export function OSProvider({ children }) {
     apps,
     findApp: (id) => findApp(apps, id),
     launch: (appId, args) => dispatch({ type: 'launch', appId, args }),
-    close: (id) => dispatch({ type: 'close', id }),
+    close: closeWindow,
+    registerCloseGuard,
     focus: (id, unminimize) => dispatch({ type: 'focus', id, unminimize }),
     minimize: (id, unmin) => dispatch({ type: 'minimize', id, unmin }),
     toggleMax: (id) => dispatch({ type: 'toggleMax', id }),
@@ -527,6 +626,12 @@ export function OSProvider({ children }) {
     removeEvent: (date, index) => dispatch({ type: 'removeEvent', date, index }),
     setOrder: (order) => dispatch({ type: 'setOrder', order }),
     sortDesktop: () => dispatch({ type: 'sortDesktop' }),
+    setActiveScreen: (id) => dispatch({ type: 'setActiveScreen', id }),
+    addScreen: () => dispatch({ type: 'addScreen' }),
+    removeScreen: (id) => dispatch({ type: 'removeScreen', id }),
+    notify: (notif) => dispatch({ type: 'notify', notif }),
+    clearNotifications: () => dispatch({ type: 'clearNotifications' }),
+    removeNotification: (id) => dispatch({ type: 'removeNotification', id }),
     setVolume: (patch) => dispatch({ type: 'setVolume', patch }),
     setSaver: (patch) => dispatch({ type: 'setSaver', patch }),
     setWidgets: (patch) => dispatch({ type: 'setWidgets', patch }),
@@ -544,7 +649,7 @@ export function OSProvider({ children }) {
     groupRemove: (id, appId) => dispatch({ type: 'groupRemove', id, appId }),
     isDefault: (appId) => DEFAULT_APPS.some((a) => a.id === appId),
     isCustom: (appId) => state.userApps.some((a) => a.id === appId),
-  }), [apps, state.userApps]);
+  }), [apps, state.userApps, closeWindow, registerCloseGuard]);
 
   /* -- mobile detection (auto mode follows device; explicit mode wins) -- */
   useEffect(() => {
@@ -616,6 +721,14 @@ export function OSProvider({ children }) {
   useEffect(() => {
     document.dispatchEvent(new CustomEvent('webos:volume', { detail: state.volume }));
   }, [state.volume]);
+
+  /* -- notifications: any app (or the shell) can dispatch `webos:notify`
+     with { title, body?, appId? }; the OSProvider stores them. -- */
+  useEffect(() => {
+    const h = (e) => dispatch({ type: 'notify', notif: e.detail || {} });
+    document.addEventListener('webos:notify', h);
+    return () => document.removeEventListener('webos:notify', h);
+  }, []);
 
   const value = useMemo(() => ({ ...state, ...api }), [state, api]);
   return <OSCtx.Provider value={value}>{children}</OSCtx.Provider>;

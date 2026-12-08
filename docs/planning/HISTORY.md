@@ -28,6 +28,15 @@ pre-1.0 version line; earlier `v3.x` identifiers remain historical.
 | Version | Published | Highlights |
 |---|---|---|
 | v0.1.0 | Pending | Candidate: reset the WebOS pre-1.0 version sequence; shell version labels show only the version. Not released or deployed. |
+
+## 2026-12-05 — App experience candidate and hosting audit
+
+Changes and validation limits are recorded in the
+[session log](SESSIONS.md#2026-12-05--app-experience-and-release-hosting-audit)
+and [active task](../tasks/active/WEBOS-APP-EXPERIENCE.md). This work is not
+merged, released, or deployed. Cloudflare inventory is at 99 Pages projects;
+release archives are not browser-loadable, and a single Worker/R2 host with
+per-app origins is the candidate consolidation path.
 | v3.26.0 | 2026-12-02 | Candidate: #63–#77 deliver typed embedded-app protocol ownership, Page Agent lifecycle control, a maintained 35-phase browser sweep, keyboard Files and offline/reconnect acceptance, backup restore failure/rollback feedback, dependency remediation, and an exact-artifact tag-release/deployment gate. Not released or deployed until the tagged workflow passes. |
 | v3.5.0 | 2026-10-10 | (tag; pre-release-train work — FX wallpapers, store wave 3) |
 | v3.6.0 | 2026-10-10 | Liquid Glass design language (frost, specular rim, refraction) |
@@ -94,3 +103,30 @@ Static Pages deployments only — no compute on the rendering path.
 - E2E tooling (committed, survives scratch GC): `packaging/e2e/webos-sweep.mjs`
   (full-system sweep) and `packaging/e2e/firecraft-embed-probe.mjs`
   (FireCraft bridge probe; `FC_BASE_URL=` for production runs).
+
+## 2026-12-03 — Cloudflare credential procedure
+
+Recorded safe token discovery and validation steps after confirming the local
+`CLOUDFLARE_BUILD_TOKEN` is active while the other two local candidates return
+HTTP 401. The separate GitHub Actions secret and Pages/R2 write scopes remain
+unverified. See [the reusable procedure](../development/cloudflare-deployment-auth.md)
+and [session evidence](SESSIONS.md#2026-12-03--cloudflare-credential-audit).
+
+## 2026-12-05 — WebOS app experience and upstream release hosting
+
+- Implemented local camera/voice capture, desktop groups and typeahead, Files navigation/filter improvements, mobile lifecycle fixes, and Blender deployment project correction on PR #90. Upstream Craft builds already come from GitHub release archives without forks; direct browser loading is blocked by ZIP/CORS constraints. Worker/R2 per-app subdomains remain the candidate to avoid the Pages project ceiling while preserving origin isolation.
+- Local CI passed (1,679 tests and coverage ratchets). Aegis candidate reviewed; browser visual pass, current PR checks, release and deployment remain outstanding. See [the active task](../tasks/active/WEBOS-APP-EXPERIENCE.md) and [hosting audit](../research/CRAFT-RELEASE-HOSTING-2026-12-05.md).
+
+- Follow-up: exact PR head `7bbfa04` passed CodeQL and all CI gates except two live FireCraft bridge checks (35/37 browser phases pass). The 390×844 screenshots and drawer geometry are verified; the mobile sheet footer overlap is fixed. Cloudflare write credentials remain unavailable; PR #90 stays open and no release/deployment occurred.
+
+## 2026-12-07 — audit refresh and keyboard input fix
+
+- Refreshed PR, security, release and production state. GitHub APIs report zero open CodeQL, Dependabot and secret-scanning alerts; `npm audit` reports no vulnerabilities. Active Safeguards remains enabled.
+- Fixed IME-confirmation Enter handling in six shell/app input flows and added chat and Save As regressions. Full local suite reports 1,681 tests passing with coverage floors intact.
+- PR #90 remains unmerged because the deployed FireCraft host fails `ready` and `open-with` bridge checks. GitHub's latest release is v3.25.0; the v3.26.0 release workflow failed Cloudflare authentication, and production still serves the v3.25.0 bundles. No publish/deploy claim.
+
+## 2026-12-07 — FireCraft bridge handshake and baseline stability
+
+- Fixed FireCraft startup by retrying correlated pings until both the request-ID reply and `ready: true` are observed; duplicate ready notifications restore only once per iframe load. Browser sweep now verifies both handshake signals and successful open-with.
+- Made Aegis baseline drift comparison stable for aggregate file-size/comment-ratio measurements while preserving finding identity and strict descriptions elsewhere; regression tests cover dynamic and ordinary findings.
+- Local WebOS CI passed (1,684 tests, all coverage floors); packaging tests, Aegis, Shellcheck and syntax checks passed. Fedora Chromium full sweep on `94d31e0` passed 35/37 phases; FireCraft launch-ready/open-with failed without page errors. Targeted Chromium on `25b36b8` confirmed FireCraft 0.3.16 loads and renders, receives a parent-origin `webos-host` ping, but emits no reply or notification. Live JS/WASM and `index.html` differ from the official v0.3.16 release ZIP despite identical `version.json`; live `sw.js` is an HTML fallback and no service worker registers. Exact-head run `47811714015` failed 35/37 phases with zero page errors because both FireCraft phases received HTML instead of JSON after three retries; CodeQL `47811714012` passed. This confirms Pages/release asset drift and inconsistent metadata delivery. Release/deployment remains blocked on upstream Pages correction, bridge acceptance and valid Cloudflare write credentials.

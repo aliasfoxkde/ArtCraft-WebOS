@@ -14,8 +14,8 @@ import { join } from 'node:path';
 
 const REPO = join(import.meta.dirname, '..', '..');
 const SIBLING_EXCLUDED = new Set(['node_modules', 'dist', 'coverage', 'tmp', 'apps', 'zed',
-  'lapce-ide', 'BrowserInBrowser', 'r2-blobs', 'zips', 'docs', 'packaging', 'webos', '.git']);
-const WALK_SKIP = new Set(['node_modules', 'dist', 'coverage', 'target', '.git']);
+  'lapce-ide', 'BrowserInBrowser', 'r2-blobs', 'zips', 'docs', 'packaging', 'webos', '.git', '.worktrees']);
+const WALK_SKIP = new Set(['node_modules', 'dist', 'coverage', 'target', '.git', '.worktrees']);
 
 // one-time index of every existing repo-relative path (this repo's tree plus
 // each craft sibling's tree), so reference checks are Set lookups instead of

@@ -33,6 +33,7 @@ const ctx2d = () => new Proxy({}, {
 
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem('webos.groups', JSON.stringify([]));
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function mt() { return rectOf(this); });
   Reflect.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
     value: (type) => (type === '2d' ? ctx2d() : null), configurable: true, writable: true,
@@ -261,7 +262,8 @@ describe('icon drag machine', () => {
     act(() => { osNow().setOrder(['calc', 'editor', 'files']); });
     drag(iconOf('editor'), 10, 1150, 10, 1005); // slot 1 onto slot 0's box
     expect(osNow().order[0]).toBe('editor');
-    expect(JSON.parse(localStorage.getItem('webos.desktop.order'))[0]).toBe('editor');
+    const stored = JSON.parse(localStorage.getItem('webos.screens'));
+    expect(stored.screens[0].order[0]).toBe('editor');
   });
 
   it('file-into-group: dropping an app on a group tile adds it to the group', () => {
@@ -276,6 +278,21 @@ describe('icon drag machine', () => {
     drag(iconOf('calc'), 10, 1150, 300, 2010); // down into the taskbar band
     expect(osNow().taskbar.pinned).toContain('calc');
     expect(osNow().windows).toHaveLength(0); // no launch, no reorder
+  });
+
+  it('cancels an interrupted drag without pinning or reordering the app', () => {
+    const os = setup();
+    act(() => { os.setOrder(['calc', 'editor', 'files']); });
+    const before = osNow().order;
+    const icon = iconOf('editor');
+    press(icon, 'pointerdown', 10, 1150);
+    press(window, 'pointermove', 10, 1160);
+    press(window, 'pointercancel', 10, 1160);
+    press(window, 'pointermove', 300, 2010);
+    press(window, 'pointerup', 300, 2010);
+    expect(osNow().order).toEqual(before);
+    expect(osNow().taskbar.pinned).not.toContain('editor');
+    expect(icon.classList.contains('dragging')).toBe(false);
   });
 
   it('the click after a real drag is swallowed (no accidental launch)', () => {
@@ -369,16 +386,112 @@ describe('tiling branches', () => {
 });
 
 describe('mobile drawer', () => {
+  it('keeps the floating quick-app button off active app windows', () => {
+    const os = mountApp();
+    act(() => { os.setUiMode('mobile'); os.launch('notepad'); });
+    expect(document.querySelector('#home-fab')).toBeNull();
+
+    act(() => { osNow().minimize(osNow().windows[0].id); });
+    expect(document.querySelector('#home-fab')).toBeTruthy();
+    act(() => { os.setUiMode('desktop'); });
+  });
+
   it('mobile mode shows the home FAB; it opens the drawer; closing hides it', () => {
     const os = mountApp();
     act(() => { os.setUiMode('mobile'); });
     expect(document.querySelector('#home-fab')).toBeTruthy();
     act(() => { fireEvent.click(document.querySelector('#home-fab')); });
-    const drawer = document.querySelector('#drawer');
-    expect(drawer.getAttribute('aria-label')).toBe('All apps');
+    const drawer = document.querySelector('.drawer-panel');
+    expect(drawer.getAttribute('aria-label')).toBe('Quick apps');
     expect(document.querySelector('#home-fab')).toBeNull(); // FAB yields to the drawer
-    act(() => { fireEvent.click(drawer.querySelector('button[title="Close"], .drawer-head button')); });
+    act(() => { fireEvent.click(drawer.querySelector('.dp-head button[aria-label="Close"]')); });
+    expect(document.querySelector('.drawer-panel')).toBeNull();
+    act(() => { os.setUiMode('desktop'); });
+  });
+
+  it('closes the latest mobile surface with Back and changes home screens by swipe', () => {
+    const os = mountApp();
+    act(() => { os.setUiMode('mobile'); os.addScreen(); });
+    const swipe = (from, to) => act(() => {
+      fireEvent.pointerDown(document.body, { button: 0, clientX: from[0], clientY: from[1] });
+      fireEvent.pointerUp(document.body, { button: 0, clientX: to[0], clientY: to[1] });
+    });
+
+    swipe([500, 5], [500, 120]);
+    expect(document.querySelector('.drawer-top')).toBeTruthy();
+    act(() => { fireEvent.click(document.querySelector('.mn [aria-label="Back"]')); });
+    expect(document.querySelector('.drawer-top')).toBeNull();
+
+    act(() => { fireEvent.click(document.querySelector('.mn [aria-label="All apps"]')); });
+    expect(document.querySelector('#drawer')).toBeTruthy();
+    act(() => { fireEvent.click(document.querySelector('.mn [aria-label="Back"]')); });
     expect(document.querySelector('#drawer')).toBeNull();
+
+    act(() => { fireEvent.click(document.querySelector('.mn [aria-label="Recent apps"]')); });
+    expect(document.querySelector('#recent-apps')).toBeTruthy();
+    act(() => { fireEvent.click(document.querySelector('.mn [aria-label="Back"]')); });
+    expect(document.querySelector('#recent-apps')).toBeNull();
+
+    act(() => { os.launch('settings'); });
+    expect(osNow().windows.at(-1).min).toBe(false);
+    fireEvent.click(document.querySelector('.sb-bell'));
+    expect(document.querySelector('.np')).toBeTruthy();
+    act(() => { fireEvent.click(document.querySelector('.mn [aria-label="Back"]')); });
+    expect(document.querySelector('.np')).toBeNull();
+    expect(osNow().windows.at(-1).min).toBe(false);
+    act(() => { fireEvent.click(document.querySelector('.mn [aria-label="Back"]')); });
+    expect(osNow().windows.at(-1).min).toBe(true);
+
+    swipe([600, 300], [500, 300]);
+    expect(osNow().activeScreenId).toBe(osNow().screens[1].id);
+    swipe([500, 300], [600, 300]);
+    expect(osNow().activeScreenId).toBe(osNow().screens[0].id);
+    swipe([600, 300], [500, 300]);
+    expect(osNow().activeScreenId).toBe(osNow().screens[1].id);
+
+    swipe([5, 300], [120, 300]);
+    expect(document.querySelector('.drawer-left')).toBeTruthy();
+    act(() => { fireEvent.click(document.querySelector('.mn [aria-label="Back"]')); });
+    expect(document.querySelector('.drawer-left')).toBeNull();
+    const rightEdge = window.innerWidth - 5;
+    swipe([rightEdge, 300], [rightEdge - 120, 300]);
+    expect(document.querySelector('.drawer-right')).toBeTruthy();
+    act(() => { fireEvent.click(document.querySelector('.mn [aria-label="Back"]')); });
+    expect(document.querySelector('.drawer-right')).toBeNull();
+    act(() => { os.setUiMode('desktop'); });
+  });
+
+  it('Back closes Start, groups, widgets, Properties, and Add App in order', async () => {
+    const os = mountApp();
+    act(() => { os.setUiMode('mobile'); });
+
+    act(() => { fireEvent.click(document.querySelector('#start-btn')); });
+    expect(document.querySelector('#start-menu')).toBeTruthy();
+    act(() => { fireEvent.click(document.querySelector('.mn [aria-label="Back"]')); });
+    expect(document.querySelector('#start-menu')).toBeNull();
+
+    act(() => { os.addGroup({ id: 'test-group', name: 'Test group', appIds: [] }); });
+    act(() => { fireEvent.click(document.querySelector('.group-tile')); });
+    expect(document.querySelector('.gp')).toBeTruthy();
+    act(() => { fireEvent.click(document.querySelector('.mn [aria-label="Back"]')); });
+    expect(document.querySelector('.gp')).toBeNull();
+
+    act(() => { fireEvent.click(document.querySelector('[data-tray="widgets"]')); });
+    expect(document.querySelector('#sidebar')).toBeTruthy();
+    act(() => { fireEvent.click(document.querySelector('.mn [aria-label="Back"]')); });
+    expect(document.querySelector('#sidebar')).toBeNull();
+
+    await ctx(document.querySelector('.desk-icon:not(.group-tile)'));
+    await clickItem('Properties');
+    expect(document.querySelector('.props')).toBeTruthy();
+    act(() => { fireEvent.click(document.querySelector('.mn [aria-label="Back"]')); });
+    expect(document.querySelector('.props')).toBeNull();
+
+    await ctx(document.querySelector('#desktop'));
+    await clickItem('Add app');
+    expect(document.querySelector('[role="dialog"][aria-label="Add app"]')).toBeTruthy();
+    act(() => { fireEvent.click(document.querySelector('.mn [aria-label="Back"]')); });
+    expect(document.querySelector('[role="dialog"][aria-label="Add app"]')).toBeNull();
     act(() => { os.setUiMode('desktop'); });
   });
 });

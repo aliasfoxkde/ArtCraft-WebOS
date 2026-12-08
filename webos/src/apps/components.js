@@ -19,4 +19,6 @@ export const APP_COMPONENTS = {
   photos: lazy(() => import('./photos/Photos.jsx')),
   notepad: lazy(() => import('./notepad/Notepad.jsx')),
   taskmgr: lazy(() => import('./taskmgr/TaskManager.jsx')),
+  camera: lazy(() => import('./camera/Camera.jsx')),
+  recorder: lazy(() => import('./recorder/Recorder.jsx')),
 };

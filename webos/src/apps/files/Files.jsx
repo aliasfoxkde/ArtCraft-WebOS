@@ -83,6 +83,8 @@ export default function FilesApp() {
   const os = useOS();
   const [cwd, setCwd] = useState(ROOT);
   const [tab, setTab] = useState('disk'); // 'disk' | 'device'
+  const [query, setQuery] = useState('');
+  const [kindFilter, setKindFilter] = useState('all');
   const [all, setAll] = useState([]);
   const [uploadNotice, setUploadNotice] = useState('');
   const [usage, setUsage] = useState(null);
@@ -130,6 +132,13 @@ export default function FilesApp() {
     files.sort((a, b) => a.path.localeCompare(b.path));
     return { dirs: [...dirs.keys()].sort(), files };
   }, [all, cwd]);
+  const fileQuery = query.trim().toLocaleLowerCase();
+  const visibleFiles = kids.files.filter((rec) => {
+    const kind = kindOf(rec);
+    return (!fileQuery || base(rec.path).toLocaleLowerCase().includes(fileQuery))
+      && (kindFilter === 'all' || (kindFilter === 'media' ? ['img', 'vid', 'aud'].includes(kind) : kind === kindFilter));
+  });
+  const hasFileFilter = Boolean(fileQuery) || kindFilter !== 'all';
 
   const openBlob = useCallback((rec, blob) => {
     const kind = kindOf(rec);
@@ -339,6 +348,10 @@ export default function FilesApp() {
         <span className="f-spring" /><BackupControls refresh={refresh} />
         {tab === 'disk' && (
           <>
+            <input className="f-search" type="search" aria-label="Search files" placeholder="Search this folder" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <select className="f-filter" aria-label="Filter file types" value={kindFilter} onChange={(e) => setKindFilter(e.target.value)}>
+              <option value="all">All files</option><option value="media">All media</option><option value="img">Images</option><option value="vid">Videos</option><option value="aud">Audio</option><option value="text">Documents</option>
+            </select>
             <button className="f-btn" disabled={cwd === ROOT} onClick={() => setCwd(cwd.slice(0, cwd.lastIndexOf('/')) || ROOT)} title="Up one folder">↑</button>
             <button className="f-btn" onClick={() => { setCreating({ kind: 'dir' }); setNewName('New folder'); }}>New folder</button>
             <button className="f-btn" onClick={() => { setCreating({ kind: 'file' }); setNewName('untitled.txt'); }}>New file</button>
@@ -352,6 +365,7 @@ export default function FilesApp() {
         <>
           <nav className="f-crumbs" aria-label="Location">
             <button className={cwd === ROOT ? 'on' : ''} onClick={() => setCwd(ROOT)}>Home</button>
+            {['Photos', 'Recordings', 'Documents'].map((folder) => <button key={folder} onClick={() => setCwd(`${ROOT}/${folder}`)}>{folder}</button>)}
             {crumbs.map((seg, i) => (
               <button key={seg + i} className={i === crumbs.length - 1 ? 'on' : ''} onClick={() => setCwd(`${ROOT}/${crumbs.slice(0, i + 1).join('/')}`)}>/ {seg}</button>
             ))}
@@ -403,7 +417,7 @@ export default function FilesApp() {
                   </button>
                 );
               })}
-              {kids.files.map((rec) => (
+              {visibleFiles.map((rec) => (
                 renaming === rec.path ? (
                   <form key={rec.path} className="f-tile f-newdir" onSubmit={(e) => { e.preventDefault(); commitRename(); }}>
                     <Glyph kind={kindOf(rec)} />
@@ -429,8 +443,12 @@ export default function FilesApp() {
                   </button>
                 )
               ))}
-              {!kids.dirs.length && !kids.files.length && creating === null && (
-                <div className="f-empty">Empty — drop files anywhere in this window,<br />or use Upload. Everything here persists in this browser.</div>
+              {!kids.dirs.length && !visibleFiles.length && creating === null && (
+                <div className="f-empty">
+                  {hasFileFilter && kids.files.length
+                    ? 'No files match your search or filter.'
+                    : <>Empty — drop files anywhere in this window,<br />or use Upload. Everything here persists in this browser.</>}
+                </div>
               )}
             </div>
           </div>

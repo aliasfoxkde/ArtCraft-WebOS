@@ -1,3 +1,12 @@
+## 2026-12-05 — WebOS app experience and upstream hosting audit
+
+- Implemented the requested first-run app groups, Store-only defaults for unavailable cross-origin services, camera and local voice recording, Files filters/quick navigation, desktop typeahead, mobile lifecycle fixes, Blender project-name correction, and supporting documentation/tests on PR #90. The pre-commit hook now excludes deleted staged paths from ESLint.
+- Upstream hosting audit confirms Craft apps already consume upstream GitHub Web/WASM release ZIPs without source forks. Direct browser loading is not viable (ZIP archive MIME and no CORS); per-app origins preserve iframe storage/security boundaries. A single Worker/R2 host with per-app subdomains is the consolidation target, but zone/Worker write permission is unverified. Versions remain pinned manually; automation requires a reviewed version-bump PR and working CI checks.
+- Local `npm run ci` passed: lint, 106 files / 1,679 tests, 98.78% statements, 94.89% branches, 98.98% functions, 99.85% lines, and production build. Aegis v0.6.6 generated baseline is 1,508 findings; scan and baseline check passed. Shellcheck, actionlint and diff checks passed.
+- PR head `257b82f868bc20c5210b5af2b718e4a80bacc5ff` passed CodeQL and all CI gates before browser E2E, then failed the full sweep 35/37 only on live FireCraft `ready` and open-with. The public FireCraft app is reachable but does not complete the documented bridge protocol. Earlier UI harness failures were corrected: real text entry, explicit YouTube install, sequential window assertion and current mobile drawer path. Mobile and offline screenshots were visually reviewed. The new candidate now runs the mobile phase at 390×844 and checks horizontal overflow. Screenshot inspection found the All Apps sheet footer underneath the bottom nav; it now reserves status/nav space, and the E2E phase asserts sheet bounds. The subsequent CI run exposed 36 line-only Aegis fingerprint moves from the added CSS and failed its baseline gate; the new scanner-generated baseline is 1,508 findings with zero semantic additions/removals and passes local scan/check. Exact-head CI must rerun this visual fix and baseline.
+- Playwright CLI and direct local Chromium stalled before local navigation. The GitHub sweep is the current real-browser evidence. Local token verification on 2026-12-05 returned HTTP 401 for `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ALL_ACCESS_TOKEN`; `CLOUDFLARE_BUILD_TOKEN` is active, but Pages/R2 write scope remains unverified. No Cloudflare deployment, release, merge, or physical-device certification occurred.
+
+
 ## 2026-12-03 — PR cleanup and WebOS version sequence reset
 
 - Merged docs PR #87 at `3166adb50f4001239ab1ba25e83d9f912b3474fa` after exact-head CI/E2E `47216311774` and CodeQL `47216310932`; post-merge CI/E2E `47218067082` and CodeQL `47218067072` passed. GitHub deleted the remote topic branch, and the clean local worktree and branch were removed.
@@ -1013,3 +1022,113 @@ Pushed correction `14301d447a10a703b1147b685c70a468b2df1344` to PR #86. Required
 ## 2026-12-02 — PR #86 merged and post-merge verified
 
 PR #86 final head `82e72ec45c6ede459ca90b2d61f21e5856d891f4` merged by squash as `44e60e01f3944ab920ce82ee5afe49643e1be899`. Exact-head CI/Aegis/E2E `46827398618`, CodeQL `46827398513` / required CodeQL check `143276204241`; post-merge CI/Aegis/E2E `46828033559`, CodeQL `46828033558` / check `143277886145`. The browser-download-to-Files byte round-trip passed; screenshot artifact was inspected. GitHub auto-deleted the PR branch. Before deleting the local topic branch, its tree matched main exactly (`bae8ce00b1150abd22342f55ca429c08e9d90e4b`), with no remaining PR dependency. Authenticated GitHub refresh at 06:52 UTC found six open issues (#13, #16, #18, #19, #21, #37), no open PRs, and zero open CodeQL, Dependabot and secret-scanning alerts. Active Safeguards remains in place; five original backlog branches remain preserved. Production was last verified at v3.25.0 at 05:19 UTC; no deployment was attempted in this slice. Issue #37 stays open for deterministic FireCraft handoff, manual screen-reader acceptance and deployment/release criteria.
+
+## 2026-12-04 — Mobile workspace and Blender integration
+
+Created `integration/mobile-blender-release` from current `origin/main` and
+integrated the preserved mobile adaptive workspace / Blender WASM branch.
+Kept main's hardened postMessage origin/window checks and current v0.1.0
+dependency baseline. Added coalesced PointerEvent pen samples and the
+accessible radial Home action wheel; an unrelated pointer-up regression was
+found and fixed by requiring the active pointer id to finish the gesture.
+Focused mobile/bridge/shell tests passed (including 43 tests in
+`mobile-adaptive-workspace.test.jsx`), ESLint passed, and Vite production build
+passed. Full coverage run: 105 files / 1,656 tests passed, but repository
+floors remain unmet (98.62% statements, 94.52% branches, 98.67% functions,
+99.77% lines; required 98.6/94.85/98.8/99.85). No floors were changed.
+The `mobile-layout` Chromium sweep stalled during DevTools control after
+Chromium opened the built shell; the Playwright CLI snapshot also timed out at
+30 seconds. Processes started for these attempts were stopped. No physical
+device certification is claimed. Opened PR #90 against current `main` after
+commit `7eede18`; exact-head CI run `47280145183` and CodeQL run
+`47280145005` and latest CodeQL `47281150168` passed; latest CI
+`47281150172` failed at Aegis. It found 107 new semantic findings (including
+high-severity credential detections requiring scanner review), and the failed
+earlier gate left no build for downstream E2E. The generated baseline
+candidate was inspected but not installed. The pinned Blender 5 WASM archive
+and license were fetched and checksum-verified in ignored `apps/blender-web`.
+Read-only Wrangler checks confirm the `craftweb` R2 bucket and existing
+`artcraft-webos` Pages project; no `blender-web-webos` project exists yet.
+Pages/R2 write permission was not verified. No merge, release, or Cloudflare
+deployment was attempted. Next: resolve scanner findings and coverage gaps,
+then rerun full E2E/visual checks before deployment.
+## 2026-12-05 — App experience and release-hosting audit
+
+Continued PR #90 on `integration/mobile-blender-release`. Added grouped
+first-run desktop defaults, removed non-working cross-origin services from
+defaults, added user-triggered local Camera and Voice Recorder apps, improved
+Files search/type filters/quick links, and added keyboard desktop typeahead.
+Corrected recorded-audio file extensions to match the browser's actual media
+type; focused tests pass (78 app-shell, Files, and media-capture tests).
+
+`npm run build` passed. Full `npm run ci` passed lint and all 1,670 tests, but
+coverage remains below the enforced floors: 98.68% statements, 94.59% branches,
+98.86% functions, 99.84% lines (minimum 98.6/94.85/98.8/99.85). Do not lower
+the floors. The local Chromium sweep opened the built shell and confirmed
+`firecraft-web.pages.dev` was reachable, then stalled before any phase or
+screenshot. No browser E2E or visual pass is claimed.
+
+The verified `CLOUDFLARE_BUILD_TOKEN` works when explicitly mapped for
+Wrangler. Read-only inventory found 99 Pages projects, 13 Craft app projects,
+the existing `blender-wasm` project, and the `craftweb` R2 bucket. The default
+Cloudflare token is invalid; the `cyopsys.com` zone API returns 403. No DNS,
+R2 object, Pages project, Worker, release, or deployment was changed. GitHub
+release archives cannot be loaded directly by a browser; prefer a one-Worker/
+R2 host with isolated per-app subdomains after scoped zone/write access and
+runtime compatibility are verified. Exact PR #90 checks must be refreshed;
+the older Aegis run reports three high-severity credential heuristics in local
+password hashing code, and the baseline must not be edited to silence them.
+
+## 2026-12-07 — system audit and IME keyboard fix
+
+- Refreshed `main` (`ad2d9b9`), open PRs, the active Safeguards ruleset, GitHub Security alert families, npm audit, latest release and production bundle hashes. Open CodeQL, Dependabot and secret-scanning alerts: 0 each; `npm audit`: 0 vulnerabilities. PRs #91/#92 have green CI and CodeQL. PR #90 remains blocked by only the live FireCraft `ready` and `open-with` browser phases (35/37 passed); CodeQL passes.
+- `v3.25.0` remains the latest published release. The v3.26.0 tag run `46803126714` failed at Cloudflare authentication; production still serves `index-Dngo8Y6x.js` and `index-DFkpqkYJ.css`. No release or deployment was attempted in this session.
+- Modern Web Guidance legacy scan found six IME-sensitive Enter handlers. Added a shared Safari-safe composition check (`isComposing` plus `keyCode === 229`) across chat, Save As, calculator, photo annotation, group rename and Start Menu search; added Save As and chat regression tests. Updated the app task and system improvement sequence.
+- Focused tests passed (13 tests). Full `npm run ci` reported 106 files / 1,681 tests passed and all coverage floors passed (98.77% statements, 94.90% branches, 98.98% functions, 99.85% lines); production build, Shellcheck, actionlint and `npm audit` passed. Aegis v0.6.6 was refreshed from its normalized candidate: 1,508 findings before/after, 123 line-shift fingerprints, and one informational file-size description change; no new actionable finding. Scan and baseline checks passed. Local Playwright CLI stalled before the first browser snapshot, but screenshots from GitHub CI run `47577723834` were reviewed: Browser, mobile drawer and mobile app displays look correct; Browser interaction, Browser-download-to-Files and mobile-layout phases passed. Physical-device validation and final exact-head gates remain open.
+
+## 2026-12-07 — FireCraft handshake correction and quality audit
+
+- Corrected the FireCraft startup contract: the host now retries pings with a bounded budget, waits for both the request-ID-correlated reply and `ready: true` in either arrival order, and restores at most once per iframe load. The browser sweep requires the correlated acknowledgment and successful `opened` response. Fedora Chromium full sweep on `94d31e0` passed 35/37 phases; FireCraft launch-ready/open-with failed with neither acknowledgment nor notification, while 0 page errors occurred. Targeted rerun on `25b36b8` confirmed the 0.3.16 iframe page and canvas load and that the iframe receives the correctly marked parent `ping`; after ten retries and a direct probe, no app reply or notification was observed. The live JS (160,187 B; SHA-256 `c1c98ec7eedf32e05ddf1ca520752263a8d090d42f3dd83ac10fffab20ddee94`) and WASM (13,772,001 B; SHA-256 `f5d1021320637eda73dd950bb1d0b353d7bc099b642d4a71e21488397ee05a5a`) differ from the corresponding files in the official v0.3.16 ZIP (JS 84,433 B / `63649ed88be4304be98c31d71531ac0e088cd47954e09d2cf223c134da16ba0a`; WASM 12,970,939 B / `dde52d2c124f823513b47fcaf9987da7155c2d3a829c33943ca2ec2606e4661f`). Live and release `index.html` also differ (3,897 vs 2,269 B) while `version.json` is identical. A Playwright CLI visit found that the live HTML registers `./sw.js`, but `/sw.js` returns `200 text/html`; the browser rejects it and has no active service worker registration. The official ZIP does not contain `sw.js` and its index has no such registration. Exact-head CI run `47811714015` failed 35/37 phases with zero page errors: both FireCraft phases got HTML instead of JSON after three retries, while Fedora receives JSON and then sees the missing bridge replies. CodeQL run `47811714012` passed. The evidence points to inconsistent Pages/CDN deployments and unresolved asset drift; upstream deployment correction and another exact-head browser run are required before merge.
+- Added regression coverage for ready arriving before the correlated reply, and unit coverage for Aegis semantic baseline stability. Statistical outlier descriptions contain aggregate means that move when unrelated files are added; the baseline semantic comparison now normalizes only the dynamic descriptions for file-size/comment-ratio findings while still requiring pattern, severity, category and file identity. Ordinary descriptions remain strict.
+- Local `npm run ci` passed on the handshake source: 106 files / 1,684 tests; coverage 98.77% statements, 94.87% branches, 98.98% functions, 99.85% lines. Build passed. Packaging unit tests passed (6); Aegis scan/baseline, Shellcheck, sweep syntax and diff checks passed.
+- Exact-head PR #90 is at `ec42c6c`; current CI and CodeQL are still running. The diagnostic changes are committed and pushed. Cloudflare API and all-access local tokens still return HTTP 401; the active build token permits read-only Pages/R2 inventory, but its write scope is unverified and the GitHub release secret remains invalid. No release or deployment was attempted. Physical-device certification remains open. Next action: compare deployed FireCraft JS/WASM bytes with the v0.3.16 release package and reproduce the bridge smoke against those exact bytes.
+
+## 2026-12-08 — guard and release preflight
+
+- Refreshed the active Safeguards ruleset through GitHub's API. The requested scanning, code-quality, dedicated coverage-restriction and Copilot-review rules are absent; required PR, linear-history, deletion/non-fast-forward and full WebOS CI rules remain active, including its coverage gate.
+- Refreshed required CI for main and PRs #90/#93. Main run `47793835115` and PR #93 run `48009840981` fail the deployed FireCraft `ready`/`open-with` phases. PR #90 run `47812626233` also fails the FireCraft integration; its metadata request received HTML instead of expected JSON. No gate was bypassed.
+- After this receipt commit, exact-head PR #90 run `48019123879` passed lint, Aegis, docs coverage, contrast, tests/coverage and build, then failed the full E2E at 35/37 phases with zero page errors. It verified FireCraft v0.3.16 matched the registry and loaded a canvas, but no correlated reply or `ready` arrived after host pings; open-with also failed. CodeQL passed. The remaining failure is the deployed bridge contract, not metadata or WebOS build validation.
+- Queried release and production: latest GitHub release is v3.25.0; production still serves `webos-v3.25.0` with `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css`. No release or production deployment was attempted because required CI is red.
+- `https://firecraft-web.pages.dev/version.json` returned v0.3.16 from this host. This is not proof that the bridge contract is currently compatible; E2E remains the authority.
+- Playwright CLI timed out before its first snapshot; a bounded standalone headless-Chrome attempt did not yield a screenshot. Browser/device acceptance remains open. No application code was changed and no PR was merged or closed; only these progress/session records were committed.
+
+### Notepad recovery and CI follow-up
+
+- Added a per-window close guard so Notepad synchronously retries pending saves, keeps the window open on failure, and asks for explicit discard confirmation. A shared browser-unload handler retries pending writes, preserves any prior handler, supports multiple Notepad windows, and restores the prior handler when the last instance unmounts. E2E now captures the autosave error footer at 1440 px and 320 px and restores the Storage override from `finally` even when setup fails.
+- Exact-head run `48025064402` for `e2b1abbc9a2738084e2e0689734c105030e13c82` exposed a loose-null scanner finding and a `beforeunload` event API false positive; its always-run keyboard E2E also launched before Build after Aegis failed. Replaced the loose comparison and moved the unload registration to a shared `onbeforeunload` dispatcher with tested cleanup. The keyboard E2E now runs after any earlier failure only if the Build step succeeded (`always() && steps.build.outcome == 'success'`).
+- Pinned Aegis v0.6.6 candidate review: 1508 findings before and after; no new code finding. Only the informational aggregate `file-size-outlier` identity moved from `Appearance.jsx` to `terminal/wasi.js` (candidate SHA-256 `d48697a97a4dc1c994417e6bcf1290d2a215ee482d9cde9a8ae83401bd2ef63e`). Installed the generated candidate (not hand-edited); `aegis-scan.sh` and `aegis-baseline.sh --check` pass.
+- Focused current tests pass (71 tests across Notepad and OS-state suites). Full `npm run ci` passes locally: lint; 106 files / 1696 tests; coverage 98.79% statements, 94.89% branches, 99.03% functions, 99.86% lines; Vite production build. Standards and Spec review found no remaining actionable issue. Exact-head GitHub checks and browser screenshots after these follow-up fixes are pending; no merge, release or deploy has occurred.
+
+### Chromium evidence and narrow-window refinement
+
+- PR #90 exact-head run `48027169205` at `bcab4d075d58289dd690a254f4081101b3f093f0` passed Aegis, docs/contrast, coverage/build, and the independent keyboard Files workflow. The full Chromium sweep reached 35/37 phases with 0 page errors. Its only failures were FireCraft metadata returning HTML instead of JSON in both bridge phases. Screenshot artifact was uploaded successfully.
+- Reviewed `16-notepad-autosave-error-desktop.png` and `52-notepad-autosave-error-320.png`. Desktop layout is clean. At 320 px the error text fit, but the 220 px sidebar squeezed the editor and the floating Quick Apps button covered part of Save to Files. Fixed the phone workflow with a container-query list/editor switch (also for narrow windows on desktop), moved focus to Search when opening the list, reset Preview and return focus to the editor on Enter, and hide the floating Quick Apps button while an app is active. Added a 480 px window E2E flow and viewport/vertical/hit-target checks for Save to Files; these revised screenshots await the next exact-head run.
+- Fresh generated Aegis candidate SHA-256 `9c63e7526097ec344e05e07a85bc0a23d992cce8e2f7ccd20f5024a82af57931`: 1508 findings before/after, no semantic/code-finding changes, 11 line shifts. Pinned scan and baseline check pass.
+- Current full local `npm run ci` passes: lint; 106 files / 1698 tests; coverage 98.78% statements, 94.88% branches, 98.98% functions, 99.86% lines; Vite build. Focused responsive/OS/Notepad suite passes (113 tests), `actionlint`, Shellcheck, sweep syntax and Aegis gates pass. Current standards/spec reviewers found no remaining actionable findings. Exact-head Chromium evidence is recorded below; issue #37, merge, release, deploy, and physical-device certification remain open.
+
+### Exact-head responsive acceptance — 2026-12-08
+
+- PR #90 head `8d4bbdd5739c51de13887f92280f2656dd4d6392`, CI run `48031291621`: lint, E2E selector lint, Aegis and pinned baseline, Shellcheck, docs coverage, contrast, tests/coverage, build and keyboard-only Files workflow all passed. Chromium executed 35/37 full-sweep phases with zero page errors. Mobile layout, Notepad autosave error, taskbar groups, offline/reconnect, persistence, local app phases and file round trips passed.
+- Reviewed `16-notepad-autosave-error-desktop.png`, `17-notepad-narrow-window.png` and `53-notepad-autosave-error-320.png`. At 320 px the Notes switch is visible, the editor has usable width, autosave guidance wraps, and Save to Files is fully visible with no floating shell control over it. At 480 px the window uses the compact Notes/editor switch and preserves the export action. Desktop error status and export placement are clean. Notepad recovery, device/accessibility and fit/finish score 9/10, 8/10 and 8/10 respectively; physical devices remain uncertified.
+- Reviewed `21-app-browser.png` and `52-mobile-app.png` from the same real-Chromium sweep. The Browser's URL/search controls, handoff explanation, safe embedded shortcuts and Files affordance are legible at desktop size; the 390 px mobile app view keeps its shell titlebar, app content and bottom navigation within the viewport. Together with the passing Browser interaction/download and mobile-layout phases, this completes the scoped Browser/mobile UI visual pass. It does not certify arbitrary external-site framing or physical hardware.
+- The only full-sweep failures were FireCraft launch-ready and open-with: the runner received HTML instead of JSON from `version.json` after three attempts. CodeQL `48031291486` passed. Exact-head run `48032355072` reproduced the same 35/37 outcome on `bf7867dbbb4b502fe38864ebf0f2d7a3b0079c41`; CodeQL `48032355161` passed. A normal cached request returned old JSON with `Age: 180125`, while three fresh cache-busted/no-cache requests returned HTTP 200 `text/html` and the app shell. The sweep deliberately uses `cache: 'no-store'`, so it detects the live deployed-path defect that a stale cache hit masks. The FireCraft deployment must publish `version.json` at the root and align deployed bridge assets with the pinned release. Do not merge, release or deploy while required CI is red.
+- Cloudflare write credentials and the Actions release workflow remain unverified/previously failed; confirm access and current workflow before release. Issue #37, PR cleanup and physical-device certification remain open.
+
+### PR, issue and branch disposition — 2026-12-08
+
+- Refreshed open PRs: #90 is the active daily-driver/mobile integration branch (65 unique commits) and remains blocked on FireCraft plus current exact-head CI; #93 has nine unique upstream-app catalog/audit/release-documentation commits and its latest CI `48009840981` is red on the same external FireCraft phases; #92 is one Dependabot dependency-update commit, is behind main, and its old checks are historical. Preserve all three; none is safe to merge or close until refreshed against main and current required checks pass. Do not delete their branches.
+- Enumerated all remote branches against `origin/main`. Every non-main branch has unique commits: `codex/ai-first-page-agent` (10), `dependabot/npm_and_yarn/webos/in-range-1e53879a3f` (1), `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` (19), `feat/mvp-01-backup-restore` (65), `feature/playground-app-catalog` (9), `integration/mobile-blender-release` (65), `plan/repository-hygiene-context-graph` (31), and `plan/webos-mobile-unkernel-page-agent` (18). Preserve them pending the existing remediation/review disposition; no safe branch deletion was found.
+- Refreshed open issues: #37 is the local-first beta acceptance issue. #13, #16, #18, #19 and #21 are future OS, onboarding, copilot, WASM workbench and model-router tracks, consistent with the scoped prototype milestone. No stale or duplicate open issue was identified, so no issue was closed.
+- Issue/PR/branch cleanup is therefore an evidence-based preserve-and-block disposition, not a dashboard-only deletion. Revisit after the FireCraft deployment is corrected and main has green required CI.
+- Release preflight rechecked: GitHub's latest release remains `v3.25.0` (published 2026-11-03); production root responds with the WebOS HTML shell. `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ALL_ACCESS_TOKEN` both return HTTP 401 from token verification. `CLOUDFLARE_BUILD_TOKEN` verifies active (HTTP 200), but no Pages/R2 write permission has been demonstrated. No release or production deployment was attempted because exact-head required CI is red and deploy credentials are not proven.
+- At the 2026-12-08 10:19 UTC verification, PR #90 head `5d905807665657ef57c941b1aa14cabdfa771b75` completed CI `48037887389`: all pre-E2E gates passed; the only failures were FireCraft `version.json` in launch-ready/open-with (35/37 phases, zero page errors). CodeQL `48037888346` passed. The [PR status](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/90) still shows `BLOCKED`; squash auto-merge has been enabled since 10:03 UTC and remains subject to required checks. The PR description and docs/index reflect this evidence. This record is a timestamped snapshot; subsequent docs commits require their own current-head checks. No protected merge, release or deployment occurred.

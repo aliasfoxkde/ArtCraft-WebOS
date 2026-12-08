@@ -311,7 +311,7 @@ describe('Properties', () => {
   it('installed store apps show the installed kind with Open/Uninstall', () => {
     // Properties only ever opens for VISIBLE apps (desktop/taskbar/titlebar),
     // and uninstalled store apps are not on the desktop — install first.
-    const storeId = STORE_APPS.find((a) => !cur.installed.includes(a.id)).id;
+    const storeId = STORE_APPS.find((a) => a.rating != null && !cur.installed.includes(a.id)).id;
     // mount first, then install in the SAME tree (a fresh provider reads
     // localStorage, and the install only persists from a mounted tree)
     const c = mount(<Properties appId={storeId} onClose={noop} />);
@@ -420,6 +420,22 @@ describe('AppStore', () => {
     expect(c.container.querySelector('.store-hero')).toBeTruthy();
     expect(c.container.querySelector('.store-hero h3').textContent).toBeTruthy();
     expect(c.container.querySelectorAll('.store-cats .chip').length).toBeGreaterThan(2);
+  });
+
+  it('links Blender Web details to its published releases', () => {
+    const c = mount(<AppStore />);
+    fireEvent.click(c.container.querySelector('button[title="Blender Web details"]'));
+    const releases = [...c.container.querySelectorAll('.store-detail a')]
+      .find((link) => link.textContent.includes('GitHub releases'));
+    expect(releases?.getAttribute('href')).toBe('https://github.com/HeyPuter/blender-wasm/releases');
+    expect(releases?.textContent).toContain('opens in a new tab');
+    expect(c.getByRole('link', { name: /GitHub releases.*opens in a new tab/ })).toBe(releases);
+  });
+
+  it('omits the releases link for apps without release metadata', () => {
+    const c = mount(<AppStore />);
+    fireEvent.click(c.container.querySelector('button[title="Globe details"]'));
+    expect(c.container.querySelector('.store-detail').textContent).not.toContain('GitHub releases');
   });
 
   it('shows a curated banner strip of top-rated runners-up under the hero', () => {

@@ -5,7 +5,7 @@
 // { blob, type }).
 import React from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, screen, act, fireEvent, cleanup } from '@testing-library/react';
+import { render, screen, act, fireEvent, cleanup, within } from '@testing-library/react';
 import { OSProvider, useOS } from '../src/os/state.jsx';
 import { filePut } from '../src/os/db.js';
 
@@ -118,6 +118,56 @@ describe('Files — disk tab', () => {
     expect(screen.getByTitle('Pics — folder')).toBeTruthy(); // explicit marker
     // a.md counts as the Docs folder's content, not a Home file
     expect(screen.getByText('2 folders · 2 files')).toBeTruthy();
+  });
+
+  it('searches the current folder and filters by media type', async () => {
+    seed(fileRec('/Home/photo.png', 'img', 'image/png'), fileRec('/Home/voice.webm', 'voice', 'audio/webm'), fileRec('/Home/clip.mp4', 'video', 'video/mp4'), fileRec('/Home/notes.txt', 'words'), fileRec('/Home/archive.zip', 'data', 'application/zip'));
+    mountFiles();
+    await screen.findByTitle('photo.png — 3 B');
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search files' }), { target: { value: 'voice' } });
+    expect(screen.getByTitle('voice.webm — 5 B')).toBeTruthy();
+    expect(screen.queryByTitle('photo.png — 3 B')).toBeNull();
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search files' }), { target: { value: '' } });
+    fireEvent.change(screen.getByLabelText('Filter file types'), { target: { value: 'img' } });
+    expect(screen.getByTitle('photo.png — 3 B')).toBeTruthy();
+    expect(screen.queryByTitle('voice.webm — 5 B')).toBeNull();
+    fireEvent.change(screen.getByLabelText('Filter file types'), { target: { value: 'media' } });
+    expect(screen.getByTitle('clip.mp4 — 5 B')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Filter file types'), { target: { value: 'vid' } });
+    expect(screen.getByTitle('clip.mp4 — 5 B')).toBeTruthy();
+    expect(screen.queryByTitle('photo.png — 3 B')).toBeNull();
+    fireEvent.change(screen.getByLabelText('Filter file types'), { target: { value: 'aud' } });
+    expect(screen.getByTitle('voice.webm — 5 B')).toBeTruthy();
+  });
+
+  it('explains when the current search and type filter match no files', async () => {
+    seed(fileRec('/Home/photo.png', 'img', 'image/png'));
+    mountFiles();
+    await screen.findByTitle('photo.png — 3 B');
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search files' }), { target: { value: 'missing' } });
+    expect(await screen.findByText('No files match your search or filter.')).toBeTruthy();
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search files' }), { target: { value: '' } });
+    fireEvent.change(screen.getByLabelText('Filter file types'), { target: { value: 'text' } });
+    expect(await screen.findByText('No files match your search or filter.')).toBeTruthy();
+  });
+
+  it('opens common media folders from quick navigation and ignores whitespace-only search', async () => {
+    seed(
+      fileRec('/Home/Photos/photo.png', 'img', 'image/png'),
+      fileRec('/Home/Recordings/voice.ogg', 'voice', 'audio/ogg'),
+      fileRec('/Home/Documents/notes.txt', 'words'),
+    );
+    mountFiles();
+    const location = screen.getByRole('navigation', { name: 'Location' });
+    fireEvent.click(screen.getByRole('button', { name: 'Photos' }));
+    expect(await screen.findByTitle('photo.png — 3 B')).toBeTruthy();
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search files' }), { target: { value: '   ' } });
+    expect(screen.getByTitle('photo.png — 3 B')).toBeTruthy();
+    fireEvent.click(within(location).getByRole('button', { name: 'Recordings' }));
+    expect(await screen.findByTitle('voice.ogg — 5 B')).toBeTruthy();
+    fireEvent.click(within(location).getByRole('button', { name: 'Documents' }));
+    fireEvent.change(screen.getByLabelText('Filter file types'), { target: { value: 'text' } });
+    expect(await screen.findByTitle('notes.txt — 5 B')).toBeTruthy();
   });
 
   it('navigates folders via tiles, crumbs and the Up button', async () => {
