@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useReducer } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef } from 'react';
 import { allApps, findApp, DEFAULT_APPS, APP_INDEX, STORE_APPS, VIRTUAL_APPS } from './registry.js';
 import { zoneRect } from './snap.js';
 import { personaOf } from './personas.js';
@@ -576,6 +576,20 @@ const autoMobile = () => coarse() || window.innerWidth < 700;
 
 export function OSProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, undefined, initial);
+  const closeGuards = useRef(new Map());
+  const registerCloseGuard = useCallback((id, guard) => {
+    const key = String(id);
+    closeGuards.current.set(key, guard);
+    return () => {
+      if (closeGuards.current.get(key) === guard) closeGuards.current.delete(key);
+    };
+  }, []);
+  const closeWindow = useCallback((id) => {
+    const guard = closeGuards.current.get(String(id));
+    if (guard && guard() === false) return false;
+    dispatch({ type: 'close', id });
+    return true;
+  }, [dispatch]);
 
   // Desktop app list: defaults + installed store apps + user-created apps,
   // arranged by the saved order (unarranged ids keep registry order at the end).
@@ -591,7 +605,8 @@ export function OSProvider({ children }) {
     apps,
     findApp: (id) => findApp(apps, id),
     launch: (appId, args) => dispatch({ type: 'launch', appId, args }),
-    close: (id) => dispatch({ type: 'close', id }),
+    close: closeWindow,
+    registerCloseGuard,
     focus: (id, unminimize) => dispatch({ type: 'focus', id, unminimize }),
     minimize: (id, unmin) => dispatch({ type: 'minimize', id, unmin }),
     toggleMax: (id) => dispatch({ type: 'toggleMax', id }),
@@ -634,7 +649,7 @@ export function OSProvider({ children }) {
     groupRemove: (id, appId) => dispatch({ type: 'groupRemove', id, appId }),
     isDefault: (appId) => DEFAULT_APPS.some((a) => a.id === appId),
     isCustom: (appId) => state.userApps.some((a) => a.id === appId),
-  }), [apps, state.userApps]);
+  }), [apps, state.userApps, closeWindow, registerCloseGuard]);
 
   /* -- mobile detection (auto mode follows device; explicit mode wins) -- */
   useEffect(() => {

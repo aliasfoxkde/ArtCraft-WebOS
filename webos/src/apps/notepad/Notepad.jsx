@@ -5,7 +5,7 @@ import { fileGet, filePut } from '../../os/db.js';
 import MarkdownView from '../editor/MarkdownView.jsx';
 import {
   loadState, persistState, createNote, updateNote, renameNote, deleteNote,
-  searchNotes, byRecency, isMdTitle, exportName,
+  searchNotes, byRecency, isMdTitle, exportName, exceedsAutosaveLimit,
 } from './notes.js';
 import './notepad.css';
 
@@ -17,16 +17,25 @@ const relTime = (t) => {
   return `${Math.floor(s / 86400)}d ago`;
 };
 
-export default function Notepad() {
+export default function Notepad({ windowId, registerCloseGuard }) {
   const [state, setState] = useState(loadState);
   const [query, setQuery] = useState('');
   const [preview, setPreview] = useState(false);
   const [status, setStatus] = useState('');
   const [confirmDel, setConfirmDel] = useState(null);
   const saveTimer = useRef(null);
+  const pendingState = useRef(null);
   const alive = useRef(true);
   const taRef = useRef(null);
-  useEffect(() => () => { alive.current = false; clearTimeout(saveTimer.current); }, []);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      clearTimeout(saveTimer.current);
+      if (pendingState.current) persistState(pendingState.current);
+      pendingState.current = null;
+    };
+  }, []);
 
   const active = state.notes.find((n) => n.id === state.activeId) || state.notes[0];
   const shown = useMemo(() => searchNotes(state.notes, query).sort(byRecency), [state.notes, query]);
@@ -34,8 +43,60 @@ export default function Notepad() {
 
   const apply = useCallback((next) => {
     setState(next);
+    setStatus('');
+    pendingState.current = next;
     clearTimeout(saveTimer.current);
-    saveTimer.current = setTimeout(() => persistState(next), 400);
+    saveTimer.current = setTimeout(() => {
+      const saved = persistState(next);
+      saveTimer.current = null;
+      if (saved && pendingState.current === next) pendingState.current = null;
+      if (!alive.current) return;
+      if (saved) {
+        setStatus('Saved in this browser');
+      } else if (exceedsAutosaveLimit(next)) {
+        setStatus('Autosave failed: notes exceed the 1.5M-character limit. Shorten or export content to Files.');
+      } else {
+        setStatus('Autosave failed: browser storage rejected the write. Free storage or export this note to Files.');
+      }
+    }, 400);
+  }, []);
+
+  useEffect(() => {
+    if (windowId == null || !registerCloseGuard) return undefined;
+    const canClose = () => {
+      const pending = pendingState.current;
+      if (!pending) return true;
+      clearTimeout(saveTimer.current);
+      saveTimer.current = null;
+      if (persistState(pending)) {
+        pendingState.current = null;
+        setStatus('Saved in this browser');
+        return true;
+      }
+      const error = exceedsAutosaveLimit(pending)
+        ? 'Autosave failed: notes exceed the 1.5M-character limit. Shorten or export content to Files.'
+        : 'Autosave failed: browser storage rejected the write. Free storage or export this note to Files.';
+      setStatus(error);
+      if (!window.confirm(`${error}\n\nClose anyway and discard the unsaved changes?`)) return false;
+      pendingState.current = null;
+      return true;
+    };
+    return registerCloseGuard(windowId, canClose);
+  }, [windowId, registerCloseGuard]);
+
+  useEffect(() => {
+    const protectPendingEdits = (event) => {
+      const pending = pendingState.current;
+      if (!pending) return;
+      if (persistState(pending)) {
+        pendingState.current = null;
+        return;
+      }
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', protectPendingEdits);
+    return () => window.removeEventListener('beforeunload', protectPendingEdits);
   }, []);
 
   // Focus the editor whenever the active note changes.
@@ -158,11 +219,20 @@ export default function Notepad() {
               spellCheck
             />
           )}
-          <footer className="np-status">
+          <footer className={`np-status${status.startsWith('Autosave failed') ? ' has-error' : ''}`}>
             <span>{active.text.length} chars · {words} {words === 1 ? 'word' : 'words'}</span>
             <span className="np-spring" />
             {mdMode && <span className="np-md">markdown preview available</span>}
-            {status && <span className="np-msg">{status}</span>}
+            {status && (
+              <span
+                className={`np-msg${status.startsWith('Autosave failed') ? ' np-msg-error' : ''}`}
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                {status}
+              </span>
+            )}
             <button type="button" className="np-btn" onClick={exportToFiles} title="Copy this note into the WebOS disk (/Home)">Save to Files</button>
           </footer>
         </section>

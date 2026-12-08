@@ -34,9 +34,13 @@ export function loadState() {
   return { notes: seed(), activeId: 1, nextId: 2 };
 }
 
-export function persistState(state) {
+export function exceedsAutosaveLimit(state) {
   const size = state.notes.reduce((n, x) => n + x.title.length + x.text.length, 0);
-  if (size > MAX_PERSIST) return false;
+  return size > MAX_PERSIST;
+}
+
+export function persistState(state) {
+  if (exceedsAutosaveLimit(state)) return false;
   try {
     localStorage.setItem(KEY, JSON.stringify({ notes: state.notes, activeId: state.activeId }));
     return true;

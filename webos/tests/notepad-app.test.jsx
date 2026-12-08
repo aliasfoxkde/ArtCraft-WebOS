@@ -18,14 +18,14 @@ vi.mock('../src/os/db.js', () => ({
 import Notepad from '../src/apps/notepad/Notepad.jsx';
 
 beforeEach(() => {
-  localStorage.clear();
   cleanup();
+  localStorage.clear();
   document.body.innerHTML = '';
   h.files.clear();
   h.failGet = false;
 });
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 const flushSave = async () => {
   // autosave debounces persistState by 400 ms
@@ -50,6 +50,140 @@ describe('Notepad', () => {
     const saved = JSON.parse(localStorage.getItem('webos.notepad.v1'));
     expect(saved.notes[0].text).toBe('one two three');
     expect(saved.notes[0].title).toBe('Welcome');
+    expect(screen.getByRole('status').textContent).toBe('Saved in this browser');
+  });
+
+  it('flushes the pending autosave when the Notepad window closes', () => {
+    let closeGuard;
+    const { unmount } = render(<Notepad windowId={16} registerCloseGuard={(_id, guard) => { closeGuard = guard; }} />);
+    fireEvent.change(screen.getByLabelText('Note text'), { target: { value: 'saved on close' } });
+    let canClose;
+    act(() => { canClose = closeGuard(); });
+
+    expect(canClose).toBe(true);
+    unmount();
+
+    const saved = JSON.parse(localStorage.getItem('webos.notepad.v1'));
+    expect(saved.notes[0].text).toBe('saved on close');
+  });
+
+  it('closes immediately when there are no pending edits', () => {
+    let closeGuard;
+    render(<Notepad windowId={15} registerCloseGuard={(_id, guard) => { closeGuard = guard; }} />);
+    expect(closeGuard()).toBe(true);
+  });
+
+  it('prompts before browser navigation when a pending write still fails', () => {
+    const setItem = vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
+      throw new DOMException('storage is blocked', 'QuotaExceededError');
+    });
+    try {
+      render(<Notepad />);
+      fireEvent.change(screen.getByLabelText('Note text'), { target: { value: 'preserve me before navigation' } });
+
+      const event = new Event('beforeunload', { bubbles: true, cancelable: true });
+      act(() => { window.dispatchEvent(event); });
+
+      expect(event.defaultPrevented).toBe(true);
+      expect(event.returnValue).toBe('');
+    } finally {
+      setItem.mockRestore();
+    }
+  });
+
+  it('does not prompt before browser navigation when there are no pending edits', () => {
+    render(<Notepad />);
+    const event = new Event('beforeunload', { bubbles: true, cancelable: true });
+
+    act(() => { window.dispatchEvent(event); });
+
+    expect(event.defaultPrevented).toBe(false);
+  });
+
+  it('offers an explicit discard choice when the close-time write exceeds the cap', () => {
+    let closeGuard;
+    const confirm = vi.fn(() => false);
+    vi.stubGlobal('confirm', confirm);
+    render(<Notepad windowId={18} registerCloseGuard={(_id, guard) => { closeGuard = guard; }} />);
+    fireEvent.change(screen.getByLabelText('Note text'), { target: { value: 'x'.repeat(1_500_001) } });
+
+    let canClose;
+    act(() => { canClose = closeGuard(); });
+    expect(canClose).toBe(false);
+    expect(confirm.mock.calls[0][0]).toMatch(/1\.5M-character limit/);
+  });
+
+  it('allows browser navigation after a pending write flushes', () => {
+    render(<Notepad />);
+    fireEvent.change(screen.getByLabelText('Note text'), { target: { value: 'saved before navigation' } });
+
+    const event = new Event('beforeunload', { bubbles: true, cancelable: true });
+    act(() => { window.dispatchEvent(event); });
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(JSON.parse(localStorage.getItem('webos.notepad.v1')).notes[0].text).toBe('saved before navigation');
+  });
+
+  it('keeps the window open when the final close-time write fails', async () => {
+    let closeGuard;
+    const registerCloseGuard = vi.fn((_id, guard) => {
+      closeGuard = guard;
+      return () => {};
+    });
+    const setItem = vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
+      throw new DOMException('storage is blocked', 'QuotaExceededError');
+    });
+    const confirm = vi.fn(() => false);
+    vi.stubGlobal('confirm', confirm);
+    try {
+      render(<Notepad windowId={17} registerCloseGuard={registerCloseGuard} />);
+      expect(registerCloseGuard).toHaveBeenCalledWith(17, expect.any(Function));
+      fireEvent.change(screen.getByLabelText('Note text'), { target: { value: 'must not disappear silently' } });
+
+      await flushSave();
+      let canClose;
+      act(() => { canClose = closeGuard(); });
+
+      expect(canClose).toBe(false);
+      expect(confirm).toHaveBeenCalledOnce();
+      expect(screen.getByRole('status').textContent).toMatch(/autosave failed.*browser storage/i);
+      expect(confirm.mock.calls[0][0]).toMatch(/discard the unsaved changes/);
+
+      confirm.mockReturnValue(true);
+      act(() => { canClose = closeGuard(); });
+      expect(canClose).toBe(true);
+    } finally {
+      setItem.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('announces when browser storage rejects an autosave', async () => {
+    const setItem = vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
+      throw new DOMException('storage is blocked', 'QuotaExceededError');
+    });
+    try {
+      render(<Notepad />);
+      fireEvent.change(screen.getByLabelText('Note text'), { target: { value: 'unsaved text' } });
+
+      await flushSave();
+
+      const status = screen.getByRole('status');
+      expect(status.textContent).toMatch(/autosave failed.*browser storage/i);
+      expect(status.getAttribute('aria-live')).toBe('polite');
+    } finally {
+      setItem.mockRestore();
+    }
+  });
+
+  it('explains when notes exceed the autosave size limit', async () => {
+    render(<Notepad />);
+    fireEvent.change(screen.getByLabelText('Note text'), { target: { value: 'x'.repeat(1_500_001) } });
+
+    await flushSave();
+
+    expect(screen.getByRole('status').textContent).toMatch(/autosave failed.*1\.5M-character limit/i);
+    expect(localStorage.getItem('webos.notepad.v1')).toBeNull();
   });
 
   it('creates uniquely-named notes and switches by click', () => {

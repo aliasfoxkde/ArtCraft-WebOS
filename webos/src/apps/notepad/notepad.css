@@ -165,6 +165,7 @@
 
 .np-status {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   padding: 6px 12px;
@@ -174,7 +175,10 @@
 }
 .np-spring { flex: 1; }
 .np-md { color: var(--accent, #34d399); }
-.np-msg { color: var(--accent, #34d399); }
+.np-msg { color: var(--accent, #34d399); overflow-wrap: anywhere; }
+.np-status.has-error .np-spring,
+.np-status.has-error .np-md { display: none; }
+.np-msg-error { flex: 1 1 100%; color: var(--danger, #ffb4ab); }
 
 .np-btn {
   background: transparent;

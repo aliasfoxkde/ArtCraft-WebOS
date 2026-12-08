@@ -41,7 +41,7 @@ of every working session. Plan-of-record for open work:
 | Accessibility | WCAG 2.1 AAA token gates incl. wallpaper-extreme flattening + desktop scrim pills |
 | Docs coverage | ARCHITECTURE.md Module index ⇄ src/ enforced by `tests/docs-coverage.test.js` — now in GitForge CI pipeline |
 | Registry versions | 13/13 craft-app rows match the deployed bundle (verified by asset + wasm hash); pinned by `tests/registry-versions.test.js`. The shell SW cache version is pinned to `src/version.js` by `tests/version.test.js` (added after the v3.25.0 SW-bump miss) |
-| CI | GitHub Actions: lint, docs gate, WCAG audit, coverage ratchet, build, E2E sweep, **Shellcheck**, **Aegis**, and **CodeQL**. GitHub Safeguards now requires both CodeQL results and the full WebOS CI check before merge. GitForge mirrors the application gates. Historical GitForge trigger issue remains in R2. |
+| CI | GitHub Actions: lint, docs gate, WCAG audit, coverage ratchet, build, E2E sweep, **Shellcheck**, **Aegis**, and **CodeQL**. The active GitHub Safeguards ruleset requires PRs, linear history, deletion/non-fast-forward protection, and full WebOS CI (which includes coverage); CodeQL runs separately but is not a required ruleset status. Separate code-scanning, code-quality, dedicated coverage-restriction and automatic Copilot-review rules are disabled as of 2026-12-08. GitForge mirrors the application gates. Historical GitForge trigger issue remains in R2. |
 | Aegis | scanner pinned to `aliasfoxkde/aegis` **v0.6.4** (checksum-verified) via `packaging/aegis-scan.sh`; baseline regenerated with that binary (1809 findings / 111 files / 22 categories); the gate fails only on findings outside the baseline |
 
 ## Done (evidence in HISTORY.md / SESSIONS.md)

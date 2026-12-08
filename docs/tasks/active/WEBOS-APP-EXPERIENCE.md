@@ -24,6 +24,31 @@ Improve the everyday app experience while preserving local-first behavior, cross
 - [ ] Release and Cloudflare deployment are verified from the exact merged release artifact.
 - [x] IME confirmation Enter does not trigger chat send, save, calculator, annotation, rename or app-search actions.
 
+## Issue #37 slice — Notepad autosave and close recovery
+
+Status: implemented; focused local tests pass. Exact-head CI/browser receipts are pending on PR #90. No cloud persistence is implied; notes remain browser-profile data until exported or backed up.
+
+### Public behavior and acceptance
+
+- A successful debounced write reports `Saved in this browser` through a polite status region.
+- A browser-storage rejection and the 1.5-million-character Notepad cap each report a distinct, actionable error; an unsuccessful write never reports success.
+- Closing with a pending write flushes synchronously. If it still fails, the close is blocked and the user can cancel or explicitly confirm discarding the unsaved edits.
+- Browser navigation retries a pending write and requests the browser's unload confirmation if storage still rejects it.
+- Failure text wraps in the footer without horizontal overflow at 320 px phone and 1440 px desktop widths; the status remains visible and announced.
+- The older persisted copy remains intact when a write is refused; closing other windows is not blocked by Notepad's guard.
+
+### Provisional rubric score
+
+| Dimension | Score | Evidence / remaining proof |
+|---|---:|---|
+| Correctness and recovery | 9/10 | Focused tests cover success, the cap, storage rejection, synchronous close-save, cancel/discard confirmation, and window-scoped veto. Exact-head CI remains required. |
+| User workflow and clarity | 9/10 | Success and distinct failure messages provide clear next steps; failure is not described as saved. |
+| Device, input and accessibility | 8/10 | Status is a polite atomic live region; E2E now checks wrapping and overflow at 320 px and 1440 px. Exact-head browser screenshots still need review. |
+| Fit, finish and performance | 8/10 | Error state wraps onto its own footer row; the payload cap is checked before serialization. Browser screenshots remain pending. |
+| Scope, documentation and evidence | 8/10 | Copy says browser storage and export-to-Files; current task and quality rubric document the boundary. Exact-head CI is pending. |
+
+These are provisional scores from local evidence; do not mark this slice accepted until the exact-head CI passes and the new desktop/phone screenshots are reviewed. Any dimension falling below 8 after review must be fixed before merge.
+
 ## Open product scope
 
 The requested Design group names Craft Anything, FilmCraft, TextureCraft, FigCraft and MaterialCraft, but the current WebOS registry has no deployable app builds for those entries. `artcraft-candidates/MaterialCraft` is a native Rust/egui application, not a browser/WASM release. Do not add dead Store entries or pretend a desktop binary is web-compatible. Add them after a browser build and verified origin exist.
@@ -68,7 +93,16 @@ The Actions secret was not read or changed, and no deployment was attempted.
 
 `npm run ci` passes locally: lint, 106 test files / 1,679 tests, coverage 98.78% statements, 94.89% branches, 98.98% functions and 99.85% lines, plus production build. Aegis v0.6.6 candidate matches the source at 1,508 findings; its generated normalized baseline passes both `aegis-scan.sh` and `aegis-baseline.sh --check`. The 115 semantic additions were reviewed; none are high/critical. Medium items were checked against source: the camera preview is muted with no audio track; photo canvases are transient and never mounted; the listeners flagged are removed by their effect cleanup. Other accepted additions are scanner heuristics (including keyed React maps, currency matching on weather formatting and chart matching on a paged container) or informational style/size observations.
 
-At prior PR #90 head `7bbfa04c70573540ef2109b95ade617a5429f636`, CI reached 35/37 phases and failed only the live FireCraft bridge readiness/open-with checks; that run observed an older deployed app and WebOS pin. The mobile drawer, offline state, two-window state, and other phases passed. Its 390×844 screenshots were reviewed. Aegis was unchanged at 1,508 findings and its baseline gates passed. This is historical evidence; the current candidate must rerun the full browser sweep. The local headless browser remains unreliable in this host environment (desktop setup did not reach its expected welcome surface and CDP evaluation timed out); those attempts are not acceptance evidence. Physical-device certification remains open.
+Prior PR #90 runs are historical only. The latest verified exact-head run at
+`5f1132ca0a881cb93d4e7c5abe75edcb9a3e9645` passed lint, Aegis, docs coverage,
+contrast, tests/coverage and build, then failed E2E at 35/37 phases in the two
+FireCraft bridge checks; CodeQL passed. The app loaded and rendered its
+canvas, but the correlated reply/ready and open-with signals did not arrive.
+The mobile drawer, offline state, two-window state and the remaining E2E phases
+passed in that run. No release or deployment was attempted. The ruleset
+requires full WebOS CI (including coverage); CodeQL is not a required ruleset
+status. See the 2026-12-08 session receipt for the verified safeguard settings.
+Physical-device certification remains open.
 
 ### 2026-12-07 audit refresh
 

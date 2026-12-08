@@ -1,7 +1,7 @@
 # System improvement plan
 
 Status: active; execution started 2026-12-01<br>
-Last reviewed: 2026-12-07; current PR, alerts, release and production were refreshed<br>
+Last reviewed: 2026-12-08; current PR, ruleset, release and production were refreshed<br>
 Owner: repository maintainers<br>
 Index: [Planning index](README.md)<br>
 Initial plan baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
@@ -9,6 +9,19 @@ Product source: [MVP issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/is
 User request: complete the recommendations in the 2026-12-01 architecture and quality review.
 
 This plan is a task ledger, not another live GitHub status database. GitHub is authoritative for issues, PRs, alerts, workflows and branch protection. Update dated evidence only after rechecking the source SHA or runtime state. GitHub timestamps and snapshot times use UTC; the 04:24 UTC refresh was 2026-12-01 22:24 in America/Chicago.
+
+### 2026-12-08 safeguards and release refresh
+
+The active `Safeguards` ruleset (ID `26216868`) currently requires a pull
+request, linear history, deletion/non-fast-forward protection, and the full
+`webos — lint, test, coverage gate, contrast audit, build, e2e` status. CodeQL
+runs separately but is not a required ruleset status. Separate code-scanning,
+code-quality, dedicated coverage-restriction and automatic Copilot-review
+rules are disabled. PR #90 remains open; its exact-head run `48019123879`
+passed lint, Aegis, docs coverage, contrast, tests/coverage and build, then
+failed E2E in both FireCraft bridge phases (35/37; zero page errors). CodeQL
+passed. Production and latest release remain v3.25.0; no release or deployment
+is authorized by a red required CI gate. See the [current session receipt](SESSIONS.md#2026-12-08--guard-and-release-preflight).
 
 ## Current evidence
 
@@ -129,6 +142,20 @@ heuristic findings in local password hashing; review the scanner finding
 without editing the baseline. No merge, release, or deployment is claimed.
 
 ## Phases and exit criteria
+
+## User-requested hill-climb quality rubric
+
+Score every user-facing improvement from 0–10 on each dimension below. A slice may ship only when every dimension is at least 8/10, its weighted score is at least 8/10, and no critical correctness, data-loss, accessibility or scope-claim defect remains. A passing unit test does not substitute for evidence at the user's actual workflow boundary.
+
+| Dimension | Weight | Evidence expected |
+|---|---:|---|
+| Correctness and recovery | 30% | Persisted bytes/state round-trip; relevant quota, permission, cancellation and failure paths; no silent data loss |
+| User workflow and clarity | 25% | User completes the intended task without hidden prerequisites; visible success/failure and actionable next step |
+| Device, input and accessibility | 20% | Required viewport sizes/orientations; keyboard and touch parity; focus and live announcements; no clipped or unreachable controls |
+| Fit, finish and performance | 15% | Responsive layout, stable state transitions, reasonable latency, no console/page errors or avoidable regressions |
+| Scope, documentation and evidence | 10% | Local-first boundaries and exclusions are accurate; focused docs updated; receipts match the exact tested build |
+
+Record the score, evidence, untested boundaries and owner in the relevant task record. Mark the slice accepted only after the full proof for its risk level is complete; if one dimension falls below 8, fix it or leave the slice open. Scores never waive repository CI, review or release gates.
 
 | ID | Phase | Dependencies | Exit criteria | Status |
 |---|---|---|---|---|

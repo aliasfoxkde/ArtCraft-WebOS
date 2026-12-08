@@ -200,6 +200,26 @@ describe('window lifecycle', () => {
     expect(cur).toBe(before);
   });
 
+  it('lets an app veto closing its window until pending work is handled', () => {
+    mount();
+    act6((o) => { o.launch('notepad'); o.launch('terminal'); });
+    const note = cur.windows.find((win) => win.appId === 'notepad');
+    const terminal = cur.windows.find((win) => win.appId === 'terminal');
+    const firstUnregister = cur.registerCloseGuard(note.id, () => true);
+    const unregister = cur.registerCloseGuard(note.id, () => false);
+    firstUnregister(); // an older registration must not erase the replacement
+
+    act6((o) => o.close(note.id));
+    expect(cur.windows.some((win) => win.id === note.id)).toBe(true);
+
+    act6((o) => o.close(terminal.id));
+    expect(cur.windows.some((win) => win.id === terminal.id)).toBe(false);
+
+    unregister();
+    act6((o) => o.close(note.id));
+    expect(cur.windows).toEqual([]);
+  });
+
   it('focus raises z and can unminimize', () => {
     mount();
     act6((o) => o.launch('terminal'));

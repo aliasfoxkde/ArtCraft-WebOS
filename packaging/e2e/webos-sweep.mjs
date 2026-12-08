@@ -243,6 +243,49 @@ const poll = async (expr, ms = 30000, step = 400) => {
 const assertPoll = async (expr, msg, ms = 8000) => {
   if (!await poll(expr, ms)) throw new Error(msg);
 };
+const verifyNotepadAutosaveError = async (screenshotName, expectedWidth) => {
+  try {
+    await evalJs(`(() => {
+      if (window.__sweepOriginalStorageSetItem) throw new Error('storage failure harness is already active');
+      window.__sweepOriginalStorageSetItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = function(key, value) {
+        if (key === 'webos.notepad.v1') throw new DOMException('quota full', 'QuotaExceededError');
+        return window.__sweepOriginalStorageSetItem.call(this, key, value);
+      };
+      const field = document.querySelector('.win textarea[aria-label="Note text"]');
+      if (!field) throw new Error('Notepad editor did not mount');
+      const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+      set.call(field, 'Autosave failure viewport check');
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      return true;
+    })()`);
+    await assertPoll(`!!document.querySelector('.np-msg-error')`, 'Notepad did not show the storage failure status');
+    const layout = await evalJs(`(() => {
+      const footer = document.querySelector('.np-status');
+      const status = document.querySelector('.np-msg-error');
+      if (!footer || !status) return null;
+      const f = footer.getBoundingClientRect();
+      const s = status.getBoundingClientRect();
+      return {
+        viewport: window.innerWidth,
+        horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+        statusWithinFooter: s.left >= f.left - 1 && s.right <= f.right + 1 && s.top >= f.top - 1 && s.bottom <= f.bottom + 1,
+        statusTextFits: status.scrollWidth <= status.clientWidth + 1,
+      };
+    })()`);
+    if (!layout || layout.viewport !== expectedWidth || layout.horizontalOverflow || !layout.statusWithinFooter || !layout.statusTextFits) {
+      throw new Error(`Notepad autosave error layout failed at ${expectedWidth}px: ${JSON.stringify(layout)}`);
+    }
+    await shot(screenshotName);
+  } finally {
+    await evalJs(`(() => {
+      if (!window.__sweepOriginalStorageSetItem) return false;
+      Storage.prototype.setItem = window.__sweepOriginalStorageSetItem;
+      delete window.__sweepOriginalStorageSetItem;
+      return true;
+    })()`);
+  }
+};
 const settleAnim = () => evalJs(`getAnimations().forEach(a => a.finish()); true`).catch(() => true);
 const clickAt = async (x, y, button = 'left') => {
   for (const t of ['mousePressed', 'mouseReleased'])
@@ -552,6 +595,7 @@ const PLUGIN_CHECKS = {
     await evalJs(`__os.launch('notepad')`);
     await assertPoll(`document.querySelector('.np-title')?.value === ${JSON.stringify(noteTitle)} && document.querySelector('.np-text')?.value === ${JSON.stringify(noteText)}`, 'notepad note did not survive a full page reload');
     await shot('notepad-after-reload');
+    await verifyNotepadAutosaveError('notepad-autosave-error-desktop', 1440);
   },
   editor: async () => {
     if (!await poll(`!!document.querySelector('.cm-content')`, 10000)) throw new Error('CodeMirror never mounted');
@@ -1398,6 +1442,14 @@ await phase('mobile-layout', async () => {
   await wait(900);
   await assertPoll(`__os.windows.length >= 1`, 'mobile: launching from the drawer opened no window');
   await shot('mobile-app');
+  await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); return true; })()`);
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 320, height: 640, deviceScaleFactor: 1, mobile: true,
+  });
+  await assertPoll(`window.innerWidth === 320 && window.innerHeight === 640`, 'mobile: browser viewport did not switch to 320×640');
+  await evalJs(`__os.launch('notepad')`);
+  await assertPoll(`!!document.querySelector('.win textarea[aria-label="Note text"]')`, 'mobile: Notepad editor did not open at 320px');
+  await verifyNotepadAutosaveError('notepad-autosave-error-320', 320);
   await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); return true; })()`);
   await evalJs(`__os.setUiMode('auto')`);
   await wait(500);
