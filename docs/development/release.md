@@ -30,6 +30,19 @@ packaging/fetch-apps.sh --app firecraft # one app
 
 ## Site deploy
 
+For a review deployment, use a non-production branch name such as `pr-93`:
+
+```bash
+cd webos && npm run build
+CLOUDFLARE_API_TOKEN="$VERIFIED_CLOUDFLARE_PAGES_TOKEN" \
+  npx wrangler pages deploy dist --project-name artcraft-webos --branch pr-93
+```
+
+This creates a Pages preview deployment; it does not change the `main` alias.
+Preview URLs may be protected by Cloudflare Access, in which case use the
+authorized browser session for smoke checks. Production deployment remains
+exclusive to the reviewed tag workflow below.
+
 ```bash
 cd webos && npm run build
 npx wrangler pages deploy dist --project-name artcraft-webos --branch main
