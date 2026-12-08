@@ -74,11 +74,12 @@ gh secret list --repo aliasfoxkde/ArtCraft-WebOS
 ```
 
 The read-only checks above confirm that the token is active and can see the
-intended project; only the exact tag workflow proves that it also has
-deployment permission. Never put token values in command output, docs, issues
-or commits. If either API request fails, stop before creating the tag and
-replace the GitHub secret with a valid credential through the approved secret
-channel.
+intended project. A successful preview upload proves preview deployment
+access; only the exact tag workflow proves the production branch deployment
+and release verification path. Never put token values in command output, docs,
+issues or commits. If either API request fails, stop before creating the tag
+and replace the GitHub secret with a valid credential through the approved
+secret channel.
 
 ## Release checklist (short form)
 
