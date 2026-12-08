@@ -716,7 +716,7 @@ export default function App() {
         onOnlineChange={handleNetworkChange}
       />
       {widgetsOpen && <Sidebar onClose={() => setWidgetsOpen(false)} />}
-      {os.mobile && !drawer && !allApps && !switcherOpen && (
+      {os.mobile && !os.windows.some((win) => !win.min) && !drawer && !allApps && !switcherOpen && (
         <button id="home-fab" onClick={() => setDrawer('bottom')} title="Quick apps" aria-label="Quick apps">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
             <rect x="3.5" y="3.5" width="7.4" height="7.4" rx="1.6" /><rect x="13.1" y="3.5" width="7.4" height="7.4" rx="1.6" />

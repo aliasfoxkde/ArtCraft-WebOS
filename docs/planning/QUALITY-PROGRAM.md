@@ -133,7 +133,7 @@ Classes from the current scan requiring explicit note:
 | chart-accessibility | LensFilters.jsx:17 (SVG canvas) | False positive. Not a chart; Aegis pattern trips on canvas usage. |
 | mobile-optimization | LensFilters.jsx:97-98 | Acceptable. Canvas-based filter ops; mobile responsiveness is a UI concern not testable in a headless environment. |
 | role-play-override | themes.js:300 (CSS var name) | False positive. Aegis pattern trips on substring "role" in CSS variable names. |
-| file-size-outlier | `Appearance.jsx` → `terminal/wasi.js` (2026-12-08 generated candidate) | Informational aggregate metric moved when source files changed. The pinned scanner reported 1508 findings before and after; no code-finding identity changed. Candidate SHA-256: `d48697a97a4dc1c994417e6bcf1290d2a215ee482d9cde9a8ae83401bd2ef63e`. |
+| file-size-outlier | `Appearance.jsx` → `terminal/wasi.js` (2026-12-08 generated candidate) | Informational aggregate metric moved when source files changed. The pinned scanner reported 1508 findings before and after; no code-finding identity changed. The final candidate recorded 11 line-sensitive fingerprint moves and no semantic changes (SHA-256 `9c63e7526097ec344e05e07a85bc0a23d992cce8e2f7ccd20f5024a82af57931`). |
 
 All other findings are in the baseline and accepted. The Aegis baseline was
 regenerated 2026-10-21.

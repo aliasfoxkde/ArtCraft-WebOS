@@ -18,7 +18,7 @@ Improve the everyday app experience while preserving local-first behavior, cross
 - [x] Calculator's existing scientific, graphing, programmer and converter capabilities are documented rather than duplicated.
 - [x] Files offers current-folder search, media/document type filters and quick folder navigation.
 - [x] Typing a character on the desktop focuses the next matching visible app or group; editable controls and open overlays are not intercepted.
-- [x] Browser and mobile UI receive a real-browser interaction and visual pass; improve only gaps proven by that pass.
+- [ ] Current Browser/mobile UI receives a real-browser interaction and visual pass; improve only gaps proven by that pass.
 - [x] README, user guide, source module index, Wiki source and session ledger describe verified behavior; publish the Wiki after merge.
 - [ ] Required CI/Aegis/CodeQL/E2E gates pass on the exact PR head; merge only after required checks.
 - [ ] Release and Cloudflare deployment are verified from the exact merged release artifact.
@@ -34,6 +34,8 @@ Status: implemented; focused local tests pass. Exact-head CI/browser receipts ar
 - A browser-storage rejection and the 1.5-million-character Notepad cap each report a distinct, actionable error; an unsuccessful write never reports success.
 - Closing with a pending write flushes synchronously. If it still fails, the close is blocked and the user can cancel or explicitly confirm discarding the unsaved edits.
 - Browser navigation retries a pending write and requests the browser's unload confirmation if storage still rejects it.
+- At widths of 600 px and below, Notepad shows either the note list or editor at a time; the editor has a visible notes control to switch views, and selecting a note returns to editing.
+- The floating Quick Apps button is hidden while an app window is active so it cannot cover app controls; it remains available from the home workspace.
 - Failure text wraps in the footer without horizontal overflow at 320 px phone and 1440 px desktop widths; the status remains visible and announced.
 - The older persisted copy remains intact when a write is refused; closing other windows is not blocked by Notepad's guard.
 
@@ -43,11 +45,11 @@ Status: implemented; focused local tests pass. Exact-head CI/browser receipts ar
 |---|---:|---|
 | Correctness and recovery | 9/10 | Focused tests cover success, the cap, storage rejection, synchronous close-save, cancel/discard confirmation, and window-scoped veto. Exact-head CI remains required. |
 | User workflow and clarity | 9/10 | Success and distinct failure messages provide clear next steps; failure is not described as saved. |
-| Device, input and accessibility | 8/10 | Status is a polite atomic live region; E2E now checks wrapping and overflow at 320 px and 1440 px. Exact-head browser screenshots still need review. |
-| Fit, finish and performance | 8/10 | Error state wraps onto its own footer row; the payload cap is checked before serialization. Browser screenshots remain pending. |
+| Device, input and accessibility | 7/10 | First 320 px Chromium screenshot showed the notes sidebar squeezing the editor and the shell FAB obscuring the export control. Responsive list/editor switching and FAB avoidance are implemented; the revised exact-head screenshot still needs review before scoring again. |
+| Fit, finish and performance | 7/10 | Error state wraps onto its own footer row and the payload cap is checked before serialization. The revised phone screenshot and interaction flow still need review. |
 | Scope, documentation and evidence | 8/10 | Copy says browser storage and export-to-Files; current task and quality rubric document the boundary. Exact-head CI is pending. |
 
-These are provisional scores from local evidence; do not mark this slice accepted until the exact-head CI passes and the new desktop/phone screenshots are reviewed. Any dimension falling below 8 after review must be fixed before merge.
+These are provisional scores. The first exact-head browser run found the two phone fit-and-finish gaps recorded above; the fixes are on the current unpushed worktree. Do not mark this slice accepted until the new exact-head CI passes and the revised desktop/phone screenshots are reviewed. Any dimension falling below 8 after review must be fixed before merge.
 
 ## Open product scope
 

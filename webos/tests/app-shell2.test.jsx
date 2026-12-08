@@ -386,6 +386,16 @@ describe('tiling branches', () => {
 });
 
 describe('mobile drawer', () => {
+  it('keeps the floating quick-app button off active app windows', () => {
+    const os = mountApp();
+    act(() => { os.setUiMode('mobile'); os.launch('notepad'); });
+    expect(document.querySelector('#home-fab')).toBeNull();
+
+    act(() => { osNow().minimize(osNow().windows[0].id); });
+    expect(document.querySelector('#home-fab')).toBeTruthy();
+    act(() => { os.setUiMode('desktop'); });
+  });
+
   it('mobile mode shows the home FAB; it opens the drawer; closing hides it', () => {
     const os = mountApp();
     act(() => { os.setUiMode('mobile'); });

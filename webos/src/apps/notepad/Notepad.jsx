@@ -45,11 +45,13 @@ export default function Notepad({ windowId, registerCloseGuard }) {
   const [state, setState] = useState(loadState);
   const [query, setQuery] = useState('');
   const [preview, setPreview] = useState(false);
+  const [mobileNotesOpen, setMobileNotesOpen] = useState(false);
   const [status, setStatus] = useState('');
   const [confirmDel, setConfirmDel] = useState(null);
   const saveTimer = useRef(null);
   const pendingState = useRef(null);
   const alive = useRef(true);
+  const searchRef = useRef(null);
   const taRef = useRef(null);
   useEffect(() => {
     alive.current = true;
@@ -124,8 +126,9 @@ export default function Notepad({ windowId, registerCloseGuard }) {
 
   // Focus the editor whenever the active note changes.
   useEffect(() => {
-    if (!preview) taRef.current?.focus();
-  }, [state.activeId, preview]);
+    if (mobileNotesOpen) searchRef.current?.focus();
+    else if (!preview) taRef.current?.focus();
+  }, [state.activeId, mobileNotesOpen, preview]);
 
   // Preview only makes sense for markdown-titled notes — derived, so renaming
   // a note out of .md while previewing drops back to the editor by itself.
@@ -135,7 +138,7 @@ export default function Notepad({ windowId, registerCloseGuard }) {
 
   const onTitle = (e) => apply(renameNote(state, active.id, e.target.value));
 
-  const onCreate = () => apply(createNote(state));
+  const onCreate = () => { apply(createNote(state)); setMobileNotesOpen(false); };
 
   const onKey = (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
@@ -171,10 +174,11 @@ export default function Notepad({ windowId, registerCloseGuard }) {
   const words = active?.text.trim() ? active.text.trim().split(/\s+/).length : 0;
 
   return (
-    <div className="notepad">
+    <div className={`notepad${mobileNotesOpen ? ' mobile-notes-open' : ''}`}>
       <aside className="np-side">
         <div className="np-search">
           <input
+            ref={searchRef}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -191,8 +195,14 @@ export default function Notepad({ windowId, registerCloseGuard }) {
               aria-selected={n.id === active?.id}
               tabIndex={0}
               className={`np-item ${n.id === active?.id ? 'on' : ''}`}
-              onClick={() => { apply({ ...state, activeId: n.id }); setPreview(false); }}
-              onKeyDown={(e) => e.key === 'Enter' && apply({ ...state, activeId: n.id })}
+              onClick={() => { apply({ ...state, activeId: n.id }); setPreview(false); setMobileNotesOpen(false); }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  apply({ ...state, activeId: n.id });
+                  setPreview(false);
+                  setMobileNotesOpen(false);
+                }
+              }}
             >
               <span className="np-item-title">{n.title}</span>
               <span className="np-item-snippet">{n.text.split('\n').find((l) => l.trim()) || 'empty note'}</span>
@@ -215,13 +225,21 @@ export default function Notepad({ windowId, registerCloseGuard }) {
 
       {active ? (
         <section className="np-main">
-          <input
-            className="np-title"
-            value={active.title}
-            onChange={onTitle}
-            aria-label="Note title"
-            placeholder="Note title"
-          />
+          <header className="np-editor-head">
+            <button
+              type="button"
+              className="np-mobile-notes"
+              onClick={() => setMobileNotesOpen(true)}
+              aria-label="Show notes"
+            >Notes</button>
+            <input
+              className="np-title"
+              value={active.title}
+              onChange={onTitle}
+              aria-label="Note title"
+              placeholder="Note title"
+            />
+          </header>
           {mdMode && (
             <div className="np-mode" role="group" aria-label="Note view">
               <button type="button" className={!showPreview ? 'on' : ''} onClick={() => setPreview(false)}>Edit</button>

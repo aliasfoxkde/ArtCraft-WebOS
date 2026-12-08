@@ -265,6 +265,21 @@ describe('Notepad', () => {
     expect(screen.getByLabelText('Note text')).toBeTruthy();
   });
 
+  it('returns from the mobile note list to the editor on Enter', () => {
+    render(<Notepad />);
+    fireEvent.change(screen.getByLabelText('Note title'), { target: { value: 'ideas.md' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Preview' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show notes' }));
+    expect(document.activeElement).toBe(screen.getByLabelText('Search notes'));
+
+    fireEvent.keyDown(screen.getByRole('option', { selected: true }), { key: 'Enter' });
+
+    expect(document.querySelector('.notepad').classList.contains('mobile-notes-open')).toBe(false);
+    expect(screen.queryByText('Markdown works')).toBeNull();
+    expect(screen.getByLabelText('Note text')).toBeTruthy();
+    expect(document.activeElement).toBe(screen.getByLabelText('Note text'));
+  });
+
   it('deletes with a two-click arm; the last deletion reseeds a fresh note', () => {
     render(<Notepad />);
     const del = () => screen.getByLabelText('Delete Welcome');

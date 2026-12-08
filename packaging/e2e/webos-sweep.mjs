@@ -263,17 +263,25 @@ const verifyNotepadAutosaveError = async (screenshotName, expectedWidth) => {
     const layout = await evalJs(`(() => {
       const footer = document.querySelector('.np-status');
       const status = document.querySelector('.np-msg-error');
-      if (!footer || !status) return null;
+      const mobileNotes = document.querySelector('.np-mobile-notes');
+      const saveButton = document.querySelector('.np-btn');
+      if (!footer || !status || !mobileNotes || !saveButton) return null;
       const f = footer.getBoundingClientRect();
       const s = status.getBoundingClientRect();
+      const b = saveButton.getBoundingClientRect();
+      const mobileToggle = mobileNotes.getBoundingClientRect();
+      const buttonTarget = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
       return {
         viewport: window.innerWidth,
         horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1,
         statusWithinFooter: s.left >= f.left - 1 && s.right <= f.right + 1 && s.top >= f.top - 1 && s.bottom <= f.bottom + 1,
         statusTextFits: status.scrollWidth <= status.clientWidth + 1,
+        saveButtonReachable: b.width > 0 && b.height > 0 && b.left >= 0 && b.right <= window.innerWidth && b.top >= 0 && b.bottom <= window.innerHeight && (buttonTarget === saveButton || saveButton.contains(buttonTarget)),
+        mobileNotesToggleVisible: expectedWidth > 600 || mobileToggle.width > 0,
+        floatingFabHidden: expectedWidth > 600 || !document.querySelector('#home-fab'),
       };
     })()`);
-    if (!layout || layout.viewport !== expectedWidth || layout.horizontalOverflow || !layout.statusWithinFooter || !layout.statusTextFits) {
+    if (!layout || layout.viewport !== expectedWidth || layout.horizontalOverflow || !layout.statusWithinFooter || !layout.statusTextFits || !layout.saveButtonReachable || !layout.mobileNotesToggleVisible || !layout.floatingFabHidden) {
       throw new Error(`Notepad autosave error layout failed at ${expectedWidth}px: ${JSON.stringify(layout)}`);
     }
     await shot(screenshotName);
@@ -596,6 +604,14 @@ const PLUGIN_CHECKS = {
     await assertPoll(`document.querySelector('.np-title')?.value === ${JSON.stringify(noteTitle)} && document.querySelector('.np-text')?.value === ${JSON.stringify(noteText)}`, 'notepad note did not survive a full page reload');
     await shot('notepad-after-reload');
     await verifyNotepadAutosaveError('notepad-autosave-error-desktop', 1440);
+    await evalJs(`document.querySelector('.win').style.width = '480px'`);
+    await assertPoll(`getComputedStyle(document.querySelector('.np-mobile-notes')).display !== 'none'`, 'notepad narrow window did not switch to its compact controls');
+    await shot('notepad-narrow-window');
+    await evalJs(`document.querySelector('.np-mobile-notes').click()`);
+    await assertPoll(`getComputedStyle(document.querySelector('.np-side')).display !== 'none'`, 'notepad narrow-window notes list did not open');
+    await evalJs(`document.querySelector('.np-item').click()`);
+    await assertPoll(`getComputedStyle(document.querySelector('.np-main')).display !== 'none'`, 'notepad narrow-window editor did not return after note selection');
+    await evalJs(`document.querySelector('.win').style.width = ''`);
   },
   editor: async () => {
     if (!await poll(`!!document.querySelector('.cm-content')`, 10000)) throw new Error('CodeMirror never mounted');
@@ -1450,6 +1466,10 @@ await phase('mobile-layout', async () => {
   await evalJs(`__os.launch('notepad')`);
   await assertPoll(`!!document.querySelector('.win textarea[aria-label="Note text"]')`, 'mobile: Notepad editor did not open at 320px');
   await verifyNotepadAutosaveError('notepad-autosave-error-320', 320);
+  await evalJs(`document.querySelector('.np-mobile-notes').click()`);
+  await assertPoll(`document.querySelector('.notepad')?.classList.contains('mobile-notes-open') && getComputedStyle(document.querySelector('.np-side')).display !== 'none'`, 'mobile: Notepad note list did not replace the editor');
+  await evalJs(`document.querySelector('.np-item').click()`);
+  await assertPoll(`!document.querySelector('.notepad')?.classList.contains('mobile-notes-open') && !!document.querySelector('.win textarea[aria-label="Note text"]')`, 'mobile: selecting a note did not return to its editor');
   await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); return true; })()`);
   await evalJs(`__os.setUiMode('auto')`);
   await wait(500);

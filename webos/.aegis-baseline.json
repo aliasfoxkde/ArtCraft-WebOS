@@ -6458,14 +6458,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 130,
+        "line": 133,
         "column": 57
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/notepad/Notepad.jsx:130:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-4b528d52562cada88332da1b00559a306d1c51d1fa4e7f2f4ff8ff72b6bf682f"
+      "fingerprint": "slop-em-dash:src/apps/notepad/Notepad.jsx:133:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-f16640569f2778d7653d81ec005f7ac3af07984ec8ff237601073020d44b8111"
     },
     {
       "pattern": "slop-em-dash",
@@ -6474,14 +6474,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 153,
+        "line": 156,
         "column": 69
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/notepad/Notepad.jsx:153:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-476ede3da4472188bca3543a858e5641cfce435f1abc54ec01709ff6f75d001e"
+      "fingerprint": "slop-em-dash:src/apps/notepad/Notepad.jsx:156:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-104cbf6401453a89677ef2cac5ef5e44eb644a1a3ef4a4fc0b5febd72dbb8423"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -6490,14 +6490,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 154,
+        "line": 157,
         "column": 70
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/apps/notepad/Notepad.jsx:154:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-79979985fadfdddd64a170b2152fd063cc6b148ff9296ad507acfa1dcc1b6ef0"
+      "fingerprint": "slop-ellipsis-character:src/apps/notepad/Notepad.jsx:157:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-36c90e7ddff7a6ae511a96d9eba7ee3bb383e48594e516e8a9cf71f7068d1776"
     },
     {
       "pattern": "try-catch-bulk",
@@ -6506,14 +6506,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 157,
+        "line": 160,
         "column": 5
       },
       "description": "Verbose try-catch blocks detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "try-catch-bulk:src/apps/notepad/Notepad.jsx:157:198f0980a652c9cd45f5baf54f42342d1d384c290290537eb2f5d5c79de79b60",
-      "stable_id": "aegis-6335a93de861510aa5d3e542529190b572ec7c488ae12a40db41b0dbf80e3a92"
+      "fingerprint": "try-catch-bulk:src/apps/notepad/Notepad.jsx:160:198f0980a652c9cd45f5baf54f42342d1d384c290290537eb2f5d5c79de79b60",
+      "stable_id": "aegis-d843b558c92b2087485e32bb0594b617ecd8ab9d1b44cae856264c9bbba48675"
     },
     {
       "pattern": "missing-form-label",
@@ -6522,15 +6522,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 177,
+        "line": 180,
         "column": 11
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/apps/notepad/Notepad.jsx:177:06e565e7743cc68c0472e34aee0841b2a234312dd60f4a414d8e75dfcda1620c",
-      "stable_id": "aegis-91c0053d4d517cabeb7bdf669c94a0a9ab642494bd9ed5f23e05e10f97885962"
+      "fingerprint": "missing-form-label:src/apps/notepad/Notepad.jsx:180:a8dd1c5e9a7d0a2bdeea2119a1e91fd1cbb62450b9f829dc52e5b6bc4709a420",
+      "stable_id": "aegis-52aa789f3a90ac53f69003b561f059a09b388ae85140b421ca233245b6a469ef"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -6539,14 +6539,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 181,
+        "line": 185,
         "column": 38
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/apps/notepad/Notepad.jsx:181:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-011842baa3d7e27d92bc6016dd0210f43c8e18dd3f9483a0660eaab1aa2c1df3"
+      "fingerprint": "slop-ellipsis-character:src/apps/notepad/Notepad.jsx:185:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-bf437a6de439a37e100ad4f0889842c8dce19b186122b3f4737b2e002b7f401e"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -6555,14 +6555,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 187,
+        "line": 191,
         "column": 17
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/apps/notepad/Notepad.jsx:187:88b66cdbf1308a4d6ab678c0154cd2aadaa134ebda6965cf6292442fd46a8d41",
-      "stable_id": "aegis-d7886ce1b013a6b264a50ff4e9fdc6d3768e111d1e611dd3cec64cbb679bfbd9"
+      "fingerprint": "react-missing-key-prop:src/apps/notepad/Notepad.jsx:191:88b66cdbf1308a4d6ab678c0154cd2aadaa134ebda6965cf6292442fd46a8d41",
+      "stable_id": "aegis-e75f5741002d9ffb0cc2645f5eb0ba2ea581bf6e529b9e19098c0961dc702fa8"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -6571,14 +6571,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 212,
+        "line": 222,
         "column": 69
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/apps/notepad/Notepad.jsx:212:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
-      "stable_id": "aegis-842fff68b837af295ee32c85d47180d2ab5a1beedc94f0bb7d8156d4ba992cc9"
+      "fingerprint": "slop-typographic-quote:src/apps/notepad/Notepad.jsx:222:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
+      "stable_id": "aegis-d08537778b6e74bb8426edb14f816e69372821f713121a37dca30eb517f816d1"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -6587,14 +6587,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 212,
+        "line": 222,
         "column": 79
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/apps/notepad/Notepad.jsx:212:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
-      "stable_id": "aegis-d13b1f075532558a9ee30601e49d25fb0c0c9e7611d9119001c32e2ca2ea81e5"
+      "fingerprint": "slop-typographic-quote:src/apps/notepad/Notepad.jsx:222:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
+      "stable_id": "aegis-1f473cd5742fbe206c34e4d4de6a067463764bfe0081513b94113c33836d80d8"
     },
     {
       "pattern": "autocomplete-missing",
@@ -6603,15 +6603,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 218,
-        "column": 11
+        "line": 235,
+        "column": 13
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/apps/notepad/Notepad.jsx:218:46c709add12a9b34aaad72ac8944734f56f335092915bbe85b388eaf5b9de4c9",
-      "stable_id": "aegis-852fe0a8324e1393fef19b9ff8e52e48036e9e3faa0291acbab16660b6afa110"
+      "fingerprint": "autocomplete-missing:src/apps/notepad/Notepad.jsx:235:a62eafac46d9e2350c8061fe1ac2f7af0f170bc1224bdad5a5ca8ab73bc1cd1f",
+      "stable_id": "aegis-a837f1cd39bd1b12a97194f10f6e292ad0be54c38e89be0cb1e21fc8bb227987"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -6620,14 +6620,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 240,
+        "line": 258,
         "column": 43
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/apps/notepad/Notepad.jsx:240:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-74e244aeb659ead4ae27888349870f216e5ae9b60439047739ab81ea9b08a4ed"
+      "fingerprint": "slop-ellipsis-character:src/apps/notepad/Notepad.jsx:258:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-485566bf482ec1e8e6de9b85bc3444a5c949cd94e4b1da4988d8da5d98ffdfa4"
     },
     {
       "pattern": "slop-em-dash",
@@ -6668,14 +6668,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/notepad/notepad.css",
-        "line": 45,
+        "line": 46,
         "column": 11
       },
       "description": "Magic number detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "magic-number:src/apps/notepad/notepad.css:45:a2c2c099555c754d81e15754e97210d2cc4f74742df4a3e1539139e279a22809",
-      "stable_id": "aegis-6b6c42ecd8d3783a772dd5a7ef8e50eafd52f9182e67a4d16ef1716bf49c5621"
+      "fingerprint": "magic-number:src/apps/notepad/notepad.css:46:a2c2c099555c754d81e15754e97210d2cc4f74742df4a3e1539139e279a22809",
+      "stable_id": "aegis-694e17d526cf9301a577823e9c3f09abadce36f98900b1255824efedac76f254"
     },
     {
       "pattern": "missing-focus-indicator",
@@ -6684,15 +6684,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/notepad/notepad.css",
-        "line": 126,
+        "line": 149,
         "column": 10
       },
       "description": "Focus outline removed without a visible replacement",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-focus-indicator:src/apps/notepad/notepad.css:126:5de4d3f7d40fc7eaa69e7a64c5d210fae0703b35a85a3f87d8b9734dc0574f22",
-      "stable_id": "aegis-af7df527ed2c71a33db0dc18a9bcf58740ef788a824ba12102cc2c1ded5c0a66"
+      "fingerprint": "missing-focus-indicator:src/apps/notepad/notepad.css:149:5de4d3f7d40fc7eaa69e7a64c5d210fae0703b35a85a3f87d8b9734dc0574f22",
+      "stable_id": "aegis-4676d8f5e7e81b1c21a7443cd3f006593280502a21c604abaec3ce5f9c0051dd"
     },
     {
       "pattern": "magic-number",
@@ -6701,14 +6701,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/notepad/notepad.css",
-        "line": 145,
+        "line": 169,
         "column": 66
       },
       "description": "Magic number detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "magic-number:src/apps/notepad/notepad.css:145:a2c2c099555c754d81e15754e97210d2cc4f74742df4a3e1539139e279a22809",
-      "stable_id": "aegis-9914acabb6143af0774e5fa84c7b5b59d09457d08b2585d16da505852455b75c"
+      "fingerprint": "magic-number:src/apps/notepad/notepad.css:169:a2c2c099555c754d81e15754e97210d2cc4f74742df4a3e1539139e279a22809",
+      "stable_id": "aegis-4dc63ac8dc50848dfe436104b7ddb9e17b356ae9f24ece72c9ddfecfd2050545"
     },
     {
       "pattern": "missing-focus-indicator",
@@ -6717,15 +6717,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/notepad/notepad.css",
-        "line": 157,
+        "line": 181,
         "column": 9
       },
       "description": "Focus outline removed without a visible replacement",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-focus-indicator:src/apps/notepad/notepad.css:157:5de4d3f7d40fc7eaa69e7a64c5d210fae0703b35a85a3f87d8b9734dc0574f22",
-      "stable_id": "aegis-0e73ca391d79bc9c60da49f29ed4d6d2a324d7a6c47ed3d1c2e08245af9b4e1c"
+      "fingerprint": "missing-focus-indicator:src/apps/notepad/notepad.css:181:5de4d3f7d40fc7eaa69e7a64c5d210fae0703b35a85a3f87d8b9734dc0574f22",
+      "stable_id": "aegis-cfbac0550e4432eb98117cba2148440ed4e4d1a42afe27cc6588b9ba6df5ce7d"
     },
     {
       "pattern": "magic-number",
@@ -6734,14 +6734,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/notepad/notepad.css",
-        "line": 194,
+        "line": 218,
         "column": 89
       },
       "description": "Magic number detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "magic-number:src/apps/notepad/notepad.css:194:a2c2c099555c754d81e15754e97210d2cc4f74742df4a3e1539139e279a22809",
-      "stable_id": "aegis-418c12e38d7667758b6600cd2daef030b3834e44989a33cd900a615657a34418"
+      "fingerprint": "magic-number:src/apps/notepad/notepad.css:218:a2c2c099555c754d81e15754e97210d2cc4f74742df4a3e1539139e279a22809",
+      "stable_id": "aegis-2333724229e2e8bab0a93f2c424a0e4722299cf05da5fd3b8465475fd436e6ac"
     },
     {
       "pattern": "azure-functions",
@@ -24463,7 +24463,7 @@
     "files_scanned": 147,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 918161,
+    "bytes_scanned": 919860,
     "finding_count": 1508,
     "suppressed_count": 0,
     "patterns_matched": 553,
