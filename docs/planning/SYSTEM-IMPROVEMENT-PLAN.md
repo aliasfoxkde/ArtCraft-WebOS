@@ -63,10 +63,13 @@ the live page registers `./sw.js`, but `/sw.js` returns the SPA fallback
 (`200 text/html`), so the browser rejects the service worker and has no active
 registration. The official ZIP has no `sw.js`, and its index does not contain
 this registration. The exact-head GitHub runner receives HTML from
-`/version.json` on both FireCraft phases, even after three no-cache retries;
-Fedora receives the expected JSON. This points to inconsistent Pages/CDN
-routing across environments. CI is the source for exact-head gates;
-do not merge until both FireCraft phases pass. A GitHub
+`/version.json` on both FireCraft phases, even after three no-cache retries.
+A normal cached request from the integration runner returned v0.3.16 with
+`Age: 180125`, while three cache-busted requests with `Cache-Control:
+no-cache` returned the HTML app shell. The aged edge response masks a broken
+live root path; do not treat cached metadata as deployed-version evidence. CI
+is the source for exact-head gates; do not merge until both FireCraft phases
+pass. A GitHub
 release ZIP is not a direct browser URL: WebOS embeds the upstream Pages app,
 which tracks upstream deployments without maintaining a source fork or
 provisioning another Pages project. Next action: verify deployed JS/WASM bytes
@@ -75,9 +78,11 @@ bridge smoke against those exact bytes with FireCraft maintainers before
 changing either contract.
 
 
-1. **P0 — complete FireCraft bridge acceptance.** Upstream production now
-   reports v0.3.16. PR #90 advances the aligned pins and fixes the open-with
-   assertion to accept the documented `opened` reply. Its current-head full
+1. **P0 — complete FireCraft bridge acceptance.** The WebOS registry and
+   immutable upstream release pin v0.3.16, but the live root deployment does
+   not reliably serve its version metadata or match release assets. PR #90
+   advances the aligned pins and fixes the open-with assertion to accept the
+   documented `opened` reply. Its current-head full
    browser sweep must pass both FireCraft phases; do not merge or mask an
    assertion until that evidence exists.
 2. **P0 — recover the release path.** The latest published GitHub release is

@@ -45,6 +45,18 @@ source fork or create a separate WebOS Pages project. The archive itself is
 not a browser app URL. Exact candidate CI must still verify this deployment
 and exercise ready/open-with before merge.
 
+### FireCraft deployment regression — 2026-12-08
+
+The successful cached response is not a current deployment check: it returned
+v0.3.16 with `Age: 180125`. Three cache-busted requests with
+`Cache-Control: no-cache` returned `200 text/html` with the application shell
+at `/version.json`. The WebOS exact-head browser sweep uses `cache: 'no-store'`
+and reproduces that HTML response in both FireCraft launch-ready and open-with
+phases. Treat the root deployment as broken until `version.json` is served as
+JSON from the live origin and the bridge phases pass. Confirm the deployed
+JS/WASM and service-worker assets against the immutable release before changing
+the WebOS integration contract.
+
 ## Release and source ownership
 
 Asset naming for fetched upstream web builds is `{app}-web-<version>.zip`. FireCraft is independently maintained in `aliasfoxkde/FireCraft`; the Storytold apps are maintained in their respective upstream repositories; SolidCraft is from `tangency-labs/solidcraft`. These are separate products. WebOS consumes their released web artifacts and does not own their source trees.
