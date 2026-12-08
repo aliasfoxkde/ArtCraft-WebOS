@@ -1,6 +1,6 @@
 # WebOS app experience
 
-Status: in progress; app work implemented, PR/release/deploy acceptance blocked on current external bridge and Cloudflare release workflow<br>
+Status: in progress; responsive Notepad slice accepted at 8+/10 from exact-head browser evidence; PR/release/deploy acceptance blocked on external FireCraft checks and Cloudflare release workflow<br>
 Owner: repository maintainers<br>
 Started: 2026-12-05<br>
 Source: user request to improve ArtCraft WebOS apps, desktop organization, Files, browser, mobile UX and documentation<br>
@@ -45,11 +45,11 @@ Status: implemented; focused local tests pass. Exact-head CI/browser receipts ar
 |---|---:|---|
 | Correctness and recovery | 9/10 | Focused tests cover success, the cap, storage rejection, synchronous close-save, cancel/discard confirmation, and window-scoped veto. Exact-head CI remains required. |
 | User workflow and clarity | 9/10 | Success and distinct failure messages provide clear next steps; failure is not described as saved. |
-| Device, input and accessibility | 7/10 | First 320 px Chromium screenshot showed the notes sidebar squeezing the editor and the shell FAB obscuring the export control. Responsive list/editor switching and FAB avoidance are implemented; the revised exact-head screenshot still needs review before scoring again. |
-| Fit, finish and performance | 7/10 | Error state wraps onto its own footer row and the payload cap is checked before serialization. The revised phone screenshot and interaction flow still need review. |
-| Scope, documentation and evidence | 8/10 | Copy says browser storage and export-to-Files; current task and quality rubric document the boundary. Exact-head CI is pending. |
+| Device, input and accessibility | 8/10 | Exact-head Chromium checked the 320 px phone flow, 480 px narrow window, control reachability, mobile list/editor switching, focus return, and Save to Files hit target. Physical-device certification remains open. |
+| Fit, finish and performance | 8/10 | Reviewed exact-head desktop, narrow-window and 320 px screenshots: the editor remains usable, error text wraps, and the export control is visible and unobscured. Storage size is checked before serialization. |
+| Scope, documentation and evidence | 8/10 | Copy says browser storage and export-to-Files; current task and quality rubric document the boundary. CodeQL passed, but the full suite is still blocked by the external FireCraft version endpoint. |
 
-These are provisional scores. The first exact-head browser run found the two phone fit-and-finish gaps recorded above; the fixes are on the current unpushed worktree. Do not mark this slice accepted until the new exact-head CI passes and the revised desktop/phone screenshots are reviewed. Any dimension falling below 8 after review must be fixed before merge.
+The responsive Notepad slice meets the 8/10 threshold based on exact-head browser coverage and reviewed screenshots. The broader PR remains unaccepted until every required CI phase passes; physical-device certification is a separate remaining item. Any dimension falling below 8 after further review must be fixed before merge.
 
 ## Open product scope
 
