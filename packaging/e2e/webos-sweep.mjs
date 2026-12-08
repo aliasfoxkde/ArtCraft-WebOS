@@ -277,8 +277,8 @@ const verifyNotepadAutosaveError = async (screenshotName, expectedWidth) => {
         statusWithinFooter: s.left >= f.left - 1 && s.right <= f.right + 1 && s.top >= f.top - 1 && s.bottom <= f.bottom + 1,
         statusTextFits: status.scrollWidth <= status.clientWidth + 1,
         saveButtonReachable: b.width > 0 && b.height > 0 && b.left >= 0 && b.right <= window.innerWidth && b.top >= 0 && b.bottom <= window.innerHeight && (buttonTarget === saveButton || saveButton.contains(buttonTarget)),
-        mobileNotesToggleVisible: expectedWidth > 600 || mobileToggle.width > 0,
-        floatingFabHidden: expectedWidth > 600 || !document.querySelector('#home-fab'),
+        mobileNotesToggleVisible: ${expectedWidth > 600} || mobileToggle.width > 0,
+        floatingFabHidden: ${expectedWidth > 600} || !document.querySelector('#home-fab'),
       };
     })()`);
     if (!layout || layout.viewport !== expectedWidth || layout.horizontalOverflow || !layout.statusWithinFooter || !layout.statusTextFits || !layout.saveButtonReachable || !layout.mobileNotesToggleVisible || !layout.floatingFabHidden) {
