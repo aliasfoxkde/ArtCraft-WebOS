@@ -100,6 +100,49 @@ describe('Notepad', () => {
     expect(event.defaultPrevented).toBe(false);
   });
 
+  it('removes its browser-navigation guard when the component unmounts', () => {
+    const setItem = vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
+      throw new DOMException('storage is blocked', 'QuotaExceededError');
+    });
+    try {
+      const { unmount } = render(<Notepad />);
+      fireEvent.change(screen.getByLabelText('Note text'), { target: { value: 'pending until unmount' } });
+      unmount();
+
+      const event = new Event('beforeunload', { bubbles: true, cancelable: true });
+      window.dispatchEvent(event);
+
+      expect(event.defaultPrevented).toBe(false);
+    } finally {
+      setItem.mockRestore();
+    }
+  });
+
+  it('keeps the browser-navigation guard active while another Notepad is mounted', () => {
+    const setItem = vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
+      throw new DOMException('storage is blocked', 'QuotaExceededError');
+    });
+    try {
+      const first = render(<Notepad />);
+      const second = render(<Notepad />);
+      screen.getAllByLabelText('Note text').forEach((field, index) => {
+        fireEvent.change(field, { target: { value: `pending note ${index}` } });
+      });
+
+      first.unmount();
+      const event = new Event('beforeunload', { bubbles: true, cancelable: true });
+      window.dispatchEvent(event);
+
+      expect(event.defaultPrevented).toBe(true);
+      second.unmount();
+      const afterUnmount = new Event('beforeunload', { bubbles: true, cancelable: true });
+      window.dispatchEvent(afterUnmount);
+      expect(afterUnmount.defaultPrevented).toBe(false);
+    } finally {
+      setItem.mockRestore();
+    }
+  });
+
   it('offers an explicit discard choice when the close-time write exceeds the cap', () => {
     let closeGuard;
     const confirm = vi.fn(() => false);

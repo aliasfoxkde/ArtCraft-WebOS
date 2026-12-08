@@ -6362,14 +6362,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 15,
+        "line": 39,
         "column": 11
       },
       "description": "Magic number detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "magic-number:src/apps/notepad/Notepad.jsx:15:8b34042b7a96b3ba94b27ad723ca8f57787eefbab2083b3098173c444aefbfdf",
-      "stable_id": "aegis-4502c616408cafde714a813d9cfde3746d11089118c493ce32dcc3625d39086f"
+      "fingerprint": "magic-number:src/apps/notepad/Notepad.jsx:39:8b34042b7a96b3ba94b27ad723ca8f57787eefbab2083b3098173c444aefbfdf",
+      "stable_id": "aegis-c4eadcee3d66dcbbc362924d3228a9529db10c7c6d0acebd7ca4b595d8560ec5"
     },
     {
       "pattern": "magic-number",
@@ -6378,14 +6378,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 16,
+        "line": 40,
         "column": 11
       },
       "description": "Magic number detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "magic-number:src/apps/notepad/Notepad.jsx:16:b045dd9c18caa8be1e17a4b902152cc1fd292b242b7b9dd74ba8c40896239424",
-      "stable_id": "aegis-ba334d3fd2d7a1eb18b9e2c0c8453876404bebde0bc05a27fd92ef70336cce41"
+      "fingerprint": "magic-number:src/apps/notepad/Notepad.jsx:40:b045dd9c18caa8be1e17a4b902152cc1fd292b242b7b9dd74ba8c40896239424",
+      "stable_id": "aegis-1815b8dc96f905205934a8869e54440b1ac7f71572be2aa92412873e495654ba"
     },
     {
       "pattern": "zip-code",
@@ -6394,14 +6394,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 16,
+        "line": 40,
         "column": 11
       },
       "description": "US ZIP code detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "zip-code:src/apps/notepad/Notepad.jsx:16:b045dd9c18caa8be1e17a4b902152cc1fd292b242b7b9dd74ba8c40896239424",
-      "stable_id": "aegis-fbdea8ebf27fa3ecc9bfaa94dcb5be5e28dfe1daa221e4b9b04fed266b5919ce"
+      "fingerprint": "zip-code:src/apps/notepad/Notepad.jsx:40:b045dd9c18caa8be1e17a4b902152cc1fd292b242b7b9dd74ba8c40896239424",
+      "stable_id": "aegis-2ae4b3d7fec7a4cee08f3ad5ba95bf488f4e0dd80aef6c21e254bbc205e16445"
     },
     {
       "pattern": "magic-number",
@@ -6410,14 +6410,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 16,
+        "line": 40,
         "column": 43
       },
       "description": "Magic number detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "magic-number:src/apps/notepad/Notepad.jsx:16:8b34042b7a96b3ba94b27ad723ca8f57787eefbab2083b3098173c444aefbfdf",
-      "stable_id": "aegis-c4839fa19085fe32ebae3f1ad995812e9b9689a730b94481f4d949609d3175c4"
+      "fingerprint": "magic-number:src/apps/notepad/Notepad.jsx:40:8b34042b7a96b3ba94b27ad723ca8f57787eefbab2083b3098173c444aefbfdf",
+      "stable_id": "aegis-86b4c202fc04a831a38588605cf84f6563ad0f2d88434de7ee51955ff51a0ec0"
     },
     {
       "pattern": "magic-number",
@@ -6426,14 +6426,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 17,
+        "line": 41,
         "column": 28
       },
       "description": "Magic number detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "magic-number:src/apps/notepad/Notepad.jsx:17:b045dd9c18caa8be1e17a4b902152cc1fd292b242b7b9dd74ba8c40896239424",
-      "stable_id": "aegis-714116562cc933e1f9fa71d513264ddd247df9b2712bf3137bc42cecd744d47e"
+      "fingerprint": "magic-number:src/apps/notepad/Notepad.jsx:41:b045dd9c18caa8be1e17a4b902152cc1fd292b242b7b9dd74ba8c40896239424",
+      "stable_id": "aegis-72ea5a8a0bba89749cc4a065161f557b6e030c7ce87564825c653a52e5bdcc51"
     },
     {
       "pattern": "zip-code",
@@ -6442,14 +6442,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 17,
+        "line": 41,
         "column": 28
       },
       "description": "US ZIP code detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "zip-code:src/apps/notepad/Notepad.jsx:17:b045dd9c18caa8be1e17a4b902152cc1fd292b242b7b9dd74ba8c40896239424",
-      "stable_id": "aegis-4280a615f23922b21092c29eddb5a44c59ec8a619c4ef9d355e6e2e208b74e07"
+      "fingerprint": "zip-code:src/apps/notepad/Notepad.jsx:41:b045dd9c18caa8be1e17a4b902152cc1fd292b242b7b9dd74ba8c40896239424",
+      "stable_id": "aegis-da759de378514bdd7dad9bac972c0ad882159a033891e5f0a937de01cc7edc09"
     },
     {
       "pattern": "slop-em-dash",
@@ -6458,14 +6458,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 46,
+        "line": 130,
         "column": 57
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/notepad/Notepad.jsx:46:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-8372318e1008373c613453bc860b22e9b426c68fdc34a25ccd827ef49959cab2"
+      "fingerprint": "slop-em-dash:src/apps/notepad/Notepad.jsx:130:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-4b528d52562cada88332da1b00559a306d1c51d1fa4e7f2f4ff8ff72b6bf682f"
     },
     {
       "pattern": "slop-em-dash",
@@ -6474,14 +6474,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 69,
+        "line": 153,
         "column": 69
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/apps/notepad/Notepad.jsx:69:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-035df544f02e64786dcf6e20726286e049fc2c9df27151bfcbe3f23c241e6520"
+      "fingerprint": "slop-em-dash:src/apps/notepad/Notepad.jsx:153:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-476ede3da4472188bca3543a858e5641cfce435f1abc54ec01709ff6f75d001e"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -6490,14 +6490,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 70,
+        "line": 154,
         "column": 70
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/apps/notepad/Notepad.jsx:70:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-4eada6b7c228523370c1709586894b87d4dfc49a98d7fe637a9d79eda4e3600d"
+      "fingerprint": "slop-ellipsis-character:src/apps/notepad/Notepad.jsx:154:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-79979985fadfdddd64a170b2152fd063cc6b148ff9296ad507acfa1dcc1b6ef0"
     },
     {
       "pattern": "try-catch-bulk",
@@ -6506,14 +6506,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 73,
+        "line": 157,
         "column": 5
       },
       "description": "Verbose try-catch blocks detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "try-catch-bulk:src/apps/notepad/Notepad.jsx:73:198f0980a652c9cd45f5baf54f42342d1d384c290290537eb2f5d5c79de79b60",
-      "stable_id": "aegis-9c6d315295d85d08fd8085b159518f0176b4dc0e06505c0cdcc0669332673b93"
+      "fingerprint": "try-catch-bulk:src/apps/notepad/Notepad.jsx:157:198f0980a652c9cd45f5baf54f42342d1d384c290290537eb2f5d5c79de79b60",
+      "stable_id": "aegis-6335a93de861510aa5d3e542529190b572ec7c488ae12a40db41b0dbf80e3a92"
     },
     {
       "pattern": "missing-form-label",
@@ -6522,15 +6522,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 93,
+        "line": 177,
         "column": 11
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/apps/notepad/Notepad.jsx:93:06e565e7743cc68c0472e34aee0841b2a234312dd60f4a414d8e75dfcda1620c",
-      "stable_id": "aegis-99cf3e88dce1f3b4dba0b3ec89cb7c2630838e377aff3d19315068507f92aaa1"
+      "fingerprint": "missing-form-label:src/apps/notepad/Notepad.jsx:177:06e565e7743cc68c0472e34aee0841b2a234312dd60f4a414d8e75dfcda1620c",
+      "stable_id": "aegis-91c0053d4d517cabeb7bdf669c94a0a9ab642494bd9ed5f23e05e10f97885962"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -6539,14 +6539,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 97,
+        "line": 181,
         "column": 38
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/apps/notepad/Notepad.jsx:97:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-e33f5877bf686ea2f4f874a87e2be16cd3b881ef1dcafea6f8770cb441c450a5"
+      "fingerprint": "slop-ellipsis-character:src/apps/notepad/Notepad.jsx:181:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-011842baa3d7e27d92bc6016dd0210f43c8e18dd3f9483a0660eaab1aa2c1df3"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -6555,14 +6555,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 103,
+        "line": 187,
         "column": 17
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/apps/notepad/Notepad.jsx:103:88b66cdbf1308a4d6ab678c0154cd2aadaa134ebda6965cf6292442fd46a8d41",
-      "stable_id": "aegis-f98e9302ce9e6b3ff6e8f67d6939bcbdab92e1e5dfa08d62f37ea2a7f93f89d0"
+      "fingerprint": "react-missing-key-prop:src/apps/notepad/Notepad.jsx:187:88b66cdbf1308a4d6ab678c0154cd2aadaa134ebda6965cf6292442fd46a8d41",
+      "stable_id": "aegis-d7886ce1b013a6b264a50ff4e9fdc6d3768e111d1e611dd3cec64cbb679bfbd9"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -6571,14 +6571,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 128,
+        "line": 212,
         "column": 69
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/apps/notepad/Notepad.jsx:128:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
-      "stable_id": "aegis-5b6254b343a304d2ecffff90eeb9bb8b286e42ca30c604a4ffbe262f3c6f38a3"
+      "fingerprint": "slop-typographic-quote:src/apps/notepad/Notepad.jsx:212:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
+      "stable_id": "aegis-842fff68b837af295ee32c85d47180d2ab5a1beedc94f0bb7d8156d4ba992cc9"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -6587,14 +6587,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 128,
+        "line": 212,
         "column": 79
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/apps/notepad/Notepad.jsx:128:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
-      "stable_id": "aegis-831acfb19da68568a64cc44f07166c6a898f8a5d32b964249bbab4e80a9d4043"
+      "fingerprint": "slop-typographic-quote:src/apps/notepad/Notepad.jsx:212:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
+      "stable_id": "aegis-d13b1f075532558a9ee30601e49d25fb0c0c9e7611d9119001c32e2ca2ea81e5"
     },
     {
       "pattern": "autocomplete-missing",
@@ -6603,15 +6603,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 134,
+        "line": 218,
         "column": 11
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/apps/notepad/Notepad.jsx:134:46c709add12a9b34aaad72ac8944734f56f335092915bbe85b388eaf5b9de4c9",
-      "stable_id": "aegis-ba27d3c47d8c8bc1a881b2ac801d4221cbe6d08b51bfff340cd52008096220ca"
+      "fingerprint": "autocomplete-missing:src/apps/notepad/Notepad.jsx:218:46c709add12a9b34aaad72ac8944734f56f335092915bbe85b388eaf5b9de4c9",
+      "stable_id": "aegis-852fe0a8324e1393fef19b9ff8e52e48036e9e3faa0291acbab16660b6afa110"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -6620,14 +6620,14 @@
       "confidence": "low",
       "location": {
         "file": "src/apps/notepad/Notepad.jsx",
-        "line": 156,
+        "line": 240,
         "column": 43
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/apps/notepad/Notepad.jsx:156:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-53da809b4f3376aa5245ad7fd9bf3ba2d135bd62cc6a42c3a4a0351ad241dcbb"
+      "fingerprint": "slop-ellipsis-character:src/apps/notepad/Notepad.jsx:240:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-74e244aeb659ead4ae27888349870f216e5ae9b60439047739ab81ea9b08a4ed"
     },
     {
       "pattern": "slop-em-dash",
@@ -6734,14 +6734,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/apps/notepad/notepad.css",
-        "line": 190,
+        "line": 194,
         "column": 89
       },
       "description": "Magic number detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "magic-number:src/apps/notepad/notepad.css:190:a2c2c099555c754d81e15754e97210d2cc4f74742df4a3e1539139e279a22809",
-      "stable_id": "aegis-d2d900a8d496652ea940161c5110f2029f39731e6da8ffe0a1816d70b100c499"
+      "fingerprint": "magic-number:src/apps/notepad/notepad.css:194:a2c2c099555c754d81e15754e97210d2cc4f74742df4a3e1539139e279a22809",
+      "stable_id": "aegis-418c12e38d7667758b6600cd2daef030b3834e44989a33cd900a615657a34418"
     },
     {
       "pattern": "azure-functions",
@@ -6783,14 +6783,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/notepad/notes.js",
-        "line": 70,
+        "line": 74,
         "column": 23
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/apps/notepad/notes.js:70:88b66cdbf1308a4d6ab678c0154cd2aadaa134ebda6965cf6292442fd46a8d41",
-      "stable_id": "aegis-20cae42c3ca8f4c0aa398e5e6b90a71fb5f5f3d1253b28c70f05f40076a9c5a6"
+      "fingerprint": "react-missing-key-prop:src/apps/notepad/notes.js:74:88b66cdbf1308a4d6ab678c0154cd2aadaa134ebda6965cf6292442fd46a8d41",
+      "stable_id": "aegis-59b2c80525683b5c6e13c98918683caa68e22270c431a25eb1123209d82e63c8"
     },
     {
       "pattern": "unit-test-marker",
@@ -6799,14 +6799,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/notepad/notes.js",
-        "line": 99,
+        "line": 103,
         "column": 61
       },
       "description": "Unit test marker detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "unit-test-marker:src/apps/notepad/notes.js:99:882404d181adac7e2b127e556368a1ad4962196fac4dadf977e395ce035ff258",
-      "stable_id": "aegis-a35a493575d9e4ba74208fe7b1c054fdbcf3bba52a97e17c58720d3d6fa8b562"
+      "fingerprint": "unit-test-marker:src/apps/notepad/notes.js:103:882404d181adac7e2b127e556368a1ad4962196fac4dadf977e395ce035ff258",
+      "stable_id": "aegis-fd7e33052b6ef37708c524fee33c9d17f76e70dc672d7e841bd2870944eced94"
     },
     {
       "pattern": "slop-em-dash",
@@ -10081,6 +10081,22 @@
       "stable_id": "aegis-55e7bdc645b8c2dffeb32e4da979136c1076371acace479356348942cc4afa89"
     },
     {
+      "pattern": "file-size-outlier",
+      "category": "statistical-anomaly",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/apps/terminal/wasi.js",
+        "line": 1,
+        "column": 0
+      },
+      "description": "At 618 lines this file is 4.5 standard deviations above the 67 .js mean of 88. Size outliers are where generated dumps and unsplit modules accumulate.",
+      "tags": [],
+      "kind": "statistical",
+      "fingerprint": "file-size-outlier:src/apps/terminal/wasi.js:1:23b4d5c066015f1b92fd575f2e4dab7f1a751f8b63ce8867884a7b74a403ad45",
+      "stable_id": "aegis-3f7f4ca71299384336222576dec480aeabb704e1a14554c611f4b13224f9fc32"
+    },
+    {
       "pattern": "slop-em-dash",
       "category": "ai-slop",
       "severity": "info",
@@ -13260,14 +13276,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 643,
+        "line": 658,
         "column": 12
       },
       "description": "Event listener added without removeEventListener",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "event-listener-leak:src/os/state.jsx:643:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
-      "stable_id": "aegis-a5b74e617cd36fbdf82d9273d37314284f9314b1e4af41dde6a48b093f50611d"
+      "fingerprint": "event-listener-leak:src/os/state.jsx:658:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
+      "stable_id": "aegis-3a43b82851d58f8a4a0f6fcd44b07f4f651e6d610827882d28226ee921c473cc"
     },
     {
       "pattern": "event-listener-leak",
@@ -13276,14 +13292,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 644,
+        "line": 659,
         "column": 45
       },
       "description": "Event listener added without removeEventListener",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "event-listener-leak:src/os/state.jsx:644:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
-      "stable_id": "aegis-e031f15bb9ba200bd6215a7a5d4174295473daab271c8da9084df09b5203e423"
+      "fingerprint": "event-listener-leak:src/os/state.jsx:659:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
+      "stable_id": "aegis-651b2de710942db3cf6256dd49399b489a2fdf06f7fcb98986f508b8501164d1"
     },
     {
       "pattern": "slop-em-dash",
@@ -13292,14 +13308,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 667,
+        "line": 682,
         "column": 41
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/state.jsx:667:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-3430d19e0ed9739fea81a286f7ff3f330fbfc4a31a45f3309bc520dd9ac8e852"
+      "fingerprint": "slop-em-dash:src/os/state.jsx:682:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-1549ff7403a1ca657a927bdd6f39cace1845618e07e4bc656c4c95dfae7dd5ba"
     },
     {
       "pattern": "double-negation",
@@ -13308,14 +13324,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 696,
+        "line": 711,
         "column": 55
       },
       "description": "Double negation (!!) detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "double-negation:src/os/state.jsx:696:0bda6c3c3b8b4d7a681fdf6381c24db079fd52a36378e84ba04b19c4ef4abb64",
-      "stable_id": "aegis-3436842eec0cdfb09f7b5def75c8345a3a35fd82b688c609200a21052c73617c"
+      "fingerprint": "double-negation:src/os/state.jsx:711:0bda6c3c3b8b4d7a681fdf6381c24db079fd52a36378e84ba04b19c4ef4abb64",
+      "stable_id": "aegis-076a75d43c5247c0b1f17540e0c6f8e3b5ae20f786c400dbc7ecef282acb573b"
     },
     {
       "pattern": "event-listener-leak",
@@ -13324,14 +13340,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 714,
+        "line": 729,
         "column": 14
       },
       "description": "Event listener added without removeEventListener",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "event-listener-leak:src/os/state.jsx:714:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
-      "stable_id": "aegis-9d6727757daa5cdc4c4c2952dec428297cfc61361bf82c7277237de17c71eb02"
+      "fingerprint": "event-listener-leak:src/os/state.jsx:729:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
+      "stable_id": "aegis-70e22d33610518491b4c4bd121c0a593ab10977752c5567e2e2a9da2f2ea160c"
     },
     {
       "pattern": "generic-variable-names",
@@ -13340,14 +13356,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 718,
+        "line": 733,
         "column": 3
       },
       "description": "Generic variable names detected (common in AI code)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "generic-variable-names:src/os/state.jsx:718:ce563c719f84aaeeb13b5bcb9ed82f7d8f3a4ae4d83b3f826d230afdc7fd8ed8",
-      "stable_id": "aegis-b99dfb1a9564550f5b8f8910d021652d3f69d0de47466996690dcc55790ce04a"
+      "fingerprint": "generic-variable-names:src/os/state.jsx:733:ce563c719f84aaeeb13b5bcb9ed82f7d8f3a4ae4d83b3f826d230afdc7fd8ed8",
+      "stable_id": "aegis-9fbeeda029496b52061e503b058df5cc8049b3823a2bcb64460ba86a05f364a5"
     },
     {
       "pattern": "slop-em-dash",
@@ -19648,22 +19664,6 @@
       "stable_id": "aegis-48af0cd1e544b240a9c2b60e7ab6de6613bf5fa0594378431ad27fa48f70295a"
     },
     {
-      "pattern": "file-size-outlier",
-      "category": "statistical-anomaly",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/shell/settings/Appearance.jsx",
-        "line": 1,
-        "column": 0
-      },
-      "description": "At 1102 lines this file is 4.6 standard deviations above the 68 .jsx mean of 175. Size outliers are where generated dumps and unsplit modules accumulate.",
-      "tags": [],
-      "kind": "statistical",
-      "fingerprint": "file-size-outlier:src/shell/settings/Appearance.jsx:1:c885ed142322df4574eb5aba86cc8a8fd89658161e034605df4c151ab4662f98",
-      "stable_id": "aegis-8fa0244ced9f74836b09ee40dbb0e0ad1072142f3b1f9f0726b253d85500a62f"
-    },
-    {
       "pattern": "slop-em-dash",
       "category": "ai-slop",
       "severity": "info",
@@ -24463,7 +24463,7 @@
     "files_scanned": 147,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 913966,
+    "bytes_scanned": 918161,
     "finding_count": 1508,
     "suppressed_count": 0,
     "patterns_matched": 553,

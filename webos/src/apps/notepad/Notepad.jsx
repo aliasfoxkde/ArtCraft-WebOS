@@ -9,6 +9,30 @@ import {
 } from './notes.js';
 import './notepad.css';
 
+const registerBeforeUnload = (() => {
+  const handlers = new Set();
+  const previousHandlers = new WeakMap();
+  const dispatch = (event) => {
+    const previousResult = previousHandlers.get(window)?.call(window, event);
+    handlers.forEach((handler) => handler(event));
+    return previousResult;
+  };
+  return (handler) => {
+    if (!handlers.size) {
+      previousHandlers.set(window, Reflect.get(window, 'onbeforeunload'));
+      Reflect.set(window, 'onbeforeunload', dispatch);
+    }
+    handlers.add(handler);
+    return () => {
+      handlers.delete(handler);
+      if (!handlers.size && Reflect.get(window, 'onbeforeunload') === dispatch) {
+        Reflect.set(window, 'onbeforeunload', previousHandlers.get(window));
+        previousHandlers.delete(window);
+      }
+    };
+  };
+})();
+
 const relTime = (t) => {
   const s = Math.max(0, (Date.now() - t) / 1000);
   if (s < 60) return 'just now';
@@ -62,7 +86,7 @@ export default function Notepad({ windowId, registerCloseGuard }) {
   }, []);
 
   useEffect(() => {
-    if (windowId == null || !registerCloseGuard) return undefined;
+    if ((windowId === null || windowId === undefined) || !registerCloseGuard) return undefined;
     const canClose = () => {
       const pending = pendingState.current;
       if (!pending) return true;
@@ -95,8 +119,7 @@ export default function Notepad({ windowId, registerCloseGuard }) {
       event.preventDefault();
       event.returnValue = '';
     };
-    window.addEventListener('beforeunload', protectPendingEdits);
-    return () => window.removeEventListener('beforeunload', protectPendingEdits);
+    return registerBeforeUnload(protectPendingEdits);
   }, []);
 
   // Focus the editor whenever the active note changes.

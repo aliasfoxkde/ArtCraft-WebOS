@@ -114,10 +114,12 @@ changing either contract.
    `no-store` to prevent stale WASM after updates. Add versioned public URLs
    before enabling long-lived immutable caching. Do not migrate blindly.
 
-The 2026-12-07 snapshot found 0 open CodeQL, Dependabot and secret-scanning
-alerts; active Safeguards still requires full CI, CodeQL and coverage. `npm audit`
-reports zero current vulnerabilities. Exact evidence and limitations are in the
-active [app experience task](../tasks/active/WEBOS-APP-EXPERIENCE.md).
+The 2026-12-07 alert snapshot found 0 open CodeQL, Dependabot and
+secret-scanning alerts. The ruleset refresh on 2026-12-08 confirms full WebOS
+CI (including coverage) is required; CodeQL runs separately but is not a
+required ruleset status. `npm audit` reported zero vulnerabilities in the
+2026-12-07 snapshot. Exact evidence and limitations are in the active
+[app experience task](../tasks/active/WEBOS-APP-EXPERIENCE.md).
 
 ### 2026-12-05 app experience and release-hosting update
 
