@@ -39,7 +39,7 @@ Status: implemented and browser-accepted at 8+/10; full PR acceptance remains bl
 - Failure text wraps in the footer without horizontal overflow at 320 px phone and 1440 px desktop widths; the status remains visible and announced.
 - The older persisted copy remains intact when a write is refused; closing other windows is not blocked by Notepad's guard.
 
-### Provisional rubric score
+### Acceptance rubric score
 
 | Dimension | Score | Evidence / remaining proof |
 |---|---:|---|
