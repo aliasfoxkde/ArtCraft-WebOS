@@ -1,3 +1,11 @@
+## 2026-12-08 — ArtCraft-WebOS release continuation
+
+- Confirmed the active work is PR #93 in `aliasfoxkde/ArtCraft-WebOS`; no other repository was used as a handoff target. PR #93 head `c0894d0d35cae40a2d5b7a3b4f4cbd2dc92d291d` remains open with auto-merge enabled. Required CI `47944314256` fails only `firecraft-launch-ready` and `firecraft-open-with`; CodeQL passes. Main CI `47793835115` fails the same two phases, showing the external integration regression is already present on the base branch.
+- Used Playwright against the deployed FireCraft page in an isolated browser. The WebAssembly canvas loaded, but the embedded page emitted no FireCraft lifecycle message after 20 seconds and did not reply to an `exportDocument` request. No page content or user data was sent. The UI loads; the shell bridge contract remains unverified and currently fails its smoke test.
+- Verified Cloudflare credential status without displaying values: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ALL_ACCESS_TOKEN` returned HTTP 401; `CLOUDFLARE_BUILD_TOKEN` is active and the Pages API identifies the `artcraft-webos` project. Updated the ArtCraft-WebOS GitHub Actions `CLOUDFLARE_API_TOKEN` secret from that environment credential. This establishes neither write scope nor a successful deployment; no tag or release was created.
+- The live `Safeguards` API response still lists code scanning, code quality, coverage, Copilot review, and the required WebOS CI status rule; its `updated_at` remains 2026-11-01. The user-reported rule changes are not reflected in the current repository ruleset response. The required CI status remains failed either way.
+- Updated the release runbook with a no-secret-output preflight and recorded the exact E2E and credential evidence in the app-adoption task. No application code, release tag, production deployment or merge was made. Next step is to resolve upstream FireCraft bridge support, then rerun exact-head CI and follow the `v0.1.0` tag workflow.
+
 ## 2026-12-07 — upstream app audit and optional Paint.RS entry
 
 - Added the maintainer-linked Paint.RS `v0.8.0` browser app to `STORE_APPS` only. Playwright opened the app route, confirmed the visible `v0.8.0` release label and canvas, and recorded one blocked Cloudflare telemetry beacon; the app bundle itself loaded. The upstream release includes `paintrs-web-0.8.0.zip` (122,619,030 bytes).

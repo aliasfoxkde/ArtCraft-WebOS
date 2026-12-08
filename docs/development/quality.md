@@ -45,6 +45,9 @@ Latest verified main receipts (`a33ad8d4621310f3a9ffdb8eaebc1891683fa740`; check
   then failed before deploy because Cloudflare rejected the configured
   `CLOUDFLARE_API_TOKEN` (9109). Production remains v3.25.0; no GitHub release
   was created. Rerun only after an administrator updates the token secret.
+  Follow-up on 2026-12-08: the repository secret was updated from an active
+  environment token that can read the `artcraft-webos` project. Deployment
+  permission remains unproven until a tag workflow successfully deploys.
 
 - PR #70 exact-head CI/E2E [run 46780060374](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46780060374),
   CodeQL analysis [run 46780060422](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46780060422),

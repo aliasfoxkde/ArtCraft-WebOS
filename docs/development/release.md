@@ -35,6 +35,38 @@ cd webos && npm run build
 npx wrangler pages deploy dist --project-name artcraft-webos --branch main
 ```
 
+Before a production release, verify the active Cloudflare credential and the
+exact Pages project without printing the token. The credential must have Pages
+deployment permission for `artcraft-webos`; checking only that it is present in
+the environment is not enough:
+
+```bash
+curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  https://api.cloudflare.com/client/v4/user/tokens/verify \
+  | jq -e '.success and .result.status == "active"' >/dev/null
+curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/artcraft-webos" \
+  | jq -e '.success and .result.name == "artcraft-webos"' >/dev/null
+gh secret list --repo aliasfoxkde/ArtCraft-WebOS
+```
+
+The repository secret must be synchronized from the verified Pages deployment
+token before pushing a release tag. After verifying a credential in a
+non-echoing shell, set the repository secret through stdin:
+
+```bash
+printf '%s' "$VERIFIED_CLOUDFLARE_PAGES_TOKEN" \
+  | gh secret set CLOUDFLARE_API_TOKEN --repo aliasfoxkde/ArtCraft-WebOS
+gh secret list --repo aliasfoxkde/ArtCraft-WebOS
+```
+
+The read-only checks above confirm that the token is active and can see the
+intended project; only the exact tag workflow proves that it also has
+deployment permission. Never put token values in command output, docs, issues
+or commits. If either API request fails, stop before creating the tag and
+replace the GitHub secret with a valid credential through the approved secret
+channel.
+
 ## Release checklist (short form)
 
 WebOS remains on the `0.x` pre-1.0 version line; the next release starts at `v0.1.0`. Earlier `v3.x` identifiers are historical and are not reused or retagged.
