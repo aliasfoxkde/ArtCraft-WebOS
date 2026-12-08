@@ -26,7 +26,7 @@ Improve the everyday app experience while preserving local-first behavior, cross
 
 ## Issue #37 slice — Notepad autosave and close recovery
 
-Status: implemented; focused local tests pass. Exact-head CI/browser receipts are pending on PR #90. No cloud persistence is implied; notes remain browser-profile data until exported or backed up.
+Status: implemented and browser-accepted at 8+/10; full PR acceptance remains blocked by the external FireCraft deployment checks. No cloud persistence is implied; notes remain browser-profile data until exported or backed up.
 
 ### Public behavior and acceptance
 
@@ -43,7 +43,7 @@ Status: implemented; focused local tests pass. Exact-head CI/browser receipts ar
 
 | Dimension | Score | Evidence / remaining proof |
 |---|---:|---|
-| Correctness and recovery | 9/10 | Focused tests cover success, the cap, storage rejection, synchronous close-save, cancel/discard confirmation, and window-scoped veto. Exact-head CI remains required. |
+| Correctness and recovery | 9/10 | Focused tests cover success, the cap, storage rejection, synchronous close-save, cancel/discard confirmation, and window-scoped veto. Exact-head Chrome confirms the flows; full PR CI has an unrelated external FireCraft blocker. |
 | User workflow and clarity | 9/10 | Success and distinct failure messages provide clear next steps; failure is not described as saved. |
 | Device, input and accessibility | 8/10 | Exact-head Chromium checked the 320 px phone flow, 480 px narrow window, control reachability, mobile list/editor switching, focus return, and Save to Files hit target. Physical-device certification remains open. |
 | Fit, finish and performance | 8/10 | Reviewed exact-head desktop, narrow-window and 320 px screenshots: the editor remains usable, error text wraps, and the export control is visible and unobscured. Storage size is checked before serialization. |
