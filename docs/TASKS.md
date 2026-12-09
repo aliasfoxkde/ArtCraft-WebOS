@@ -19,6 +19,10 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 
 - Mobile adaptive workspace and Blender WASM app integration is in progress on `integration/mobile-blender-release`, based on current `origin/main`. Coverage floors and browser E2E remain blocking; see [session evidence](planning/SESSIONS.md#2026-12-04--mobile-workspace-and-blender-integration). No release or deployment has been made.
 
+## Long-range native OS work
+
+- [AI-native bootable OS programme](tasks/active/AI-NATIVE-BOOTABLE-OS.md) — phased installable ISO, hardware, local AI, resource manager, shell, update/recovery and beta tasks. This does not block the browser MVP.
+
 ## Existing product work
 
 - [WebOS app experience](tasks/active/WEBOS-APP-EXPERIENCE.md) — app grouping, local capture, Files filtering, desktop typeahead, browser/mobile validation, and release hosting audit.

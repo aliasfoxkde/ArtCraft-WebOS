@@ -3,6 +3,10 @@
 Status: active index<br>
 Last reviewed: 2026-12-05
 
+- [AI-native bootable WebOS roadmap](planning/AI-NATIVE-BOOTABLE-OS-ROADMAP.md) — signed ISO installation, hardware discovery, local inference, system resource management, security and phased native OS delivery.
+- [AI-native OS handoff](planning/AI-NATIVE-BOOTABLE-OS-HANDOFF.md) — bounded agent instructions, dependencies and safety gates.
+- [Base distribution decision research](research/AI-NATIVE-OS-BASE-DISTRO-DECISION.md) — bootc/NixOS/openSUSE/conventional Linux/Yocto decision spike.
+
 ## Plan of record
 
 - [Upstream app candidates](reference/upstream-app-candidates.md) and [adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md) — upstream-only discovery, Web/WASM support requests, optional Store review and fork cleanup policy.

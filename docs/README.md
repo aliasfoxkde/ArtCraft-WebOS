@@ -45,6 +45,10 @@ This is the documentation entrypoint. The documentation is organized as a contex
 - wiki/ — publish-ready GitHub Wiki content that mirrors canonical docs. Start at wiki/README.md.
 - architecture/, development/, getting-started/, reference/ — curated product and engineering documentation.
 
+## Long-range native OS programme
+
+The full-product direction is a compiled OS installed from signed bootable ISO media. Browser/PWA remains the near-term MVP and secondary access option. See the [AI-native bootable OS roadmap](planning/AI-NATIVE-BOOTABLE-OS-ROADMAP.md), [task ledger](tasks/active/AI-NATIVE-BOOTABLE-OS.md) and [agent handoff](planning/AI-NATIVE-BOOTABLE-OS-HANDOFF.md).
+
 ## Current work
 
 The repository-remediation closeout is recorded in research/GITHUB-STATE-AUDIT-2026-12-01.md. The active system/product improvement work is tracked in planning/SYSTEM-IMPROVEMENT-PLAN.md and tasks/active/WEBOS-APP-EXPERIENCE.md; production is behind the current main build and issue #37 remains open until exact-release workflows are verified. The [Craft release hosting audit](research/CRAFT-RELEASE-HOSTING-2026-12-05.md) records direct GitHub asset limitations and a safe Pages-project consolidation path. GitHub remains authoritative for live status.

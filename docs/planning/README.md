@@ -3,6 +3,10 @@
 Status: active index<br>
 Last reviewed: 2026-12-07 (PR, alert, release and production state refreshed)
 
+- [AI-native bootable WebOS roadmap](AI-NATIVE-BOOTABLE-OS-ROADMAP.md) — long-range compiled ISO-installed OS and local AI platform.
+- [AI-native OS handoff](AI-NATIVE-BOOTABLE-OS-HANDOFF.md) — agent execution instructions and stop conditions.
+- [Base OS decision research](../research/AI-NATIVE-OS-BASE-DISTRO-DECISION.md) — evidence matrix for base distribution selection.
+
 ## Current plan and evidence
 
 - [Repository remediation handoff](AGENT-HANDOFF.md) — remaining branch and production follow-ups after the PR, alert and Wiki closeout.
