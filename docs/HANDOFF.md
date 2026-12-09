@@ -14,7 +14,10 @@ fix, inspect exact-head CI/E2E and CodeQL, then follow the [release
 procedure](development/release.md) only after all required gates pass. See the
 [upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md) and [current
 handoff](planning/AGENT-HANDOFF.md). No merge, tag or production deployment has
-been performed for this fix.
+been performed for this fix. Latest exact-head run `48230829961` on
+`7da84b5` passed 35/37 E2E phases; both failures are from upstream FireCraft
+emitting no bridge replies. CodeQL `48230829867` passed. Keep PR #93 open until
+the upstream response is fixed and the full browser gate passes.
 
 1. Read repository root AGENTS.md.
 2. Read [the agent handoff](planning/AGENT-HANDOFF.md) for the current remediation branch/task.
