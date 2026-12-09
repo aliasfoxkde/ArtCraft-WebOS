@@ -45,6 +45,9 @@ open in a normal browser tab instead. See the
 
 ## Where it is heading
 
+The long-term full-product target is a compiled, installable operating system distributed through signed bootable ISO media and installed onto supported hardware. The browser/PWA edition remains an additional zero-install access/evaluation path, not the primary full-product deployment. See the [native AI OS platform plan](docs/planning/LOCAL-AI-OS-PLATFORM.md).
+
+
 The long-term goal is a user-owned computing environment that can follow a
 person across devices: a browser experience first, with a possible native
 or bootable installation later. The vision includes portable identity and

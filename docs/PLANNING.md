@@ -3,6 +3,11 @@
 Status: active index<br>
 Last reviewed: 2026-12-05
 
+- [Native AI WebOS / Open Interface platform](planning/LOCAL-AI-OS-PLATFORM.md) — long-range compiled ISO-installed OS, local inference, hardware discovery, resource management and system services.
+- [Native AI OS atomic tasks](tasks/NATIVE-AI-OS-PLATFORM.md) — phased AIOS-A through AIOS-I task register and acceptance gates.
+- [Native AI OS agent handoff](planning/NATIVE-AI-OS-HANDOFF.md) — bounded next-agent instructions and ownership rules.
+- [Base distribution and architecture research](research/LOCAL-AI-OS-BASE-DISTRO-AND-ARCHITECTURE.md) — bootc/NixOS/openSUSE/Yocto comparison and decision spike.
+
 ## Plan of record
 
 - [Upstream app candidates](reference/upstream-app-candidates.md) and [adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md) — upstream-only discovery, Web/WASM support requests, optional Store review and fork cleanup policy.

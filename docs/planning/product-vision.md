@@ -40,6 +40,14 @@ capabilities. The project is at prototype stage; each capability needs its
 own design, security model, tests, and release evidence before it can be
 presented as available.
 
+## Long-term deployment hierarchy — native OS first
+
+The full-product target is a compiled, installable operating system distributed through signed bootable ISO media. Users boot a live environment, inspect hardware compatibility, install locally and run WebOS/Open Interface directly on supported hardware. The installed machine is the local compute node; normal local AI use does not require a separate server or cloud account.
+
+Browser/PWA remains a secondary zero-install option for trial, lightweight workflows, cross-device access and selected app execution. WASM is a package/runtime technology with explicit host imports, not a replacement for OS drivers or privileged system services. This long-range target does not change the current browser-first productivity MVP, which remains governed by issue #37 and the MVP execution plan.
+
+The native platform programme has its own architecture and phased task ledger: [native AI OS platform](LOCAL-AI-OS-PLATFORM.md), [AIOS atomic tasks](../tasks/NATIVE-AI-OS-PLATFORM.md), and [agent handoff](NATIVE-AI-OS-HANDOFF.md).
+
 ## Verified current scope
 
 The current product is a browser application with a desktop-like shell,

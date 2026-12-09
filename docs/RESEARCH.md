@@ -20,3 +20,10 @@ Research stores dated evidence and analysis before a decision is accepted into a
 Each investigation should answer: question, date, source/revision, method, observations, evidence, uncertainty, alternatives, recommendation, risks and next decision. Use citations or direct repository/issue/commit links. Avoid unsupported “best practice” claims.
 
 Do not store raw conversation transcripts, secrets or user data. When evidence is superseded, retain the old report as a dated artifact and link the replacement.
+
+
+## Native AI OS research
+
+- [Base distribution and architecture comparison](research/LOCAL-AI-OS-BASE-DISTRO-AND-ARCHITECTURE.md)
+- [Native AI OS platform architecture](planning/LOCAL-AI-OS-PLATFORM.md)
+- [llm.asm inference-provider boundary](https://github.com/aliasfoxkde/llm.asm/blob/planning/benchmark-platform-webapp-crossplatform-2026-12/docs/planning/2026-12-09-deployment-and-cross-platform-architecture.md)

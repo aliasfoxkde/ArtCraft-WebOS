@@ -38,3 +38,12 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 Every substantial task record includes objective, source issue/PR, scope/non-goals, owner, dependencies, public behavior seam, TDD cases, acceptance criteria, evidence and completion record. Split work into small vertical slices. Mark task status from evidence; do not mark complete because code exists or a PR is mergeable.
 
 Completed tasks graduate to history or a focused reference. Superseded tasks link to the replacement; do not silently delete useful rationale.
+
+
+## Long-range native OS programme
+
+The installed OS is future scope and does not block the current browser/PWA MVP or issue #37.
+
+- [Native AI OS task register](tasks/NATIVE-AI-OS-PLATFORM.md) — AIOS-A requirements, AIOS-B image/boot, AIOS-C hardware inventory, AIOS-D providers/local AI, AIOS-E resource management, AIOS-F shell/apps, AIOS-G installer/update/recovery, AIOS-H browser continuity, AIOS-I pilot/release.
+- [Native AI OS architecture plan](planning/LOCAL-AI-OS-PLATFORM.md)
+- [Native AI OS handoff](planning/NATIVE-AI-OS-HANDOFF.md)
