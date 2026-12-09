@@ -20,6 +20,7 @@ This is the documentation entrypoint. The documentation is organized as a contex
 | architecture/overview.md | Shell architecture |
 | architecture/bridge.md | App-to-shell bridge |
 | planning/webos-apps/ARCHITECTURE.md | Enforced source-module index |
+| reference/upstream-app-candidates.md | Upstream-first app queue, Web/WASM evidence and recurring audit |
 
 ## Root indexes: select one, then follow its links
 

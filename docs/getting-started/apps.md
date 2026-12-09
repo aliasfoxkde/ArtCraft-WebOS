@@ -39,6 +39,8 @@ origin. The registry pins each app version. Read the [release hosting audit](../
 for the GitHub archive constraints and the proposed single Worker/R2 hosting
 design that can reduce Pages-project use while retaining per-app origins.
 
+New upstream candidates are tracked separately from installed apps in the [upstream app queue](../reference/upstream-app-candidates.md). A listing or released Web/WASM archive does not automatically make an app a default; candidates are reviewed for an upstream launch URL, framing, data behavior and local-first fit before an optional Store entry.
+
 ## Updating
 
 `packaging/fetch-apps.sh` downloads published upstream web release archives,

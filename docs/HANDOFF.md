@@ -1,9 +1,20 @@
 # Handoff index
 
 Status: active<br>
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-08
 
 ## Start or resume work
+
+Current release gate: PR [#93](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/93)
+is open on `feature/playground-app-catalog`. A local fix aligns FireCraft's
+documented reply types with the shell bridge and preserves exact iframe source
+and origin validation. It has passed local CI, build and packaging tests; the
+full local Chromium/CDP sweep stalled and is not considered verified. Push the
+fix, inspect exact-head CI/E2E and CodeQL, then follow the [release
+procedure](development/release.md) only after all required gates pass. See the
+[upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md) and [current
+handoff](planning/AGENT-HANDOFF.md). No merge, tag or production deployment has
+been performed for this fix.
 
 1. Read repository root AGENTS.md.
 2. Read [the agent handoff](planning/AGENT-HANDOFF.md) for the current remediation branch/task.

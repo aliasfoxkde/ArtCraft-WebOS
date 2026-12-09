@@ -33,7 +33,7 @@ APPS_LIST=(
   "deckcraft 0.11.1"
   "designcraft 0.13.0"
   "effectcraft 0.17.0"
-  "firecraft 0.3.16 aliasfoxkde"
+  "firecraft 0.3.18 aliasfoxkde"
   "gridcraft 0.12.1"
   "lightcraft 0.14.0"
   "pdfcraft 0.14.0"

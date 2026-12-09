@@ -1,6 +1,6 @@
 # Craft App Registry — Reference
 
-**Snapshot:** WebOS v3.25.0, published 2026-11-03. Except for FireCraft, the 13 external app registrations below remain the values recorded in the 2026-11-02 status baseline. FireCraft was refreshed to v0.3.16 on 2026-12-07. The live truth is `webos/src/os/registry.js` plus `packaging/fetch-apps.sh`; the browser sweep also compares the deployed FireCraft `version.json` with its registry pin and exercises its host bridge.
+**Snapshot:** WebOS source v0.1.0, pending first 0.x release. Twelve external app pins remain the values recorded in the 2026-11-02 baseline. FireCraft is pinned to upstream v0.3.18 (2026-12-08). The live truth is `webos/src/os/registry.js` plus `packaging/fetch-apps.sh`; the browser sweep compares deployed FireCraft release metadata with its registry pin and exercises its host bridge.
 
 | App | Version | Source organization | Deployment |
 |---|---:|---|---|
@@ -8,7 +8,7 @@
 | deckcraft | 0.11.1 | storytold | `deckcraft-web.pages.dev` / WebOS embed |
 | designcraft | 0.13.0 | storytold | `designcraft-web.pages.dev` / WebOS embed |
 | effectcraft | 0.17.0 | storytold | `effectcraft-web.pages.dev` / WebOS embed (own PWA glue) |
-| firecraft | 0.3.16 | **aliasfoxkde** | `firecraft-web.pages.dev` / WebOS embed |
+| firecraft | 0.3.18 | **aliasfoxkde** | `firecraft-web.pages.dev` / WebOS embed |
 | gridcraft | 0.12.1 | storytold | `gridcraft-web.pages.dev` / WebOS embed |
 | lightcraft | 0.14.0 | storytold | `lightcraft-web.pages.dev` / WebOS embed |
 | pdfcraft | 0.14.0 | storytold | `pdfcraft-web.pages.dev` / WebOS embed |
@@ -45,7 +45,7 @@ source fork or create a separate WebOS Pages project. The archive itself is
 not a browser app URL. Exact candidate CI must still verify this deployment
 and exercise ready/open-with before merge.
 
-### FireCraft deployment regression — 2026-12-08
+### FireCraft deployment regression — 2026-12-08 (observed before v0.3.18 correction)
 
 The successful cached response is not a current deployment check: it returned
 v0.3.16 with `Age: 180125`. Three cache-busted requests with
@@ -56,6 +56,22 @@ phases. Treat the root deployment as broken until `version.json` is served as
 JSON from the live origin and the bridge phases pass. Confirm the deployed
 JS/WASM and service-worker assets against the immutable release before changing
 the WebOS integration contract.
+
+### FireCraft v0.3.18 promotion — 2026-12-08
+
+The original upstream repository published v0.3.18 at commit
+`045fcc827b541608622713ff7d0b165e1d87c29e`. Its immutable Web ZIP SHA-256 is
+`2f461adb3bc394f7c61667c2964dd1cfea844cfa090b558f52a5f9c959d1ccd1`, verified
+against `RELEASE_SHA256.txt` and `release-manifest.json`; upstream release CI
+`47622550051` passed. This release uses `BUILD-INFO.txt` (`FireCraft 0.3.18`
+and the source commit) instead of `version.json`; the WebOS sweep accepts both
+formats and rejects an HTML fallback. The exact archive is now deployed to the
+existing `firecraft-web` Pages production project (deployment
+`9ee4de98-8878-4dc3-83b1-9527d57f531e`, source commit above). Playwright loaded
+the FireCraft title and editor canvas; one blocked Cloudflare analytics beacon
+was the only browser console error. Exact-head WebOS bridge/E2E verification
+is pending. Previous production deployment `769b2cd2-818c-41e5-990c-e76012f9e3ba`
+remains available for Cloudflare rollback.
 
 ## Release and source ownership
 

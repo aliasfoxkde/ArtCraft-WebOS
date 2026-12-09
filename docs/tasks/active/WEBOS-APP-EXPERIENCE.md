@@ -1,11 +1,11 @@
 # WebOS app experience
 
-Status: in progress; responsive Notepad slice accepted at 8+/10 from exact-head browser evidence; PR/release/deploy acceptance blocked on external FireCraft checks and Cloudflare release workflow<br>
+Status: blocked before merge by the upstream FireCraft v0.3.18 cross-origin bridge (issue [#248](https://github.com/aliasfoxkde/FireCraft/issues/248)); exact-head WebOS E2E fails only `firecraft-launch-ready` and `firecraft-open-with`; do not merge or tag until fixed and exact-head CI/CodeQL pass<br>
 Owner: repository maintainers<br>
 Started: 2026-12-05<br>
 Source: user request to improve ArtCraft WebOS apps, desktop organization, Files, browser, mobile UX and documentation<br>
 Hosting research: [Craft release hosting audit](../../research/CRAFT-RELEASE-HOSTING-2026-12-05.md)<br>
-Integration PR: [#90](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/90)
+Integration PR: [#93](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/93)
 
 ## Objective
 
@@ -61,7 +61,42 @@ Direct browser loading of GitHub release ZIP assets is blocked by archive format
 
 ## Current evidence
 
-### Audit refresh — 2026-12-07
+### Release bridge blocker — 2026-12-08
+
+The exact PR #93 head `dd6a249ccc3240bc9bdab3606f05d588217f60a1` passed
+CodeQL (`48193267621`) and the CI lint, Aegis, Shellcheck, docs coverage,
+contrast, unit/coverage, and build steps. CI run `48193267636` failed at the
+full Chromium sweep: 35/37 phases passed, including mobile layout, offline and
+reconnect, backup/restore, and Files/Browser byte round-trips. The only failed
+phases were `firecraft-launch-ready` and `firecraft-open-with`.
+
+The v0.3.18 editor UI and canvas render. CDP observed the host `ping` arrive in
+the iframe, but no FireCraft message reached the parent during the 30-second
+retry window. Live SHA-256 hashes of `firecraft.js`, `firecraft_bg.wasm`, and
+`sw.js` match the official upstream ZIP, ruling out a stale/partial deployment.
+Playwright's production page showed the expected editor canvas. The evidence
+was filed with upstream in [FireCraft issue #248](https://github.com/aliasfoxkde/FireCraft/issues/248),
+requesting an exact-release cross-origin bridge smoke and alignment between
+`web/src/main.rs`, `app/src/host_client.rs`, and `docs/WEBOS.md`.
+
+The documentation-only follow-up head `55080db37dde0df4fb90d11cf4261288647a631a`
+repeated the same bridge-only E2E failures in CI `48195849762` (35/37 phases);
+CodeQL `48195849224` passed.
+
+The closeout head `acd2c5a5dfe59837191b383ff414ce19fe7f0f6c` also passed lint,
+security scan, docs/contrast gates, tests with coverage, and build. Exact-head CI
+`48198598101` again failed only the two FireCraft bridge E2E phases (35/37);
+CodeQL `48198598477` passed. The upstream issue remains open.
+
+PR #93 remains open with auto-merge disabled. Do not weaken the E2E assertion,
+merge the red gate, or create the WebOS release tag until the upstream bridge
+works and exact-head CI is green. Cloudflare preflight is now verified: the
+active build token sees the `artcraft-webos` Pages project; a temporary
+zero-byte object write/delete succeeded remotely in `craftweb`; and the token
+was synchronized to the `CLOUDFLARE_API_TOKEN` repository secret at
+2026-12-09 00:32 UTC. No WebOS production deployment or release was attempted.
+
+### Audit refresh — 2026-12-07 (historical)
 
 FireCraft published immutable v0.3.16 at upstream commit
 `49e1ebfa2d523ccc9c6d389b05535aa00b9ab988`; its production `version.json`

@@ -13,15 +13,23 @@ This plan is a task ledger, not another live GitHub status database. GitHub is a
 ### 2026-12-08 safeguards and release refresh
 
 The active `Safeguards` ruleset (ID `26216868`) currently requires a pull
-request, linear history, deletion/non-fast-forward protection, and the full
-`webos — lint, test, coverage gate, contrast audit, build, e2e` status. CodeQL
-runs separately but is not a required ruleset status. Separate code-scanning,
-code-quality, dedicated coverage-restriction and automatic Copilot-review
-rules are disabled. PR #90 remains open; its exact-head run `48019123879`
-passed lint, Aegis, docs coverage, contrast, tests/coverage and build, then
-failed E2E in both FireCraft bridge phases (35/37; zero page errors). CodeQL
-passed. Production and latest release remain v3.25.0; no release or deployment
-is authorized by a red required CI gate. See the [current session receipt](SESSIONS.md#2026-12-08--guard-and-release-preflight).
+request, linear history, and deletion/non-fast-forward protection. Required
+status checks are absent; separate code-scanning, code-quality, dedicated
+coverage-restriction and automatic Copilot-review rules are disabled. PR #90
+has since merged at `7b9916e469a4ec1526692f5fd7c92a914ef8efb0`. PR #93 is the
+only open PR, at `55080db37dde0df4fb90d11cf4261288647a631a`; exact-head docs
+CI run `48195849762` failed only both FireCraft bridge phases (35/37), while
+CodeQL `48195849224` passed. The preceding code-bearing head `dd6a249` had the
+same result. The v0.3.18 deployed app renders, but its
+cross-origin bridge has no outbound reply; upstream issue [FireCraft #248](https://github.com/aliasfoxkde/FireCraft/issues/248)
+tracks the fix. Production WebOS and the latest GitHub release remain v3.25.0.
+No WebOS release/deploy was attempted because the exact browser gate is red.
+Cloudflare Pages project access and remote `craftweb` write/delete are now
+verified, and the active token is synchronized to the repository secret.
+See the [2026-12-08 session receipt](SESSIONS.md#2026-12-08--release-and-upstream-app-continuation).
+This refresh supersedes the earlier 2026-12-07 note below that Pages/R2 write
+permission was unverified; the checks above prove project visibility and a
+temporary object write/delete, but do not prove a production deployment.
 
 ## Current evidence
 
@@ -77,6 +85,20 @@ against the v0.3.16 release package at every Pages deploy, then reproduce the
 bridge smoke against those exact bytes with FireCraft maintainers before
 changing either contract.
 
+
+#### FireCraft upstream v0.3.18 promotion — 2026-12-08
+
+Upstream `aliasfoxkde/FireCraft` is the original repository (GitHub reports
+`isFork: false`). Release v0.3.18, commit
+`045fcc827b541608622713ff7d0b165e1d87c29e`, passed the upstream release workflow
+and its release ZIP checksum was verified. Its metadata is `BUILD-INFO.txt`, so
+the WebOS sweep now parses that marker and retains the previous `version.json`
+format during transition; malformed HTML fallback responses still fail. The
+exact ZIP is deployed to the existing `firecraft-web` Pages production project.
+Playwright confirmed the title and editor canvas load. The full WebOS sweep on
+the updated pin must still prove the embedded ready/open-with bridge before
+releasing WebOS. Previous production deployment
+`769b2cd2-818c-41e5-990c-e76012f9e3ba` is the rollback target.
 
 1. **P0 — complete FireCraft bridge acceptance.** The WebOS registry and
    immutable upstream release pin v0.3.16, but the live root deployment does
@@ -249,6 +271,8 @@ This map is based on source review plus an independent read-only acceptance audi
 2026-12-01 — The initial isolated candidate added docs/accessibility/onboarding updates and a scanner-generated Aegis baseline update. The initial local browser attempts timed out before screenshots; those attempts are historical and superseded by GitHub E2E evidence below. GitHub baseline at the time was `e335e535`.
 
 2026-12-01 follow-up — PR #62 head `a1741ccd786496c215d3defdcdf42ddb9376bf51` passed CI run [46722868835](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46722868835), including Aegis, docs, contrast, coverage/tests, build and 32/32 E2E phases; CodeQL run [46722868831](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46722868831) passed. The 51 E2E screenshots were downloaded and visually inspected for Welcome, desktop, Notes reload, Files import, FireCraft handoff, backup/restore and mobile states. Independent Standards review found no remaining findings; Spec review confirms the keyboard Enter path is now actually asserted. PR review does not imply release acceptance: editor byte round-trip, offline/reconnect, full keyboard Files path, assistive-technology review, second-profile boundary and deployed asset verification remain outstanding. Authenticated alert snapshot at this follow-up remained 0 open CodeQL, Dependabot and secret-scanning alerts. Candidate CI/CodeQL must be rerun after this documentation update and any subsequent head change.
+
+2026-12-08 release continuation — the ArtCraft-WebOS GitHub Actions `CLOUDFLARE_API_TOKEN` secret was updated from an active environment credential after confirming it can read the `artcraft-webos` Pages project. Its deployment permission has not been exercised. Current `main` CI run `47793835115` and PR #93 run `47944314256` both fail only the two FireCraft bridge E2E phases; CodeQL passes on PR #93. No release tag, deploy or draft release was created. The exact next action is to resolve the FireCraft bridge contract, rerun required checks, and then execute the documented `v0.1.0` release workflow.
 
 2026-12-01 PR #63 completion — merged `5bf0eb2356997257335913a856de6cf15032025f`; exact-head CI/E2E `46731295376` and CodeQL `46731295296` passed, followed by post-merge main CI/E2E `46732222512` and CodeQL `46732222526`. Independent Standards and Spec reviews passed after replacing implementation-coupled storage assertions and consolidating the RPC contract. Six issues remain open; authenticated CodeQL, Dependabot and secret alert counts remain zero. GitHub automatically deleted the PR branch after its reviewed diff was merged.
 

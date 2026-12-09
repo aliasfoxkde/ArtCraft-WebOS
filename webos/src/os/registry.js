@@ -85,7 +85,7 @@ export const DEFAULT_APPS = [
     description: 'Layer-based motion graphics and visual effects: keyframes, effects, masks, trackers, and a GPU compositor with a render queue — a clean-room reimagining of the classic motion suite in Rust/WebAssembly.',
   },
   {
-    id: 'firecraft', name: 'FireCraft', tagline: 'Web & screen design', version: '0.3.16',
+    id: 'firecraft', name: 'FireCraft', tagline: 'Web & screen design', version: '0.3.18',
     url: 'https://firecraft-web.pages.dev/', icon: 'icons/craft/firecraft.png', accent: '#f97316', embed: true,
     developer: 'ArtCraft', category: 'Design', rating: 4.4, reviews: 37,
     description: 'Hybrid vector + bitmap canvas for web and screen design: pages, layers, vectors, live filters, slicing and smart guides, with read/write Fireworks PNG (.fw.png) documents — a clean-room reimagining of the classic web-design suite in Rust/WebAssembly.',
@@ -370,6 +370,12 @@ export const STORE_APPS = [
     url: 'bridge-demo.html', icon: 'icons/custom.svg', accent: '#38bdf8', embed: true,
     developer: 'ArtCraft', category: 'Tools', rating: null, reviews: 0,
     description: 'Developer fixture for the WebOS file-storage bridge: a same-origin page that lists, saves, opens and deletes files under /Apps/bridge-demo/ via the webos:file-* postMessage protocol. Useful as a working reference for embedding your own app.',
+  },
+  {
+    id: 'paintrs', name: 'Paint.RS', tagline: 'Raster image editor', version: '0.8.0',
+    url: 'https://playground.daijro.dev/paint-rs/', icon: 'icons/paintrs.svg', accent: '#f74c00', embed: false,
+    developer: 'daijro', category: 'Photo', rating: null, reviews: 0,
+    description: 'Paint.NET style image editor with layers, brushes and filters. Upstream release v0.8.0 includes a browser build.',
   },
 ];
 

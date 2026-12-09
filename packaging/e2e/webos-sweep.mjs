@@ -20,6 +20,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fetchFirecraftReleaseMetadata } from './firecraft-release-metadata.js';
 import { formatSweepResult } from './log-format.js';
 import { waitForPageTarget } from './targets.js';
 import { createCdpClient } from './cdp-client.js';
@@ -114,10 +115,11 @@ console.log(`sweep: browser ${CHROME}`);
 const profile = mkdtempSync(join(tmpdir(), 'sweep-'));
 const chr = spawn(CHROME, [
   '--headless=new', '--remote-debugging-port=0', '--use-angle=swiftshader',
+  '--enable-unsafe-swiftshader', '--enable-webgl', '--ignore-gpu-blocklist',
   '--disable-dev-shm-usage', '--no-first-run', '--window-size=1440,900',
   // CI containers run as root with no user namespaces; the sandbox cannot be
   // entered there, so disable it explicitly.
-  '--no-sandbox', '--disable-gpu',
+  '--no-sandbox',
   `--user-data-dir=${profile}`, 'about:blank',
 ], { stdio: 'pipe' });
 // Chromium announces its DevTools endpoint on stderr, but the line does not
@@ -194,32 +196,10 @@ let firecraftVersionVerified = false;
 const verifyFireCraftRelease = async () => {
   if (firecraftVersionVerified) return;
   if (!expectedFirecraftVersion) throw new Error('FireCraft version is missing from the registry');
-  let release;
-  let lastMetadataError;
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    try {
-      const response = await evalJs(`(async () => {
-        const r = await fetch('https://firecraft-web.pages.dev/version.json', { cache: 'no-store' });
-        return { status: r.status, ok: r.ok, body: await r.text() };
-      })()`);
-      if (!response.ok) throw new Error(`FireCraft version.json returned HTTP ${response.status}`);
-      release = JSON.parse(response.body);
-      break;
-    } catch (error) {
-      lastMetadataError = error;
-      if (attempt < 2) await wait(300 * (attempt + 1));
-    }
-  }
-  if (!release) {
-    throw new Error(`FireCraft version.json unavailable after 3 attempts: ${lastMetadataError?.message ?? 'invalid response'}`);
-  }
-  const version = release?.version;
-  if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(version ?? '')) {
-    throw new Error(`FireCraft version.json has invalid version ${version ?? '(missing)'}`);
-  }
-  console.log(`FireCraft deployed release: ${version}; registry expects ${expectedFirecraftVersion} (${release.commit ?? 'no commit metadata'})`);
-  if (version !== expectedFirecraftVersion) {
-    throw new Error(`FireCraft release mismatch: deployed ${version}, registry expects ${expectedFirecraftVersion}`);
+  const release = await fetchFirecraftReleaseMetadata('https://firecraft-web.pages.dev/');
+  console.log(`FireCraft deployed release: ${release.version}; registry expects ${expectedFirecraftVersion} (${release.commit})`);
+  if (release.version !== expectedFirecraftVersion) {
+    throw new Error(`FireCraft release mismatch: deployed ${release.version}, registry expects ${expectedFirecraftVersion}`);
   }
   firecraftVersionVerified = true;
 };
@@ -957,12 +937,13 @@ else await phase('firecraft-launch-ready', async () => {
   })()`);
   await poll(`document.querySelectorAll('.win iframe').length >= 1`, 8000);
   await wait(2000); // wasm boot
-  // Require both FireCraft's ready notification and the host's correlated ping reply.
+  // FireCraft's documented ready reply is uncorrelated; the shell validates
+  // its source window and exact origin before marking the frame ready.
   let fired = false;
   for (let i = 0; i < 60; i++) {
     const msgs = await evalJs('window.__fcBridge || []').catch(() => []);
-    const pingAcknowledged = await evalJs(`Boolean(document.querySelector('.win iframe[data-firecraft-ping-acknowledged="true"]'))`);
-    if (pingAcknowledged && msgs.some((m) => m.type === 'ready' && m.ok === true)) { fired = true; break; }
+    const readyReceived = await evalJs(`Boolean(document.querySelector('.win iframe[data-firecraft-ready-received="true"]'))`);
+    if (readyReceived && msgs.some((m) => m.type === 'ready' && m.ok === true)) { fired = true; break; }
     await wait(500);
   }
   if (!fired) {
@@ -973,8 +954,8 @@ else await phase('firecraft-launch-ready', async () => {
       const frame = document.querySelector('.win iframe');
       const messages = window.__fcBridge || [];
       return { pingAttempts: frame?.dataset.firecraftPingAttempts ?? 'missing',
-        pingAcknowledged: frame?.dataset.firecraftPingAcknowledged === 'true',
-        probeReplied: messages.some((message) => message.requestId === '${probeId}'),
+        readyReceived: frame?.dataset.firecraftReadyReceived === 'true',
+        probeReady: messages.some((message) => message.type === 'ready' && message.ok === true),
         messageTypes: messages.map((message) => message.type ?? 'correlated-reply') };
     })()`);
     const frameTree = await send('Page.getFrameTree');
@@ -1009,7 +990,7 @@ else await phase('firecraft-launch-ready', async () => {
       await send('Target.detachFromTarget', { sessionId });
     }
     console.error(`FireCraft E2E diagnostic: ${JSON.stringify({ ...diagnostics, frameUrls, targets, iframeDiagnostic })}`);
-    throw new Error(`FireCraft handshake failed after ${diagnostics.pingAttempts} pings; ack=${diagnostics.pingAcknowledged}; directProbe=${diagnostics.probeReplied}; messages=[${diagnostics.messageTypes.join(',')}]; frames=[${frameUrls.join(',')}]`);
+    throw new Error(`FireCraft handshake failed after ${diagnostics.pingAttempts} pings; ready=${diagnostics.readyReceived}; probeReady=${diagnostics.probeReady}; messages=[${diagnostics.messageTypes.join(',')}]; frames=[${frameUrls.join(',')}]`);
   }
   // Verify iframe src
   const src = await evalJs(`document.querySelector('.win iframe')?.src || ''`);

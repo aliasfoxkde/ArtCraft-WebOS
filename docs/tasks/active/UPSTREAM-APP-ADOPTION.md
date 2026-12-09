@@ -1,0 +1,76 @@
+# Upstream app adoption and Web/WASM support
+
+**Status:** in progress<br>
+**Owner:** WebOS maintainers<br>
+**Source:** user request to audit OpenPlayground and `artcraft-candidates`, use upstream repositories, add Paint.RS, and track apps without Web/WASM releases.<br>
+**Canonical list and policy:** [Upstream app candidates](../../reference/upstream-app-candidates.md)
+
+## Objective
+
+Keep a curated, evidence-backed queue of upstream apps that may fit WebOS. Avoid ongoing fork maintenance. Ask maintainers to publish browser builds; submit focused upstream PRs when a request is insufficient, then delete temporary contribution forks after the change is accepted or closed.
+
+## Scope
+
+- Audit canonical upstream ownership, branch, license, release and release asset evidence from OpenPlayground and the `artcraft-candidates` organization.
+- Keep a reusable read-only audit command and date-stamped curation notes.
+- Track Web/WASM support requests and their upstream issue/PR URLs as they are filed.
+- Add validated candidates to the optional Store first; evaluate default installation independently.
+- Add OBS Studio Rust as a future candidate, pending upstream Web/WASM support.
+
+## Non-goals
+
+- Maintaining forks or publishing custom builds for unrelated upstream apps.
+- Automatically installing an app because it appears in a catalog or has a Web ZIP.
+- Downloading app binaries into this repository or serving remote HTML under the WebOS origin.
+- Filing maintainer issues or PRs without an explicit request to send them.
+
+## Acceptance
+
+- [x] Record upstream-first policy and fork cleanup lifecycle.
+- [x] Add Paint.RS as an optional Store app with its canonical repository/release documented.
+- [x] Audit source and release evidence from both discovery sources; resolve forks to parent repositories.
+- [x] Add OBS Studio Rust to the support-request queue with its native-only latest release evidence.
+- [x] Add a repeatable audit script that emits JSON and does not mutate repositories or app registrations.
+- [ ] Verify Paint.RS through the WebOS Store and iframe in browser E2E.
+- [ ] Pass current exact-head CI and merge PR #93; the latest completed exact-head run failed only the FireCraft bridge phases. PR #90 has since merged; the WebOS main run must be refreshed after the PR merge.
+- [ ] File maintainer requests for selected no-Web/WASM candidates and record issue links.
+- [ ] Re-audit release assets and hosted URLs before any additional app enters the Store.
+- [ ] Revisit default-app eligibility only after separate product review and browser evidence.
+
+## Evidence and next actions
+
+### Refresh — 2026-12-08
+
+#### FireCraft bridge contract fix — 2026-12-08
+
+The pinned upstream v0.3.18 source and `docs/WEBOS.md` document `ready`,
+`opened`, `applied`, `png` and `document` replies without `requestId`. The
+shell had required that field for every `postToApp` response, so document
+restore/export could time out despite a valid reply. The shell now accepts a
+missing request ID only when the reply type matches the request's documented
+response type; replies with a conflicting ID remain rejected. Same-type requests
+to one iframe are serialized. If an uncorrelated request times out, further
+requests of that type wait for an iframe reload to avoid accepting a late reply.
+Exact iframe window, origin and app source checks remain required. FireCraft ping readiness
+uses the same validated ready notification and a bounded retry loop.
+
+Regression tests prove both acceptance of a documented uncorrelated reply and
+rejection of a wrong reply type. Full local `npm run ci` passed (106 files,
+1,706 tests; coverage 98.77/94.86/98.99/99.86); production build and 10
+packaging tests passed. Local full Chromium/CDP sweep stalled after confirming
+the FireCraft host is reachable and was stopped; this is recorded as an
+unverified local E2E result, not a pass. The implementation must still pass
+the current exact-head GitHub CI/E2E and CodeQL checks before merge. Standards and Spec reviews found no remaining bridge findings after queue serialization and reload-cancellation regressions. Exact-head CI then exposed ten Aegis fingerprints shifted by the edited lines; pinned v0.6.6 rescan found 1,508 findings before and after with an empty semantic diff, so the generated baseline was refreshed using the documented process.
+
+PR #90 merged at `7b9916e469a4ec1526692f5fd7c92a914ef8efb0`. PR #93 is synchronized with current `main`. At this 2026-12-08 snapshot, head `55080db37dde0df4fb90d11cf4261288647a631a` completed CI run `48195849762` with only FireCraft launch-ready/open-with failing (35/37 phases); CodeQL `48195849224` passed. The previous exact-head run `48193267636` had the same two E2E failures; CodeQL `48193267621` passed. After PR #93 eventually merges, run and verify main CI/CodeQL before creating a release tag. The canonical FireCraft upstream is `aliasfoxkde/FireCraft` (`isFork: false`), v0.3.18. Production JavaScript/WASM/service-worker hashes match the official ZIP; Chromium confirms the app renders and CDP confirms the host ping reaches the iframe without an outbound reply. This was filed as [FireCraft issue #248](https://github.com/aliasfoxkde/FireCraft/issues/248). Paint.RS remains `embed: false` pending a WebOS shell E2E interaction. The earlier local HTTP 401s applied to the local API-token environment variable before the separate active build token was tested and synced to the GitHub secret. At 00:32 UTC the Pages project and remote `craftweb` write/delete preflight passed; no WebOS production deployment has run. No maintainer requests have yet been filed for the separate no-Web/WASM candidate queue.
+
+
+- Browser automation opened the maintainer-linked Paint.RS page; its UI reports `v0.8.0`, shows the app canvas and has a single blocked Cloudflare telemetry beacon in console output.
+- The browser route response has no CSP or X-Frame-Options header. A local WebOS E2E run started Chromium but stalled before its first phase/screenshot; iframe launch in the shell is not yet claimed as verified.
+- Follow-up Playwright inspection of `https://firecraft-web.pages.dev/` confirmed the editor canvas loads but emitted no `source: "firecraft"` lifecycle messages during a 20-second embedded run and did not answer a shell `exportDocument` message. The hosted FireCraft bridge is incompatible with WebOS; its source-versus-deployment cause is not established. The same required E2E phases fail on PR #93 (`47944314256`), PR #90, and the current `main` CI run (`47793835115`). Keep the check blocking until the supported bridge works or its product behavior is explicitly redesigned.
+- On 2026-12-08, Cloudflare token verification showed `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ALL_ACCESS_TOKEN` return HTTP 401, while `CLOUDFLARE_BUILD_TOKEN` verifies as active and can read the `artcraft-webos` Pages project. The ArtCraft-WebOS repository secret `CLOUDFLARE_API_TOKEN` was updated from that verified environment credential; no token value was recorded. A successful production deployment has not yet been proven.
+- On 2026-12-08, local `npm run ci` passed and the branch build deployed successfully to Cloudflare Pages preview branch `pr-93` at commit `6b3157e`; the API reports deployment status `success`. Both preview URLs return HTTP 403, so browser smoke and deployed-byte comparison are pending. Production still serves `webos-v3.25.0`. Latest PR #93 head `842fb70` CI run `48008211882` again failed only the two FireCraft phases (35/37, zero page errors); CodeQL run `48008211881` passed.
+- PR [#93](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/93) is open with auto-merge enabled, blocked on required checks. Corrected head `c8e3e61846edc6d7753681b35364ecc5ccaad0d2` passed Aegis, lint, tests, coverage, build and CodeQL; its browser sweep passed 35/37 phases with zero page errors. Only `firecraft-launch-ready` and `firecraft-open-with` failed because the deployed FireCraft app did not send its bridge-ready/open-with response. PR [#90](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/90) currently has the same failure. Current CI evidence: [run 47943328226](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/47943328226).
+- `obs-rust/obs-studio` is not marked as a GitHub fork. Latest release `obs-studio-rust-v1.0.0` contains native platform packages and no Web/WASM-named asset.
+- Candidate inventory and source links are in [the canonical list](../../reference/upstream-app-candidates.md). Generated API output was kept outside the repository.
+- Next: obtain or implement upstream FireCraft bridge support, then rerun the exact-head E2E and PR #93 checks. Do not bypass the failed gate. Separately select high-value upstream apps for support requests; create tickets only when authorized, then track responses and focused PRs. Once CI passes, follow the v0.1.0 tag workflow and verify deployment receipts before publishing.

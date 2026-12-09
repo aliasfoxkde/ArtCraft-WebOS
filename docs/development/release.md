@@ -37,10 +37,56 @@ Pages project is reused; do not create a second Blender Pages project. Fetch
 the pinned HeyPuter Blender 5 build (GitHub release `1.0.0`, asset
 `blender8.tar.gz`) and publish the app and compressed runtime assets with:
 
+For a review deployment, use a non-production branch name such as `pr-93`:
+
+```bash
+cd webos && npm run build
+CLOUDFLARE_API_TOKEN="$VERIFIED_CLOUDFLARE_PAGES_TOKEN" \
+  npx wrangler pages deploy dist --project-name artcraft-webos --branch pr-93
+```
+
+This creates a Pages preview deployment; it does not change the `main` alias.
+Preview URLs may be protected by Cloudflare Access, in which case use the
+authorized browser session for smoke checks. Production deployment remains
+exclusive to the reviewed tag workflow below.
+
 ```bash
 packaging/fetch-blender-web.sh
 packaging/publish-blender-web.sh
 ```
+
+Before a production release, verify the active Cloudflare credential and the
+exact Pages project without printing the token. The credential must have Pages
+deployment permission for `artcraft-webos`; checking only that it is present in
+the environment is not enough:
+
+```bash
+curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  https://api.cloudflare.com/client/v4/user/tokens/verify \
+  | jq -e '.success and .result.status == "active"' >/dev/null
+curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/artcraft-webos" \
+  | jq -e '.success and .result.name == "artcraft-webos"' >/dev/null
+gh secret list --repo aliasfoxkde/ArtCraft-WebOS
+```
+
+The repository secret must be synchronized from the verified Pages deployment
+token before pushing a release tag. After verifying a credential in a
+non-echoing shell, set the repository secret through stdin:
+
+```bash
+printf '%s' "$VERIFIED_CLOUDFLARE_PAGES_TOKEN" \
+  | gh secret set CLOUDFLARE_API_TOKEN --repo aliasfoxkde/ArtCraft-WebOS
+gh secret list --repo aliasfoxkde/ArtCraft-WebOS
+```
+
+The read-only checks above confirm that the token is active and can see the
+intended project. A successful preview upload proves preview deployment
+access; only the exact tag workflow proves the production branch deployment
+and release verification path. Never put token values in command output, docs,
+issues or commits. If either API request fails, stop before creating the tag
+and replace the GitHub secret with a valid credential through the approved
+secret channel.
 
 The fetch script verifies the upstream SHA-256 and keeps the build under the
 ignored `apps/` directory. The publish script updates only the existing
