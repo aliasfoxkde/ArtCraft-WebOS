@@ -90,3 +90,10 @@ The first-party shell and repository tooling are licensed under
 [MIT](LICENSE). Bundled companion apps and third-party assets may have
 separate terms; see [attribution](docs/ATTRIBUTION.md) and each app's own
 license before redistributing those components.
+
+
+## Long-term installed OS direction
+
+The browser/PWA remains the near-term product delivery target and an important zero-install option. The long-term full WebOS product is an installable, bootable operating system: users boot signed ISO media, install onto supported hardware and run WebOS directly on that machine. Local inference and system resource management are intended to run on the same device; a separate inference server is not required.
+
+This is future scope, not current functionality. See the [AI-native bootable OS roadmap](docs/planning/AI-NATIVE-BOOTABLE-OS-ROADMAP.md) and [task ledger](docs/tasks/active/AI-NATIVE-BOOTABLE-OS.md).

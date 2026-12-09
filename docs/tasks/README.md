@@ -18,3 +18,8 @@ Use: proposed → ready → in progress → blocked → review → verified → 
 ## Task format
 
 Each task is independently actionable and contains an objective, source issue/PR, owner, dependencies, scope, non-goals, test seam, acceptance checklist, required gates, evidence and follow-up. Use one user-visible behavior or one operational outcome per task. Retire completed scratch tasks into history or a focused guide; do not keep completed tasks in active.
+
+
+## Long-range platform program
+
+- [AI-native bootable WebOS](active/AI-NATIVE-BOOTABLE-OS.md) — future signed ISO, install/boot, system services, local inference and hardware management; does not displace browser/PWA MVP acceptance.

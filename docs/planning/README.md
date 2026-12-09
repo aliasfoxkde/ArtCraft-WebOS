@@ -3,6 +3,10 @@
 Status: active index<br>
 Last reviewed: 2026-12-07 (PR, alert, release and production state refreshed)
 
+- [AI-native bootable WebOS roadmap](AI-NATIVE-BOOTABLE-OS-ROADMAP.md) — long-range compiled ISO-installed OS and local AI platform.
+- [AI-native OS handoff](AI-NATIVE-BOOTABLE-OS-HANDOFF.md) — agent execution instructions and stop conditions.
+- [Base OS decision research](../research/AI-NATIVE-OS-BASE-DISTRO-DECISION.md) — evidence matrix for base distribution selection.
+
 ## Current plan and evidence
 
 - [Repository remediation handoff](AGENT-HANDOFF.md) — remaining branch and production follow-ups after the PR, alert and Wiki closeout.
@@ -24,3 +28,6 @@ Last reviewed: 2026-12-07 (PR, alert, release and production state refreshed)
 ## Lifecycle
 
 Issues and PRs are authoritative for live work. Research records evidence, plans select a direction and acceptance criteria, tasks decompose implementation, and history records completed work. Keep dated inventories labeled as snapshots and refresh GitHub state before acting.
+
+
+- [AI-native bootable WebOS roadmap](AI-NATIVE-BOOTABLE-OS-ROADMAP.md) — long-range installed OS direction, boot/ISO, hardware manager and local AI platform.
