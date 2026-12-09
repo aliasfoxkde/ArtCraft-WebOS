@@ -52,3 +52,8 @@ The repository-remediation closeout is recorded in research/GITHUB-STATE-AUDIT-2
 Agent skills: read the local workflow skills in [../.agents/skills/README.md](../.agents/skills/README.md).
 
 Agents: read the repository contract at [../AGENTS.md](../AGENTS.md). Do not preload the full docs tree.
+
+
+## Long-range installed operating system
+
+The intended full-product deployment is a bootable WebOS installed from signed ISO media onto supported hardware. Browser/PWA is the parallel zero-install mode. See [AI-native bootable WebOS roadmap](planning/AI-NATIVE-BOOTABLE-OS-ROADMAP.md) and [task ledger](tasks/active/AI-NATIVE-BOOTABLE-OS.md). The current browser-first MVP remains the immediate delivery target.

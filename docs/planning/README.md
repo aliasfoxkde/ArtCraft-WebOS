@@ -24,3 +24,6 @@ Last reviewed: 2026-12-07 (PR, alert, release and production state refreshed)
 ## Lifecycle
 
 Issues and PRs are authoritative for live work. Research records evidence, plans select a direction and acceptance criteria, tasks decompose implementation, and history records completed work. Keep dated inventories labeled as snapshots and refresh GitHub state before acting.
+
+
+- [AI-native bootable WebOS roadmap](AI-NATIVE-BOOTABLE-OS-ROADMAP.md) — long-range installed OS direction, boot/ISO, hardware manager and local AI platform.

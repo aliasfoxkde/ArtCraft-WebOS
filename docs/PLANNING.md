@@ -27,3 +27,11 @@ Last reviewed: 2026-12-05
 Research records propose options with evidence. Plans select a direction and define dependencies. Tasks decompose plans into atomic work. Accepted decisions are durable and should not be relitigated without new evidence. History records what actually happened.
 
 Do not duplicate entire GitHub issue bodies or live PR state in plans. Link to the source and refresh it before acting.
+
+
+## Future installed operating system
+
+- [AI-native bootable WebOS roadmap](planning/AI-NATIVE-BOOTABLE-OS-ROADMAP.md) — long-range full-product target: signed ISO, live environment, installer, direct boot on supported hardware, local inference and OS-level resource management. Browser/PWA remains the parallel zero-install mode.
+- [AI-native bootable OS task ledger](tasks/active/AI-NATIVE-BOOTABLE-OS.md) — feasibility, base OS choice, service contracts, ISO, install/update/recovery and hardware evidence.
+
+The active browser/PWA productivity MVP remains the near-term plan of record; this installed-OS program does not displace issue #37 acceptance.

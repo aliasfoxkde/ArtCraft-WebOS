@@ -38,3 +38,11 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 Every substantial task record includes objective, source issue/PR, scope/non-goals, owner, dependencies, public behavior seam, TDD cases, acceptance criteria, evidence and completion record. Split work into small vertical slices. Mark task status from evidence; do not mark complete because code exists or a PR is mergeable.
 
 Completed tasks graduate to history or a focused reference. Superseded tasks link to the replacement; do not silently delete useful rationale.
+
+
+## Future installed OS program
+
+- [AI-native bootable WebOS roadmap](planning/AI-NATIVE-BOOTABLE-OS-ROADMAP.md) — long-range signed ISO installation, direct boot on supported hardware, local AI inference, hardware/resource management and system recovery.
+- [AI-native bootable OS task ledger](tasks/active/AI-NATIVE-BOOTABLE-OS.md) — atomic feasibility and implementation gates.
+
+The browser/PWA MVP remains the immediate delivery target. The installed OS is long-range future scope and must not be represented as current functionality.
