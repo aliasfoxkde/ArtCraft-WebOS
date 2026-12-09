@@ -181,13 +181,62 @@ export function bridgeRequest(win, request, targetOrigin, timeoutMs = 10000) {
    apply, exportPng, exportDocument and resolves each call individually.
    The matching reply carries the same `source` string the app sets.
    Returns the reply payload on ok, throws on timeout or error reply. */
+const APP_REPLY_TYPES = {
+  ping: 'ready',
+  openDocument: 'opened',
+  apply: 'applied',
+  exportPng: 'png',
+  exportDocument: 'document',
+};
+const appRequestQueues = new WeakMap();
+const activeAppRequests = new WeakMap();
+const uncertainAppReplies = new WeakMap();
+const POST_TO_APP_TIMEOUT = 'POST_TO_APP_TIMEOUT';
+const POST_TO_APP_CANCELED = 'POST_TO_APP_CANCELED';
+
+export function resetPostToAppState(frame) {
+  if (!frame || (typeof frame !== 'object' && typeof frame !== 'function')) return;
+  for (const cancel of activeAppRequests.get(frame) ?? []) cancel();
+  activeAppRequests.delete(frame);
+  appRequestQueues.delete(frame);
+  uncertainAppReplies.delete(frame);
+}
+
 export function postToApp(frame, request, source, timeoutMs = 15000) {
+  const expectedReplyType = APP_REPLY_TYPES[request?.type];
+  const queueKey = expectedReplyType ?? request?.type;
+  if (!frame || (typeof frame !== 'object' && typeof frame !== 'function')) {
+    return Promise.reject(new TypeError('postToApp requires an iframe'));
+  }
+  if (expectedReplyType && uncertainAppReplies.get(frame)?.has(expectedReplyType)) {
+    return Promise.reject(new Error(`${source} ${expectedReplyType} timed out; reload the app before retrying`));
+  }
+  let frameQueues = appRequestQueues.get(frame);
+  if (!frameQueues) {
+    frameQueues = new Map();
+    appRequestQueues.set(frame, frameQueues);
+  }
+  const previous = frameQueues.get(queueKey);
+  const dispatch = () => sendAppRequest(frame, request, source, timeoutMs, expectedReplyType);
+  const pending = previous ? previous.catch((error) => {
+    if (error?.code === POST_TO_APP_TIMEOUT || error?.code === POST_TO_APP_CANCELED) throw error;
+  }).then(dispatch) : dispatch();
+  const tracked = pending.finally(() => {
+    if (frameQueues.get(queueKey) === tracked) frameQueues.delete(queueKey);
+    if (frameQueues.size === 0 && appRequestQueues.get(frame) === frameQueues) appRequestQueues.delete(frame);
+  });
+  frameQueues.set(queueKey, tracked);
+  return tracked;
+}
+
+function sendAppRequest(frame, request, source, timeoutMs, expectedReplyType) {
   const requestId = `req-${globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)}`;
   const targetOrigin = new URL(frame.src, window.location.href).origin;
   const targetWindow = frame.contentWindow;
   let timer;
   let resolve;
   let reject;
+  let cancel;
   const handler = { current: null };
   const clear = () => {
     clearTimeout(timer);
@@ -196,7 +245,9 @@ export function postToApp(frame, request, source, timeoutMs = 15000) {
   handler.current = (event) => {
     if (event.source !== targetWindow || event.origin !== targetOrigin) return;
     const r = event.data;
-    if (!r || r.source !== source || r.requestId !== requestId) return;
+    if (!r || r.source !== source) return;
+    if (r.requestId !== requestId
+      && !(expectedReplyType && r.requestId === undefined && r.type === expectedReplyType)) return;
     clear();
     if (r.ok === false) reject(new Error(r.error ?? `${source} error`));
     else resolve(r);
@@ -204,8 +255,31 @@ export function postToApp(frame, request, source, timeoutMs = 15000) {
   return new Promise((res, rej) => {
     resolve = res;
     reject = rej;
-    timer = setTimeout(() => { clear(); reject(new Error(`postToApp timeout (${source})`)); }, timeoutMs);
+    const active = activeAppRequests.get(frame) ?? new Set();
+    active.add(cancel = () => {
+      clear();
+      const error = new Error(`postToApp canceled (${source}); iframe reloaded`);
+      error.code = POST_TO_APP_CANCELED;
+      reject(error);
+    });
+    activeAppRequests.set(frame, active);
+    timer = setTimeout(() => {
+      clear();
+      const error = new Error(`postToApp timeout (${source})`);
+      error.code = POST_TO_APP_TIMEOUT;
+      if (expectedReplyType) {
+        const uncertain = uncertainAppReplies.get(frame) ?? new Set();
+        uncertain.add(expectedReplyType);
+        uncertainAppReplies.set(frame, uncertain);
+      }
+      reject(error);
+    }, timeoutMs);
     window.addEventListener('message', handler.current);
     targetWindow.postMessage({ source: 'webos-host', requestId, ...request }, targetOrigin);
-  }).finally(clear);
+  }).finally(() => {
+    clear();
+    const active = activeAppRequests.get(frame);
+    active?.delete(cancel);
+    if (active?.size === 0) activeAppRequests.delete(frame);
+  });
 }

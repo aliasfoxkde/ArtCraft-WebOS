@@ -1,6 +1,9 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { fileGet, filePut, fileDel, fileList } from '../os/db.js';
-import { appOrigin, appSource, appBytePayload, isValidAppEvent, validateAppEnvelope, handleBridge, postToApp } from '../os/bridge.js';
+import {
+  appOrigin, appSource, appBytePayload, isValidAppEvent, validateAppEnvelope,
+  handleBridge, postToApp, resetPostToAppState,
+} from '../os/bridge.js';
 import { useOS } from '../os/state.jsx';
 
 /* FireCraft autosave: after each 'applied' reply, debounce and save the
@@ -11,7 +14,6 @@ const AUTOSAVE_KEY = 'webos.firecraft.autosave';
 const AUTOSAVE_PATH = '/Apps/firecraft/autosave.fw.png';
 const FIRECRAFT_PING_ATTEMPTS = 10;
 const FIRECRAFT_PING_RETRY_DELAY_MS = 500;
-const FIRECRAFT_PING_TIMEOUT_MS = FIRECRAFT_PING_RETRY_DELAY_MS * 3;
 let _debounceTimer = null;
 
 export function firecraftAutosave(frame, source = 'firecraft') {
@@ -55,7 +57,6 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
   const frameLoaded = useRef(false);
   const bridgeListenerReady = useRef(false);
   const firecraftReadyReceived = useRef(false);
-  const firecraftPingAcknowledged = useRef(false);
   const firecraftRestoreStarted = useRef(false);
   const firecraftPingGeneration = useRef(0);
   const os = useOS();
@@ -64,42 +65,42 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
   const expectedSource = appSource(app);
   const pingLoadedFireCraft = useCallback(() => {
     if (!frameLoaded.current || !bridgeListenerReady.current
-      || (firecraftReadyReceived.current && firecraftPingAcknowledged.current)
+      || firecraftReadyReceived.current
       || !embed || !bridgeEnabled || expectedSource !== 'firecraft') return;
     const generation = ++firecraftPingGeneration.current;
     const frameAtStart = frame.current;
     const handshake = async () => {
-      // FireCraft may finish WASM startup after the iframe load event. Retry
-      // until both the correlated reply and ready notification arrive, with a fixed budget.
+      // FireCraft may finish WASM startup after iframe load. Its documented
+      // ready reply is an uncorrelated notification, so readiness is validated
+      // by the exact iframe window and origin in onMsg rather than requestId.
       for (let attempt = 0; attempt < FIRECRAFT_PING_ATTEMPTS
         && generation === firecraftPingGeneration.current
-        && !(firecraftReadyReceived.current && firecraftPingAcknowledged.current); attempt += 1) {
+        && !firecraftReadyReceived.current; attempt += 1) {
         frameAtStart.dataset.firecraftPingAttempts = String(attempt + 1);
         try {
-          await postToApp(frameAtStart, { type: 'ping' }, expectedSource, FIRECRAFT_PING_TIMEOUT_MS);
-          if (generation !== firecraftPingGeneration.current || frame.current !== frameAtStart) return;
-          firecraftPingAcknowledged.current = true;
-          frameAtStart.dataset.firecraftPingAcknowledged = 'true';
-          if (firecraftReadyReceived.current) return;
+          const origin = appOrigin(app.url);
+          if (!origin || !frameAtStart.contentWindow) return;
+          frameAtStart.contentWindow.postMessage({ source: 'webos-host', type: 'ping' }, origin);
         } catch {
-          // Retry while waiting for FireCraft's separate ready notification.
+          // Retry while waiting for FireCraft's validated ready notification.
         }
-        if (attempt < FIRECRAFT_PING_ATTEMPTS - 1
-          && !(firecraftReadyReceived.current && firecraftPingAcknowledged.current)) {
+        if (generation !== firecraftPingGeneration.current || frame.current !== frameAtStart
+          || firecraftReadyReceived.current) return;
+        if (attempt < FIRECRAFT_PING_ATTEMPTS - 1) {
           await new Promise((resolve) => setTimeout(resolve, FIRECRAFT_PING_RETRY_DELAY_MS));
         }
       }
     };
     void handshake();
-  }, [embed, bridgeEnabled, expectedSource]);
+  }, [app.url, embed, bridgeEnabled, expectedSource]);
   const handleLoad = (event) => {
     onLoaded?.(event);
+    resetPostToAppState(frame.current);
     frameLoaded.current = true;
     firecraftReadyReceived.current = false;
-    firecraftPingAcknowledged.current = false;
     firecraftRestoreStarted.current = false;
     if (frame.current) {
-      delete frame.current.dataset.firecraftPingAcknowledged;
+      delete frame.current.dataset.firecraftReadyReceived;
       frame.current.dataset.firecraftPingAttempts = '0';
     }
     pingLoadedFireCraft();
@@ -119,7 +120,8 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
         if (envelope.type === 'applied') firecraftAutosave(frame.current, expectedSource);
         if (envelope.type === 'ready' && envelope.ok === true) {
           firecraftReadyReceived.current = true;
-          if (firecraftPingAcknowledged.current) firecraftPingGeneration.current += 1;
+          if (frame.current) frame.current.dataset.firecraftReadyReceived = 'true';
+          firecraftPingGeneration.current += 1;
           if (!firecraftRestoreStarted.current) {
             firecraftRestoreStarted.current = true;
             firecraftRestore(frame.current, args?.path, expectedSource);

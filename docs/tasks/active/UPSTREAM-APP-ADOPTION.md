@@ -41,6 +41,27 @@ Keep a curated, evidence-backed queue of upstream apps that may fit WebOS. Avoid
 
 ### Refresh — 2026-12-08
 
+#### FireCraft bridge contract fix — 2026-12-08
+
+The pinned upstream v0.3.18 source and `docs/WEBOS.md` document `ready`,
+`opened`, `applied`, `png` and `document` replies without `requestId`. The
+shell had required that field for every `postToApp` response, so document
+restore/export could time out despite a valid reply. The shell now accepts a
+missing request ID only when the reply type matches the request's documented
+response type; replies with a conflicting ID remain rejected. Same-type requests
+to one iframe are serialized. If an uncorrelated request times out, further
+requests of that type wait for an iframe reload to avoid accepting a late reply.
+Exact iframe window, origin and app source checks remain required. FireCraft ping readiness
+uses the same validated ready notification and a bounded retry loop.
+
+Regression tests prove both acceptance of a documented uncorrelated reply and
+rejection of a wrong reply type. Full local `npm run ci` passed (106 files,
+1,706 tests; coverage 98.77/94.86/98.99/99.86); production build and 10
+packaging tests passed. Local full Chromium/CDP sweep stalled after confirming
+the FireCraft host is reachable and was stopped; this is recorded as an
+unverified local E2E result, not a pass. The implementation must still pass
+the current exact-head GitHub CI/E2E and CodeQL checks before merge. Standards and Spec reviews found no remaining bridge findings after queue serialization and reload-cancellation regressions.
+
 PR #90 merged at `7b9916e469a4ec1526692f5fd7c92a914ef8efb0`. PR #93 is synchronized with current `main`. At this 2026-12-08 snapshot, head `55080db37dde0df4fb90d11cf4261288647a631a` completed CI run `48195849762` with only FireCraft launch-ready/open-with failing (35/37 phases); CodeQL `48195849224` passed. The previous exact-head run `48193267636` had the same two E2E failures; CodeQL `48193267621` passed. After PR #93 eventually merges, run and verify main CI/CodeQL before creating a release tag. The canonical FireCraft upstream is `aliasfoxkde/FireCraft` (`isFork: false`), v0.3.18. Production JavaScript/WASM/service-worker hashes match the official ZIP; Chromium confirms the app renders and CDP confirms the host ping reaches the iframe without an outbound reply. This was filed as [FireCraft issue #248](https://github.com/aliasfoxkde/FireCraft/issues/248). Paint.RS remains `embed: false` pending a WebOS shell E2E interaction. The earlier local HTTP 401s applied to the local API-token environment variable before the separate active build token was tested and synced to the GitHub secret. At 00:32 UTC the Pages project and remote `craftweb` write/delete preflight passed; no WebOS production deployment has run. No maintainer requests have yet been filed for the separate no-Web/WASM candidate queue.
 
 

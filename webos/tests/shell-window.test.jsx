@@ -407,58 +407,62 @@ describe('EmbedFrame', () => {
     expect(onLoaded).toHaveBeenCalledOnce();
   });
 
-  it('keeps retrying until the correlated reply even when ready arrives first', async () => {
-    const app = APP_INDEX.find((entry) => entry.id === 'firecraft');
-    const onMessage = vi.fn();
-    localStorage.setItem('webos.firecraft.autosave', 'false');
-    const c = mount(<EmbedFrame app={app} onMessage={onMessage} />);
-    const frame = c.container.querySelector('iframe');
-    const appWindow = { postMessage: vi.fn() };
-    Object.defineProperty(frame, 'contentWindow', { configurable: true, value: appWindow });
-    const dispatchReady = () => {
-      const ready = new MessageEvent('message', {
-        data: { source: 'firecraft', type: 'ready', ok: true },
-        origin: 'https://firecraft-web.pages.dev',
+  it('accepts the validated ready notification without requiring a correlated ping reply', async () => {
+    vi.useFakeTimers();
+    try {
+      const app = APP_INDEX.find((entry) => entry.id === 'firecraft');
+      const onMessage = vi.fn();
+      localStorage.setItem('webos.firecraft.autosave', 'false');
+      const c = mount(<EmbedFrame app={app} onMessage={onMessage} />);
+      const frame = c.container.querySelector('iframe');
+      const dispatchReady = () => {
+        const ready = new MessageEvent('message', {
+          data: { source: 'firecraft', type: 'ready', ok: true },
+          origin: 'https://firecraft-web.pages.dev',
+        });
+        Object.defineProperty(ready, 'source', { value: appWindow });
+        window.dispatchEvent(ready);
+      };
+      const appWindow = { postMessage: vi.fn(() => dispatchReady()) };
+      Object.defineProperty(frame, 'contentWindow', { configurable: true, value: appWindow });
+      await act(async () => {
+        fireEvent.load(frame);
+        await vi.advanceTimersByTimeAsync(2200);
       });
-      Object.defineProperty(ready, 'source', { value: appWindow });
-      window.dispatchEvent(ready);
-    };
-    const postToApp = vi.spyOn(await import('../src/os/bridge.js'), 'postToApp')
-      .mockImplementationOnce(() => {
-        dispatchReady();
-        return Promise.reject(new Error('FireCraft has not completed the correlated reply yet'));
-      })
-      .mockImplementationOnce(() => Promise.resolve({ ok: true, requestId: 'correlated-test-reply' }));
 
-    await act(async () => {
-      fireEvent.load(frame);
-      await new Promise((resolve) => setTimeout(resolve, 600));
-    });
-
-    expect(postToApp).toHaveBeenCalledTimes(2);
-    expect(postToApp).toHaveBeenLastCalledWith(frame, { type: 'ping' }, 'firecraft', 1500);
-    expect(frame.dataset.firecraftPingAcknowledged).toBe('true');
-    expect(frame.dataset.firecraftPingAttempts).toBe('2');
-    expect(onMessage).toHaveBeenCalledWith(expect.objectContaining({ type: 'ready', ok: true }), frame);
-    postToApp.mockRestore();
+      expect(appWindow.postMessage).toHaveBeenCalledTimes(1);
+      expect(appWindow.postMessage).toHaveBeenCalledWith(
+        { source: 'webos-host', type: 'ping' },
+        'https://firecraft-web.pages.dev',
+      );
+      expect(frame.dataset.firecraftPingAttempts).toBe('1');
+      expect(frame.dataset.firecraftReadyReceived).toBe('true');
+      expect(onMessage).toHaveBeenCalledWith(expect.objectContaining({ type: 'ready', ok: true }), frame);
+      c.unmount();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
-  it('ignores a correlated ping reply after its iframe unmounts', async () => {
-    const app = APP_INDEX.find((entry) => entry.id === 'firecraft');
-    localStorage.setItem('webos.firecraft.autosave', 'false');
-    const c = mount(<EmbedFrame app={app} />);
-    const frame = c.container.querySelector('iframe');
-    let resolvePing;
-    const postToApp = vi.spyOn(await import('../src/os/bridge.js'), 'postToApp')
-      .mockImplementationOnce(() => new Promise((resolve) => { resolvePing = resolve; }));
+  it('stops FireCraft ping retries when its iframe unmounts', async () => {
+    vi.useFakeTimers();
+    try {
+      const app = APP_INDEX.find((entry) => entry.id === 'firecraft');
+      localStorage.setItem('webos.firecraft.autosave', 'false');
+      const c = mount(<EmbedFrame app={app} />);
+      const frame = c.container.querySelector('iframe');
+      const appWindow = { postMessage: vi.fn() };
+      Object.defineProperty(frame, 'contentWindow', { configurable: true, value: appWindow });
 
-    fireEvent.load(frame);
-    expect(postToApp).toHaveBeenCalledOnce();
-    c.unmount();
-    await act(async () => { resolvePing({ ok: true, requestId: 'late-reply' }); });
+      fireEvent.load(frame);
+      expect(appWindow.postMessage).toHaveBeenCalledTimes(1);
+      c.unmount();
+      await act(async () => { await vi.runAllTimersAsync(); });
 
-    expect(frame.dataset.firecraftPingAcknowledged).toBeUndefined();
-    postToApp.mockRestore();
+      expect(appWindow.postMessage).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('stops FireCraft ping retries at the configured bound', async () => {
@@ -468,17 +472,16 @@ describe('EmbedFrame', () => {
       localStorage.setItem('webos.firecraft.autosave', 'false');
       const c = mount(<EmbedFrame app={app} />);
       const frame = c.container.querySelector('iframe');
-      const postToApp = vi.spyOn(await import('../src/os/bridge.js'), 'postToApp')
-        .mockRejectedValue(new Error('FireCraft did not acknowledge ping'));
+      const appWindow = { postMessage: vi.fn() };
+      Object.defineProperty(frame, 'contentWindow', { configurable: true, value: appWindow });
 
       await act(async () => {
         fireEvent.load(frame);
         await vi.runAllTimersAsync();
       });
 
-      expect(postToApp).toHaveBeenCalledTimes(10);
-      expect(frame.dataset.firecraftPingAcknowledged).toBeUndefined();
-      postToApp.mockRestore();
+      expect(appWindow.postMessage).toHaveBeenCalledTimes(10);
+      expect(frame.dataset.firecraftPingAttempts).toBe('10');
       c.unmount();
     } finally {
       vi.useRealTimers();

@@ -23,3 +23,27 @@ export function parseFirecraftReleaseMetadata({ buildInfo, versionJson } = {}) {
   }
   return validateMetadata(release?.version, release?.commit);
 }
+
+export async function fetchFirecraftReleaseMetadata(baseUrl, fetchImpl = globalThis.fetch) {
+  const errors = [];
+  for (const marker of ['BUILD-INFO.txt', 'version.json']) {
+    let response;
+    try {
+      response = await fetchImpl(new URL(marker, baseUrl), { cache: 'no-store' });
+    } catch (error) {
+      errors.push(`${marker}: ${error?.message ?? 'request failed'}`);
+      continue;
+    }
+    if (!response.ok) {
+      errors.push(`${marker}: HTTP ${response.status}`);
+      continue;
+    }
+
+    const body = await response.text();
+    return parseFirecraftReleaseMetadata(marker === 'BUILD-INFO.txt'
+      ? { buildInfo: body }
+      : { versionJson: body });
+  }
+
+  throw new Error(`FireCraft release metadata unavailable: ${errors.join('; ')}`);
+}
