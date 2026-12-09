@@ -135,3 +135,11 @@ and [session evidence](SESSIONS.md#2026-12-03--cloudflare-credential-audit).
 
 - PR #93 exact-head CI `48193267636` passed 35/37 Chromium phases; the only failures were FireCraft `ready` and open-with. CodeQL `48193267621` passed. The v0.3.18 page rendered in Chromium, and deployed JS/WASM/SW hashes matched the upstream release archive. CDP confirmed a host ping reached the iframe without an outbound response. Filed the evidence and exact-release cross-origin test request at [FireCraft issue #248](https://github.com/aliasfoxkde/FireCraft/issues/248).
 - Kept PR #93 open with auto-merge disabled. No merge, WebOS release tag, or production deployment was made. The available local Cloudflare credential could not verify access to the documented `artcraft-webos` Pages project. Physical-device certification and the opt-in pilot remain separate release acceptance work.
+
+## 2026-12-08 — exact-head and credential follow-up
+
+- Documentation-only PR #93 head `55080db37dde0df4fb90d11cf4261288647a631a` completed CI `48195849762` with only the two FireCraft bridge phases failing (35/37); CodeQL `48195849224` passed. The previous note's HTTP 401 applied to the checked local `CLOUDFLARE_API_TOKEN`; the active `CLOUDFLARE_BUILD_TOKEN` was later verified against Pages project `artcraft-webos` and remote `craftweb` write/delete. The verified token was synchronized to the repository secret `CLOUDFLARE_API_TOKEN` at 2026-12-09 00:32 UTC. No WebOS production deployment, tag or release was made.
+
+## 2026-12-08 — Cloudflare credential verification correction
+
+- Correction to the preceding session snapshot: the noted HTTP 401 applied to the local `CLOUDFLARE_API_TOKEN` variable; the active `CLOUDFLARE_BUILD_TOKEN` had not yet been tested against the WebOS Pages project/R2 bucket. The build token can see Pages project `artcraft-webos`; a zero-byte preflight object was created and deleted remotely in `craftweb`; the token was synchronized to the GitHub `CLOUDFLARE_API_TOKEN` secret at 2026-12-09 00:32 UTC. This verifies credential access, not a production deployment. CI `48195849762` remains red only on the two FireCraft bridge phases; CodeQL `48195849224` passed.

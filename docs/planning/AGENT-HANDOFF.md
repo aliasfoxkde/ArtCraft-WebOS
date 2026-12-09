@@ -1,7 +1,7 @@
 # Agent handoff — repository hygiene and remediation
 
-Status: continuation handoff; completed work and remaining follow-ups are in the dated audit<br>
-Audit snapshot: 2026-12-01<br>
+Status: continuation handoff; see the current PR, branch, and release gates below<br>
+Audit snapshot: 2026-12-08<br>
 Target: aliasfoxkde/ArtCraft-WebOS<br>
 Primary plan: REMEDIATION-HILLCLIMB.md
 
@@ -61,10 +61,11 @@ Record findings with file/line and severity. Fix blockers; record approved defer
 
 ## Remaining execution order
 
-1. Compare every remaining remote branch with main. Preserve FireCraft, Page Agent architecture, plan, sweep-hardening and MVP work until unique content has a recorded merged, migrated, or deferred disposition.
-2. Resolve the FireCraft/runtime branch's clean-checkout app-bundle provisioning, stale dependency lockfile and documentation findings; rerun full checks before proposing a PR.
-3. Verify the production site against the current main artifact after a production release is authorized; record the served bundle and service-worker version.
-4. Keep issues #13, #16, #18, #19, #21 and #37 open for their own product acceptance.
+1. PR #90 merged at `7b9916e469a4ec1526692f5fd7c92a914ef8efb0`; PR #93 is the only open PR. Its unique catalog/audit work is on `feature/playground-app-catalog`; latest completed CI snapshot is `55080db37dde0df4fb90d11cf4261288647a631a`. CI `48195849762` fails only FireCraft bridge E2E (35/37); CodeQL `48195849224` passed. The failure is tracked upstream at [FireCraft #248](https://github.com/aliasfoxkde/FireCraft/issues/248). Keep the PR open with auto-merge disabled until exact-head CI/CodeQL are green.
+2. Remote branch compare against main: `codex/ai-first-page-agent` has 10 branch-only commits (108 main-only); `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` 19 (93 main-only); `feat/mvp-01-backup-restore` 65 (95 main-only); `plan/repository-hygiene-context-graph` 31 (93 main-only); and `plan/webos-mobile-unkernel-page-agent` 18 (93 main-only). Preserve these unique branches; no remote feature branch qualifies for deletion.
+3. Cloudflare preflight now passes: the active token sees the `artcraft-webos` Pages project, remote `craftweb` object write/delete succeeded, and the token is synchronized to `CLOUDFLARE_API_TOKEN`. No release tag or production deploy should be attempted until FireCraft E2E is green.
+4. After FireCraft bridge repair and exact PR gates pass, follow the v0.1.0 release workflow, production hash checks and opt-in pilot acceptance. Physical-device certification remains outstanding.
+5. Keep issues #13, #16, #18, #19, #21 and #37 open for their own product acceptance.
 
 Wiki Home and Sidebar were published at Wiki commit `48b5bae6a1f47d08762fc7dc6c1f8d805e112a8c` after PR #58 merged. PR #58 exact-head CI/E2E and CodeQL passed (runs `46639946614` and `46639946759`).
 

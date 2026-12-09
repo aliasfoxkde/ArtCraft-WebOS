@@ -1,6 +1,6 @@
 # WebOS app experience
 
-Status: blocked before merge by the upstream FireCraft v0.3.18 cross-origin bridge (issue [#248](https://github.com/aliasfoxkde/FireCraft/issues/248)); exact-head WebOS E2E fails only `firecraft-launch-ready` and `firecraft-open-with`; do not merge or tag until fixed and the release credential is verified<br>
+Status: blocked before merge by the upstream FireCraft v0.3.18 cross-origin bridge (issue [#248](https://github.com/aliasfoxkde/FireCraft/issues/248)); exact-head WebOS E2E fails only `firecraft-launch-ready` and `firecraft-open-with`; do not merge or tag until fixed and exact-head CI/CodeQL pass<br>
 Owner: repository maintainers<br>
 Started: 2026-12-05<br>
 Source: user request to improve ArtCraft WebOS apps, desktop organization, Files, browser, mobile UX and documentation<br>
@@ -79,12 +79,17 @@ was filed with upstream in [FireCraft issue #248](https://github.com/aliasfoxkde
 requesting an exact-release cross-origin bridge smoke and alignment between
 `web/src/main.rs`, `app/src/host_client.rs`, and `docs/WEBOS.md`.
 
+The documentation-only follow-up head `55080db37dde0df4fb90d11cf4261288647a631a`
+repeated the same bridge-only E2E failures in CI `48195849762` (35/37 phases);
+CodeQL `48195849224` passed.
+
 PR #93 remains open with auto-merge disabled. Do not weaken the E2E assertion,
 merge the red gate, or create the WebOS release tag until the upstream bridge
-works and exact-head CI is green. The current shell cannot verify a Cloudflare
-credential for the documented `artcraft-webos` Pages project; the WebOS
-production release credential gate is separate from the successful FireCraft
-Pages deployment. No WebOS production deployment or release was attempted.
+works and exact-head CI is green. Cloudflare preflight is now verified: the
+active build token sees the `artcraft-webos` Pages project; a temporary
+zero-byte object write/delete succeeded remotely in `craftweb`; and the token
+was synchronized to the `CLOUDFLARE_API_TOKEN` repository secret at
+2026-12-09 00:32 UTC. No WebOS production deployment or release was attempted.
 
 ### Audit refresh — 2026-12-07 (historical)
 

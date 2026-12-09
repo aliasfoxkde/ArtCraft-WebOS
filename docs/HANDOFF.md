@@ -1,9 +1,18 @@
 # Handoff index
 
 Status: active<br>
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-08
 
 ## Start or resume work
+
+Current release gate: PR [#93](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/93)
+is open on `feature/playground-app-catalog`; its previous exact-head CI failed
+only the FireCraft cross-origin bridge phases (run `48195849762`, 35/37 phases);
+CodeQL `48195849224` passed. See the [active app experience
+task](tasks/active/WEBOS-APP-EXPERIENCE.md), [upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md),
+and [current handoff](planning/AGENT-HANDOFF.md). Do not merge, tag, or deploy
+until the FireCraft bridge and exact-head checks are verified. Cloudflare
+Pages/R2 credential preflight now passes.
 
 1. Read repository root AGENTS.md.
 2. Read [the agent handoff](planning/AGENT-HANDOFF.md) for the current remediation branch/task.

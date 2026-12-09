@@ -13,15 +13,23 @@ This plan is a task ledger, not another live GitHub status database. GitHub is a
 ### 2026-12-08 safeguards and release refresh
 
 The active `Safeguards` ruleset (ID `26216868`) currently requires a pull
-request, linear history, deletion/non-fast-forward protection, and the full
-`webos — lint, test, coverage gate, contrast audit, build, e2e` status. CodeQL
-runs separately but is not a required ruleset status. Separate code-scanning,
-code-quality, dedicated coverage-restriction and automatic Copilot-review
-rules are disabled. PR #90 remains open; its exact-head run `48019123879`
-passed lint, Aegis, docs coverage, contrast, tests/coverage and build, then
-failed E2E in both FireCraft bridge phases (35/37; zero page errors). CodeQL
-passed. Production and latest release remain v3.25.0; no release or deployment
-is authorized by a red required CI gate. See the [current session receipt](SESSIONS.md#2026-12-08--guard-and-release-preflight).
+request, linear history, and deletion/non-fast-forward protection. Required
+status checks are absent; separate code-scanning, code-quality, dedicated
+coverage-restriction and automatic Copilot-review rules are disabled. PR #90
+has since merged at `7b9916e469a4ec1526692f5fd7c92a914ef8efb0`. PR #93 is the
+only open PR, at `55080db37dde0df4fb90d11cf4261288647a631a`; exact-head docs
+CI run `48195849762` failed only both FireCraft bridge phases (35/37), while
+CodeQL `48195849224` passed. The preceding code-bearing head `dd6a249` had the
+same result. The v0.3.18 deployed app renders, but its
+cross-origin bridge has no outbound reply; upstream issue [FireCraft #248](https://github.com/aliasfoxkde/FireCraft/issues/248)
+tracks the fix. Production WebOS and the latest GitHub release remain v3.25.0.
+No WebOS release/deploy was attempted because the exact browser gate is red.
+Cloudflare Pages project access and remote `craftweb` write/delete are now
+verified, and the active token is synchronized to the repository secret.
+See the [2026-12-08 session receipt](SESSIONS.md#2026-12-08--release-and-upstream-app-continuation).
+This refresh supersedes the earlier 2026-12-07 note below that Pages/R2 write
+permission was unverified; the checks above prove project visibility and a
+temporary object write/delete, but do not prove a production deployment.
 
 ## Current evidence
 
