@@ -5,19 +5,16 @@ Last reviewed: 2026-12-08
 
 ## Start or resume work
 
-Current release gate: PR [#93](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/93)
-is open on `feature/playground-app-catalog`. A local fix aligns FireCraft's
-documented reply types with the shell bridge and preserves exact iframe source
-and origin validation. It has passed local CI, build and packaging tests; the
-full local Chromium/CDP sweep stalled and is not considered verified. Push the
-fix, inspect exact-head CI/E2E and CodeQL, then follow the [release
-procedure](development/release.md) only after all required gates pass. See the
-[upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md) and [current
-handoff](planning/AGENT-HANDOFF.md). No merge, tag or production deployment has
-been performed for this fix. Latest exact-head run `48230829961` on
-`7da84b5` passed 35/37 E2E phases; both failures are from upstream FireCraft
-emitting no bridge replies. CodeQL `48230829867` passed. Keep PR #93 open until
-the upstream response is fixed and the full browser gate passes.
+PR [#93](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/93) was merged by
+the maintainer at `5e6dbcc`. The merged code passed local CI, build and
+packaging tests; exact-head and post-merge CI both fail only the two FireCraft
+bridge phases (35/37 E2E phases, zero page errors). CodeQL passed on both
+heads. Chromium confirms upstream FireCraft v0.3.18 renders and receives the
+host ping, but emits no `ready` or `opened` response. Release and production
+deployment are blocked until that upstream behavior is corrected and the
+browser gate passes. See the [upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md)
+and [current handoff](planning/AGENT-HANDOFF.md). No release or production
+deployment has been made.
 
 1. Read repository root AGENTS.md.
 2. Read [the agent handoff](planning/AGENT-HANDOFF.md) for the current remediation branch/task.

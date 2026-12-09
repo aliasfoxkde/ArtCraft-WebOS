@@ -32,7 +32,7 @@ Keep a curated, evidence-backed queue of upstream apps that may fit WebOS. Avoid
 - [x] Add OBS Studio Rust to the support-request queue with its native-only latest release evidence.
 - [x] Add a repeatable audit script that emits JSON and does not mutate repositories or app registrations.
 - [ ] Verify Paint.RS through the WebOS Store and iframe in browser E2E.
-- [ ] Pass current exact-head CI and merge PR #93; the latest completed exact-head run failed only the FireCraft bridge phases. PR #90 has since merged; the WebOS main run must be refreshed after the PR merge.
+- [ ] Pass post-merge WebOS CI/E2E; PR #93 was merged by the maintainer at `5e6dbcc`, but main CI `48230895190` still fails only the two FireCraft bridge phases (35/37); CodeQL `48230895188` passed.
 - [ ] File maintainer requests for selected no-Web/WASM candidates and record issue links.
 - [ ] Re-audit release assets and hosted URLs before any additional app enters the Store.
 - [ ] Revisit default-app eligibility only after separate product review and browser evidence.
@@ -71,7 +71,10 @@ reviews found no remaining findings in the WebOS bridge implementation.
 Exact-head CI first exposed ten Aegis fingerprints shifted by the edited lines;
 pinned v0.6.6 rescan found 1,508 findings before and after with an empty
 semantic diff, so the generated baseline was refreshed using the documented
-process.
+process. The maintainer then merged PR #93 at `5e6dbcc`. Post-merge main CI
+`48230895190` reproduced only the same two FireCraft failures; post-merge
+CodeQL `48230895188` passed. The follow-up exact-head evidence is committed as
+`7f698d6` on the former feature branch, not on `main`.
 
 PR #90 merged at `7b9916e469a4ec1526692f5fd7c92a914ef8efb0`. PR #93 is synchronized with current `main`. At this 2026-12-08 snapshot, head `55080db37dde0df4fb90d11cf4261288647a631a` completed CI run `48195849762` with only FireCraft launch-ready/open-with failing (35/37 phases); CodeQL `48195849224` passed. The previous exact-head run `48193267636` had the same two E2E failures; CodeQL `48193267621` passed. After PR #93 eventually merges, run and verify main CI/CodeQL before creating a release tag. The canonical FireCraft upstream is `aliasfoxkde/FireCraft` (`isFork: false`), v0.3.18. Production JavaScript/WASM/service-worker hashes match the official ZIP; Chromium confirms the app renders and CDP confirms the host ping reaches the iframe without an outbound reply. This was filed as [FireCraft issue #248](https://github.com/aliasfoxkde/FireCraft/issues/248). Paint.RS remains `embed: false` pending a WebOS shell E2E interaction. The earlier local HTTP 401s applied to the local API-token environment variable before the separate active build token was tested and synced to the GitHub secret. At 00:32 UTC the Pages project and remote `craftweb` write/delete preflight passed; no WebOS production deployment has run. No maintainer requests have yet been filed for the separate no-Web/WASM candidate queue.
 
