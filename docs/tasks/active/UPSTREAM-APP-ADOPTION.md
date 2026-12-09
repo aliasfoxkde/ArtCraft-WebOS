@@ -39,6 +39,11 @@ Keep a curated, evidence-backed queue of upstream apps that may fit WebOS. Avoid
 
 ## Evidence and next actions
 
+### Refresh — 2026-12-08
+
+The active PR #93 is being synchronized with current `main`; its earlier CI receipt predates the FireCraft marker correction. The canonical FireCraft upstream is `aliasfoxkde/FireCraft` (`isFork: false`), now at v0.3.18. The exact release Web ZIP was verified against the upstream release checksum and deployed to the existing Pages project; browser CI must rerun before the PR can be accepted. Paint.RS remains `embed: false` pending a WebOS shell E2E interaction. No upstream feature tickets were filed; choosing and sending maintainer requests remains an explicit follow-up decision.
+
+
 - Browser automation opened the maintainer-linked Paint.RS page; its UI reports `v0.8.0`, shows the app canvas and has a single blocked Cloudflare telemetry beacon in console output.
 - The browser route response has no CSP or X-Frame-Options header. A local WebOS E2E run started Chromium but stalled before its first phase/screenshot; iframe launch in the shell is not yet claimed as verified.
 - Follow-up Playwright inspection of `https://firecraft-web.pages.dev/` confirmed the editor canvas loads but emitted no `source: "firecraft"` lifecycle messages during a 20-second embedded run and did not answer a shell `exportDocument` message. The hosted FireCraft bridge is incompatible with WebOS; its source-versus-deployment cause is not established. The same required E2E phases fail on PR #93 (`47944314256`), PR #90, and the current `main` CI run (`47793835115`). Keep the check blocking until the supported bridge works or its product behavior is explicitly redesigned.

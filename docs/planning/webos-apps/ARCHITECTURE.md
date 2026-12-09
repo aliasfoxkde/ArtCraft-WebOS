@@ -20,6 +20,7 @@ webos/src/
 │                             properties dialog, widget sidebar, mobile drawer, deep links
 ├── styles.css                shell chrome only (desktop, windows, taskbar, popups)
 ├── os/                       OS core — no UI
+│   ├── keyboard.js           keyboard event compatibility helpers (IME composition)
 │   ├── registry.js           app data: external defaults, store apps, plugin manifests,
 │   │                         VIRTUAL_APPS (store/settings singletons); every row carries
 │   │                         description/developer/category/rating
@@ -70,8 +71,8 @@ webos/src/
     ├── components.js         component barrel (imported by shell/Window.jsx)
     ├── browser/   Chromium-style tabs + history + address bar (tabs.js urls.js
     │              BrowserApp.jsx);
-    │              four-mode render stack — embed / direct frame / same-origin
-    │              Pages-Function proxy / honest hand-off (see BROWSER.md)
+    │              official embeds, permitted cross-origin frames, and
+    │              honest external hand-off (see docs/architecture/browser.md)
     ├── terminal/  { manifest.js, Terminal.jsx }
     ├── video/     { manifest.js, VideoApp.jsx }
     ├── files/     virtual-disk file manager (list/upload/rename/delete, device view
@@ -92,6 +93,10 @@ webos/src/
     │   ├── manifest.js api.js (geocode + forecast + WMO map) WeatherApp.jsx
     │   └── WxIcon.jsx      SVG glyphs — own module so the sidebar doesn't pull
     │                        the app chunk into the shell bundle
+    ├── camera/       Camera.jsx + manifest.js
+    ├── recorder/     Recorder.jsx + manifest.js
+    ├── media-capture/ MediaCapture.jsx + media-capture.css — user-triggered
+    │                   camera stills and microphone recordings saved locally
     └── calculator/
         ├── manifest.js
         ├── Calculator.jsx    mode tabs + provider
@@ -210,12 +215,18 @@ set of files on disk, so a new module cannot land undocumented and a
 deleted one cannot leave a stale row. Per-area detail lives in the
 sections above and below; this index is the complete file-level map.
 
-- `src/App.jsx` — desktop root: window list, icon drag-reorder, context menus, properties dialog, widget sidebar, mobile drawer, deep links
+- `src/App.jsx` — desktop root: multi-screen layout, window list, per-screen icon drag-reorder, context menus, properties dialog, widget sidebar, mobile shell, screen dots/top search, deep links
 - `src/main.jsx` — Vite entry: mounts the desktop into #root under the root ErrorBoundary
 - `src/styles.css` — shell chrome stylesheet (desktop, windows, taskbar, popups, persona skins); the desktop label block is parsed by tests/contrast-audit.test.js
 - `src/version.js` — single VERSION constant shown in the UI (bump alongside package.json and public/sw.js)
 - `src/apps/components.js` — React component map for bundled plugins, keyed by app id — kept separate from manifests.js so the registry can import app data without pulling the component graph
 - `src/apps/manifests.js` — bundled plugin manifests (data only, no React), merged into the registry
+- `src/apps/camera/Camera.jsx` — camera UI wrapper for locally saved still capture
+- `src/apps/camera/manifest.js` — Camera plugin metadata with app identity, icon and window size
+- `src/apps/media-capture/MediaCapture.jsx` — user-triggered camera/microphone capture, local file save, permission errors and transcript captions
+- `src/apps/media-capture/media-capture.css` — responsive layout and controls for camera and recorder views
+- `src/apps/recorder/Recorder.jsx` — Voice Recorder UI wrapper for local audio capture
+- `src/apps/recorder/manifest.js` — Voice Recorder plugin metadata with app identity and window size
 - `src/apps/browser/BrowserApp.jsx` — browser window UI: tabs, per-site embed classification, history, reload
 - `src/apps/browser/manifest.js` — Browser plugin manifest (id, name, icon, default window size)
 - `src/apps/browser/tabs.js` — pure tab/window reducer (open/close/activate, per-tab history, mode overrides) unit-tested without a DOM
@@ -297,11 +308,16 @@ sections above and below; this index is the complete file-level map.
 - `src/apps/weather/manifest.js` — Weather plugin manifest (id, name, icon, default window size)
 - `src/apps/weather/weather.css` — Weather window styles (theme tokens only)
 - `src/os/LensFilters.jsx` — SVG filter chain that renders the lens displacement maps for the Liquid Glass refraction
+- `src/os/notifications.js` — in-shell notification log (persisted, capped, no analytics); apps dispatch via `webos:notify`
+- `src/os/screens.js` — desktop screens: per-screen ordered icon lists, multi-screen migration/add/remove, Home 1..N naming
+- `src/os/sensors.js` — honest device status readers (battery/network/clock) — null when the browser doesn't expose the API
 - `src/os/bridge.js` — postMessage app-storage bridge (private /Apps/<id>/ folders) and the dev-driver bridge (evalAsync envelope, screenshots)
 - `src/os/backup.js` — validates schema-v1 user backups, hashes payloads, snapshots approved WebOS state, and rolls back failed restores
 - `src/os/db.js` — IndexedDB virtual disk (fileGet/filePut/fileList/…) shared by Files, Terminal and the bridge
 - `src/os/format.js` — shared byte/duration/number formatting helpers
+- `src/os/keyboard.js` — keyboard event compatibility helpers, including IME-safe Enter handling
 - `src/os/lens.js` — pure lens displacement-map math (SDF shapes, band neutrality, stable filter ids)
+- `src/os/pointerInput.js` — PointerEvent samples, coalesced pen input, and radial direction selection
 - `src/os/personas.js` — persona registry (id → theme preset + accent + taskbar side), applied to <body data-persona>
 - `src/os/registry.js` — app data: external defaults, store rows, plugin manifests, VIRTUAL_APPS singletons; every row carries description/developer/category/rating
 - `src/os/snap.js` — snap zones (edge halves, corner quarters, top maximize) and Meta+arrow tiling rectangles
@@ -315,6 +331,17 @@ sections above and below; this index is the complete file-level map.
 - `src/shell/Calendar.jsx` — tray calendar popup (month navigation, today highlight, day selection)
 - `src/shell/CompositeWallpaper.jsx` — renders the composited wallpaper layer from wpcompose specs (base, pattern, effect, floats)
 - `src/shell/ContextMenu.jsx` — global right-click system (data-cm="kind:arg" targets; the item builder is read at dispatch time via a ref mirror)
+- `src/shell/Discover.jsx` — Discover drawer (right): weather (honest fetch), storage, recents, coming-soon tiles
+- `src/shell/Drawers.jsx` — top/bottom drawers shell + QuickSettings (volume, fullscreen, theme) + QuickApps (recent apps)
+- `src/shell/EdgeSwipes.jsx` — document-level mobile gesture layer (edge swipes → drawers, horizontal swipe → screen switch)
+- `src/shell/MobileNav.jsx` — mobile bottom navigation (back / home / apps / switcher) with Android-like go-home semantics
+- `src/shell/NotesAI.jsx` — Notes & AI drawer (left): recent notes + honest AI-chat tile (no fake model)
+- `src/shell/NotificationPanel.jsx` — notification dropdown (persisted, per-item removal, clear-all)
+- `src/shell/RadialWheel.jsx` — accessible Home long-press action wheel for mobile and pen input
+- `src/shell/RecentApps.jsx` — mobile switcher overlay (open windows, tap to focus + restore, close to kill)
+- `src/shell/ScreenDots.jsx` — desktop screen dots (one per Home screen + add)
+- `src/shell/StatusBar.jsx` — mobile top status bar (clock/battery/network/bell — '—' when unavailable)
+- `src/shell/TopSearchBar.jsx` — desktop search pill (opens Start menu with search focused)
 - `src/shell/EmbedFrame.jsx` — iframe host for plugin/external apps: bridge wiring, load-timeout honesty panel, file-storage glue
 - `src/shell/ErrorBoundary.jsx` — render-crash containment: soft per-window card + hard root boundary (a rejected lazy import never blanks the desktop)
 - `src/shell/FxWallpaper.jsx` — canvas FX wallpaper layer (pointer parallax, reduced-motion gates) sharing the wallpaper slot

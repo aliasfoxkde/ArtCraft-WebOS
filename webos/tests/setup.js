@@ -13,6 +13,7 @@ import { configure } from '@testing-library/react';
 // budget already allows.
 configure({ asyncUtilTimeout: 5_000 });
 
+
 // fake-indexeddb structured-clones records with Node's structuredClone, which
 // does not recognize happy-dom's Blob — stored blobs degrade to content-less
 // plain objects and the wasi bridge's `blob.arrayBuffer()` seeding breaks.

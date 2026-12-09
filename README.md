@@ -14,7 +14,9 @@ ArtCraft WebOS is a useful prototype that runs in a modern web browser. It
 provides a desktop-like shell with windows, a taskbar, an app launcher,
 settings, and a virtual Files disk. It hosts a collection of bundled
 ArtCraft creative apps and includes a terminal with WebAssembly-based
-utilities. See the [app guide](docs/getting-started/apps.md) and
+utilities, camera capture, and a local voice recorder. The desktop groups
+apps into Office, Productivity, Design, and System folders. See the
+[app guide](docs/getting-started/apps.md) and
 [current app registry](docs/reference/craft-apps.md) for details.
 
 You can try it without installing anything at
@@ -60,7 +62,7 @@ tracks the larger direction.
 
 For the live demo, open [ArtCraft WebOS](https://artcraft-webos.pages.dev/).
 For local development, follow the [setup guide](docs/development/setup.md).
-Documentation is indexed in [`docs/README.md`](docs/README.md).
+Documentation is indexed in [`docs/README.md`](docs/README.md). See [`docs/TASKS.md`](docs/TASKS.md), [`docs/PLANNING.md`](docs/PLANNING.md), [`docs/RESEARCH.md`](docs/RESEARCH.md), [`docs/MEMORIES.md`](docs/MEMORIES.md) and [`docs/HANDOFF.md`](docs/HANDOFF.md) for focused navigation. Agent entrypoint and rules are in [`AGENTS.md`](AGENTS.md).
 
 ## Contribute
 

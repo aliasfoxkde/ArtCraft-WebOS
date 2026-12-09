@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { isImeComposing } from '../os/keyboard.js';
 import { useOS } from '../os/state.jsx';
 import { STORE_APPS } from '../os/registry.js';
 import { SECTIONS } from './Settings.jsx';
@@ -80,7 +81,7 @@ export default function StartMenu({ open, onClose, openStore, openSettings, onPo
           value={q}
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') {
+            if (e.key === 'Enter' && !isImeComposing(e)) {
               if (appHits[0]) launch(appHits[0].id);
               else if (secHits[0]) launch('settings', { initial: secHits[0].id });
             } else if (e.key === 'Escape') onClose();

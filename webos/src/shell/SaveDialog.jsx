@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import useModalFocus from './useModalFocus.js';
+import { isImeComposing } from '../os/keyboard.js';
 
 /* Shared save-as dialog for export handoffs.
    Opens a filename input over a blurred backdrop; calls onSave(filename)
@@ -74,7 +75,11 @@ export default function SaveDialog({ suggestedName, directory, format, onSave, o
               ref={inputRef}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              onKeyDown={(e) => { if (e.key === 'Enter') save(); }}
+              onKeyDown={(e) => {
+                if (e.key !== 'Enter') return;
+                e.preventDefault();
+                if (!isImeComposing(e)) save();
+              }}
               placeholder="untitled"
               spellCheck={false}
               autoComplete="off"

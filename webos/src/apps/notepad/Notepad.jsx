@@ -5,9 +5,33 @@ import { fileGet, filePut } from '../../os/db.js';
 import MarkdownView from '../editor/MarkdownView.jsx';
 import {
   loadState, persistState, createNote, updateNote, renameNote, deleteNote,
-  searchNotes, byRecency, isMdTitle, exportName,
+  searchNotes, byRecency, isMdTitle, exportName, exceedsAutosaveLimit,
 } from './notes.js';
 import './notepad.css';
+
+const registerBeforeUnload = (() => {
+  const handlers = new Set();
+  const previousHandlers = new WeakMap();
+  const dispatch = (event) => {
+    const previousResult = previousHandlers.get(window)?.call(window, event);
+    handlers.forEach((handler) => handler(event));
+    return previousResult;
+  };
+  return (handler) => {
+    if (!handlers.size) {
+      previousHandlers.set(window, Reflect.get(window, 'onbeforeunload'));
+      Reflect.set(window, 'onbeforeunload', dispatch);
+    }
+    handlers.add(handler);
+    return () => {
+      handlers.delete(handler);
+      if (!handlers.size && Reflect.get(window, 'onbeforeunload') === dispatch) {
+        Reflect.set(window, 'onbeforeunload', previousHandlers.get(window));
+        previousHandlers.delete(window);
+      }
+    };
+  };
+})();
 
 const relTime = (t) => {
   const s = Math.max(0, (Date.now() - t) / 1000);
@@ -17,16 +41,27 @@ const relTime = (t) => {
   return `${Math.floor(s / 86400)}d ago`;
 };
 
-export default function Notepad() {
+export default function Notepad({ windowId, registerCloseGuard }) {
   const [state, setState] = useState(loadState);
   const [query, setQuery] = useState('');
   const [preview, setPreview] = useState(false);
+  const [mobileNotesOpen, setMobileNotesOpen] = useState(false);
   const [status, setStatus] = useState('');
   const [confirmDel, setConfirmDel] = useState(null);
   const saveTimer = useRef(null);
+  const pendingState = useRef(null);
   const alive = useRef(true);
+  const searchRef = useRef(null);
   const taRef = useRef(null);
-  useEffect(() => () => { alive.current = false; clearTimeout(saveTimer.current); }, []);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      clearTimeout(saveTimer.current);
+      if (pendingState.current) persistState(pendingState.current);
+      pendingState.current = null;
+    };
+  }, []);
 
   const active = state.notes.find((n) => n.id === state.activeId) || state.notes[0];
   const shown = useMemo(() => searchNotes(state.notes, query).sort(byRecency), [state.notes, query]);
@@ -34,14 +69,66 @@ export default function Notepad() {
 
   const apply = useCallback((next) => {
     setState(next);
+    setStatus('');
+    pendingState.current = next;
     clearTimeout(saveTimer.current);
-    saveTimer.current = setTimeout(() => persistState(next), 400);
+    saveTimer.current = setTimeout(() => {
+      const saved = persistState(next);
+      saveTimer.current = null;
+      if (saved && pendingState.current === next) pendingState.current = null;
+      if (!alive.current) return;
+      if (saved) {
+        setStatus('Saved in this browser');
+      } else if (exceedsAutosaveLimit(next)) {
+        setStatus('Autosave failed: notes exceed the 1.5M-character limit. Shorten or export content to Files.');
+      } else {
+        setStatus('Autosave failed: browser storage rejected the write. Free storage or export this note to Files.');
+      }
+    }, 400);
+  }, []);
+
+  useEffect(() => {
+    if ((windowId === null || windowId === undefined) || !registerCloseGuard) return undefined;
+    const canClose = () => {
+      const pending = pendingState.current;
+      if (!pending) return true;
+      clearTimeout(saveTimer.current);
+      saveTimer.current = null;
+      if (persistState(pending)) {
+        pendingState.current = null;
+        setStatus('Saved in this browser');
+        return true;
+      }
+      const error = exceedsAutosaveLimit(pending)
+        ? 'Autosave failed: notes exceed the 1.5M-character limit. Shorten or export content to Files.'
+        : 'Autosave failed: browser storage rejected the write. Free storage or export this note to Files.';
+      setStatus(error);
+      if (!window.confirm(`${error}\n\nClose anyway and discard the unsaved changes?`)) return false;
+      pendingState.current = null;
+      return true;
+    };
+    return registerCloseGuard(windowId, canClose);
+  }, [windowId, registerCloseGuard]);
+
+  useEffect(() => {
+    const protectPendingEdits = (event) => {
+      const pending = pendingState.current;
+      if (!pending) return;
+      if (persistState(pending)) {
+        pendingState.current = null;
+        return;
+      }
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    return registerBeforeUnload(protectPendingEdits);
   }, []);
 
   // Focus the editor whenever the active note changes.
   useEffect(() => {
-    if (!preview) taRef.current?.focus();
-  }, [state.activeId, preview]);
+    if (mobileNotesOpen) searchRef.current?.focus();
+    else if (!preview) taRef.current?.focus();
+  }, [state.activeId, mobileNotesOpen, preview]);
 
   // Preview only makes sense for markdown-titled notes — derived, so renaming
   // a note out of .md while previewing drops back to the editor by itself.
@@ -51,7 +138,7 @@ export default function Notepad() {
 
   const onTitle = (e) => apply(renameNote(state, active.id, e.target.value));
 
-  const onCreate = () => apply(createNote(state));
+  const onCreate = () => { apply(createNote(state)); setMobileNotesOpen(false); };
 
   const onKey = (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
@@ -87,10 +174,11 @@ export default function Notepad() {
   const words = active?.text.trim() ? active.text.trim().split(/\s+/).length : 0;
 
   return (
-    <div className="notepad">
+    <div className={`notepad${mobileNotesOpen ? ' mobile-notes-open' : ''}`}>
       <aside className="np-side">
         <div className="np-search">
           <input
+            ref={searchRef}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -107,8 +195,14 @@ export default function Notepad() {
               aria-selected={n.id === active?.id}
               tabIndex={0}
               className={`np-item ${n.id === active?.id ? 'on' : ''}`}
-              onClick={() => { apply({ ...state, activeId: n.id }); setPreview(false); }}
-              onKeyDown={(e) => e.key === 'Enter' && apply({ ...state, activeId: n.id })}
+              onClick={() => { apply({ ...state, activeId: n.id }); setPreview(false); setMobileNotesOpen(false); }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  apply({ ...state, activeId: n.id });
+                  setPreview(false);
+                  setMobileNotesOpen(false);
+                }
+              }}
             >
               <span className="np-item-title">{n.title}</span>
               <span className="np-item-snippet">{n.text.split('\n').find((l) => l.trim()) || 'empty note'}</span>
@@ -131,13 +225,21 @@ export default function Notepad() {
 
       {active ? (
         <section className="np-main">
-          <input
-            className="np-title"
-            value={active.title}
-            onChange={onTitle}
-            aria-label="Note title"
-            placeholder="Note title"
-          />
+          <header className="np-editor-head">
+            <button
+              type="button"
+              className="np-mobile-notes"
+              onClick={() => setMobileNotesOpen(true)}
+              aria-label="Show notes"
+            >Notes</button>
+            <input
+              className="np-title"
+              value={active.title}
+              onChange={onTitle}
+              aria-label="Note title"
+              placeholder="Note title"
+            />
+          </header>
           {mdMode && (
             <div className="np-mode" role="group" aria-label="Note view">
               <button type="button" className={!showPreview ? 'on' : ''} onClick={() => setPreview(false)}>Edit</button>
@@ -158,11 +260,20 @@ export default function Notepad() {
               spellCheck
             />
           )}
-          <footer className="np-status">
+          <footer className={`np-status${status.startsWith('Autosave failed') ? ' has-error' : ''}`}>
             <span>{active.text.length} chars · {words} {words === 1 ? 'word' : 'words'}</span>
             <span className="np-spring" />
             {mdMode && <span className="np-md">markdown preview available</span>}
-            {status && <span className="np-msg">{status}</span>}
+            {status && (
+              <span
+                className={`np-msg${status.startsWith('Autosave failed') ? ' np-msg-error' : ''}`}
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                {status}
+              </span>
+            )}
             <button type="button" className="np-btn" onClick={exportToFiles} title="Copy this note into the WebOS disk (/Home)">Save to Files</button>
           </footer>
         </section>

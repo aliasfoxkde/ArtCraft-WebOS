@@ -109,7 +109,7 @@ export default function Window({ win, isOnline = navigator.onLine, reconnectEpoc
     if (Plugin) {
       return (
         <Suspense fallback={<div className="win-loading"><div className="spin" /><span>Starting {app.name}…</span></div>}>
-          <Plugin args={win.args} />
+          <Plugin args={win.args} windowId={win.id} registerCloseGuard={os.registerCloseGuard} />
         </Suspense>
       );
     }

@@ -1,7 +1,7 @@
 # Architecture index
 
 Status: active index<br>
-Last reviewed: 2026-11-30
+Last reviewed: 2026-12-07
 
 ## Product architecture
 

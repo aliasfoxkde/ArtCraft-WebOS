@@ -1,33 +1,50 @@
-# The Craft Apps
+# ArtCraft WebOS apps
 
-ArtCraft WebOS currently registers **13 independently deployed Craft applications**. They are clean-room, primarily Rust/WebAssembly creative and productivity tools. The app registry pins the deployed versions and asset hashes; the live inventory is maintained in [Craft App Registry](../reference/craft-apps.md).
+ArtCraft WebOS combines bundled local-first tools with separately deployed
+Craft applications. On first launch, the desktop groups available apps into
+Office, Productivity, Design, and System folders. Camera and Voice Recorder
+request browser permission only after the user starts capture and save chosen
+media to the local WebOS disk. Calculator includes scientific, graphing,
+programmer, converter, and history modes.
 
-| App | Parity/workflow target | Current release |
+Spotify, YouTube, ChatGPT, Discord, and SnaePlayer remain in the Store but are
+not installed as desktop defaults. Some services block iframe embedding; the
+Browser uses official embeds where available and otherwise offers an honest
+external handoff.
+
+## Craft applications
+
+| App | Focus | Current release |
 |---|---|---|
-| CADCraft | CAD and drafting | See [registry](../reference/craft-apps.md) |
-| DeckCraft | Presentations | " |
-| DesignCraft | Page layout | " |
-| EffectCraft | Motion graphics and effects | " |
-| FireCraft | Hybrid vector/bitmap web design | " |
-| GridCraft | Spreadsheets | " |
-| LightCraft | Photo library and RAW workflow | " |
-| PdfCraft | PDF documents | " |
-| PhotoCraft | Raster image editing | " |
-| SolidCraft | 3D solid modeling | " |
-| SoundCraft | Audio production | " |
-| VectorCraft | Vector illustration | " |
-| WordCraft | Word processing | " |
-
-The applications are separate products and release independently. WebOS embeds the same published web bundles where the destination permits framing; it does not absorb their source code or become their only distribution channel.
+| CADCraft | CAD and drafting | see [registry](../reference/craft-apps.md) |
+| DeckCraft | Presentations | see [registry](../reference/craft-apps.md) |
+| DesignCraft | Page layout | see [registry](../reference/craft-apps.md) |
+| EffectCraft | Motion graphics and VFX | see [registry](../reference/craft-apps.md) |
+| FireCraft | Web and screen design | see [registry](../reference/craft-apps.md) |
+| GridCraft | Spreadsheets | see [registry](../reference/craft-apps.md) |
+| LightCraft | Photo library | see [registry](../reference/craft-apps.md) |
+| PdfCraft | PDF documents | see [registry](../reference/craft-apps.md) |
+| PhotoCraft | Image editing | see [registry](../reference/craft-apps.md) |
+| SoundCraft | Audio workstation | see [registry](../reference/craft-apps.md) |
+| SolidCraft | Physics sandbox | see [registry](../reference/craft-apps.md) |
+| VectorCraft | Vector illustration | see [registry](../reference/craft-apps.md) |
+| WordCraft | Word processing | see [registry](../reference/craft-apps.md) |
 
 ## How embedding works
 
-The shell hosts a compatible app in an `EmbedFrame` (iframe). If a site blocks framing, or a network/CSP condition prevents it from loading, WebOS shows an honest open-in-browser handoff rather than trying to rewrite remote HTML under the shell's origin. Each Craft app is also independently deployed. The registry version, downloaded web asset and WASM digest are pinned by `webos/tests/registry-versions.test.js`.
-
-The external Craft catalogue is separate from WebOS's **13 bundled first-party plugins** (Browser, Calculator, Chat, Editor, Files, Notepad, Photos, Task Manager, Terminal, Video, Weather, Snippet and Cast).
+The shell hosts each app in an `EmbedFrame` (iframe). A blocked frame gets an
+honest open-in-browser handoff instead of a blank window. Craft apps currently
+use separate origins so remote app scripts do not run on the WebOS shell's
+origin. The registry pins each app version. Read the [release hosting audit](../research/CRAFT-RELEASE-HOSTING-2026-12-05.md)
+for the GitHub archive constraints and the proposed single Worker/R2 hosting
+design that can reduce Pages-project use while retaining per-app origins.
 
 New upstream candidates are tracked separately from installed apps in the [upstream app queue](../reference/upstream-app-candidates.md). A listing or released Web/WASM archive does not automatically make an app a default; candidates are reviewed for an upstream launch URL, framing, data behavior and local-first fit before an optional Store entry.
 
 ## Updating
 
-New upstream release builds are adopted through `packaging/fetch-apps.sh` and the registry/version workflow. Do not hand-edit downloaded app artifacts into the repository. Version/source/deployment details are maintained in [the registry reference](../reference/craft-apps.md) and verified by tests.
+`packaging/fetch-apps.sh` downloads published upstream web release archives,
+checks the published SHA256SUMS file when available, and unpacks builds into
+ignored directories. The WebOS consumes upstream releases and does not need a
+source fork. Registry and release pins are currently updated together; direct
+browser loading of a GitHub release ZIP is not an app-hosting mechanism.

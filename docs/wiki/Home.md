@@ -12,7 +12,18 @@ ArtCraft WebOS is a local-first browser/PWA productivity workspace built with Re
 - [Quality gates](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/development/quality.md)
 - [MVP execution plan](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/planning/MVP-EXECUTION-PLAN.md)
 - [Release process](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/development/release.md)
+- [Craft release hosting audit](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/research/CRAFT-RELEASE-HOSTING-2026-12-05.md)
 - [2026-12-01 remediation and security audit](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/research/GITHUB-STATE-AUDIT-2026-12-01.md)
+
+## Built-in apps
+
+Fresh workspaces group apps into Office, Productivity, Design, and System.
+System includes Files, Calculator, Camera, and Voice Recorder. Camera and
+recordings use browser-granted device access and save to the local WebOS disk;
+they do not upload captures. Files supports folder search, media/document type
+filters, and quick navigation to Photos, Recordings, and Documents. See the
+[app guide](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/getting-started/apps.md)
+for the current catalog and browser limits.
 
 ## Project work
 

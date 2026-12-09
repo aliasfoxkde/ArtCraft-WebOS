@@ -85,7 +85,7 @@ export const DEFAULT_APPS = [
     description: 'Layer-based motion graphics and visual effects: keyframes, effects, masks, trackers, and a GPU compositor with a render queue — a clean-room reimagining of the classic motion suite in Rust/WebAssembly.',
   },
   {
-    id: 'firecraft', name: 'FireCraft', tagline: 'Web & screen design', version: '0.2.3',
+    id: 'firecraft', name: 'FireCraft', tagline: 'Web & screen design', version: '0.3.18',
     url: 'https://firecraft-web.pages.dev/', icon: 'icons/craft/firecraft.png', accent: '#f97316', embed: true,
     developer: 'ArtCraft', category: 'Design', rating: 4.4, reviews: 37,
     description: 'Hybrid vector + bitmap canvas for web and screen design: pages, layers, vectors, live filters, slicing and smart guides, with read/write Fireworks PNG (.fw.png) documents — a clean-room reimagining of the classic web-design suite in Rust/WebAssembly.',
@@ -104,12 +104,6 @@ export const DEFAULT_APPS = [
     developer: 'CyOpsys', category: 'Productivity', rating: 4.1, reviews: 52,
     description: 'A lightweight webmail client hosted as a Worker. Connect an account and read, compose, and search mail without leaving the desktop.',
   },
-  {
-    id: 'music', name: 'SnaePlayer', tagline: 'Music player', version: '1.0',
-    url: 'https://snaeplayer.com/library/tracks', icon: 'icons/music.svg', accent: '#fb923c', embed: false,
-    developer: 'SnaePlayer', category: 'Media', rating: 4.0, reviews: 38,
-    description: 'Streaming music library and player. This one opens in its own tab — the site forbids embedding, so the OS gives it an honest launch panel.',
-  },
   // 'browser' is a bundled plugin now (src/apps/browser/) — a real tabbed
   // browser with an embed/direct rendering stack. The old entry pointed at a
   // Firefox-in-WASM experiment (browserinbrowser.pages.dev); it is retired.
@@ -117,10 +111,22 @@ export const DEFAULT_APPS = [
   // bundled Editor plugin is the OS IDE. Fork release notes document this:
   // github.com/aliasfoxkde/lapce-ide/releases/tag/v0.4.6-webos
 
-  // -- web essentials, on the desktop out of the box --
+  // -- web essentials, available from the Store --
   // All four services send X-Frame-Options/CSP frame-ancestors, so they ship
   // embed: false — the OS gives each an honest launch panel with a hand-off
   // to the Browser plugin (which plays YouTube/Spotify via official embeds).
+
+  // -- bundled plugin apps (src/apps/) --
+  ...PLUGIN_APPS,
+];
+
+export const STORE_APPS = [
+  {
+    id: 'music', name: 'SnaePlayer', tagline: 'Music player', version: '1.0',
+    url: 'https://snaeplayer.com/library/tracks', icon: 'icons/music.svg', accent: '#fb923c', embed: false,
+    developer: 'SnaePlayer', category: 'Media', rating: 4.0, reviews: 38,
+    description: 'Streaming music library and player. This one opens in its own tab — the site forbids embedding, so the OS gives it an honest launch panel.',
+  },
   {
     id: 'youtube', name: 'YouTube', tagline: 'Video streaming', version: '1.1',
     url: 'https://www.youtube.com/', icon: 'icons/youtube.svg', accent: '#f87171', embed: false,
@@ -145,12 +151,13 @@ export const DEFAULT_APPS = [
     developer: 'OpenAI', category: 'Tools', rating: 4.8, reviews: 1204,
     description: 'Conversational AI assistant for writing, coding, and research. Opens in its own tab — ChatGPT forbids embedding.',
   },
-
-  // -- bundled plugin apps (src/apps/) --
-  ...PLUGIN_APPS,
-];
-
-export const STORE_APPS = [
+  {
+    id: 'blender-web', name: 'Blender Web', tagline: '3D creation suite', version: '1.0.0',
+    url: import.meta.env.VITE_BLENDER_WEB_URL || 'https://blender-wasm.pages.dev/', releasesUrl: 'https://github.com/HeyPuter/blender-wasm/releases',
+    icon: 'icons/blender-web.svg', accent: '#f97316', embed: true, bridge: false,
+    developer: 'HeyPuter / Blender contributors', category: 'Creative', rating: null, reviews: 0,
+    description: 'Run the Blender 5 WebAssembly build inside a WebOS window. The runtime and its large compressed assets are served from ArtCraft’s R2 deployment; WebGPU support is required for practical rendering.',
+  },
   {
     id: 'globe', name: 'Globe', tagline: 'Interactive 3D globe', version: '1.0',
     url: 'https://globe-52p.pages.dev/', icon: 'icons/globe.svg', accent: '#38bdf8', embed: false,
@@ -177,7 +184,7 @@ export const STORE_APPS = [
   },
   {
     id: 'sculptgl', name: 'SculptGL', tagline: '3D sculpting', version: '1.0',
-    url: 'https://sculpt.cyopsys.com/', icon: 'icons/sculptgl.svg', accent: '#f472b6', embed: false,
+    url: 'https://sculptgl-255.pages.dev/', icon: 'icons/sculptgl.svg', accent: '#f472b6', embed: false,
     developer: 'Stephane Ginier (mirror)', category: 'Creative', rating: 4.3, reviews: 71,
     description: 'Sculpt organic meshes with brushes, symmetry, and multiresolution detail, then export OBJ. The classic WebGL sculpting app.',
   },

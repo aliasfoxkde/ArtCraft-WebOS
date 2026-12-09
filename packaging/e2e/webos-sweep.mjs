@@ -20,6 +20,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseFirecraftReleaseMetadata } from './firecraft-release-metadata.js';
 import { formatSweepResult } from './log-format.js';
 import { waitForPageTarget } from './targets.js';
 import { createCdpClient } from './cdp-client.js';
@@ -190,6 +191,36 @@ const evalJs = async (expr) => {
     || r.exceptionDetails.exception?.description || r.exceptionDetails.text || 'eval failed');
   return r.result.value;
 };
+let firecraftVersionVerified = false;
+const verifyFireCraftRelease = async () => {
+  if (firecraftVersionVerified) return;
+  if (!expectedFirecraftVersion) throw new Error('FireCraft version is missing from the registry');
+  let release;
+  const errors = [];
+  for (const marker of ['BUILD-INFO.txt', 'version.json']) {
+    try {
+      const response = await evalJs(`(async () => {
+        const r = await fetch('https://firecraft-web.pages.dev/${marker}', { cache: 'no-store' });
+        return { status: r.status, ok: r.ok, body: await r.text() };
+      })()`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      release = parseFirecraftReleaseMetadata(marker === 'BUILD-INFO.txt'
+        ? { buildInfo: response.body }
+        : { versionJson: response.body });
+      break;
+    } catch (error) {
+      errors.push(`${marker}: ${error?.message ?? 'invalid response'}`);
+    }
+  }
+  if (!release) {
+    throw new Error(`FireCraft release metadata unavailable: ${errors.join('; ')}`);
+  }
+  console.log(`FireCraft deployed release: ${release.version}; registry expects ${expectedFirecraftVersion} (${release.commit})`);
+  if (release.version !== expectedFirecraftVersion) {
+    throw new Error(`FireCraft release mismatch: deployed ${release.version}, registry expects ${expectedFirecraftVersion}`);
+  }
+  firecraftVersionVerified = true;
+};
 let shotN = 0;
 const shot = async (name) => {
   const r = await send('Page.captureScreenshot', { format: 'png' });
@@ -209,6 +240,57 @@ const poll = async (expr, ms = 30000, step = 400) => {
 // never one-shot after a fixed wait() — a slow React mount or fetch fails the run.
 const assertPoll = async (expr, msg, ms = 8000) => {
   if (!await poll(expr, ms)) throw new Error(msg);
+};
+const verifyNotepadAutosaveError = async (screenshotName, expectedWidth) => {
+  try {
+    await evalJs(`(() => {
+      if (window.__sweepOriginalStorageSetItem) throw new Error('storage failure harness is already active');
+      window.__sweepOriginalStorageSetItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = function(key, value) {
+        if (key === 'webos.notepad.v1') throw new DOMException('quota full', 'QuotaExceededError');
+        return window.__sweepOriginalStorageSetItem.call(this, key, value);
+      };
+      const field = document.querySelector('.win textarea[aria-label="Note text"]');
+      if (!field) throw new Error('Notepad editor did not mount');
+      const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+      set.call(field, 'Autosave failure viewport check');
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      return true;
+    })()`);
+    await assertPoll(`!!document.querySelector('.np-msg-error')`, 'Notepad did not show the storage failure status');
+    const layout = await evalJs(`(() => {
+      const footer = document.querySelector('.np-status');
+      const status = document.querySelector('.np-msg-error');
+      const mobileNotes = document.querySelector('.np-mobile-notes');
+      const saveButton = document.querySelector('.np-btn');
+      if (!footer || !status || !mobileNotes || !saveButton) return null;
+      const f = footer.getBoundingClientRect();
+      const s = status.getBoundingClientRect();
+      const b = saveButton.getBoundingClientRect();
+      const mobileToggle = mobileNotes.getBoundingClientRect();
+      const buttonTarget = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+      return {
+        viewport: window.innerWidth,
+        horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+        statusWithinFooter: s.left >= f.left - 1 && s.right <= f.right + 1 && s.top >= f.top - 1 && s.bottom <= f.bottom + 1,
+        statusTextFits: status.scrollWidth <= status.clientWidth + 1,
+        saveButtonReachable: b.width > 0 && b.height > 0 && b.left >= 0 && b.right <= window.innerWidth && b.top >= 0 && b.bottom <= window.innerHeight && (buttonTarget === saveButton || saveButton.contains(buttonTarget)),
+        mobileNotesToggleVisible: ${expectedWidth > 600} || mobileToggle.width > 0,
+        floatingFabHidden: ${expectedWidth > 600} || !document.querySelector('#home-fab'),
+      };
+    })()`);
+    if (!layout || layout.viewport !== expectedWidth || layout.horizontalOverflow || !layout.statusWithinFooter || !layout.statusTextFits || !layout.saveButtonReachable || !layout.mobileNotesToggleVisible || !layout.floatingFabHidden) {
+      throw new Error(`Notepad autosave error layout failed at ${expectedWidth}px: ${JSON.stringify(layout)}`);
+    }
+    await shot(screenshotName);
+  } finally {
+    await evalJs(`(() => {
+      if (!window.__sweepOriginalStorageSetItem) return false;
+      Storage.prototype.setItem = window.__sweepOriginalStorageSetItem;
+      delete window.__sweepOriginalStorageSetItem;
+      return true;
+    })()`);
+  }
 };
 const settleAnim = () => evalJs(`getAnimations().forEach(a => a.finish()); true`).catch(() => true);
 const clickAt = async (x, y, button = 'left') => {
@@ -323,13 +405,16 @@ const skip = (name, why) => results.push({ phase: name, ok: true, skipped: true,
 // deploy being up. Targeted runs check reachability only when selecting one
 // of these phases.
 let firecraftReachable = false;
+let expectedFirecraftVersion = null;
 const checksDeployedFirecraft = selection.phase === null
   || ['firecraft-launch-ready', 'firecraft-open-with'].includes(selection.phase);
 if (checksDeployedFirecraft) {
+  const registry = readFileSync(join(WEBOS_DIR, 'src/os/registry.js'), 'utf8');
+  expectedFirecraftVersion = registry.match(/id:\s*'firecraft'[^}]*version:\s*'([^']+)'/)?.[1] ?? null;
   try {
     const ctl = AbortSignal.timeout(8000);
     const r = await fetch('https://firecraft-web.pages.dev/', { signal: ctl, redirect: 'follow' });
-    firecraftReachable = r.ok || r.status < 500;
+    firecraftReachable = r.status < 500;
   } catch { firecraftReachable = false; }
   console.log(`firecraft-web.pages.dev reachable: ${firecraftReachable}`);
 }
@@ -409,12 +494,11 @@ await phase('shell-startmenu', async () => {
   await evalJs(`(() => {
     const q = document.querySelector('[aria-label="Search apps and settings"]');
     if (!q) throw new Error('start search input missing');
-    const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-    set.call(q, 'calc');
-    q.dispatchEvent(new Event('input', { bubbles: true }));
+    q.focus();
     return true;
   })()`);
-  await wait(400);
+  await typeText('calc');
+  await assertPoll(`document.querySelectorAll('.sm-results .sm-app, .sm-item').length > 0`, 'start search returned no hits for calc');
   const hits = await evalJs(`document.querySelectorAll('.sm-results .sm-app, .sm-item').length`);
   if (!hits) throw new Error('start search returned no hits for calc');
   await shot('start-search');
@@ -517,6 +601,15 @@ const PLUGIN_CHECKS = {
     await evalJs(`__os.launch('notepad')`);
     await assertPoll(`document.querySelector('.np-title')?.value === ${JSON.stringify(noteTitle)} && document.querySelector('.np-text')?.value === ${JSON.stringify(noteText)}`, 'notepad note did not survive a full page reload');
     await shot('notepad-after-reload');
+    await verifyNotepadAutosaveError('notepad-autosave-error-desktop', 1440);
+    await evalJs(`document.querySelector('.win').style.width = '480px'`);
+    await assertPoll(`getComputedStyle(document.querySelector('.np-mobile-notes')).display !== 'none'`, 'notepad narrow window did not switch to its compact controls');
+    await shot('notepad-narrow-window');
+    await evalJs(`document.querySelector('.np-mobile-notes').click()`);
+    await assertPoll(`getComputedStyle(document.querySelector('.np-side')).display !== 'none'`, 'notepad narrow-window notes list did not open');
+    await evalJs(`document.querySelector('.np-item').click()`);
+    await assertPoll(`getComputedStyle(document.querySelector('.np-main')).display !== 'none'`, 'notepad narrow-window editor did not return after note selection');
+    await evalJs(`document.querySelector('.win').style.width = ''`);
   },
   editor: async () => {
     if (!await poll(`!!document.querySelector('.cm-content')`, 10000)) throw new Error('CodeMirror never mounted');
@@ -821,6 +914,12 @@ await phase('store-install', async () => {
 /* ================ F. external embeds + FireCraft bridge ================ */
 for (const [id, waitMs] of EMBED_PHASES) {
   await phase(`embed-${id}`, async () => {
+    // Cross-origin Store apps are deliberately no longer preinstalled. The
+    // smoke must follow the same explicit install path as a fresh-profile user.
+    if (id === 'youtube' && !await evalJs(`__os.apps.some(a => a.id === 'youtube')`)) {
+      await evalJs(`__os.install('youtube')`);
+      await assertPoll(`__os.apps.some(a => a.id === 'youtube')`, 'Store-only YouTube did not install');
+    }
     await evalJs(`__os.launch(${JSON.stringify(id)})`);
     await poll(`document.querySelectorAll('.win').length >= 1`, 8000);
     await wait(waitMs);
@@ -847,6 +946,7 @@ for (const [id, waitMs] of EMBED_PHASES) {
 if (!shouldRunSweepPhase(selection, 'firecraft-launch-ready')) skip('firecraft-launch-ready', `not selected by --phase ${selection.phase}`);
 else if (!firecraftReachable) skip('firecraft-launch-ready', 'firecraft-web.pages.dev unreachable');
 else await phase('firecraft-launch-ready', async () => {
+  await verifyFireCraftRelease();
   await evalJs(`(() => {
     const icons = [...document.querySelectorAll('.desk-icon')];
     const fc = icons.find((n) => (n.textContent || '').includes('FireCraft'));
@@ -855,14 +955,60 @@ else await phase('firecraft-launch-ready', async () => {
   })()`);
   await poll(`document.querySelectorAll('.win iframe').length >= 1`, 8000);
   await wait(2000); // wasm boot
-  // Wait for bridge ready signal (up to 20 s for wasm init)
+  // Require both FireCraft's ready notification and the host's correlated ping reply.
   let fired = false;
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 60; i++) {
     const msgs = await evalJs('window.__fcBridge || []').catch(() => []);
-    if (msgs.some((m) => m.type === 'ready')) { fired = true; break; }
+    const pingAcknowledged = await evalJs(`Boolean(document.querySelector('.win iframe[data-firecraft-ping-acknowledged="true"]'))`);
+    if (pingAcknowledged && msgs.some((m) => m.type === 'ready' && m.ok === true)) { fired = true; break; }
     await wait(500);
   }
-  if (!fired) throw new Error('FireCraft bridge ready signal never arrived');
+  if (!fired) {
+    const probeId = 'webos-sweep-ping-probe';
+    await evalJs(`window.__sendToFirecraft({ source: 'webos-host', requestId: '${probeId}', type: 'ping' })`);
+    await wait(1500);
+    const diagnostics = await evalJs(`(() => {
+      const frame = document.querySelector('.win iframe');
+      const messages = window.__fcBridge || [];
+      return { pingAttempts: frame?.dataset.firecraftPingAttempts ?? 'missing',
+        pingAcknowledged: frame?.dataset.firecraftPingAcknowledged === 'true',
+        probeReplied: messages.some((message) => message.requestId === '${probeId}'),
+        messageTypes: messages.map((message) => message.type ?? 'correlated-reply') };
+    })()`);
+    const frameTree = await send('Page.getFrameTree');
+    const frameUrls = [];
+    const collectFrames = (node) => {
+      if (node?.frame?.url) frameUrls.push(node.frame.url);
+      for (const child of node?.childFrames ?? []) collectFrames(child);
+    };
+    collectFrames(frameTree.frameTree);
+    const targets = (await fetch(`http://127.0.0.1:${wsPort}/json/list`).then((response) => response.json()))
+      .map(({ type, url, title }) => ({ type, url, title }));
+    const firecraftTarget = (await fetch(`http://127.0.0.1:${wsPort}/json/list`).then((response) => response.json()))
+      .find(({ type, url }) => type === 'iframe' && url.includes('firecraft-web.pages.dev'));
+    let iframeDiagnostic = null;
+    if (firecraftTarget) {
+      const { sessionId } = await send('Target.attachToTarget', { targetId: firecraftTarget.id, flatten: true });
+      const pageState = await send('Runtime.evaluate', {
+        expression: '({ href: location.href, readyState: document.readyState, title: document.title, canvasCount: document.querySelectorAll("canvas").length })',
+        returnByValue: true,
+      }, sessionId);
+      await send('Runtime.evaluate', {
+        expression: `window.__webosPingEvents = []; addEventListener('message', (event) => window.__webosPingEvents.push({ source: event.data?.source, type: event.data?.type, requestId: event.data?.requestId, parent: event.source === parent }));`,
+        returnByValue: true,
+      }, sessionId);
+      await evalJs(`window.__sendToFirecraft({ source: 'webos-host', requestId: '${probeId}-frame-observed', type: 'ping' })`);
+      await wait(500);
+      const observed = await send('Runtime.evaluate', {
+        expression: 'window.__webosPingEvents',
+        returnByValue: true,
+      }, sessionId);
+      iframeDiagnostic = { state: pageState.result.value, receivedPingEvents: observed.result.value };
+      await send('Target.detachFromTarget', { sessionId });
+    }
+    console.error(`FireCraft E2E diagnostic: ${JSON.stringify({ ...diagnostics, frameUrls, targets, iframeDiagnostic })}`);
+    throw new Error(`FireCraft handshake failed after ${diagnostics.pingAttempts} pings; ack=${diagnostics.pingAcknowledged}; directProbe=${diagnostics.probeReplied}; messages=[${diagnostics.messageTypes.join(',')}]; frames=[${frameUrls.join(',')}]`);
+  }
   // Verify iframe src
   const src = await evalJs(`document.querySelector('.win iframe')?.src || ''`);
   if (!src.includes('firecraft-web.pages.dev')) throw new Error(`unexpected iframe src: ${src}`);
@@ -875,6 +1021,7 @@ else await phase('firecraft-launch-ready', async () => {
 if (!shouldRunSweepPhase(selection, 'firecraft-open-with')) skip('firecraft-open-with', `not selected by --phase ${selection.phase}`);
 else if (!firecraftReachable) skip('firecraft-open-with', 'firecraft-web.pages.dev unreachable');
 else await phase('firecraft-open-with', async () => {
+  await verifyFireCraftRelease();
   // Seed the VFS with a minimal PNG at the path the Files app would
   // reference. The record is written straight into the 'files' object store
   // of the 'webos' IndexedDB (see src/os/db.js) — importing the module by
@@ -904,15 +1051,14 @@ else await phase('firecraft-open-with', async () => {
     });
     return true;
   })()`);
+  await evalJs('window.__fcBridge = []');
   await evalJs(`__os.launch('firecraft', { path: '/Apps/firecraft/sweep-test.fw.png' })`);
   await poll(`document.querySelectorAll('.win iframe').length >= 1`, 8000);
-  await wait(3000); // wasm boot + document open
-  const fired = await evalJs(`window.__fcBridge || []`).catch(() => []);
-  // Either 'ready' (document opened and app ready) or 'applied' (document opened + an operation applied)
-  const opened = fired.some((m) => m.type === 'ready' || m.type === 'applied');
+  const opened = await poll(`(window.__fcBridge || []).some(m => m.type === 'opened' && m.ok === true)`, 30000);
+  const fired = await evalJs('window.__fcBridge || []').catch(() => []);
   await shot('firecraft-open-with');
   await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); return true; })()`);
-  if (!opened) throw new Error('FireCraft did not respond to open-with path argument');
+  if (!opened) throw new Error(`FireCraft did not open the provided file successfully: ${JSON.stringify(fired.slice(-4))}`);
 });
 
 /* ================ G. internal state (not just pixels) ================ */
@@ -926,6 +1072,7 @@ await phase('state-assertions', async () => {
 
   // two launches register in the reducer AND in the DOM
   await evalJs(`__os.launch('notepad')`);
+  if (!await poll(`__os.windows.length === 1`, 8000)) throw new Error('state: first launch did not register a window');
   await evalJs(`__os.launch('calc')`);
   if (!await poll(`__os.windows.length === 2`, 8000)) throw new Error('state: two launches did not register two windows');
   const apps = await evalJs(`__os.windows.map(w => w.appId).sort().join(',')`);
@@ -1280,22 +1427,53 @@ await phase('backup-restore-profile', async () => {
 // webos/scripts/screenshot-drive.mjs drove these by hand. They are automated
 // here so the coverage does not depend on a person remembering to run it.
 await phase('mobile-layout', async () => {
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 390, height: 844, deviceScaleFactor: 1, mobile: true,
+  });
+  await assertPoll(`window.innerWidth === 390 && window.innerHeight === 844`, 'mobile: browser viewport did not switch to 390×844');
   await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); return true; })()`);
   await evalJs(`__os.setUiMode('mobile')`);
   await wait(700);
+  const overflow = await evalJs(`document.documentElement.scrollWidth > window.innerWidth`);
+  if (overflow) throw new Error('mobile: shell overflows the 390px viewport horizontally');
   await assertPoll(`!!document.querySelector('#home-fab')`, 'mobile: no FAB in the dock');
   await shot('mobile-fab');
   await evalJs(`document.querySelector('#home-fab').click()`);
   await wait(500);
+  await assertPoll(`!!document.querySelector('.qa-all')`, 'mobile: quick apps drawer did not expose All apps');
+  await evalJs(`document.querySelector('.qa-all').click()`);
+  await wait(300);
   await assertPoll(`document.querySelectorAll('.drawer-app').length > 0`, 'mobile: the drawer lists no apps');
+  const drawerCoversChrome = await evalJs(`(() => {
+    const drawer = document.querySelector('#drawer')?.getBoundingClientRect();
+    const status = document.querySelector('.sb')?.getBoundingClientRect();
+    const nav = document.querySelector('.mn')?.getBoundingClientRect();
+    return !drawer || !status || !nav || drawer.top < status.bottom || drawer.bottom > nav.top;
+  })()`);
+  if (drawerCoversChrome) throw new Error('mobile: All Apps sheet overlaps the status or navigation bar');
   await shot('mobile-drawer');
   await evalJs(`[...document.querySelectorAll('.drawer-app')].find(b => b.textContent.includes('Terminal'))?.click()`);
   await wait(900);
   await assertPoll(`__os.windows.length >= 1`, 'mobile: launching from the drawer opened no window');
   await shot('mobile-app');
   await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); return true; })()`);
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 320, height: 640, deviceScaleFactor: 1, mobile: true,
+  });
+  await assertPoll(`window.innerWidth === 320 && window.innerHeight === 640`, 'mobile: browser viewport did not switch to 320×640');
+  await evalJs(`__os.launch('notepad')`);
+  await assertPoll(`!!document.querySelector('.win textarea[aria-label="Note text"]')`, 'mobile: Notepad editor did not open at 320px');
+  await verifyNotepadAutosaveError('notepad-autosave-error-320', 320);
+  await evalJs(`document.querySelector('.np-mobile-notes').click()`);
+  await assertPoll(`document.querySelector('.notepad')?.classList.contains('mobile-notes-open') && getComputedStyle(document.querySelector('.np-side')).display !== 'none'`, 'mobile: Notepad note list did not replace the editor');
+  await evalJs(`document.querySelector('.np-item').click()`);
+  await assertPoll(`!document.querySelector('.notepad')?.classList.contains('mobile-notes-open') && !!document.querySelector('.win textarea[aria-label="Note text"]')`, 'mobile: selecting a note did not return to its editor');
+  await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); return true; })()`);
   await evalJs(`__os.setUiMode('auto')`);
   await wait(500);
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 1440, height: 900, deviceScaleFactor: 1, mobile: false,
+  });
 });
 
 await phase('window-tiling', async () => {

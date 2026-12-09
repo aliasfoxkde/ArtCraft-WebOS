@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { adapterById } from './adapters.js';
+import { isImeComposing } from '../../os/keyboard.js';
 import { loadHistory, saveHistory, clearHistory, onHistory } from './store.js';
 import PageAgentPanel from './PageAgentPanel.jsx';
 import './chat.css';
@@ -99,7 +100,12 @@ export default function ChatApp() {
           placeholder={busy ? 'Waiting for the reply…' : 'Ask something…'}
           aria-label="Chat message"
           onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              if (!isImeComposing(e)) send();
+            }
+          }}
         />
         {busy
           ? <button className="btn" onClick={stop} title="Stop generating">Stop</button>

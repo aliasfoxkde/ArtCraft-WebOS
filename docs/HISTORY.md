@@ -1,7 +1,7 @@
 # History index
 
 Status: active index<br>
-Last reviewed: 2026-12-02
+Last reviewed: 2026-12-05
 
 History is append-only and records completed work with dated evidence. Do not edit a past record to make it look current; add a correction or a new entry with a link to the old one.
 

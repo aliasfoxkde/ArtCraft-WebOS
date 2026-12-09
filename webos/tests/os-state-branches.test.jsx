@@ -33,6 +33,7 @@ const act6 = (fn) => act(() => {
 
 beforeEach(() => {
   localStorage.clear();
+  localStorage.setItem('webos.groups', JSON.stringify([]));
   cleanup();
   document.body.className = '';
   document.body.style.cssText = '';
