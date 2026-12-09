@@ -83,6 +83,11 @@ The documentation-only follow-up head `55080db37dde0df4fb90d11cf4261288647a631a`
 repeated the same bridge-only E2E failures in CI `48195849762` (35/37 phases);
 CodeQL `48195849224` passed.
 
+The closeout head `acd2c5a5dfe59837191b383ff414ce19fe7f0f6c` also passed lint,
+security scan, docs/contrast gates, tests with coverage, and build. Exact-head CI
+`48198598101` again failed only the two FireCraft bridge E2E phases (35/37);
+CodeQL `48198598477` passed. The upstream issue remains open.
+
 PR #93 remains open with auto-merge disabled. Do not weaken the E2E assertion,
 merge the red gate, or create the WebOS release tag until the upstream bridge
 works and exact-head CI is green. Cloudflare preflight is now verified: the

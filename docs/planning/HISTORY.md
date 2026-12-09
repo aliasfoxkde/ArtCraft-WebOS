@@ -143,3 +143,7 @@ and [session evidence](SESSIONS.md#2026-12-03--cloudflare-credential-audit).
 ## 2026-12-08 — Cloudflare credential verification correction
 
 - Correction to the preceding session snapshot: the noted HTTP 401 applied to the local `CLOUDFLARE_API_TOKEN` variable; the active `CLOUDFLARE_BUILD_TOKEN` had not yet been tested against the WebOS Pages project/R2 bucket. The build token can see Pages project `artcraft-webos`; a zero-byte preflight object was created and deleted remotely in `craftweb`; the token was synchronized to the GitHub `CLOUDFLARE_API_TOKEN` secret at 2026-12-09 00:32 UTC. This verifies credential access, not a production deployment. CI `48195849762` remains red only on the two FireCraft bridge phases; CodeQL `48195849224` passed.
+
+## 2026-12-08 — final exact-head closeout
+
+- Pushed documentation closeout `acd2c5a5dfe59837191b383ff414ce19fe7f0f6c` to PR #93. Exact-head CI `48198598101` passed lint, Aegis, Shellcheck, docs coverage, contrast, unit tests/coverage, and build; E2E failed only the two FireCraft bridge phases (35/37). CodeQL `48198598477` passed. FireCraft issue #248 remains open. No merge, WebOS release tag, or production deployment was made.
