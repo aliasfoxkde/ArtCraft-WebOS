@@ -1,11 +1,11 @@
 # WebOS app experience
 
-Status: in progress; responsive Notepad slice accepted at 8+/10; upstream FireCraft v0.3.18 is deployed from its verified Web ZIP; exact-head WebOS bridge/E2E and the WebOS release workflow remain pending<br>
+Status: blocked before merge by the upstream FireCraft v0.3.18 cross-origin bridge (issue [#248](https://github.com/aliasfoxkde/FireCraft/issues/248)); exact-head WebOS E2E fails only `firecraft-launch-ready` and `firecraft-open-with`; do not merge or tag until fixed and the release credential is verified<br>
 Owner: repository maintainers<br>
 Started: 2026-12-05<br>
 Source: user request to improve ArtCraft WebOS apps, desktop organization, Files, browser, mobile UX and documentation<br>
 Hosting research: [Craft release hosting audit](../../research/CRAFT-RELEASE-HOSTING-2026-12-05.md)<br>
-Integration PR: [#90](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/90)
+Integration PR: [#93](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/93)
 
 ## Objective
 
@@ -60,6 +60,31 @@ The requested Design group names Craft Anything, FilmCraft, TextureCraft, FigCra
 Direct browser loading of GitHub release ZIP assets is blocked by archive format and CORS. No source forks are maintained: the current fetch process already consumes upstream release archives, but versions are pinned manually in both the registry and fetch list. A scheduled updater should open a PR that advances both pins and verifies the upstream asset/checksum; it should not publish automatically. Current upstream releases are consumed without source forks, then published separately; versions remain pinned until the registry and fetch list are advanced. Cloudflare inventory on 2026-12-05 shows 99 Pages projects, including 13 Craft app projects and the existing Blender project. Blender previously pointed to a nonexistent Pages project while the existing `blender-wasm` project served an older PWA wrapper. The candidate now reuses `blender-wasm` and the tagged release workflow replaces it with the actual pinned app and verifies range/MIME behavior. `CLOUDFLARE_BUILD_TOKEN` works when explicitly mapped to Wrangler and can list Pages/R2 inventory; the default token is invalid. The `cyopsys.com` zone API returned 403, so wildcard DNS/Worker write access is unverified. A single Worker/R2 host with per-app subdomains could avoid the 100-project cap while keeping app origins separate. Do not deploy or migrate until release checks and the required scoped permissions pass.
 
 ## Current evidence
+
+### Release bridge blocker — 2026-12-08
+
+The exact PR #93 head `dd6a249ccc3240bc9bdab3606f05d588217f60a1` passed
+CodeQL (`48193267621`) and the CI lint, Aegis, Shellcheck, docs coverage,
+contrast, unit/coverage, and build steps. CI run `48193267636` failed at the
+full Chromium sweep: 35/37 phases passed, including mobile layout, offline and
+reconnect, backup/restore, and Files/Browser byte round-trips. The only failed
+phases were `firecraft-launch-ready` and `firecraft-open-with`.
+
+The v0.3.18 editor UI and canvas render. CDP observed the host `ping` arrive in
+the iframe, but no FireCraft message reached the parent during the 30-second
+retry window. Live SHA-256 hashes of `firecraft.js`, `firecraft_bg.wasm`, and
+`sw.js` match the official upstream ZIP, ruling out a stale/partial deployment.
+Playwright's production page showed the expected editor canvas. The evidence
+was filed with upstream in [FireCraft issue #248](https://github.com/aliasfoxkde/FireCraft/issues/248),
+requesting an exact-release cross-origin bridge smoke and alignment between
+`web/src/main.rs`, `app/src/host_client.rs`, and `docs/WEBOS.md`.
+
+PR #93 remains open with auto-merge disabled. Do not weaken the E2E assertion,
+merge the red gate, or create the WebOS release tag until the upstream bridge
+works and exact-head CI is green. The current shell cannot verify a Cloudflare
+credential for the documented `artcraft-webos` Pages project; the WebOS
+production release credential gate is separate from the successful FireCraft
+Pages deployment. No WebOS production deployment or release was attempted.
 
 ### Audit refresh — 2026-12-07 (historical)
 
