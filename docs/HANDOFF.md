@@ -1,7 +1,7 @@
 # Handoff index
 
 Status: active<br>
-Last reviewed: 2026-12-08
+Last reviewed: 2026-12-12
 
 ## Start or resume work
 
@@ -14,7 +14,12 @@ host ping, but emits no `ready` or `opened` response. Release and production
 deployment are blocked until that upstream behavior is corrected and the
 browser gate passes. See the [upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md)
 and [current handoff](planning/AGENT-HANDOFF.md). No release or production
-deployment has been made.
+deployment has been made. Local `npm run ci` passes on exact main, but the
+current main E2E remains red. A Cloudflare Pages preview upload succeeded on
+2026-12-12; its URLs return HTTP 403, so browser smoke and deployed-byte
+verification are blocked. The configured `CLOUDFLARE_API_TOKEN` returns HTTP
+401; the separate build token verifies active, but production write access is
+not established. See the latest [session receipt](planning/SESSIONS.md).
 
 1. Read repository root AGENTS.md.
 2. Read [the agent handoff](planning/AGENT-HANDOFF.md) for the current remediation branch/task.

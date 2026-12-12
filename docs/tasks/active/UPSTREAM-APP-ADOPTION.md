@@ -1,6 +1,6 @@
 # Upstream app adoption and Web/WASM support
 
-**Status:** in progress<br>
+**Status:** blocked on upstream FireCraft bridge response and release/deployment access<br>
 **Owner:** WebOS maintainers<br>
 **Source:** user request to audit OpenPlayground and `artcraft-candidates`, use upstream repositories, add Paint.RS, and track apps without Web/WASM releases.<br>
 **Canonical list and policy:** [Upstream app candidates](../../reference/upstream-app-candidates.md)
@@ -88,3 +88,13 @@ PR #90 merged at `7b9916e469a4ec1526692f5fd7c92a914ef8efb0`. PR #93 is synchroni
 - `obs-rust/obs-studio` is not marked as a GitHub fork. Latest release `obs-studio-rust-v1.0.0` contains native platform packages and no Web/WASM-named asset.
 - Candidate inventory and source links are in [the canonical list](../../reference/upstream-app-candidates.md). Generated API output was kept outside the repository.
 - Next: obtain or implement upstream FireCraft bridge support, then rerun the exact-head E2E and PR #93 checks. Do not bypass the failed gate. Separately select high-value upstream apps for support requests; create tickets only when authorized, then track responses and focused PRs. Once CI passes, follow the v0.1.0 tag workflow and verify deployment receipts before publishing.
+
+
+### Refresh — 2026-12-12
+
+- Exact `origin/main` is `5e6dbcc1fdfb202b72703f1348a9a7640af97eed`. A clean isolated checkout passed `npm ci` and `npm run ci` (106 test files, 1,706 tests; 98.77% statements, 94.86% branches, 98.99% functions, 99.86% lines; production build succeeded). This does not clear the GitHub browser gate: main CI `48230895190` remains 35/37, failing only FireCraft launch-ready/open-with; CodeQL `48230895188` passed.
+- Latest GitHub release is still `v3.25.0`; package/service-worker source version is `0.1.0`. No release tag was created.
+- Cloudflare preview upload of the exact-main build succeeded on branch `audit-main-20261212`: `https://3ea7e440.artcraft-webos.pages.dev` and `https://audit-main-20261212.artcraft-webos.pages.dev`. Both preview access and production root returned HTTP 403 during this check, preventing browser smoke and deployed-asset hash comparison. The local built JS/CSS hashes are recorded in the session receipt.
+- `CLOUDFLARE_API_TOKEN` returned HTTP 401; `CLOUDFLARE_BUILD_TOKEN` verified active and could read the Pages project and R2 bucket. Do not infer production publish permission from project visibility or preview upload.
+- PR #95 is documentation-only and remains open; its checks must be refreshed on the pushed head. PR #96 is a valid long-range plan and remains open. The stale `feature/playground-app-catalog` reference was corrected in the current handoff.
+- Next: resolve FireCraft’s missing upstream lifecycle/open-with responses, restore authorized preview access or public access for browser checks, verify the production deploy credential, then rerun exact-head CI and follow `docs/development/release.md`. No release or production deployment occurred in this session.
