@@ -1,12 +1,19 @@
 # Pull request and branch reconciliation
 
 Status: audit snapshot, not live state<br>
-Last reviewed: 2026-12-01<br>
+Last reviewed: 2026-12-13<br>
 Repository: aliasfoxkde/ArtCraft-WebOS
 
 Refresh every row from GitHub before action. PR status, mergeability and checks can change between reads.
 
 Execution outcome and current exceptions are recorded in [the 2026-12-01 closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md). The tables below are the historical starting inventory, not current state.
+
+## Live refresh — 2026-12-13
+
+- Main is `06aa30edbec3c1228c822091efa1c47166f3ff35`. PR #95 merged at `32651402` and PR #97 at `06aa30e`; exact post-merge CI/E2E and CodeQL passed for both.
+- Open PRs: #96 (long-range AI/ISO plan), #98 (in-range npm updates), and #99 (dependency-review trigger). PR #98 must not merge until its dependency-review job runs successfully after #99 changes the trigger to `pull_request`.
+- Open issues #13, #16, #18, #19, #21 and #37 remain valid roadmap/beta work. Authenticated open alerts: CodeQL 0, Dependabot 0, secret scanning 0.
+- PR #95's remote branch was removed by GitHub on merge; its changed files match main and no open PR depends on it. Keep the remaining unique feature/planning branches preserved pending their own disposition.
 
 ## Open PRs at audit time
 

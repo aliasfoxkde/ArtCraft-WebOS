@@ -5,23 +5,29 @@ Last reviewed: 2026-12-13
 
 ## Start or resume work
 
-PR [#93](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/93) was merged by
-the maintainer at `5e6dbcc`. The exact-head rerun of PR #95 found that live
-FireCraft now reports v0.3.19 and answers the embed smoke; its only remaining
-E2E failures are a stale WebOS release pin (35/37 phases, zero page errors).
-The candidate aligns the registry, fetch list and PWA cache stamp, with a
-regression pin and refreshed evidence. A quiet local `npm run ci` passed all
-1,707 tests, lint and build. Exact candidate `cf02d3a` passed full CI/E2E
-([run 49142371474](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49142371474))
-and CodeQL ([run 49142371499](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49142371499)); the earlier local Vitest error did not recur.
-Release and production deployment remain blocked pending merge and verified
-deploy access. See the [upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md)
+Main is `06aa30edbec3c1228c822091efa1c47166f3ff35`. PR #95 merged the FireCraft
+v0.3.19 registry, fetch and PWA cache pins at `32651402`; post-merge CI/E2E
+`49143660530` and CodeQL `49143660357` passed. PR #97 merged the paired CodeQL
+v4.39.6 actions at current main; post-merge CI/E2E `49144967343` and CodeQL
+`49144967353` passed. Local `npm run ci` also passed all 1,707 tests, lint and
+build. PR #98's prior dependency-review run `49145495911` ended in
+`startup_failure` with zero jobs because the workflow used `pull_request_target`;
+PR #99 changes it to the action's documented read-only `pull_request` trigger.
+PR #99 exact head `856275b` passed CI/E2E `49145951583` and CodeQL
+`49145951577`; its handoff refresh is awaiting new exact-head checks. Do not
+merge #98 until a real dependency-review job passes after #99 lands.
+Release and production deployment remain blocked on verified deploy access.
+See the [upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md)
 and [current handoff](planning/AGENT-HANDOFF.md). No release or production
 deployment has been made. A Cloudflare Pages preview upload succeeded on
 2026-12-12; its URLs return HTTP 403, so browser smoke and deployed-byte
 verification are blocked. The configured `CLOUDFLARE_API_TOKEN` returns HTTP
 401; the separate build token verifies active, but production write access is
-not established. See the latest [session receipt](planning/SESSIONS.md).
+not established. Authenticated Security API counts are 0 open CodeQL, 0
+Dependabot and 0 secret-scanning alerts as of 2026-12-13. The active Safeguards
+ruleset requires PRs and linear history but defines no required status checks;
+the legacy branch-protection endpoint is 404. See the latest
+[session receipt](planning/SESSIONS.md).
 
 1. Read repository root AGENTS.md.
 2. Read [the agent handoff](planning/AGENT-HANDOFF.md) for the current remediation branch/task.

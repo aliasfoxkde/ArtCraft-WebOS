@@ -1,6 +1,6 @@
 # WebOS app experience
 
-Status: the candidate aligns registry/fetch/cache pins with deployed FireCraft v0.3.19; exact head `cf02d3a` passes CI/E2E and CodeQL (`49142371474`, `49142371499`). Merge before preparing a release; deployment access remains unverified<br>
+Status: FireCraft v0.3.19 registry/fetch/cache pins merged at `32651402`; post-merge CI/E2E `49143660530` and CodeQL `49143660357` pass. Deployment access remains unverified; no release was made<br>
 Owner: repository maintainers<br>
 Started: 2026-12-05<br>
 Source: user request to improve ArtCraft WebOS apps, desktop organization, Files, browser, mobile UX and documentation<br>
