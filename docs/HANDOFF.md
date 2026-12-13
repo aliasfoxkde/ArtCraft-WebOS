@@ -10,12 +10,12 @@ the maintainer at `5e6dbcc`. The exact-head rerun of PR #95 found that live
 FireCraft now reports v0.3.19 and answers the embed smoke; its only remaining
 E2E failures are a stale WebOS release pin (35/37 phases, zero page errors).
 The candidate aligns the registry, fetch list and PWA cache stamp, with a
-regression pin and refreshed evidence. Local `npm run ci` passed tests and
-lint but reported one unhandled `window is not defined` error in
-`taskmgr.test.jsx` while host resources were heavily loaded; rerun in a quiet
-environment. Exact-head GitHub CI/E2E and CodeQL must pass before merge.
-Release and production deployment remain blocked pending green checks and
-verified deploy access. See the [upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md)
+regression pin and refreshed evidence. A quiet local `npm run ci` passed all
+1,707 tests, lint and build. Exact candidate `cf02d3a` passed full CI/E2E
+([run 49142371474](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49142371474))
+and CodeQL ([run 49142371499](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49142371499)); the earlier local Vitest error did not recur.
+Release and production deployment remain blocked pending merge and verified
+deploy access. See the [upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md)
 and [current handoff](planning/AGENT-HANDOFF.md). No release or production
 deployment has been made. A Cloudflare Pages preview upload succeeded on
 2026-12-12; its URLs return HTTP 403, so browser smoke and deployed-byte
