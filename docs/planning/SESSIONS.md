@@ -1225,4 +1225,4 @@ password hashing code, and the baseline must not be edited to silence them.
 
 - Compared the remaining remote branch heads with current main and checked PR history. The `codex/ai-first-page-agent` ref is the closed #20 head; its PageAgentPanel removes #54's coordinator wiring, so that old implementation is not a recovery candidate. Keep the remote branch while its other unique commits are reviewed; do not restore the browser proxy.
 - Confirmed `plan/webos-mobile-unkernel-page-agent` is an ancestor of `plan/repository-hygiene-context-graph` (the latter has 13 commits beyond that ancestor at the refreshed refs). Preserve both refs until their full content and active ownership are reconciled.
-- Worktree inspection found ongoing local worktrees on unrelated storage-acceptance, FireCraft, mobile/Blender and release branches. No branch deletion or cherry-pick was attempted during this content-only triage.
+- Worktree inspection found existing local worktrees on unrelated storage-acceptance, FireCraft, mobile/Blender and release branches; these were left untouched. No branch deletion or cherry-pick was attempted during this content-only triage.
