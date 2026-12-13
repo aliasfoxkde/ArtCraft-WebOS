@@ -11,8 +11,9 @@ v0.3.19 registry, fetch and PWA cache pins at `32651402`; post-merge CI/E2E
 v4.39.6 actions at current main; post-merge CI/E2E `49144967343` and CodeQL
 `49144967353` passed. Local `npm run ci` also passed all 1,707 tests, lint and
 build. PR #98's prior dependency-review run `49145495911` ended in
-`startup_failure` with zero jobs because the workflow used `pull_request_target`;
-PR #99 changes it to the action's documented read-only `pull_request` trigger.
+`startup_failure` with zero jobs while the workflow used `pull_request_target`;
+GitHub exposed no root cause. PR #99 changes it to the action's documented
+read-only `pull_request` trigger.
 PR #99 exact head `856275b` passed CI/E2E `49145951583` and CodeQL
 `49145951577`; its handoff refresh is awaiting new exact-head checks. Do not
 merge #98 until a real dependency-review job passes after #99 lands.
