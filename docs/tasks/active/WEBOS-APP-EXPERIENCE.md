@@ -1,6 +1,6 @@
 # WebOS app experience
 
-Status: the deployed FireCraft bridge now responds; exact-head WebOS E2E is blocked by a stale v0.3.18 registry/fetch/cache pin. Candidate pin alignment is in progress; do not merge or tag until exact-head CI/CodeQL pass<br>
+Status: the candidate aligns registry/fetch/cache pins with deployed FireCraft v0.3.19; exact-head CI/E2E and CodeQL are pending. The preceding run failed on the old v0.3.18 pin. Do not merge or tag until checks pass<br>
 Owner: repository maintainers<br>
 Started: 2026-12-05<br>
 Source: user request to improve ArtCraft WebOS apps, desktop organization, Files, browser, mobile UX and documentation<br>

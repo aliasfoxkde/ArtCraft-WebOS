@@ -1,6 +1,6 @@
 # Upstream app adoption and Web/WASM support
 
-**Status:** blocked on upstream FireCraft bridge response and release/deployment access<br>
+**Status:** the deployed FireCraft v0.3.19 bridge responds; this candidate aligns WebOS release pins, and exact-head checks plus release/deployment access remain open<br>
 **Owner:** WebOS maintainers<br>
 **Source:** user request to audit OpenPlayground and `artcraft-candidates`, use upstream repositories, add Paint.RS, and track apps without Web/WASM releases.<br>
 **Canonical list and policy:** [Upstream app candidates](../../reference/upstream-app-candidates.md)
