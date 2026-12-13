@@ -82,6 +82,13 @@ PR #36's v0.6.4 output contained a MEDIUM expensive-computation-loop finding in 
 
 The current Dependabot config groups in-range npm patch/minor changes and the paired CodeQL action updates. PR #44 updated both CodeQL steps together and added the group; the exact main workflow passed after merge.
 
+`dependency-review.yml` should use `pull_request` with read-only `contents`
+permission. Recent `pull_request_target` runs on Dependabot/package PRs ended
+as `startup_failure` before creating a job; the action only needs to inspect
+the PR's dependency diff and does not need trusted-target write access. Do not
+restore `pull_request_target` unless the repository's Actions event policy is
+explicitly configured to allow it.
+
 For npm updates:
 - run npm ci against the lockfile;
 - run npm audit on the current main lockfile and current PR lockfile;
