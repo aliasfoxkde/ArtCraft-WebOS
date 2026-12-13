@@ -1,6 +1,6 @@
 # Craft App Registry — Reference
 
-**Snapshot:** WebOS source v0.1.0, pending first 0.x release. Twelve external app pins remain the values recorded in the 2026-11-02 baseline. FireCraft is pinned to upstream v0.3.18 (2026-12-08). The live truth is `webos/src/os/registry.js` plus `packaging/fetch-apps.sh`; the browser sweep compares deployed FireCraft release metadata with its registry pin and exercises its host bridge.
+**Snapshot:** WebOS source v0.1.0, pending first 0.x release. Twelve external app pins remain the values recorded in the 2026-11-02 baseline. FireCraft is pinned to upstream v0.3.19 (verified 2026-12-13). The live truth is `webos/src/os/registry.js` plus `packaging/fetch-apps.sh`; the browser sweep compares deployed FireCraft release metadata with its registry pin and exercises its host bridge.
 
 | App | Version | Source organization | Deployment |
 |---|---:|---|---|
@@ -8,7 +8,7 @@
 | deckcraft | 0.11.1 | storytold | `deckcraft-web.pages.dev` / WebOS embed |
 | designcraft | 0.13.0 | storytold | `designcraft-web.pages.dev` / WebOS embed |
 | effectcraft | 0.17.0 | storytold | `effectcraft-web.pages.dev` / WebOS embed (own PWA glue) |
-| firecraft | 0.3.18 | **aliasfoxkde** | `firecraft-web.pages.dev` / WebOS embed |
+| firecraft | 0.3.19 | **aliasfoxkde** | `firecraft-web.pages.dev` / WebOS embed |
 | gridcraft | 0.12.1 | storytold | `gridcraft-web.pages.dev` / WebOS embed |
 | lightcraft | 0.14.0 | storytold | `lightcraft-web.pages.dev` / WebOS embed |
 | pdfcraft | 0.14.0 | storytold | `pdfcraft-web.pages.dev` / WebOS embed |

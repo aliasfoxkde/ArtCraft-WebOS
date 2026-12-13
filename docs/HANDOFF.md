@@ -1,21 +1,23 @@
 # Handoff index
 
 Status: active<br>
-Last reviewed: 2026-12-12
+Last reviewed: 2026-12-13
 
 ## Start or resume work
 
 PR [#93](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/93) was merged by
-the maintainer at `5e6dbcc`. The merged code passed local CI, build and
-packaging tests; exact-head and post-merge CI both fail only the two FireCraft
-bridge phases (35/37 E2E phases, zero page errors). CodeQL passed on both
-heads. Chromium confirms upstream FireCraft v0.3.18 renders and receives the
-host ping, but emits no `ready` or `opened` response. Release and production
-deployment are blocked until that upstream behavior is corrected and the
-browser gate passes. See the [upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md)
+the maintainer at `5e6dbcc`. The exact-head rerun of PR #95 found that live
+FireCraft now reports v0.3.19 and answers the embed smoke; its only remaining
+E2E failures are a stale WebOS release pin (35/37 phases, zero page errors).
+The candidate aligns the registry, fetch list and PWA cache stamp, with a
+regression pin and refreshed evidence. Local `npm run ci` passed tests and
+lint but reported one unhandled `window is not defined` error in
+`taskmgr.test.jsx` while host resources were heavily loaded; rerun in a quiet
+environment. Exact-head GitHub CI/E2E and CodeQL must pass before merge.
+Release and production deployment remain blocked pending green checks and
+verified deploy access. See the [upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md)
 and [current handoff](planning/AGENT-HANDOFF.md). No release or production
-deployment has been made. Local `npm run ci` passes on exact main, but the
-current main E2E remains red. A Cloudflare Pages preview upload succeeded on
+deployment has been made. A Cloudflare Pages preview upload succeeded on
 2026-12-12; its URLs return HTTP 403, so browser smoke and deployed-byte
 verification are blocked. The configured `CLOUDFLARE_API_TOKEN` returns HTTP
 401; the separate build token verifies active, but production write access is

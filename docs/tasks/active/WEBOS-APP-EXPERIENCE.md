@@ -1,6 +1,6 @@
 # WebOS app experience
 
-Status: blocked before merge by the upstream FireCraft v0.3.18 cross-origin bridge (issue [#248](https://github.com/aliasfoxkde/FireCraft/issues/248)); exact-head WebOS E2E fails only `firecraft-launch-ready` and `firecraft-open-with`; do not merge or tag until fixed and exact-head CI/CodeQL pass<br>
+Status: the deployed FireCraft bridge now responds; exact-head WebOS E2E is blocked by a stale v0.3.18 registry/fetch/cache pin. Candidate pin alignment is in progress; do not merge or tag until exact-head CI/CodeQL pass<br>
 Owner: repository maintainers<br>
 Started: 2026-12-05<br>
 Source: user request to improve ArtCraft WebOS apps, desktop organization, Files, browser, mobile UX and documentation<br>

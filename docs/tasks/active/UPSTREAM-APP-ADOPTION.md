@@ -98,3 +98,16 @@ PR #90 merged at `7b9916e469a4ec1526692f5fd7c92a914ef8efb0`. PR #93 is synchroni
 - `CLOUDFLARE_API_TOKEN` returned HTTP 401; `CLOUDFLARE_BUILD_TOKEN` verified active and could read the Pages project and R2 bucket. Do not infer production publish permission from project visibility or preview upload.
 - PR #95 is documentation-only and remains open; its checks must be refreshed on the pushed head. PR #96 is a valid long-range plan and remains open. The stale `feature/playground-app-catalog` reference was corrected in the current handoff.
 - Next: resolve FireCraft’s missing upstream lifecycle/open-with responses, restore authorized preview access or public access for browser checks, verify the production deploy credential, then rerun exact-head CI and follow `docs/development/release.md`. No release or production deployment occurred in this session.
+
+### FireCraft v0.3.19 alignment — 2026-12-13
+
+The official upstream draft web archive and live production `BUILD-INFO.txt`
+both identify FireCraft v0.3.19 from source commit
+`15f64385c3655db24b537d2cac31dc1182015ae4`. The v0.3.19 deployed integration
+now answers the WebOS embed smoke; the latest WebOS exact-head E2E failure
+reports only a release-pin mismatch (deployed 0.3.19, registry expects
+0.3.18), with 35/37 phases passing. Align the registry, fetch pin and PWA
+cache stamp to v0.3.19, and pin that expected release in the version
+consistency test. The upstream release is still a draft; this change does not
+publish it. Rerun full exact-head CI/E2E before merge. Production release and
+deployment remain blocked on CI plus credential and host-access verification.
