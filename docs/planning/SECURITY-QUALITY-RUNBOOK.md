@@ -58,9 +58,9 @@ Statuses: confirmed, false-positive-with-evidence, fixed-awaiting-rescan, accept
 
 ## CodeQL workflow consistency
 
-The current workflow used github/codeql-action init and analyze references with the same v3 SHA. Open PRs #42 and #43 split their v4.39.5 updates; each failed because the other action step still used v3.39.1.
+Historical: the workflow used v3 action pins and PRs #42/#43 split their v4.39.5 updates, leaving init/analyze on mismatched versions. Resolved by PR #97, merged at `06aa30edbec3c1228c822091efa1c47166f3ff35`: both steps now use v4.39.6 at the same immutable SHA. Exact PR-head CI/E2E and CodeQL passed (`49144361664`, `49144361662`), and post-merge main CI/E2E and CodeQL passed (`49144967343`, `49144967353`). The Dependabot group remains configured.
 
-Required fix:
+Maintenance invariant:
 - update every github/codeql-action use in the workflow to one version and immutable SHA in a single change;
 - configure Dependabot to group github/codeql-action updates together;
 - ensure both init and analyze pins/version comments agree;
@@ -81,6 +81,15 @@ PR #36's v0.6.4 output contained a MEDIUM expensive-computation-loop finding in 
 ## Dependabot and npm audit
 
 The current Dependabot config groups in-range npm patch/minor changes and the paired CodeQL action updates. PR #44 updated both CodeQL steps together and added the group; the exact main workflow passed after merge.
+
+`dependency-review.yml` should use `pull_request` with read-only `contents`
+permission. Recent runs on Dependabot/package PRs ended as `startup_failure`
+before creating a job, and the API exposed no root cause. Those runs used
+`pull_request_target`; the candidate changes to the action's documented
+`pull_request` setup because it only needs to inspect the PR dependency diff
+and does not need trusted-target write access. Do not restore
+`pull_request_target` unless the repository's Actions event policy is
+explicitly configured to allow it.
 
 For npm updates:
 - run npm ci against the lockfile;

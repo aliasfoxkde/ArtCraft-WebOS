@@ -1,6 +1,6 @@
 # Upstream app adoption and Web/WASM support
 
-**Status:** deployed FireCraft v0.3.19 bridge responds; exact candidate `cf02d3a` passes CI/E2E and CodeQL; merge and release/deployment access remain open<br>
+**Status:** FireCraft v0.3.19 registry/fetch/cache alignment merged at `32651402`; post-merge CI/E2E and CodeQL pass. Release/deployment access remains open<br>
 **Owner:** WebOS maintainers<br>
 **Source:** user request to audit OpenPlayground and `artcraft-candidates`, use upstream repositories, add Paint.RS, and track apps without Web/WASM releases.<br>
 **Canonical list and policy:** [Upstream app candidates](../../reference/upstream-app-candidates.md)
