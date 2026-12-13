@@ -10,8 +10,9 @@ Main is `3bde45630a0d4401b417e38d583d06e7a3324a2b`. PRs #95, #97, #99 and
 #98's dependency-review check also passed after the workflow moved to the
 read-only `pull_request` trigger. Latest main CI/E2E `49148616838` and CodeQL
 `49148616821` passed. PR #95 aligns the FireCraft v0.3.19 registry, fetch and
-PWA cache pins; #97 pairs CodeQL v4.39.6; #99 fixes dependency-review startup;
-#98 updates fake-indexeddb and Vite. Receipts are in the
+PWA cache pins; #97 pairs CodeQL v4.39.6; #99 changes the dependency-review
+trigger, and #98 passes that check on the new trigger; #98 also updates
+fake-indexeddb and Vite. Receipts are in the
 [latest session log](planning/SESSIONS.md).
 
 Authenticated GitHub APIs currently report 0 open CodeQL, Dependabot and
