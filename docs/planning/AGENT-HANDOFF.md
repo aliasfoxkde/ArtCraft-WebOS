@@ -1,7 +1,7 @@
 # Agent handoff — repository hygiene and remediation
 
 Status: continuation handoff; see the current PR, branch, and release gates below<br>
-Audit snapshot: 2026-12-08<br>
+Audit snapshot: 2026-12-13<br>
 Target: aliasfoxkde/ArtCraft-WebOS<br>
 Primary plan: REMEDIATION-HILLCLIMB.md
 
@@ -9,7 +9,7 @@ Primary plan: REMEDIATION-HILLCLIMB.md
 
 Systematically resolve the current open PR backlog, open issues and GitHub Security/Quality work; recover useful unique branch changes; merge safe changes; close superseded work; delete only branches proven redundant; and leave a compact, navigable documentation system.
 
-The audited PR/security remediation, issue #17 acceptance and Wiki publication are complete. Before taking further action, read the [2026-12-01 closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md). Remaining work is limited to safe branch reconciliation, FireCraft/runtime branch remediation, and production deployment verification. Product issues remain owned by their GitHub issues.
+The Aegis, backup/restore, PR/security remediation, issue #17 acceptance and Wiki publication phases are complete. PRs #95, #97, #98 and #99 have since been merged and verified. Current main is `3bde45630a0d4401b417e38d583d06e7a3324a2b`. Remaining work: review preserved unique branches, especially FireCraft/runtime; complete product acceptance under the six open issues; and verify deployment of current main. See the live [PR/branch inventory](PR-AND-BRANCH-RECONCILIATION.md) and latest [session receipt](SESSIONS.md).
 
 The audit branch itself is documentation/planning only. It does not change application runtime, packaging, dependencies, alerts, issues, PR states or branch refs.
 
@@ -61,15 +61,15 @@ Record findings with file/line and severity. Fix blockers; record approved defer
 
 ## Remaining execution order
 
-1. PR #95 merged FireCraft v0.3.19 registry/fetch/cache alignment at `32651402e62b3bfebe5c59a2078a4244ac62e0eb`; post-merge CI/E2E `49143660530` and CodeQL `49143660357` passed. PR #97 merged matching CodeQL v4.39.6 action pins at current main `06aa30edbec3c1228c822091efa1c47166f3ff35`; post-merge CI/E2E `49144967343` and CodeQL `49144967353` passed. PR #98 is current at head `a2274f6`, but dependency-review `49145495911` ended in zero-job `startup_failure`. PR #99 switches dependency review from `pull_request_target` to read-only `pull_request`; it passed exact-head CI/E2E `49145951583` and CodeQL `49145951577` before this handoff refresh, so rerun the final head. After #99 merges, update #98 to current main and require a real dependency-review pass before merging. PR #96 remains a separate long-range AI-native/ISO plan. Production release remains blocked pending verified deployment access.
-2. Remote branch compare against main: `codex/ai-first-page-agent` has 10 branch-only commits (108 main-only); `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` 19 (93 main-only); `feat/mvp-01-backup-restore` 65 (95 main-only); `plan/repository-hygiene-context-graph` 31 (93 main-only); and `plan/webos-mobile-unkernel-page-agent` 18 (93 main-only). Preserve these unique branches; no remote feature branch qualifies for deletion.
-3. On 2026-12-12 the environment `CLOUDFLARE_API_TOKEN` failed token verification (HTTP 401). `CLOUDFLARE_BUILD_TOKEN` verified active and could read the Pages project and R2 bucket. A non-production preview upload succeeded, but both preview hostnames returned HTTP 403; production write access and browser verification are unproven. No release tag or production deploy should be attempted until FireCraft E2E is green and release credentials are verified.
-4. After the FireCraft version pin and exact PR gates pass, follow the v0.1.0 release workflow, production hash checks and opt-in pilot acceptance. Physical-device certification remains outstanding.
-5. Keep issues #13, #16, #18, #19, #21 and #37 open for their own product acceptance.
+1. PR #95 merged at `32651402e62b3bfebe5c59a2078a4244ac62e0eb`; #97 at `06aa30edbec3c1228c822091efa1c47166f3ff35`; #99 at `c53bd314c544428c9f70c0511042ae35879a7ff5`; and #98 at current main `3bde45630a0d4401b417e38d583d06e7a3324a2b`. Exact-head and post-merge receipts are in [SESSIONS.md](SESSIONS.md). #98's dependency-review job passed on the `pull_request` trigger. Only draft PR #96 remains open.
+2. Authenticated alert APIs on 2026-12-13 returned 0 open CodeQL, Dependabot and secret-scanning alerts. Main `npm audit` returned 0 vulnerabilities. The active Safeguards ruleset enforces PRs, linear history and deletion/non-fast-forward restrictions, but lists no required status checks; legacy branch protection returns 404. Do not report required-check protection as configured.
+3. Seven non-main branches remain preserved. Compare counts and their disposition are in [PR-AND-BRANCH-RECONCILIATION.md](PR-AND-BRANCH-RECONCILIATION.md). Branches with unique commits must not be deleted. PR #20's Page Agent integration is already recovered in #54; do not reintroduce the proxy removed in #26.
+4. Production currently responds HTTP 200, but serves `index-Dngo8Y6x.js`, identified in the active remediation task as the older v3.25.0 bundle. This does not verify current-main deployment. The last known `CLOUDFLARE_API_TOKEN` check returned 401; obtain verified production write access, deploy through the documented release procedure, and compare deployed asset bytes with a clean build before claiming completion.
+5. Keep issues #13, #16, #18, #19, #21 and #37 open until their product acceptance. PR #96 remains a separate long-range plan. Physical-device certification is still outstanding.
 
 Wiki Home and Sidebar were published at Wiki commit `48b5bae6a1f47d08762fc7dc6c1f8d805e112a8c` after PR #58 merged. PR #58 exact-head CI/E2E and CodeQL passed (runs `46639946614` and `46639946759`).
 
-The preceding remediation phases are complete; their checks and receipts are in the [dated closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md). The detailed hill climb is retained as the original execution plan, not as a request to rerun completed phases.
+The preceding remediation phases are complete; earlier checks and receipts are in the [dated closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md) and later PR receipts in [SESSIONS.md](SESSIONS.md). The detailed hill climb is the execution plan, not a request to rerun completed phases.
 
 ## Stop conditions
 
@@ -96,4 +96,4 @@ Report final main SHA; merged/closed PRs; issues closed/remaining; alert counts 
 
 ## Copy/paste instructions
 
-Start from current main in aliasfoxkde/ArtCraft-WebOS. Read AGENTS.md and [the closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md) before acting; refresh live GitHub state because it can change. Remaining follow-ups are: compare and disposition the preserved sweep-hardening, MVP, Page Agent architecture and plan branches without deleting unique work; fix and revalidate the FireCraft/runtime branch before proposing a PR; and verify a production deployment after it is authorized. Keep issues #13/#16/#18/#19/#21/#37 open for their product acceptance. Use TDD for behavior changes, review code changes on Standards and Spec axes, preserve required checks, and record exact evidence in the task/audit docs. Do not rerun completed phases unless new evidence requires it.
+Start from current main and refresh GitHub. Current main at handoff: `3bde45630a0d4401b417e38d583d06e7a3324a2b`; only open PR #96 and issues #13/#16/#18/#19/#21/#37 remain. Continue branch-by-branch review without deleting unique work, remediate FireCraft/runtime before proposing a PR, and verify an actual current-main deployment. The production page is reachable but serves an old bundle. Use TDD for behavior changes, review code changes on Standards and Spec axes, preserve all safeguards, and record exact evidence. Do not repeat completed work absent new evidence.

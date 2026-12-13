@@ -10,10 +10,14 @@ Execution outcome and current exceptions are recorded in [the 2026-12-01 closeou
 
 ## Live refresh — 2026-12-13
 
-- Main is `06aa30edbec3c1228c822091efa1c47166f3ff35`. PR #95 merged at `32651402` and PR #97 at `06aa30e`; exact post-merge CI/E2E and CodeQL passed for both.
-- Open PRs: #96 (long-range AI/ISO plan), #98 (in-range npm updates), and #99 (dependency-review trigger). PR #98 must not merge until its dependency-review job runs successfully after #99 changes the trigger to `pull_request`.
-- Open issues #13, #16, #18, #19, #21 and #37 remain valid roadmap/beta work. Authenticated open alerts: CodeQL 0, Dependabot 0, secret scanning 0.
-- PR #95's remote branch was removed by GitHub on merge; its changed files match main and no open PR depends on it. Keep the remaining unique feature/planning branches preserved pending their own disposition.
+- Main: `3bde45630a0d4401b417e38d583d06e7a3324a2b`. Latest main CI/E2E `49148616838` and CodeQL `49148616821` passed.
+- Open PR: #96 only, draft long-range AI-native/ISO plan. Open issues: #13, #16, #18, #19, #21 and #37.
+- PR #95 merged FireCraft v0.3.19 pins (`32651402e62b3bfebe5c59a2078a4244ac62e0eb`); #97 paired CodeQL v4.39.6 (`06aa30edbec3c1228c822091efa1c47166f3ff35`); #99 changed dependency review to the read-only `pull_request` trigger (`c53bd314c544428c9f70c0511042ae35879a7ff5`); and #98 updated fake-indexeddb/Vite (`3bde45630a0d4401b417e38d583d06e7a3324a2b`). PR #98 exact head `e1132b68231838877d1f4f8afd5dccccfa1a8767` passed CI/E2E `49148042519`, CodeQL `49148042567` (also CodeQL check `151188531425`) and dependency review `49148042566`. Post-merge checks passed on main. Full receipts are in [SESSIONS.md](SESSIONS.md).
+- Authenticated Security APIs returned 0 open CodeQL, Dependabot and secret-scanning alerts. `npm audit` on main reported 0 vulnerabilities.
+- Active ruleset `26216868` (`Safeguards`) enforces deletion protection, no non-fast-forward, PRs and linear history, with no bypass actors. It does not define required status-check names. The legacy `branches/main/protection` API returns 404; do not claim required checks are branch-protected.
+- Seven non-main branches are preserved (ahead / behind main): `codex/ai-first-page-agent` 10/113; `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` 19/98; `feat/mvp-01-backup-restore` 65/100; `plan/repository-hygiene-context-graph` 31/98; `plan/webos-mobile-unkernel-page-agent` 18/98; `planning/ai-native-bootable-webos-iso-platform-2026-12` 3/4; `planning/native-ai-os-local-inference-platform-2026-12` 1/4. Each contains branch-only commits; none is eligible for deletion. PR #20's unique Page Agent integration was recovered in #54, and its removed same-origin proxy must not return.
+- Production root and service worker return HTTP 200, but the HTML references `index-Dngo8Y6x.js`, the previously recorded v3.25.0 bundle. Current-main asset deployment is unverified. The last known Cloudflare production token check returned HTTP 401; no release or production deployment was made.
+- The merged #95/#97/#98/#99 branches are absent from the remote branch list. They were auto-deleted on merge; the seven unique branches above remain intact.
 
 ## Open PRs at audit time
 
@@ -50,7 +54,7 @@ Important: PR #10 and #11 historical CI results were from Nov 3. PR #20 and #36 
 
 Issue #12 is already closed (Nov 2) after the same-origin proxy removal in PR #26. The issue body and SECURITY.md contain stale references to old status; update documentation, not the issue state.
 
-## Branch inventory at audit time
+## Branch inventory at 2026-11-30 audit time (historical)
 
 | Branch | Compare observation | Recommended action |
 |---|---|---|

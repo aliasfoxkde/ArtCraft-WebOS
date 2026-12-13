@@ -1,7 +1,7 @@
 # Quality index
 
 Status: active index<br>
-Last reviewed: 2026-12-02
+Last reviewed: 2026-12-13
 
 ## Required engineering quality
 

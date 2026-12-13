@@ -1,8 +1,8 @@
 # Active task — repository remediation
 
-Status: issue/PR/alert closeout and Wiki publication complete; branch reconciliation and deployment follow-ups remain<br>
+Status: PR/security closeout and Wiki publication complete; unique branch review, product acceptance and current-main deployment remain<br>
 Created: 2026-11-30<br>
-Updated: 2026-12-01<br>
+Updated: 2026-12-13<br>
 Owner: repository maintainer<br>
 Primary plan: [remediation hill climb](../../planning/REMEDIATION-HILLCLIMB.md)<br>
 Evidence: [2026-12-01 closeout audit](../../research/GITHUB-STATE-AUDIT-2026-12-01.md)
@@ -19,8 +19,11 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 - Closed #42/#43 as superseded by paired CodeQL update #44; closed #10 as superseded by paired React/ReactDOM #51; closed #11 after the coordinated ESLint 10 toolchain proved incompatible with current plugins; closed #20 as superseded by Page Agent recovery #54 and proxy removal #26.
 - Completed populated headed-Chrome restore acceptance on PR #57 code: tamper rejection before mutation, unknown-key preservation, exact SQLite/file bytes and SHA-256, directory preservation, destination-only file removal, reload persistence, injected quota error rollback, and interrupted settings-write rollback.
 - Fixed the current CodeQL alerts through #53–#56. Live authenticated API reads returned 0 open CodeQL, Dependabot and secret-scanning alerts. Main `npm audit` returned 0 vulnerabilities.
-- Verified the active `Safeguards` ruleset, its required CI status, CodeQL alert gate, linear history and deletion/non-fast-forward restrictions.
+- Verified the active `Safeguards` ruleset, its PR and linear-history rules, and deletion/non-fast-forward restrictions. Later live refresh found that no required status-check names are configured; preserve this distinction in current reports.
 - Reviewed and preserved `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27`; its clean-checkout build currently fails because fetched app bundles are gitignored and not provisioned in CI. Its older lockfile reports two high and one critical npm audit vulnerabilities. Review also found two stale documentation items. Do not merge or delete it until those are addressed and revalidated.
+- Merged PR #95 FireCraft v0.3.19 pin alignment, #97 matching CodeQL v4.39.6 pins, #99 dependency-review trigger correction, and #98 grouped fake-indexeddb/Vite updates. Each merged separately after exact-head checks; #98's dependency-review job passed on the corrected trigger.
+- Refreshed live GitHub state on 2026-12-13: only draft PR #96 remains open; issues #13, #16, #18, #19, #21 and #37 remain open. Authenticated alert APIs returned zero open CodeQL, Dependabot and secret-scanning alerts. Current-main `npm audit` returned zero vulnerabilities.
+- Refreshed all seven non-main remote branches against main; each contains unique commits and remains preserved. No remote feature branch was deleted. PR #20's unique Page Agent work is already in #54; do not restore the same-origin proxy removed in #26.
 
 ## Current receipts
 
@@ -33,13 +36,20 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 - PR #60 exact-head CI/E2E `46644753126` and CodeQL `46644753180` passed; post-merge main CI/E2E `46645437331` and CodeQL `46645437336` passed.
 - PR #55/#56 main receipts and all issue, PR, alert, rule and branch details: [dated audit](../../research/GITHUB-STATE-AUDIT-2026-12-01.md).
 - Wiki repository is enabled and contains 16 content pages plus `_Footer.md` and `_Sidebar.md`. Published refreshed Home and Sidebar at Wiki commit `48b5bae6a1f47d08762fc7dc6c1f8d805e112a8c` and verified the remote `master` ref at that SHA.
+- PR #95 exact-head `7e203a8078a94902fe45d67935dc61ba12d0b1ec`: CI/E2E `49143145249`, CodeQL `49143145209`; post-merge main CI/E2E `49143660530`, CodeQL `49143660357`.
+- PR #97 exact-head `8646023a5c7684e6a7c67561dc880db025c32e5d`: CI/E2E `49144361664`, CodeQL `49144361662` (CodeQL check `151176770163`); post-merge main CI/E2E `49144967343`, CodeQL `49144967353`.
+- PR #99 exact-head `41da3b172ed1676dfb857536ed1abee4ef5218a6`: CI/E2E `49146911839`, CodeQL `49146911806` (CodeQL check `151184931693`); post-merge main CI/E2E `49147474486`, CodeQL `49147474457`.
+- PR #98 exact-head `e1132b68231838877d1f4f8afd5dccccfa1a8767`: CI/E2E `49148042519`, CodeQL `49148042567` (CodeQL check `151188531425`), dependency review `49148042566`; post-merge main CI/E2E `49148616838`, CodeQL `49148616821`.
+- `npm audit` against the current main manifest/lockfile returned 0 vulnerabilities. The production root and `/sw.js` respond HTTP 200, but production HTML references old bundle `index-Dngo8Y6x.js`; current-main deployment and deployed-byte verification remain incomplete. Latest GitHub release is `v3.25.0` (2026-11-03). Last known production API token verification returned HTTP 401; no release/deployment was attempted.
+- The active `Safeguards` ruleset `26216868` enforces PRs, linear history and deletion/non-fast-forward restrictions, has no bypass actors, and defines no required status-check names. Legacy branch protection API returns 404. Do not claim required-check protection is configured.
 
 ## Remaining work
 
 - Reconcile remaining branches by tree content. Preserve FireCraft/runtime, Page Agent architecture, sweep-hardening, MVP, and plan work until their unique content is merged, migrated, or explicitly deferred.
-- The current production site serves service-worker cache `webos-v3.25.0` and bundle `index-Dngo8Y6x.js`; a clean build of main SHA `99feb5eb` produced `index-CWBnyEYC.js`. Production therefore predates the final remediation commits. Deployment was not performed in this remediation session; record deployment as pending.
+- Reconcile the seven currently preserved unique branches using the refreshed compare counts in [PR-AND-BRANCH-RECONCILIATION.md](../../planning/PR-AND-BRANCH-RECONCILIATION.md). Do not delete branches with unreconciled work.
+- Production currently responds HTTP 200 but still references bundle `index-Dngo8Y6x.js`; current-main deployment is not verified. Verify Cloudflare write credentials, deploy only via the release procedure, then compare deployed bytes with a clean current-main build. No release or deployment was attempted.
 - FireCraft/runtime branch follow-up: fix CI provisioning for ignored app bundles, update its stale lockfile against main, correct its app-count and H8.1/H8.2 checklist docs, then rerun full checks before proposing a PR.
-- Open product issues #13, #16, #18, #19, #21 and #37 remain intentionally open as roadmap/product work. Issue #37 remains open until user workflow and deployed-build acceptance is complete.
+- Draft PR #96 and issues #13, #16, #18, #19, #21 and #37 remain intentionally open. Issue #37 remains open until user workflow and deployed-build acceptance is complete. Physical-device certification is outstanding.
 
 ## Acceptance boundary
 

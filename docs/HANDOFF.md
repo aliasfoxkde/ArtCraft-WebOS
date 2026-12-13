@@ -5,30 +5,29 @@ Last reviewed: 2026-12-13
 
 ## Start or resume work
 
-Main is `06aa30edbec3c1228c822091efa1c47166f3ff35`. PR #95 merged the FireCraft
-v0.3.19 registry, fetch and PWA cache pins at `32651402`; post-merge CI/E2E
-`49143660530` and CodeQL `49143660357` passed. PR #97 merged the paired CodeQL
-v4.39.6 actions at current main; post-merge CI/E2E `49144967343` and CodeQL
-`49144967353` passed. Local `npm run ci` also passed all 1,707 tests, lint and
-build. PR #98's prior dependency-review run `49145495911` ended in
-`startup_failure` with zero jobs while the workflow used `pull_request_target`;
-GitHub exposed no root cause. PR #99 changes it to the action's documented
-read-only `pull_request` trigger.
-PR #99 exact head `856275b` passed CI/E2E `49145951583` and CodeQL
-`49145951577`; its handoff refresh is awaiting new exact-head checks. Do not
-merge #98 until a real dependency-review job passes after #99 lands.
-Release and production deployment remain blocked on verified deploy access.
-See the [upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md)
-and [current handoff](planning/AGENT-HANDOFF.md). No release or production
-deployment has been made. A Cloudflare Pages preview upload succeeded on
-2026-12-12; its URLs return HTTP 403, so browser smoke and deployed-byte
-verification are blocked. The configured `CLOUDFLARE_API_TOKEN` returns HTTP
-401; the separate build token verifies active, but production write access is
-not established. Authenticated Security API counts are 0 open CodeQL, 0
-Dependabot and 0 secret-scanning alerts as of 2026-12-13. The active Safeguards
-ruleset requires PRs and linear history but defines no required status checks;
-the legacy branch-protection endpoint is 404. See the latest
-[session receipt](planning/SESSIONS.md).
+Main is `3bde45630a0d4401b417e38d583d06e7a3324a2b`. PRs #95, #97, #99 and
+#98 merged individually. Their exact-head CI/E2E and CodeQL checks passed;
+#98's dependency-review check also passed after the workflow moved to the
+read-only `pull_request` trigger. Latest main CI/E2E `49148616838` and CodeQL
+`49148616821` passed. PR #95 aligns the FireCraft v0.3.19 registry, fetch and
+PWA cache pins; #97 pairs CodeQL v4.39.6; #99 fixes dependency-review startup;
+#98 updates fake-indexeddb and Vite. Receipts are in the
+[latest session log](planning/SESSIONS.md).
+
+Authenticated GitHub APIs currently report 0 open CodeQL, Dependabot and
+secret-scanning alerts. `npm audit` on main reports 0 vulnerabilities. Open
+PR #96 is a draft long-range AI/ISO plan. Open issues #13, #16, #18, #19, #21
+and #37 remain product/roadmap work. Seven non-main remote branches have
+unique commits and remain preserved. The active Safeguards ruleset requires
+PRs and linear history but defines no required status checks; the legacy
+branch-protection endpoint returns 404.
+
+Production is reachable (HTTP 200) but still serves the older
+`index-Dngo8Y6x.js` bundle; current-main deployment and byte verification are
+not established. The last known `CLOUDFLARE_API_TOKEN` check returned HTTP 401,
+and production write access remains unverified. No release or production
+deployment has been made. See the [upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md)
+and [current handoff](planning/AGENT-HANDOFF.md).
 
 1. Read repository root AGENTS.md.
 2. Read [the agent handoff](planning/AGENT-HANDOFF.md) for the current remediation branch/task.

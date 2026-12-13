@@ -1,7 +1,7 @@
 # GitHub Security and Quality runbook
 
 Status: active runbook<br>
-Last reviewed: 2026-12-01<br>
+Last reviewed: 2026-12-13<br>
 Owner: repository maintainer / security triage
 
 ## Purpose
@@ -10,11 +10,7 @@ Make the GitHub Security and Quality surfaces accurate and actionable without we
 
 ## Scope and audit limitation
 
-The connected API used for the Nov 30 audit exposed PR metadata and workflow runs but rejected direct Security dashboard and alert endpoints. That limitation was resolved on 2026-12-01 using authenticated GitHub CLI/API access. Current open counts and receipts are recorded in [the dated closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md). The following bullets describe the old snapshot only:
-- open alert counts are unknown;
-- no claim of zero alerts is supported;
-- the next agent must use authenticated GitHub CLI or the repository UI and record exact counts and links;
-- do not paste secret values, token fragments or private payloads into audit docs.
+The Nov 30 audit's visibility limitation was resolved on 2026-12-01 using authenticated GitHub CLI/API access. On 2026-12-13, authenticated API queries returned 0 open CodeQL, 0 Dependabot and 0 secret-scanning alerts. Refresh these surfaces before any later zero-alert claim. Do not paste secret values, token fragments or private payloads into audit docs. The 2026-12-13 run receipts and branch/ruleset state are recorded in [the current remediation task](../tasks/active/REPOSITORY-REMEDIATION.md) and [session log](SESSIONS.md).
 
 ## Required inventory
 
@@ -82,14 +78,14 @@ PR #36's v0.6.4 output contained a MEDIUM expensive-computation-loop finding in 
 
 The current Dependabot config groups in-range npm patch/minor changes and the paired CodeQL action updates. PR #44 updated both CodeQL steps together and added the group; the exact main workflow passed after merge.
 
-`dependency-review.yml` should use `pull_request` with read-only `contents`
-permission. Recent runs on Dependabot/package PRs ended as `startup_failure`
-before creating a job, and the API exposed no root cause. Those runs used
-`pull_request_target`; the candidate changes to the action's documented
-`pull_request` setup because it only needs to inspect the PR dependency diff
-and does not need trusted-target write access. Do not restore
+`dependency-review.yml` uses `pull_request` with read-only `contents`
+permission after PR #99. Earlier Dependabot/package runs on
+`pull_request_target` repeatedly ended in zero-job `startup_failure`, with no
+root cause exposed by GitHub. PR #98 then received and passed a real
+dependency-review job (`49148042566`) on the corrected trigger. Do not restore
 `pull_request_target` unless the repository's Actions event policy is
-explicitly configured to allow it.
+explicitly configured to allow it. See [the session log](SESSIONS.md) for
+exact-head and post-merge receipts.
 
 For npm updates:
 - run npm ci against the lockfile;
