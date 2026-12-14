@@ -14,9 +14,11 @@ PR #106 merged through protection after exact-head CI/E2E and CodeQL passed.
 Post-merge main CI `49333232378` and CodeQL `49333232170` passed. The
 unique work from draft PR #102 has been migrated to
 `feat/os-themes-polish-v0-6-7-2026-12-14`, rebased onto this main, and is not
-yet pushed or opened as a replacement PR. Aegis v0.6.7 release dispatch
-`49336580374` is building assets after the protected workflow fix and green
-post-merge Aegis CI. See the
+yet pushed or opened as a replacement PR. Aegis v0.6.7 release run
+`49336580374` passed and all assets passed checksum verification. ArtCraft now
+uses the scanner-generated v0.6.7 baseline; scan and baseline check pass. The
+replacement branch still needs full CI on this final pin, exact-head hosted
+E2E/screenshot review, then push and PR. See the
 [current system improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md) and
 [session log](planning/SESSIONS.md).
 

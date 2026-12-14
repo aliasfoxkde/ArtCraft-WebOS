@@ -121,7 +121,7 @@ Production/release evidence remains at v3.25.0 and a
 prior Cloudflare credential probe returned HTTP 401; validate current deploy
 access without exposing credentials before attempting a release.
 
-### 2026-12-14 continuation — current main, quality target, and release gate
+### 2026-12-14 continuation — pre-PR #106 measurement snapshot
 
 Current ArtCraft `main` is `6db86093ca7c42c880f9438b051f6bb6a90d5f4d`.
 PR #105's exact-head and post-merge CI/E2E and CodeQL runs passed. A fresh
@@ -163,7 +163,7 @@ The current exact production release is still v3.25.0; root and service-worker
 HTTP 200 responses do not prove current-main deployment. No Cloudflare deploy
 credential or matching served build has been verified.
 
-Aegis PR #313 proposes v0.6.7 from head
+At this snapshot, Aegis PR #313 proposed v0.6.7 from head
 `070424f4bfcd54c23b68bcfe7051f56c35ee8031`, based on Aegis main
 `cd7de34c552c00e661e4d834a15829ed0a12ccf0`. Its security workflow
 `49317804042` passed. CI `49317804126` passed Linux and Windows tests,
@@ -180,6 +180,33 @@ workspace Cargo checks. Treat GitForge validation as blocked until an
 authenticated GitForge pipeline that supports this project is configured;
 GitHub Actions remains the verified CI evidence.
 
+### 2026-12-14 continuation — post-PR #106 and scanner adoption
+
+Current ArtCraft main is `2272a1415f60b3037b2f12f12abbc9f5c8eed126`. PR #106
+and post-merge CI/E2E and CodeQL passed (runs `49324747804`, `49324747753`,
+`49333232378`, `49333232170`). Aegis v0.6.7 release run `49336580374` passed;
+all release files validate against `checksums.txt`. The checksum-covered custom
+manifest matches the tag, source commit and builder image; it is not a signed
+provenance statement. ArtCraft adopted the checksum-pinned scanner. Semantic
+comparison yielded zero additions and 31 explained removals, including 29
+hex-color `magic-number` false positives covered by Aegis PR #308's positive
+and negative fixtures. The generated baseline has 1,477 findings, passes Aegis
+scan and fresh `--check`, with zero moved fingerprints.
+
+The unique theme slice from draft PR #102 is rebased on current main in
+`feat/os-themes-polish-v0-6-7-2026-12-14`. Local full CI passed before the
+scanner update at 1,719 tests and 98.78% statements / 94.85% branches / 99.03%
+functions / 99.86% lines. Full CI is being rerun on the final scanner-pinned
+head. Local Chromium page-target navigation timed out on both the feature and
+clean main builds; no E2E pass or screenshots are claimed. Exact hosted E2E and
+screenshot review remain required before a replacement PR. GitForge remains
+blocked by missing auth and Cargo-only validation for this Node/Vite project.
+
+The requested 99% coverage goal remains unmet for statements and branches;
+the accepted Phase 5 actions above remain active. Current planning acceptance
+also leaves Omarchy light/dark parity, explicit System/Light/Dark preference
+behavior, complete WCAG workflow review, and hosted visual acceptance open.
+
 #### Expanded executable phases
 
 Close each task only with an exact commit, focused regression evidence,
@@ -194,7 +221,7 @@ record. Dependencies are ordered; each task remains independently reviewable.
 | 3 MVP | 3.1 Refresh #37 matrix. 3.2 Verify each supported app handoff one at a time. 3.3 Run populated disposable-profile restore and tamper/quota/interruption/rollback on release build. 3.4 Complete keyboard, zoom, screen-reader and manual AT acceptance. 3.5 Close #37 only after all P0 proof. | Issue-linked workflow/browser/AT evidence with limits. | Release, full handoff and manual AT gaps. |
 | 4 Frontend/accessibility | 4.1 Define browser/device/zoom/input matrix. 4.2 Audit complete critical pages/processes against WCAG 2.1 AA. 4.3 Fix one verified defect per TDD slice. 4.4 Inspect responsive screenshots, reduced motion, contrast and focus. | No critical A/AA failures in declared complete flows; AAA enhancements tracked separately. | Token contrast checks are scoped; full process/device audit pending. |
 | 5 Test quality | 5.1 Recompute clean-main coverage. 5.2 Prioritize gaps in data loss, authorization, bridge trust and recovery. 5.3 Add public-seam tests one failing case at a time. 5.4 Raise floors monotonically only with meaningful behavior. 5.5 Consider bounded mutation testing after cost/target review. | Reproducible per-metric results and useful critical-path assertions. | Current branch coverage is 94.86% (ratchet 94.85%); close remaining 4.14 points by risk-ranked uncovered behavior, never by asserting meaningless lines. |
-| 6 Architecture/security | 6.1 Review broker, iframe RPC, persistence, terminal fallback and third-party boundaries. 6.2 Record evidence-based smells. 6.3 Refactor only for a verified defect or locality benefit. 6.4 Keep v0.6.6 pinned until v0.6.7 is released and verified; then adopt the released pin and compare findings semantically. | No high-impact unresolved finding; residuals have owners and boundaries. | No current alerts; source review pending. |
+| 6 Architecture/security | 6.1 Review broker, iframe RPC, persistence, terminal fallback and third-party boundaries. 6.2 Record evidence-based smells. 6.3 Refactor only for a verified defect or locality benefit. 6.4 Adopt checksum-verified Aegis v0.6.7 and compare findings semantically; keep the generated baseline in sync. | No high-impact unresolved finding; residuals have owners and boundaries. | Aegis v0.6.7 adopted with zero added findings; wider architecture review pending. |
 | 7 Docs/Wiki | 7.1 Refresh stale receipts/indexes. 7.2 Keep task lifecycle, links and module index verified. 7.3 Compare publish-ready Wiki with canonical docs and publish actual drift. 7.4 Document decisions that alter implementation. 7.5 Build a deduplicated acceptance-requirement matrix from active issues, accepted plans, and open PR specs. 7.6 Validate required fields and links in each matrix row. | Current indexes, complete active task evidence and matching Wiki commit; ≥99% of in-scope requirement rows complete and linked, with 100% of P0 rows complete. | Denominator and completeness schema now defined below; row inventory, baseline percentage, and validator remain to be built. |
 | 8 Backlog/branches | 8.1 Review #96 against current scope. 8.2 Compare each branch's unique commits and tree semantics. 8.3 Recover only non-superseded work via reviewed PR. 8.4 Close PRs with rationale; delete branches only after proving no unique/dependent work. | Every issue/PR/ref has a current, evidence-backed disposition. | Eight legacy non-main branches contain unique work; preserve. |
 
