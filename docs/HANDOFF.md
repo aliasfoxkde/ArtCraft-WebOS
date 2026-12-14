@@ -11,19 +11,20 @@ with its [phased plan](planning/OS-FEATURES-AND-THEMES.md) and dated
 
 Main is `2272a1415f60b3037b2f12f12abbc9f5c8eed126` (refreshed 2026-12-14).
 PR #106 merged through protection after exact-head CI/E2E and CodeQL passed.
-Post-merge main CI `49333232378` and CodeQL `49333232170` are running. The
+Post-merge main CI `49333232378` and CodeQL `49333232170` passed. The
 unique work from draft PR #102 has been migrated to
 `feat/os-themes-polish-v0-6-7-2026-12-14`, rebased onto this main, and is not
-yet pushed or opened as a replacement PR. Aegis v0.6.7 is tagged but its
-release awaits a protected workflow fix and green post-merge Aegis CI. See the
+yet pushed or opened as a replacement PR. Aegis v0.6.7 release dispatch
+`49336580374` is building assets after the protected workflow fix and green
+post-merge Aegis CI. See the
 [current system improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md) and
 [session log](planning/SESSIONS.md).
 
 Authenticated GitHub APIs on 2026-12-14 report 0 open CodeQL, Dependabot and
 secret-scanning alerts. `npm audit` on main reports 0 vulnerabilities. Draft
-PRs #96 and #102 and issues #13, #16, #18, #19, #21 and #37 remain
-product/roadmap work. Eight legacy non-main branches have unique commits and
-remain preserved. Safeguards requires CI and CodeQL, in addition to PRs,
+Open PRs #96 and #102 and issues #13, #16, #18, #19, #21 and #37 remain
+product/roadmap work. Eight non-main remote branches remain preserved pending
+compare and ownership review. Safeguards requires CI and CodeQL, in addition to PRs,
 linear history and deletion/non-fast-forward protection; PR #103 verified the
 exact required contexts before its protected merge.
 
