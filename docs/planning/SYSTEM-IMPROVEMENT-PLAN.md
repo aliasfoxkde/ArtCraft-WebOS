@@ -43,22 +43,27 @@ equal to `origin/main`. Current-main CI
 [49152549508](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49152549508)
 and CodeQL
 [49152549462](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49152549462)
-passed. Draft #96 is the only open PR; issues #13, #16, #18, #19, #21 and #37
+passed. Draft #96 and active audit PR #103 are open; issues #13, #16, #18, #19, #21 and #37
 remain open. Authenticated APIs report zero open CodeQL, Dependabot and
 secret-scanning alerts. These counts are a dated snapshot.
 
-On implementation commit `100de92c4ad6918f35556d526646eed0cf353891`, with the
-focused Files URL-lifecycle test, `npm run ci` passes: 106 test files,
-1,708 tests; 98.78% statements,
-94.86% branches, 99.03% functions and 99.86% lines. The fake-timer assertion
-verifies the object URL remains valid through 4,999 ms and is revoked at
-5,000 ms. `npm audit --audit-level=low` reports zero vulnerabilities. Pinned Aegis
-v0.6.6 reports 1,508 findings before/after, zero fingerprint moves; baseline
-check and scan pass. The working tree was installed with clean `npm ci` before
-this commit; no dependency manifest changed in this slice. `actionlint` and
-the CI-equivalent `shellcheck -x` pass.
-The local browser sweep stalled without completing a phase after 12 minutes
-and was stopped; exact-PR CI is needed for E2E proof. npm warns that ESLint 9.39.5 is end-of-life;
+Implementation commit `100de92c4ad6918f35556d526646eed0cf353891` adds the
+Files URL-lifecycle test. FireCraft pin commit
+`a10f350c1be76bd5cdbed700d52537e6cb296f82` aligns registry/fetch/PWA/test to
+published v0.3.22 after TDD exposed the old `.19` mismatch. `npm run ci` passes
+106 test files / 1,708 tests: 98.79% statements, 94.86% branches, 99.07%
+functions and 99.86% lines. The fake-timer assertion verifies the object URL
+remains valid through 4,999 ms and is revoked at 5,000 ms. `npm audit
+--audit-level=low` reports zero vulnerabilities. Pinned Aegis v0.6.6 reports
+1,508 findings before/after, zero fingerprint moves; baseline check and scan
+pass. Clean `npm ci` ran before these changes; no dependency manifest changed.
+`actionlint`, ShellCheck, and docs-reference/docs-coverage tests pass.
+The local browser sweep stalled before completing a phase after 12 minutes.
+PR #103 first exact-head run `49246651082` passed 35/37 phases but exposed
+live FireCraft drift (v0.3.20 versus registry v0.3.19); CodeQL
+`49246650939` passed. Upstream then published stable v0.3.22. Its archive SHA,
+manifest source commit, and live build metadata were verified before updating
+pins; rerun remote E2E on the corrected head. npm warns that ESLint 9.39.5 is end-of-life;
 the current React and JSX-a11y ESLint plugins still declare peer support only
 through ESLint 9, so ESLint 10 cannot yet be installed as a supported stack.
 GitForge's `check --full` assumes a Cargo workspace and cannot validate this
@@ -97,7 +102,7 @@ record. Dependencies are ordered; each task remains independently reviewable.
 
 | Phase | Actionable sequence | Exit evidence | Current gap |
 |---|---|---|---|
-| 0 Baseline | 0.1 Clean install and run `npm run ci`, pinned Aegis + semantic baseline check, `npm audit`, Shellcheck, docs gates, workflow lint and GitForge full check. 0.2 Record statements/branches/functions/lines and map uncovered critical behavior. 0.3 Tie every result to one SHA. 0.4 If local or remote browser sweep stalls, record its last active phase and add a bounded run-level timeout/progress receipt before treating the gate as diagnosable. | Reproducible receipts; no lowered floors or hand-edited baseline. | `npm run ci`, Aegis, audit, Shellcheck and actionlint pass; the local browser sweep stalled without completing a phase after 12 minutes and was stopped. GitForge auth is absent and generic Cargo check is incompatible. Exact PR E2E is the next validation. |
+| 0 Baseline | 0.1 Clean install and run `npm run ci`, pinned Aegis + semantic baseline check, `npm audit`, Shellcheck, docs gates, workflow lint and GitForge full check. 0.2 Record statements/branches/functions/lines and map uncovered critical behavior. 0.3 Tie every result to one SHA. 0.4 If local or remote browser sweep stalls, record its last active phase and add a bounded run-level timeout/progress receipt before treating the gate as diagnosable. | Reproducible receipts; no lowered floors or hand-edited baseline. | Local CI, Aegis, audit, ShellCheck and actionlint pass. First PR E2E run found FireCraft release drift; corrected v0.3.22 pins are committed and exact-head E2E is pending. GitForge auth is absent and generic Cargo check is incompatible. Local E2E stalled. |
 | 1 Controls | 1.1 Audit workflow permissions, action SHA pins, untrusted inputs, concurrency, artifact provenance and secrets. 1.2 Validate required CI/CodeQL checks on this PR and prove a failing-check PR cannot merge. 1.3 Verify dependency-review startup. 1.4 Upgrade ESLint 9 EOL stack when React and JSX-a11y plugins publish compatible peers; do not force peer overrides or remove rules to pass. | Least privilege and protected contexts proven on a test PR; supported lint stack without weakened rules. | CI and CodeQL required with strict up-to-date checks; candidate enforcement pending. ESLint 9 is EOL; two plugins cap peers at 9. |
 | 2 Release | 2.1 Re-read release runbook and tag workflow. 2.2 Validate credential scopes without disclosing secrets. 2.3 If denied, request an authorized administrator rotation. 2.4 Verify rollback, deploy, then compare served assets/SW/cache and release metadata to the exact build. | Tagged build from verified main is live byte-for-byte with rollback recorded. | v3.25.0 is last known release; write access unproven. |
 | 3 MVP | 3.1 Refresh #37 matrix. 3.2 Verify each supported app handoff one at a time. 3.3 Run populated disposable-profile restore and tamper/quota/interruption/rollback on release build. 3.4 Complete keyboard, zoom, screen-reader and manual AT acceptance. 3.5 Close #37 only after all P0 proof. | Issue-linked workflow/browser/AT evidence with limits. | Release, full handoff and manual AT gaps. |

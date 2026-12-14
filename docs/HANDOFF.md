@@ -7,7 +7,8 @@ Last reviewed: 2026-12-14
 
 Main is `35c6625f09f98220351b4bceecc98b53b83f4940` (refreshed 2026-12-14).
 PRs #100 and #101 are merged; main CI/E2E `49152549508` and CodeQL
-`49152549462` passed. PR #96 is the only open PR. Exact prior merge receipts
+`49152549462` passed. PR #96 remains open; PR #103 carries the current
+quality audit and FireCraft version alignment. Exact prior merge receipts
 are in the [session log](planning/SESSIONS.md).
 
 Authenticated GitHub APIs on 2026-12-14 report 0 open CodeQL, Dependabot and

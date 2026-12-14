@@ -6,10 +6,12 @@ Main is `35c6625f09f98220351b4bceecc98b53b83f4940`; its CI/E2E run
 `49152549508` and CodeQL run `49152549462` passed. Authenticated alert API
 queries returned zero open CodeQL, Dependabot and secret-scanning alerts.
 The active `Safeguards` ruleset now requires the exact full WebOS CI and
-CodeQL contexts with strict up-to-date checks; candidate-PR enforcement is
-the remaining proof. Only draft PR #96 and issues #13/#16/#18/#19/#21/#37
-remain open. Production still serves the v3.25.0 bundle; current-main deploy
-is unverified. GitForge local validation is blocked because no GitForge
+CodeQL contexts with strict up-to-date checks. PR #103's first head passed
+CodeQL and all non-E2E CI steps but E2E found a FireCraft release mismatch;
+the v0.3.22 pin correction is committed and exact-head checks are pending.
+Draft #96 and issues #13/#16/#18/#19/#21/#37 remain open. Production still
+serves the v3.25.0 bundle; current-main deploy is unverified. GitForge local
+validation is blocked because no GitForge
 token is configured, and its generic `check --full` expects a Cargo project.
 See the [current system improvement audit](SYSTEM-IMPROVEMENT-PLAN.md) and
 [active execution task](../tasks/active/SYSTEM-IMPROVEMENT.md).
