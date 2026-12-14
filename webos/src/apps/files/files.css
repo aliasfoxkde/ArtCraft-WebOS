@@ -3,6 +3,7 @@
 .files {
   display: flex; flex-direction: column; height: 100%;
   color: var(--text); font-size: 0.82rem; position: relative; overflow: hidden;
+  container-type: inline-size;
 }
 .files.drop::after {
   content: 'Drop to upload';
@@ -105,6 +106,14 @@
   .f-search { flex: 1 1 130px; }
   .f-filter { flex: 1 1 110px; }
   .f-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+}
+
+@container (max-width: 900px) {
+  .f-bar { flex-wrap: wrap; }
+  .f-spring { display: none; }
+  .f-tabs { flex: 1 1 180px; }
+  .f-search { flex: 1 1 150px; width: auto; }
+  .f-filter { flex: 1 1 110px; }
 }
 
 /* preview overlay */

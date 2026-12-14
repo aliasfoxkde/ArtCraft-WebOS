@@ -604,6 +604,13 @@ const PLUGIN_CHECKS = {
   },
   files: async () => {
     await poll(`!!document.querySelector('.f-grid')`, 8000);
+    await assertPoll(`(() => {
+      const controls = [...document.querySelectorAll('.f-bar .f-tabs, .f-bar [data-backup-controls], .f-bar .f-search, .f-bar .f-filter, .f-bar > .f-btn')];
+      const rects = controls.map((control) => control.getBoundingClientRect());
+      return rects.every((a, index) => rects.slice(index + 1).every((b) => (
+        a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top
+      )));
+    })()`, 'Files toolbar controls overlap');
     const n0 = await evalJs(`document.querySelectorAll('.f-grid .f-tile').length`);
     await evalJs(`[...document.querySelectorAll('.f-btn')].find(b => b.textContent === 'New folder')?.click()`);
     await wait(300);

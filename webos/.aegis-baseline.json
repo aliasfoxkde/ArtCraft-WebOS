@@ -6070,14 +6070,14 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/files.css",
-        "line": 33,
+        "line": 34,
         "column": 1
       },
       "description": "Excessively long line detected (>200 characters)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "excess-line-length:src/apps/files/files.css:33:fd1d4003d1c459cb140beb84cb2012e17231a79b0144b528a154b61121b5ff7f",
-      "stable_id": "aegis-c7a7a7af3244be82d921f9bbfbf4d622242dd07c2a32f159d7078731ae3c1227"
+      "fingerprint": "excess-line-length:src/apps/files/files.css:34:fd1d4003d1c459cb140beb84cb2012e17231a79b0144b528a154b61121b5ff7f",
+      "stable_id": "aegis-e39468fb5620a0ea18ade86d061643b4645399f8a326711d112ab8a34534bf68"
     },
     {
       "pattern": "mobile-optimization",
@@ -6086,15 +6086,15 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/files.css",
-        "line": 125,
+        "line": 134,
         "column": 40
       },
       "description": "Mobile optimization issue detected - charts may not render properly on mobile devices",
       "reference": "https://www.chartjs.org/docs/latest/configuration/responsive.html",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "mobile-optimization:src/apps/files/files.css:125:d8427037003807366a8d607382bbad160bffb951180cd2108387fa05eda280ef",
-      "stable_id": "aegis-15b49497fd5df503bcc664cc1f7253afa5c848a006fee9b431542e4a9d89ba18"
+      "fingerprint": "mobile-optimization:src/apps/files/files.css:134:d8427037003807366a8d607382bbad160bffb951180cd2108387fa05eda280ef",
+      "stable_id": "aegis-3f1299dfe24577950a29dde2c26231d14e676e091e50630b2158e76a2823ac16"
     },
     {
       "pattern": "slop-em-dash",
@@ -23932,7 +23932,7 @@
     "files_scanned": 147,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 931853,
+    "bytes_scanned": 932090,
     "finding_count": 1475,
     "suppressed_count": 0,
     "baseline_suppressed_count": 0,
