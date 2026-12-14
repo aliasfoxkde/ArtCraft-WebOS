@@ -17,7 +17,7 @@ jobs:
       - name: lint
         run: cd webos && node node_modules/.bin/eslint . --max-warnings 0
       - name: shellcheck
-        run: apt-get update -qq && apt-get install -y -qq shellcheck && shellcheck packaging/*.sh
+        run: apt-get update -qq && apt-get install -y -qq shellcheck && cd webos && shellcheck -x ../packaging/*.sh
       - name: security scan (aegis)
         run: packaging/aegis-scan.sh
       - name: docs coverage gate
