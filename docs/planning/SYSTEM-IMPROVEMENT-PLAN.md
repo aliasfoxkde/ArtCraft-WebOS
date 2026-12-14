@@ -37,15 +37,15 @@ The dated GitHub, branch, workflow and deployment snapshot is maintained in the 
 
 ### 2026-12-14 quality and system audit
 
-This is the current baseline for the expanded improvement work. The audit
-branch started at `35c6625f09f98220351b4bceecc98b53b83f4940` and PR #103
-merged to main as `4aa749bb766f49e7b1bc8db929abfb6dca0a6195`. Post-merge CI/E2E
-[49253851983](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49253851983)
-and CodeQL
-[49253852026](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49253852026)
-passed. Draft PRs #96 and #102 and docs PR #104 are open; issues #13, #16,
-#18, #19, #21 and #37 remain open. Authenticated APIs report zero open CodeQL, Dependabot and
-secret-scanning alerts. These counts are a dated snapshot.
+This is the current baseline for the expanded improvement work. PR #103
+merged as `4aa749bb766f49e7b1bc8db929abfb6dca0a6195`; PR #104 exact-head
+CI/E2E `49260636518`, CodeQL `49260636426` and separate CodeQL
+`151553947790` passed before its protected merge as
+`ca104014f42fd4c1493ca1db542a20544dc13146`. Post-merge CI/E2E
+`49261688220` and CodeQL `49261688171` passed. Draft PRs #96 and #102
+and issues #13, #16, #18, #19, #21 and #37 remain open. Authenticated APIs
+report zero open CodeQL, Dependabot and secret-scanning alerts. These counts
+are a dated snapshot.
 
 Implementation commit `100de92c4ad6918f35556d526646eed0cf353891` adds the
 Files URL-lifecycle test. FireCraft pin commit
@@ -137,7 +137,7 @@ record. Dependencies are ordered; each task remains independently reviewable.
 | 5 Test quality | 5.1 Recompute clean-main coverage. 5.2 Prioritize gaps in data loss, authorization, bridge trust and recovery. 5.3 Add public-seam tests one failing case at a time. 5.4 Raise floors monotonically only with meaningful behavior. 5.5 Consider bounded mutation testing after cost/target review. | Reproducible per-metric results and useful critical-path assertions. | Current branch coverage is 94.86% (ratchet 94.85%); close remaining 4.14 points by risk-ranked uncovered behavior, never by asserting meaningless lines. |
 | 6 Architecture/security | 6.1 Review broker, iframe RPC, persistence, terminal fallback and third-party boundaries. 6.2 Record evidence-based smells. 6.3 Refactor only for a verified defect or locality benefit. 6.4 Keep Aegis v0.6.6 pinned; compare findings semantically. | No high-impact unresolved finding; residuals have owners and boundaries. | No current alerts; source review pending. |
 | 7 Docs/Wiki | 7.1 Refresh stale receipts/indexes. 7.2 Keep task lifecycle, links and module index verified. 7.3 Compare publish-ready Wiki with canonical docs and publish actual drift. 7.4 Document decisions that alter implementation. | Current indexes, complete active task evidence and matching Wiki commit. | This audit refreshes the handoff and quality receipts; compare and publish the remaining Home-page drift after merge. |
-| 8 Backlog/branches | 8.1 Review #96 against current scope. 8.2 Compare each branch's unique commits and tree semantics. 8.3 Recover only non-superseded work via reviewed PR. 8.4 Close PRs with rationale; delete branches only after proving no unique/dependent work. | Every issue/PR/ref has a current, evidence-backed disposition. | Nine remote non-main branches contain unique work; preserve. |
+| 8 Backlog/branches | 8.1 Review #96 against current scope. 8.2 Compare each branch's unique commits and tree semantics. 8.3 Recover only non-superseded work via reviewed PR. 8.4 Close PRs with rationale; delete branches only after proving no unique/dependent work. | Every issue/PR/ref has a current, evidence-backed disposition. | Eight legacy non-main branches contain unique work; preserve. |
 
 #### Research basis and limits
 

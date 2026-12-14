@@ -5,18 +5,19 @@ Last reviewed: 2026-12-14
 
 ## Start or resume work
 
-Main is `4aa749bb766f49e7b1bc8db929abfb6dca0a6195` (refreshed 2026-12-14).
-PR #103 merged; post-merge CI/E2E `49253851983` and CodeQL `49253852026`
-passed. Draft PRs #96 and #102 remain open; PR #102 awaits an Aegis scanner
-false-positive fix. Exact merge receipts are in the
+Main is `ca104014f42fd4c1493ca1db542a20544dc13146` (refreshed 2026-12-14).
+PR #104 merged through protection; exact-head CI/E2E `49260636518`, CodeQL
+`49260636426`, and separate CodeQL check `151553947790` passed. Post-merge
+main checks `49261688220`/`49261688171` passed. Draft PRs #96 and #102 remain
+open; PR #102 awaits Aegis v0.6.7 with the merged scanner false-positive fix.
+Exact merge receipts are in the
 [session log](planning/SESSIONS.md).
 
 Authenticated GitHub APIs on 2026-12-14 report 0 open CodeQL, Dependabot and
-secret-scanning alerts. `npm audit` on main reports 0 vulnerabilities. Open
-Draft PRs #96 and #102, active docs closeout PR #104, and issues #13, #16,
-#18, #19, #21 and #37 remain product/roadmap work. Eight legacy non-main
-branches have unique commits; PR #104 adds one docs branch. Safeguards requires
-CI and CodeQL, in addition to PRs,
+secret-scanning alerts. `npm audit` on main reports 0 vulnerabilities. Draft
+PRs #96 and #102 and issues #13, #16, #18, #19, #21 and #37 remain
+product/roadmap work. Eight legacy non-main branches have unique commits and
+remain preserved. Safeguards requires CI and CodeQL, in addition to PRs,
 linear history and deletion/non-fast-forward protection; PR #103 verified the
 exact required contexts before its protected merge.
 

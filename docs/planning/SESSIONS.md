@@ -1317,3 +1317,33 @@ submitted upstream fix PR #308. Its focused fixture tests pass locally, while
 the managed full-workspace test is queued. No PR #102 merge, release tag,
 production deployment, issue closure or branch deletion occurred in this
 refresh.
+
+### 2026-12-14 — PR #104 protected merge
+
+PR #104 exact head `22b77f5407a8161f3c371f512f9a61f51af493d8` passed full
+CI/E2E `49260636518`, CodeQL `49260636426`, and separate CodeQL check
+`151553947790`; CodeRabbit was skipped. It merged through protection as
+`ca104014f42fd4c1493ca1db542a20544dc13146`. Main CI/E2E `49261688220` and
+CodeQL `49261688171` passed on the merge commit. GitHub deleted the merged PR branch. Eight legacy branches remain
+preserved with unique commits; fresh ahead/behind counts are in
+[PR-AND-BRANCH-RECONCILIATION.md](PR-AND-BRANCH-RECONCILIATION.md).
+
+PR #96 and #102 and six product issues (#13, #16, #18, #19, #21, #37) remain
+open. Aegis PR #308 merged after all cross-platform tests, coverage, CodeQL,
+security and policy checks passed. Aegis issue #304 remains open until the
+separate version-bump PR ships; the latest release is still v0.6.6. ArtCraft
+PR #102 remains dirty on its old head with failed CI; rebase and rerun it only
+after the scanner release. Production still serves v3.25.0, and current-main
+deployment remains unverified. No release, deployment, issue closure or
+legacy branch deletion occurred.
+
+### 2026-12-14 — Aegis PR #308 merge
+
+Aegis PR #308 final head `916e6f2a83e20a6cf41fe3ca5b17f5ab7b9ed460` merged
+through protection at `0f41fcb67e9944a6d557f90c569470a869ff02ad` at
+10:13:30 UTC. CI run `49260925608` passed Format, Clippy, Rustdoc, MSRV,
+Linux/macOS/Windows tests, Coverage, Build, WASM, CodeQL, security audit,
+dependency policy, links and remaining CI gates. Security run `49260925572`
+passed Aegis Security Scan, PR Security Check, Secrets Detection and Supply
+Chain Scan. Aegis issue #304 remains open until the version bump and release;
+latest published tag is v0.6.6. No release tag was created.

@@ -11,6 +11,8 @@ History is append-only and records completed work with dated evidence. Do not ed
 - [Session log](planning/SESSIONS.md) — dated work-session notes. Older operational details may be stale.
 - [2026-12-14 quality audit](planning/SESSIONS.md#2026-12-14--quality-and-repository-system-audit) — current quality and control receipts, GitForge/E2E blockers, and remaining release/product work.
 - [2026-12-14 PR #103 closeout](planning/SESSIONS.md#2026-12-14--pr-103-merge-and-current-state-refresh) — protected merge, exact PR and post-merge checks, refreshed branches/alerts/deployment, and Aegis blocker follow-up.
+- [2026-12-14 PR #104 closeout](planning/SESSIONS.md#2026-12-14--pr-104-protected-merge) — protected docs merge, exact-head receipts, and refreshed live branch/PR inventory.
+- [2026-12-14 Aegis #308 merge](planning/SESSIONS.md#2026-12-14--aegis-pr-308-merge) — upstream CSS hex false-positive fix, full CI/security receipts, and pending versioned release.
 - [History folder](history/README.md) — focused snapshots and migration records.
 - [GitHub releases](https://github.com/aliasfoxkde/ArtCraft-WebOS/releases) — release tags and published artifacts.
 - [GitHub commits](https://github.com/aliasfoxkde/ArtCraft-WebOS/commits/main) — implementation history.
