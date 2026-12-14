@@ -34,7 +34,7 @@ const HELP = [
   '  get <path>              read a settings path (try: get ui.scale)',
   '  set <path> <value>      write one (set taskbar.position top)',
   '  persona [id]            show or switch the OS persona',
-  '  theme <preset>          midnight | ocean | forest | sunset | light',
+  '  theme <preset>          apply a built-in or saved preset',
   '  accent <color|#hex>     set the accent color',
   '  wallpaper <url>         wallpaper image ("" clears)',
   '  volume <0-100>          master volume',

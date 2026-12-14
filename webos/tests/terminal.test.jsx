@@ -7,6 +7,7 @@ import React from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, act, cleanup } from '@testing-library/react';
 import { OSProvider, useOS } from '../src/os/state.jsx';
+import { THEME_PRESETS } from '../src/os/themes.js';
 
 const h = vi.hoisted(() => ({
   terms: [],
@@ -145,6 +146,7 @@ describe('wosh builtins', () => {
     await run('help');
     expect(screen()).toContain('wosh — the WebOS shell');
     expect(screen()).toContain('sqlite <sql>');
+    expect(screen()).toContain('theme <preset>          apply a built-in or saved preset');
     await run('nosuchcommand');
     expect(screen()).toContain('nosuchcommand is not defined');
   });
@@ -209,7 +211,7 @@ describe('wosh builtins', () => {
     await run('theme ocean');
     expect(cur.theme.preset).toBe('ocean');
     await run('theme nope');
-    expect(screen()).toContain('themes: midnight ocean forest sunset light omarchy cobalt');
+    expect(screen()).toContain(`themes: ${Object.keys(THEME_PRESETS).join(' ')}`);
     await run('accent emerald');
     expect(cur.theme.accent).toBe('#10b981');
     await run('accent #a1b2c3');
@@ -458,7 +460,7 @@ describe('wosh remaining branches', () => {
   it('set errors: an unknown path lists paths; a bad preset surfaces the throw', async () => {
     mountTerm();
     expect(await run('set nope.path x')).toContain('unknown settings path: nope.path');
-    expect(await run('set theme.preset bogus')).toContain('themes: midnight');
+    expect(await run('set theme.preset bogus')).toContain(`themes: ${Object.keys(THEME_PRESETS).join(' ')}`);
   });
 
   it('completion pools: persona ids, theme presets, settings panels; unknown heads have none', async () => {

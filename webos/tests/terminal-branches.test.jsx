@@ -427,7 +427,7 @@ describe('wosh argument-less commands', () => {
   it('theme and volume print their usage without an argument', async () => {
     mountTerm();
     const t = await run('theme');
-    expect(t).toContain('theme: midnight');
+    expect(t).toContain('theme: windows-11');
     expect(t).toContain('one of');
     expect(await run('volume')).toContain('usage: volume <0-100>');
   });

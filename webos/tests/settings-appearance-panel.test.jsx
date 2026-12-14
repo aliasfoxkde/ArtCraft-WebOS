@@ -36,10 +36,10 @@ beforeEach(() => {
 describe('persona + interface', () => {
   it('persona chips switch the OS skin and persist', () => {
     const c = mount();
-    click(radio(c, 'OS persona', 'GNOME / Linux'));
+    click(radio(c, 'OS persona', 'GNOME'));
     expect(cur.persona).toBe('linux');
     expect(JSON.parse(localStorage.getItem('webos.persona'))).toBe('linux');
-    expect(radio(c, 'OS persona', 'GNOME / Linux').className).toContain('on');
+    expect(radio(c, 'OS persona', 'GNOME').className).toContain('on');
   });
 
   it('UI scale + transparency sliders write the ui state', () => {

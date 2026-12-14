@@ -60,7 +60,7 @@ describe('--win-focus ring per preset', () => {
       const panel = flatten(t.chrome, '#000000');
       const ring = flatten(t.focus, panel);
       const lighter = luminance(ring) > luminance(panel);
-      expect(lighter, `${key} ring polarity`).toBe(key !== 'light');
+      expect(lighter, `${key} ring polarity`).toBe(luminance(t.paper) <= 0.35);
     }
   });
 });

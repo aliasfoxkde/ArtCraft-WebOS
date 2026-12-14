@@ -175,7 +175,7 @@ describe('state.jsx — effect fallbacks', () => {
     mount();
     act6((o) => o.setUi({ transparency: null }));
     expect(document.documentElement.style.getPropertyValue('--chrome'))
-      .toBe('rgba(16, 20, 30, 0.820)');
+      .toBe('rgba(243, 243, 243, 0.930)');
   });
 
   it('a zero scale falls back to the default font size', () => {

@@ -47,7 +47,7 @@ describe('user themes', () => {
     expect(cur.theme.preset).toBe('u-ink');
     act(() => cur.themeDelete('u-ink'));
     c.rerender(<OSProvider><Probe /><Appearance /></OSProvider>);
-    expect(cur.theme.preset).toBe('midnight');
+    expect(cur.theme.preset).toBe('windows-11');
     expect(cur.userThemes).toHaveLength(0);
     expect(byLabel(c, 'Edit theme Ink')).toBeNull();
   });
@@ -72,7 +72,7 @@ describe('theme builder', () => {
 
   it('opens seeded from the active look and previews live', () => {
     const c = mount();
-    act(() => cur.setTheme({ accent: '#f87171' }));
+    act(() => cur.setTheme({ preset: 'midnight', accent: '#f87171' }));
     const b = openBuilder(c);
     expect(b).toBeTruthy();
     const name = c.container.querySelector('#th-name');
@@ -87,6 +87,7 @@ describe('theme builder', () => {
 
   it('changing paper re-derives chrome and the contrast chips update', () => {
     const c = mount();
+    act(() => cur.setTheme({ preset: 'midnight' }));
     openBuilder(c);
     // seeded on midnight: light text on dark paper reads AAA
     expect(c.container.querySelector('.th-ratio.aaa')).toBeTruthy();
@@ -127,7 +128,7 @@ describe('theme builder', () => {
     fireEvent.click(byLabel(c, 'Edit theme Ink Dark'));
     fireEvent.click([...c.container.querySelectorAll('.theme-builder .btn')].find((x) => x.textContent === 'Delete'));
     expect(cur.userThemes).toHaveLength(0);
-    expect(cur.theme.preset).toBe('midnight');
+    expect(cur.theme.preset).toBe('windows-11');
   });
 
   it('Cancel closes without touching the store', () => {
