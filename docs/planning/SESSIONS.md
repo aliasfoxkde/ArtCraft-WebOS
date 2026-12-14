@@ -1300,10 +1300,11 @@ CodeRabbit was skipped. The PR merged through the protected path as
 `49253851983` and CodeQL `49253852026` passed. FireCraft v0.3.22 screenshots
 from the code-bearing candidate were reviewed.
 
-Authenticated GitHub refresh found draft PRs #96 and #102, six open issues
+Authenticated GitHub refresh found draft PRs #96 and #102, active docs PR #104,
+six open issues
 (#13, #16, #18, #19, #21, #37), and zero open CodeQL, Dependabot and
-secret-scanning alerts. Eight non-main ArtCraft branches remain preserved;
-all compare with unique commits and await semantic disposition. Production
+secret-scanning alerts. Eight legacy non-main ArtCraft branches remain
+preserved with unique commits; PR #104 adds one docs branch. Production
 serves v3.25.0 despite HTTP 200. Cloudflare token verification returned HTTP
 401/error 1000; the GitHub secret name exists, but current-main deployment is
 not verified. The Wiki remains enabled. The prepared `docs/wiki/Home.md` was

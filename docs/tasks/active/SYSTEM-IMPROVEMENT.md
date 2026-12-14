@@ -56,7 +56,7 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 
 ## Current evidence
 
-The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Current main's CI-built bundle passes the automated core browser workflow sweep, and Files visibly reports quota failure plus successful rollback. Remaining #37 gates are complete app handoff coverage, screen-reader acceptance under Phase C, and deployment plus acceptance of the tagged release candidate. Issue #37 remains open until its P0 workflow and release criteria pass. Latest live refresh: main `4aa749bb766f49e7b1bc8db929abfb6dca0a6195`; draft PRs #96 and #102; six open product issues (#13, #16, #18, #19, #21, #37); zero open CodeQL/Dependabot/secret-scanning alerts. The deployment still serves v3.25.0, and Cloudflare token verification returned HTTP 401.
+The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Current main's CI-built bundle passes the automated core browser workflow sweep, and Files visibly reports quota failure plus successful rollback. Remaining #37 gates are complete app handoff coverage, screen-reader acceptance under Phase C, and deployment plus acceptance of the tagged release candidate. Issue #37 remains open until its P0 workflow and release criteria pass. Latest live refresh: main `4aa749bb766f49e7b1bc8db929abfb6dca0a6195`; draft PRs #96 and #102 and docs PR #104; six open product issues (#13, #16, #18, #19, #21, #37); zero open CodeQL/Dependabot/secret-scanning alerts. The deployment still serves v3.25.0, and Cloudflare token verification returned HTTP 401.
 
 ### Expanded audit task — 2026-12-14
 
@@ -80,8 +80,8 @@ at each milestone. Do not claim deployment, 99% conformance, zero alerts, or
 GitForge validation without current evidence. Audit branch started at
 `35c6625f09f98220351b4bceecc98b53b83f4940` and merged to main as
 `4aa749bb766f49e7b1bc8db929abfb6dca0a6195`; main CI/E2E `49253851983` and
-CodeQL `49253852026` passed. Six product issues, draft PRs #96/#102, and eight
-preserved unique branches remain. Authenticated Security APIs report zero open
+CodeQL `49253852026` passed. Six product issues, draft PRs #96/#102, docs PR
+#104, and eight preserved legacy branches remain. Authenticated Security APIs report zero open
 CodeQL, Dependabot and secret-scanning alerts. Safeguards requires CI and
 CodeQL; PR #103 verified the exact contexts and protected merge. Its first
 head exposed live FireCraft pin drift; the verified v0.3.22 correction is

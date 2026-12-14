@@ -13,9 +13,10 @@ false-positive fix. Exact merge receipts are in the
 
 Authenticated GitHub APIs on 2026-12-14 report 0 open CodeQL, Dependabot and
 secret-scanning alerts. `npm audit` on main reports 0 vulnerabilities. Open
-Draft PRs #96 and #102 and issues #13, #16, #18, #19, #21 and #37 remain
-product/roadmap work. Eight non-main remote branches have unique commits and
-remain preserved. Safeguards requires CI and CodeQL, in addition to PRs,
+Draft PRs #96 and #102, active docs closeout PR #104, and issues #13, #16,
+#18, #19, #21 and #37 remain product/roadmap work. Eight legacy non-main
+branches have unique commits; PR #104 adds one docs branch. Safeguards requires
+CI and CodeQL, in addition to PRs,
 linear history and deletion/non-fast-forward protection; PR #103 verified the
 exact required contexts before its protected merge.
 

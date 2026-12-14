@@ -7,13 +7,14 @@ Main is `4aa749bb766f49e7b1bc8db929abfb6dca0a6195`; post-merge CI/E2E run
 queries returned zero open CodeQL, Dependabot and secret-scanning alerts.
 The active `Safeguards` ruleset requires the exact full WebOS CI and CodeQL
 contexts with strict up-to-date checks; PR #103 verified those contexts and
-merged through protection. Draft PRs #96/#102 and issues
+merged through protection. Draft PRs #96/#102, active docs closeout PR #104,
+and issues
 #13/#16/#18/#19/#21/#37 remain open. PR #102 is blocked by Aegis issue #304's
 magic-number false positive; Aegis PR #308 adds scanner fixtures and a rule
 fix, with full workspace tests queued. Production still serves v3.25.0;
 Cloudflare token verification returned HTTP 401/error 1000. GitForge local
 validation remains blocked by missing authentication and its generic
-`check --full` expects a Cargo project. Eight non-main ArtCraft branches remain
+`check --full` expects a Cargo project. Nine non-main ArtCraft branches remain
 preserved with unique commits.
 See the [current system improvement audit](SYSTEM-IMPROVEMENT-PLAN.md) and
 [active execution task](../tasks/active/SYSTEM-IMPROVEMENT.md).

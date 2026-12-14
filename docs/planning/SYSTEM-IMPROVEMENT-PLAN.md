@@ -43,8 +43,8 @@ merged to main as `4aa749bb766f49e7b1bc8db929abfb6dca0a6195`. Post-merge CI/E2E
 [49253851983](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49253851983)
 and CodeQL
 [49253852026](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49253852026)
-passed. Draft PRs #96 and #102 are open; issues #13, #16, #18, #19, #21 and
-#37 remain open. Authenticated APIs report zero open CodeQL, Dependabot and
+passed. Draft PRs #96 and #102 and docs PR #104 are open; issues #13, #16,
+#18, #19, #21 and #37 remain open. Authenticated APIs report zero open CodeQL, Dependabot and
 secret-scanning alerts. These counts are a dated snapshot.
 
 Implementation commit `100de92c4ad6918f35556d526646eed0cf353891` adds the
