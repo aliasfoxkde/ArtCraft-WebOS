@@ -1289,3 +1289,30 @@ removes that unnecessary matrix; exact CI/E2E `49251305525`, CodeQL
 passed. GitHub reported the corrected candidate `CLEAN`. The current docs-only
 follow-up needs its exact-head run before merge. GitForge authentication
 remains unavailable.
+
+### 2026-12-14 — PR #103 merge and current-state refresh
+
+PR #103 final head `d2afd5fae9f6231c78cc9842eea154423bdd1c29` passed full
+CI/E2E `49252780243`, CodeQL `49252780286`, required CI check `151526780496`,
+required CodeQL check `151526780670`, and separate CodeQL check `151527314391`;
+CodeRabbit was skipped. The PR merged through the protected path as
+`4aa749bb766f49e7b1bc8db929abfb6dca0a6195`. Post-merge main CI/E2E
+`49253851983` and CodeQL `49253852026` passed. FireCraft v0.3.22 screenshots
+from the code-bearing candidate were reviewed.
+
+Authenticated GitHub refresh found draft PRs #96 and #102, six open issues
+(#13, #16, #18, #19, #21, #37), and zero open CodeQL, Dependabot and
+secret-scanning alerts. Eight non-main ArtCraft branches remain preserved;
+all compare with unique commits and await semantic disposition. Production
+serves v3.25.0 despite HTTP 200. Cloudflare token verification returned HTTP
+401/error 1000; the GitHub secret name exists, but current-main deployment is
+not verified. The Wiki remains enabled. The prepared `docs/wiki/Home.md` was
+published as Wiki commit `bda0f051ae21fdcb43fd96d4cc6ec308d66278a7`; its 16
+repository links resolved, the existing Sidebar matched, and the rendered Home
+displayed the Built-in apps and system-improvement plan links.
+
+The Aegis false-positive blocking PR #102 was traced to issue #304 and
+submitted upstream fix PR #308. Its focused fixture tests pass locally, while
+the managed full-workspace test is queued. No PR #102 merge, release tag,
+production deployment, issue closure or branch deletion occurred in this
+refresh.

@@ -1,6 +1,6 @@
 # Upstream app adoption and Web/WASM support
 
-**Status:** FireCraft v0.3.22 registry/fetch/cache alignment in progress; v0.3.22 published 2026-12-14 and release archive checksum verified. Exact-head checks pending<br>
+**Status:** FireCraft v0.3.22 registry/fetch/cache alignment merged and exact-head E2E verified; broader app adoption and issue #37 handoff acceptance remain active<br>
 **Owner:** WebOS maintainers<br>
 **Source:** user request to audit OpenPlayground and `artcraft-candidates`, use upstream repositories, add Paint.RS, and track apps without Web/WASM releases.<br>
 **Canonical list and policy:** [Upstream app candidates](../../reference/upstream-app-candidates.md)
@@ -122,7 +122,11 @@ The release archive `firecraft-web-0.3.22.zip` SHA-256 was verified as
 `8b795df93474f95635e390cefcc1bbc10b249c9693016ece89eaf7a3e6a6381d`; the
 release manifest identifies source `298fd2c2397841e08363fb39b726217d7cc854d6`,
 matching the live `BUILD-INFO.txt` at verification time. Registry, fetch,
-PWA-cache and version-test pins now move together to v0.3.22. The exact-head
-full browser sweep must pass before this alignment is accepted; if upstream
-publishes another release during the run, refresh the metadata and archive
-evidence before changing the pin again.
+PWA-cache and version-test pins now move together to v0.3.22. Exact-head
+PR #103 CI/E2E `49252780243`, CodeQL `49252780286`, and required contexts
+`151526780496`/`151526780670` passed. The FireCraft screenshots showed the
+0.3.22 app loaded and opened from the workspace. PR #103 merged as
+`4aa749bb766f49e7b1bc8db929abfb6dca0a6195`; post-merge CI/E2E `49253851983`
+and CodeQL `49253852026` passed. If upstream publishes another release,
+refresh metadata and archive evidence before changing the pin again. The
+published WebOS release remains v3.25.0 and production has not been updated.

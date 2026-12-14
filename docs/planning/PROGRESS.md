@@ -2,17 +2,19 @@
 
 ## Current verified state (2026-12-14)
 
-Main is `35c6625f09f98220351b4bceecc98b53b83f4940`; its CI/E2E run
-`49152549508` and CodeQL run `49152549462` passed. Authenticated alert API
+Main is `4aa749bb766f49e7b1bc8db929abfb6dca0a6195`; post-merge CI/E2E run
+`49253851983` and CodeQL run `49253852026` passed. Authenticated alert API
 queries returned zero open CodeQL, Dependabot and secret-scanning alerts.
-The active `Safeguards` ruleset now requires the exact full WebOS CI and
-CodeQL contexts with strict up-to-date checks. PR #103's first head passed
-CodeQL and all non-E2E CI steps but E2E found a FireCraft release mismatch;
-the v0.3.22 pin correction is committed and exact-head checks are pending.
-Draft #96 and issues #13/#16/#18/#19/#21/#37 remain open. Production still
-serves the v3.25.0 bundle; current-main deploy is unverified. GitForge local
-validation is blocked because no GitForge
-token is configured, and its generic `check --full` expects a Cargo project.
+The active `Safeguards` ruleset requires the exact full WebOS CI and CodeQL
+contexts with strict up-to-date checks; PR #103 verified those contexts and
+merged through protection. Draft PRs #96/#102 and issues
+#13/#16/#18/#19/#21/#37 remain open. PR #102 is blocked by Aegis issue #304's
+magic-number false positive; Aegis PR #308 adds scanner fixtures and a rule
+fix, with full workspace tests queued. Production still serves v3.25.0;
+Cloudflare token verification returned HTTP 401/error 1000. GitForge local
+validation remains blocked by missing authentication and its generic
+`check --full` expects a Cargo project. Eight non-main ArtCraft branches remain
+preserved with unique commits.
 See the [current system improvement audit](SYSTEM-IMPROVEMENT-PLAN.md) and
 [active execution task](../tasks/active/SYSTEM-IMPROVEMENT.md).
 

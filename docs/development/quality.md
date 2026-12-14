@@ -29,7 +29,27 @@ runs for PRs that change WebOS manifests. Current exact-main receipts and
 candidate enforcement status are tracked in the
 [system improvement audit](../planning/SYSTEM-IMPROVEMENT-PLAN.md#2026-12-14-quality-and-system-audit).
 
-Latest verified main receipts (`35c6625f09f98220351b4bceecc98b53b83f4940`; checked 2026-12-14):
+Latest verified main receipts (`4aa749bb766f49e7b1bc8db929abfb6dca0a6195`; checked 2026-12-14):
+
+- Post-merge full CI/Aegis/coverage/build/E2E:
+  [run 49253851983](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49253851983)
+  — passed.
+- Post-merge CodeQL:
+  [run 49253852026](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49253852026)
+  — passed.
+- PR #103 final head `d2afd5fae9f6231c78cc9842eea154423bdd1c29` passed CI/E2E
+  [run 49252780243](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49252780243),
+  CodeQL
+  [run 49252780286](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49252780286),
+  both Safeguards-required contexts (checks `151526780496` and `151526780670`),
+  and separate CodeQL quality check `151527314391`. The FireCraft v0.3.22
+  screenshots were reviewed. CodeRabbit was skipped. Dependency review did not
+  run because the PR made no manifest or lockfile changes.
+- Prior main `35c6625f09f98220351b4bceecc98b53b83f4940` CI/E2E
+  [run 49152549508](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49152549508)
+  and CodeQL
+  [run 49152549462](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49152549462)
+  passed.
 
 - Full CI, including Aegis, lint, tests/coverage, contrast/documentation gates,
   build and full browser E2E: [run 49152549508](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49152549508)
@@ -46,8 +66,10 @@ Latest verified main receipts (`35c6625f09f98220351b4bceecc98b53b83f4940`; check
   then failed before deploy because Cloudflare rejected the configured
   `CLOUDFLARE_API_TOKEN` (9109). The latest published release remains v3.25.0;
   deployment of current main is unverified. A later credential update was
-  reported, but deploy permission still requires a successful release workflow
-  and served-byte verification.
+  reported; the 2026-12-14 local token verification returned HTTP 401 / error
+  1000. The GitHub secret name exists, but its validity and deploy permission
+  remain unverified. Deployment requires valid credentials, a successful
+  release workflow, and served-byte verification.
 
 - PR #70 exact-head CI/E2E [run 46780060374](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46780060374),
   CodeQL analysis [run 46780060422](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46780060422),

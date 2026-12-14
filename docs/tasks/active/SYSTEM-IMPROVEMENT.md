@@ -56,13 +56,13 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 
 ## Current evidence
 
-The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Current main's CI-built bundle passes the automated core browser workflow sweep, and Files visibly reports quota failure plus successful rollback. Remaining #37 gates are complete app handoff coverage, screen-reader acceptance under Phase C, and deployment plus acceptance of the tagged release candidate. Issue #37 remains open until its P0 workflow and release criteria pass. Latest live refresh: main `35c6625f09f98220351b4bceecc98b53b83f4940`, draft PR #96, six open product issues (#13, #16, #18, #19, #21, #37), zero open CodeQL/Dependabot/secret-scanning alerts. The deployment still serves the older v3.25.0 bundle.
+The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Current main's CI-built bundle passes the automated core browser workflow sweep, and Files visibly reports quota failure plus successful rollback. Remaining #37 gates are complete app handoff coverage, screen-reader acceptance under Phase C, and deployment plus acceptance of the tagged release candidate. Issue #37 remains open until its P0 workflow and release criteria pass. Latest live refresh: main `4aa749bb766f49e7b1bc8db929abfb6dca0a6195`; draft PRs #96 and #102; six open product issues (#13, #16, #18, #19, #21, #37); zero open CodeQL/Dependabot/secret-scanning alerts. The deployment still serves v3.25.0, and Cloudflare token verification returned HTTP 401.
 
 ### Expanded audit task — 2026-12-14
 
-**Status:** active; phase 0 automation is partially complete. Local E2E
-stalled, GitForge validation is blocked, and corrected required-check name
-verification passed on the code-bearing candidate head. **Source:** user request and
+**Status:** active; phase 0 is partially complete. Exact PR checks and
+post-merge main checks passed; local E2E stalled, GitForge validation is
+blocked, and production deployment lacks a verified token. **Source:** user request and
 GitHub issue #37 plus active roadmap issues. **Owner:** repository
 maintainers. **Dependencies:** current `main` baseline and issue/PR/alert
 refresh. **Canonical sequence:** [System improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md),
@@ -77,19 +77,25 @@ receipts for quality acceptance. Each seam's limits are stated in the plan.
 lowering coverage floors or editing Aegis baselines; keep unfinished work
 visible with dependencies and stop reasons; update task/index/history records
 at each milestone. Do not claim deployment, 99% conformance, zero alerts, or
-GitForge validation without current evidence. Audit SHA is
-`35c6625f09f98220351b4bceecc98b53b83f4940`; CI and CodeQL passed; six product
-issues, draft #96, and active PR #103 remain open. Safeguards requires CI and CodeQL; PR #103
-is the enforcement probe. Its first head passed CodeQL but E2E exposed the
-FireCraft pin drift; the verified v0.3.22 correction is committed. Corrected
-head `5cf0177ce98a20acc1bb38322f3617a1fa1e696c` passed CI/E2E run
+GitForge validation without current evidence. Audit branch started at
+`35c6625f09f98220351b4bceecc98b53b83f4940` and merged to main as
+`4aa749bb766f49e7b1bc8db929abfb6dca0a6195`; main CI/E2E `49253851983` and
+CodeQL `49253852026` passed. Six product issues, draft PRs #96/#102, and eight
+preserved unique branches remain. Authenticated Security APIs report zero open
+CodeQL, Dependabot and secret-scanning alerts. Safeguards requires CI and
+CodeQL; PR #103 verified the exact contexts and protected merge. Its first
+head exposed live FireCraft pin drift; the verified v0.3.22 correction is
+committed. Corrected head `5cf0177ce98a20acc1bb38322f3617a1fa1e696c` passed
+CI/E2E run
 `49249754032`, CodeQL run `49249754247`, and CodeQL check `151517068843`; the
 FireCraft v0.3.22 screenshot was reviewed. The check-name fix in
 `dffb3979cc8a7bbd14facc2b2a6d6f0351cc5e4e` passed CI/E2E run `49251305525`,
 CodeQL run `49251305419`, required CI check `151521794959`, and CodeQL check
-`151522371228`; GitHub reports PR #103 `CLEAN`. CodeRabbit was skipped. The
-docs-only follow-up must retain both required checks before merge. The original
-merge was blocked because the
+`151522371228`; GitHub reported PR #103 `CLEAN`. Final PR head
+`d2afd5fae9f6231c78cc9842eea154423bdd1c29` passed CI/E2E `49252780243`,
+CodeQL `49252780286`, required checks `151526780496` and `151526780670`, and
+separate CodeQL check `151527314391`; CodeRabbit was skipped. PR #103 merged as
+`4aa749bb766f49e7b1bc8db929abfb6dca0a6195`. The original merge was blocked because the
 ruleset requires `Analyze JavaScript and TypeScript`, while the one-item
 workflow matrix published the suffixed context
 `Analyze JavaScript and TypeScript (javascript-typescript)`; the workflow now
@@ -99,8 +105,11 @@ lines. The following FireCraft pin commit `a10f350c1be76bd5cdbed700d52537e6cb296
 passed local CI (106 files / 1,708 tests, 98.79% / 94.86% / 99.07% / 99.86%),
 Aegis, focused version test, ShellCheck and `npm audit`. Local browser sweep
 stalled before completing a phase; GitForge has no configured token and cannot
-run its pipeline. Production write scopes and the GitHub Actions secret remain
-unverified.
+run its pipeline. Production root and service worker return HTTP 200 but still
+serve v3.25.0. The GitHub secret name exists, but Cloudflare verification
+returned HTTP 401/error 1000; no release or deployment was made. Draft PR #102
+is blocked by the Aegis magic-number false positive; scanner fix is proposed in
+Aegis PR #308 against issue #304.
 
 2026-12-14 — Expanded audit baseline. Refreshed live main, PR, issue, alert,
 ruleset, branch and release state; updated the phased quality/product plan and
