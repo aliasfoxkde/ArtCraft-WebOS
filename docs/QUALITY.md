@@ -1,9 +1,11 @@
 # Quality index
 
 Status: active index<br>
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-14
 
 ## Required engineering quality
+
+- [OS feature/theme quality targets](planning/OS-FEATURES-AND-THEMES.md) — 99% measured source coverage goal, theme contrast, browser matrix, accessibility and preview gates.
 
 - [Working quality gates](development/quality.md) — current commands, tests and merge gates.
 - [Quality program history](planning/QUALITY-PROGRAM.md) — older baselines, scanner triage and decisions; check the actual workflow and pinned scanner version.

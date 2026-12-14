@@ -1,9 +1,11 @@
 # Task workspace
 
 Status: active index<br>
-Last reviewed: 2026-12-01 (GitHub state refreshed through 2026-12-02 01:08 UTC)
+Last reviewed: 2026-12-14 (main CI/CodeQL and feature/theme task refreshed)
 
 ## Active tasks
+
+- active/OS-FEATURES-THEMES.md — OS workflows, persona/theme audit, implementation and preview review ledger.
 
 - active/REPOSITORY-REMEDIATION.md — issue/PR/security/branch/docs cleanup execution checklist.
 - active/SYSTEM-IMPROVEMENT.md — active product, quality, frontend, Wiki and release acceptance ledger.

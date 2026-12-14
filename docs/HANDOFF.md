@@ -1,9 +1,11 @@
 # Handoff index
 
 Status: active<br>
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-14
 
 ## Start or resume work
+
+The current feature/theme task begins at [OS-FEATURES-THEMES.md](tasks/active/OS-FEATURES-THEMES.md), its [phased plan](planning/OS-FEATURES-AND-THEMES.md), and the dated [research receipt](research/OS-FEATURES-AND-THEMES-2026-12-14.md).
 
 Main is `3bde45630a0d4401b417e38d583d06e7a3324a2b`. PRs #95, #97, #99 and
 #98 merged individually. Their exact-head CI/E2E and CodeQL checks passed;

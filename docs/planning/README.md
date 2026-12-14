@@ -1,7 +1,7 @@
 # Planning workspace
 
 Status: active index<br>
-Last reviewed: 2026-12-07 (PR, alert, release and production state refreshed)
+Last reviewed: 2026-12-14 (main CI/CodeQL and theme/feature research refreshed)
 
 ## Current plan and evidence
 
@@ -14,6 +14,8 @@ Last reviewed: 2026-12-07 (PR, alert, release and production state refreshed)
 - [System improvement plan](SYSTEM-IMPROVEMENT-PLAN.md) — active execution ledger; refresh its evidence before acting.
 
 ## Product and platform plans
+
+- [OS features and theme modernization](OS-FEATURES-AND-THEMES.md) — active phased workflow, persona and theme plan.
 
 - [Product vision](product-vision.md) — scope and product principles.
 - [Integration, mobile and Page Agent plan](INTEGRATION-MOBILE-AGENT-PLAN.md) — architecture and phased product work.

@@ -1,9 +1,11 @@
 # Planning index
 
 Status: active index<br>
-Last reviewed: 2026-12-05
+Last reviewed: 2026-12-14
 
 ## Plan of record
+
+- [OS features and theme modernization](planning/OS-FEATURES-AND-THEMES.md) — current phased shell feature and persona/theme plan, supported by a linked research report and task ledger.
 
 - [Upstream app candidates](reference/upstream-app-candidates.md) and [adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md) — upstream-only discovery, Web/WASM support requests, optional Store review and fork cleanup policy.
 - [Repository remediation hill climb](planning/REMEDIATION-HILLCLIMB.md) — canonical sequence for issues, PRs, GitHub Security and Quality, branches and documentation.

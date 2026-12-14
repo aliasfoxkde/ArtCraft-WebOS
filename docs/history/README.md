@@ -1,7 +1,7 @@
 # Historical records
 
 Status: active index<br>
-Last reviewed: 2026-11-30
+Last reviewed: 2026-12-14
 
 This folder contains focused historical snapshots that are not the live plan. The main release/session chronology remains in planning/HISTORY.md and planning/SESSIONS.md.
 
