@@ -29,26 +29,29 @@ runs for PRs that change WebOS manifests. Current exact-main receipts and
 candidate enforcement status are tracked in the
 [system improvement audit](../planning/SYSTEM-IMPROVEMENT-PLAN.md#2026-12-14-quality-and-system-audit).
 
-Latest verified main receipts (`2272a1415f60b3037b2f12f12abbc9f5c8eed126`; checked 2026-12-14):
+Latest verified main receipts (`c4be148d7e558ceb130ec32f7d322e6c21bd560d`; checked 2026-12-14):
 
-- PR #106 exact-head CI/E2E:
-  [run 49324747804](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49324747804)
+- PR #107 exact-head CI/E2E:
+  [run 49355996375](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49355996375)
+  — passed; includes lint, coverage, Aegis, build and hosted browser sweep.
+- PR #107 exact-head CodeQL:
+  [run 49355996521](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49355996521)
   — passed.
-- Post-merge CI/Aegis/coverage/build/E2E:
-  [run 49333232378](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49333232378)
+- Post-merge main CI/E2E:
+  [run 49357057694](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49357057694)
   — passed.
-- Post-merge CodeQL:
-  [run 49333232170](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49333232170)
+- Post-merge main CodeQL:
+  [run 49357056261](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49357056261)
   — passed.
 - PR #105 exact head `237adba1c94421b87dd702b3408c21717354b679` passed
   CI/E2E [run 49264669754](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49264669754)
   and CodeQL [run 49264669581](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49264669581).
-- Clean local main `npm ci` and `npm run ci` passed. Two coverage measurements
-  agreed at 106 test files / 1,708 tests: 98.78% statements, 94.86% branches,
-  99.03% functions, and 99.86% lines. The configured floors pass; the user's
+- Clean local main `npm ci` and `npm run ci` passed. Coverage was 106 test
+  files / 1,727 tests: 98.79% statements, 94.90% branches, 99.03% functions,
+  and 99.86% lines. The configured floors pass; the user's
   99% statements and branches targets remain open. Current metric and doc
   coverage criteria are tracked in the
-  [system improvement plan](../planning/SYSTEM-IMPROVEMENT-PLAN.md#2026-12-14-continuation--post-pr-106-and-scanner-adoption).
+  [system improvement plan](../planning/SYSTEM-IMPROVEMENT-PLAN.md#2026-12-14-continuation--theme-merge-and-current-state-refresh).
 - Authenticated GitHub alert APIs returned 0 open CodeQL, Dependabot, and
   secret-scanning alerts at this refresh. The published release and production
   still serve v3.25.0; current-main deployment is unverified.

@@ -7,9 +7,10 @@ of PR #107. Exact-head CI/E2E `49355996375`, CodeQL `49355996521`, post-merge
 main CI/E2E `49357057694`, and CodeQL `49357056261` passed. Authenticated
 GitHub API queries on 2026-12-14 returned zero open CodeQL, Dependabot, and
 secret-scanning alerts. The active `Safeguards` ruleset requires the full
-WebOS CI and CodeQL contexts with strict up-to-date checks. Draft PR #96 is the
-only open PR; draft PR #102 was closed as superseded after tree comparison,
-with its branch preserved. Open issues remain #13, #16, #18, #19, #21, and #37.
+WebOS CI and CodeQL contexts with strict up-to-date checks. Draft PR #96 and
+docs reconciliation PR #108 are open. Draft PR #102 was closed as superseded
+after tree comparison, with its branch preserved. Open issues remain #13, #16,
+#18, #19, #21, and #37.
 Aegis v0.6.7 is latest; upstream issue #304 remains open. The merged #107
 branch was auto-deleted by repository settings; eight non-main branches remain,
 including the closed #102 branch, preserved pending semantic review.

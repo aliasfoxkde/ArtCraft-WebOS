@@ -11,12 +11,34 @@ Execution outcome and current exceptions are recorded in [the 2026-12-01 closeou
 ## Live refresh — 2026-12-14 after PR #107
 
 - Main is `c4be148d7e558ceb130ec32f7d322e6c21bd560d`. PR #107 merged through protection; exact-head CI/E2E `49355996375`, CodeQL `49355996521`, and post-merge CI/E2E/CodeQL `49357057694` / `49357056261` passed.
-- Open PR: #96 (draft long-range AI-native/ISO plan). PR #102 is closed as superseded after a tree comparison found no files unique to its branch; the branch `feat/os-themes-polish-2026-12-14` remains preserved. Open product issues: #13, #16, #18, #19, #21, and #37.
+- Open PRs: #96 (draft long-range AI-native/ISO plan) and #108 (active documentation reconciliation). PR #102 is closed as superseded after a tree comparison found no files unique to its branch; the branch `feat/os-themes-polish-2026-12-14` remains preserved. Open product issues: #13, #16, #18, #19, #21, and #37.
 - Authenticated Security APIs returned zero open CodeQL, Dependabot, and secret-scanning alerts. The active `Safeguards` ruleset `26216868` still requires strict up-to-date WebOS CI and CodeQL contexts. `npm audit --audit-level=low` found zero vulnerabilities.
 - Aegis v0.6.7 is the latest release and is pinned in main; issue #304 remains open upstream. The ArtCraft baseline has 1,477 triaged findings with zero semantic changes.
 - Eight non-main branches remain (ahead/behind `main`): `codex/ai-first-page-agent` 10/120; `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` 19/105; `feat/mvp-01-backup-restore` 65/107; `feat/os-themes-polish-2026-12-14` 7/5; `plan/repository-hygiene-context-graph` 31/105; `plan/webos-mobile-unkernel-page-agent` 18/105; `planning/ai-native-bootable-webos-iso-platform-2026-12` 3/11; `planning/native-ai-os-local-inference-platform-2026-12` 1/11. Counts are commit graph comparisons, not proof of unique behavior. Keep these refs until semantic migration/disposition is recorded. The merged #107 branch was automatically removed by repository settings.
 - Production `https://artcraft-webos.pages.dev/` returns HTTP 200 and `/sw.js` still declares `webos-v3.25.0`. No release/deployment was made. `CLOUDFLARE_BUILD_TOKEN` verifies active, but Pages/R2 write scope remains unproven; `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ALL_ACCESS_TOKEN` return HTTP 401. GitForge CLI authentication remains unavailable.
 - The enabled GitHub Wiki Home now links to the canonical theme plan. Wiki commit `a3ef3024ec734fc68036ac48fe3e891b242953de` was verified via the rendered Home page and HTTP 200 response from the linked plan; Sidebar and other pages were preserved.
+
+### Open issue ownership and next actions
+
+GitHub currently lists no assignees or milestones for these issues. Keep that
+fact visible; assign a maintainer and milestone when each workstream is
+scheduled rather than inventing an owner here.
+
+| Issue | Current disposition | GitHub owner / milestone | Next action |
+|---|---|---|---|
+| #37 Local-first productivity beta | Active P0 acceptance; do not close until workflow and release evidence is complete. | Unassigned / none | Finish workflow/capability matrix, handoff and recovery evidence, manual accessibility acceptance, then deploy and verify the tagged build. |
+| #16 Onboarding/persona polish | Active UX follow-up; persona foundation merged with #107. | Unassigned / none | Review first-run, persona selection and responsive screens against TH-107; fix remaining verified workflow defects. |
+| #13 User-owned desktop OS roadmap | Long-range umbrella; deliberately open. | Unassigned / none | Keep as roadmap authority; schedule scoped milestones only when product priority is set. |
+| #21 Provider-neutral AI model router | Future AI track; distinct from local-first MVP. | Unassigned / none | Define provider isolation, streaming/cancel, key storage and context disclosure before implementation. |
+| #18 Capability-scoped AI copilot | Future AI track; dependent on permission broker and #21 contract. | Unassigned / none | Refine typed capabilities and user approval boundaries after the model-router seam is accepted. |
+| #19 WASM Workbench | Separate runtime track; distinguish browser WASM modules from WASI and native binaries. | Unassigned / none | Define supported module format, sandbox, permissions and resource limits before implementation. |
+
+### Active PRs
+
+| PR | Scope | State at 2026-12-14 | Next action |
+|---|---|---|---|
+| #96 | Long-range AI-native/ISO planning | Draft; deliberately open | Keep separate from the local-first beta; review only if roadmap scope changes. |
+| #108 | Remediation state, indexes and phased plan reconciliation | Open documentation PR | Complete focused docs gates and independent Standards/Spec review, then merge only after exact-head required checks pass. |
 
 ## Historical live refresh — 2026-12-14 after PR #104 (superseded below)
 

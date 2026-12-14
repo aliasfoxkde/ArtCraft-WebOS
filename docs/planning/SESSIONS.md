@@ -1526,3 +1526,21 @@ plan returned HTTP 200. No release/deployment occurred. Remaining acceptance:
 99% statement/branch coverage, manual TH-106 accessibility, TH-107 responsive
 persona review, acceptance matrix, open product issues, and release/deployment
 verification.
+
+### 2026-12-14 — Reconcile remediation plan after PR #107
+
+Updated the current remediation checkpoint, handoff, branch/issue inventory,
+active task record, quality page, and phase status table to distinguish current
+state from historical snapshots.
+Recorded PR #108 as the active documentation reconciliation PR alongside draft
+PR #96; all six open product issues remain unassigned and without milestones.
+Clarified that branch ahead/behind counts do not prove semantic uniqueness, and
+marked the old Aegis v0.6.4/v0.6.6 steps as historical after v0.6.7 adoption.
+
+Focused docs coverage and reference tests passed (2 files / 4 tests), and
+`git diff --check` passed. PR #108's previous head passed CI/E2E run
+`49360548270` and CodeQL run `49360548056`; these receipts predate the current
+uncommitted changes and must not be treated as current-head checks. Fresh
+Standards and Spec reviews found stale candidate instructions, phase states,
+and a coverage link targeting a pre-merge checkpoint; those were corrected.
+Current main remains `c4be148d7e558ceb130ec32f7d322e6c21bd560d`.

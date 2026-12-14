@@ -11,6 +11,13 @@ Evidence: [2026-12-01 closeout audit](../../research/GITHUB-STATE-AUDIT-2026-12-
 
 Resolve the audited PR, issue, Security/Quality and documentation work without weakening safeguards or deleting unique work. GitHub is authoritative for live state; this record preserves the dated evidence and remaining follow-ups.
 
+The 2026-11-30 starting snapshot had 9 open PRs and 7 open issues. Current
+state after the protected #107 merge and #102 supersession: draft PR #96,
+active documentation PR #108, and six open product issues (#13, #16, #18,
+#19, #21, #37). The current
+owner/milestone fields and deliberate next action for each issue are listed in
+the [live reconciliation record](../../planning/PR-AND-BRANCH-RECONCILIATION.md).
+
 ## Completed
 
 - Refreshed the PR, issue, branch, workflow, alert and ruleset state on 2026-12-01. In the post-#58 snapshot captured before `docs/remediation-final` was pushed, GitHub showed no open PRs, six open product issues (#13, #16, #18, #19, #21, #37), and seven remote branches (main plus the six preserved work branches). PR #59 is a follow-up docs receipt and index correction.
@@ -19,16 +26,16 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 - Closed #42/#43 as superseded by paired CodeQL update #44; closed #10 as superseded by paired React/ReactDOM #51; closed #11 after the coordinated ESLint 10 toolchain proved incompatible with current plugins; closed #20 as superseded by Page Agent recovery #54 and proxy removal #26.
 - Completed populated headed-Chrome restore acceptance on PR #57 code: tamper rejection before mutation, unknown-key preservation, exact SQLite/file bytes and SHA-256, directory preservation, destination-only file removal, reload persistence, injected quota error rollback, and interrupted settings-write rollback.
 - Fixed the current CodeQL alerts through #53–#56. Live authenticated API reads returned 0 open CodeQL, Dependabot and secret-scanning alerts. Main `npm audit` returned 0 vulnerabilities.
-- Verified the active `Safeguards` ruleset, its PR and linear-history rules, and deletion/non-fast-forward restrictions. On 2026-12-14, added current CI and CodeQL contexts as strict required checks; validate enforcement on the active candidate PR.
+- Verified the active `Safeguards` ruleset, its PR and linear-history rules, and deletion/non-fast-forward restrictions. On 2026-12-14, added current CI and CodeQL contexts as strict required checks; PR #107 then passed both exact required contexts and the protected merge. Post-merge main CI/E2E and CodeQL passed.
 - Reviewed and preserved `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27`; its clean-checkout build currently fails because fetched app bundles are gitignored and not provisioned in CI. Its older lockfile reports two high and one critical npm audit vulnerabilities. Review also found two stale documentation items. Do not merge or delete it until those are addressed and revalidated.
 - Merged PR #95 FireCraft v0.3.19 pin alignment, #97 matching CodeQL v4.39.6 pins, #99 dependency-review trigger correction, and #98 grouped fake-indexeddb/Vite updates. Each merged separately after exact-head checks; #98's dependency-review job passed on the corrected trigger.
 - Refreshed live GitHub state after PR #104 merged: main is `ca104014f42fd4c1493ca1db542a20544dc13146`; draft PRs #96/#102 and issues #13, #16, #18, #19, #21 and #37 remain open. Authenticated alert APIs returned zero open CodeQL, Dependabot and secret-scanning alerts. Current-main `npm audit` returned zero vulnerabilities. `Safeguards` exact CI and CodeQL contexts were verified on PRs #103 and #104 and their protected merges.
-- Eight legacy non-main ArtCraft branches remain preserved after fresh compare with main; each contains unique commits. GitHub auto-deleted PR #103 and #104 branches after merge; no unique unreconciled branch was deleted. PR #20's unique Page Agent work is already in #54; do not restore the same-origin proxy removed in #26.
+- Eight legacy non-main ArtCraft branches remain preserved after fresh compare with main; commit counts alone do not establish unique behavior. GitHub auto-deleted PR #103 and #104 branches after merge; no unreconciled branch was deleted. PR #20's unique Page Agent work is already in #54; do not restore the same-origin proxy removed in #26.
 - PR #103 merged as `4aa749bb766f49e7b1bc8db929abfb6dca0a6195`; exact-head CI/E2E `49252780243`, CodeQL `49252780286`, required checks `151526780496`/`151526780670`, separate CodeQL `151527314391`, and post-merge CI/E2E `49253851983` and CodeQL `49253852026` passed. The refreshed Wiki Home was published at `bda0f051ae21fdcb43fd96d4cc6ec308d66278a7` with all repository links resolved. Production still serves v3.25.0; Cloudflare token verification returned 401/error 1000.
 
 ## Current receipts
 
-- Current main is `c4be148d7e558ceb130ec32f7d322e6c21bd560d`. PR #107 merged through protection; exact-head CI/E2E `49355996375`, CodeQL `49355996521`, post-merge main CI/E2E `49357057694` and CodeQL `49357056261` passed. PR #102 was closed as superseded after tree comparison and its branch remains preserved. PR #96 is the only open PR; issues #13/#16/#18/#19/#21/#37 remain open. Authenticated alert APIs returned zero open CodeQL, Dependabot and secret-scanning alerts.
+- Current main is `c4be148d7e558ceb130ec32f7d322e6c21bd560d`. PR #107 merged through protection; exact-head CI/E2E `49355996375`, CodeQL `49355996521`, post-merge main CI/E2E `49357057694` and CodeQL `49357056261` passed. PR #102 was closed as superseded after tree comparison and its branch remains preserved. Draft PR #96 and docs PR #108 are open; issues #13/#16/#18/#19/#21/#37 remain open. Authenticated alert APIs returned zero open CodeQL, Dependabot and secret-scanning alerts.
 - Aegis v0.6.7 is latest and pinned in main; the scanner-generated baseline passes at 1,477 triaged findings with zero semantic change. `npm audit --audit-level=low` found zero vulnerabilities. Local `npm run ci` passed 106 files / 1,727 tests at 98.79% statements, 94.90% branches, 99.03% functions and 99.86% lines; statements/branches remain below the user's 99% target.
 - Eight non-main refs remain after GitHub auto-deleted the merged #107 branch. The closed #102 branch and other seven refs are preserved pending semantic review; see current ahead/behind counts in [PR reconciliation](../../planning/PR-AND-BRANCH-RECONCILIATION.md).
 - Production responds HTTP 200 and serves `webos-v3.25.0`. `CLOUDFLARE_BUILD_TOKEN` verifies active, but Pages/R2 write scope is not verified; `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ALL_ACCESS_TOKEN` return HTTP 401. GitForge auth remains unavailable.
@@ -53,10 +60,10 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 ## Remaining work
 
 - Reconcile remaining branches by tree content. Preserve FireCraft/runtime, Page Agent architecture, sweep-hardening, MVP, and plan work until their unique content is merged, migrated, or explicitly deferred.
-- Reconcile the eight currently preserved unique branches using the refreshed compare counts in [PR-AND-BRANCH-RECONCILIATION.md](../../planning/PR-AND-BRANCH-RECONCILIATION.md). Do not delete branches with unreconciled work.
-- Production currently responds HTTP 200 but still serves bundle `index-Dngo8Y6x.js`, CSS `index-DFkpqkYJ.css`, and service-worker version v3.25.0; current-main deployment is not verified. Cloudflare token verification returned HTTP 401/error 1000. Obtain an authorized valid token, deploy only via the release procedure after product acceptance, then compare deployed bytes with a clean current-main build.
+- Semantically review the eight preserved non-main branches using the refreshed compare counts in [PR-AND-BRANCH-RECONCILIATION.md](../../planning/PR-AND-BRANCH-RECONCILIATION.md). Commit counts do not establish unique behavior; do not delete branches with unreconciled work.
+- Production currently responds HTTP 200 but still serves bundle `index-Dngo8Y6x.js`, CSS `index-DFkpqkYJ.css`, and service-worker version v3.25.0; current-main deployment is not verified. `CLOUDFLARE_BUILD_TOKEN` verifies as active, but its Pages/R2 write scope is unverified; the other tested token candidates returned HTTP 401/error 1000. Obtain an authorized credential with verified deployment scope, deploy only via the release procedure after product acceptance, then compare deployed bytes with a clean current-main build.
 - FireCraft/runtime branch follow-up: fix CI provisioning for ignored app bundles, update its stale lockfile against main, correct its app-count and H8.1/H8.2 checklist docs, then rerun full checks before proposing a PR.
-- Draft PR #96 and issues #13, #16, #18, #19, #21 and #37 remain open. PR #102 is closed as superseded; its branch remains preserved. Upstream Aegis issue #304 is still open, but v0.6.7 is released and adopted. Issue #37 remains open until user workflow and deployed-build acceptance is complete. Physical-device certification is outstanding.
+- Draft PR #96 and docs PR #108 are open. Issues #13, #16, #18, #19, #21 and #37 remain open. PR #102 is closed as superseded; its branch remains preserved. Upstream Aegis issue #304 is still open, but v0.6.7 is released and adopted. Issue #37 remains open until user workflow and deployed-build acceptance is complete. Physical-device certification is outstanding.
 
 ## Acceptance boundary
 

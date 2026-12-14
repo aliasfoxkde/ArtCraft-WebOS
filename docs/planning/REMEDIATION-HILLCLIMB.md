@@ -74,28 +74,25 @@ Tasks:
 
 ## Phase 1 — Restore scanner correctness (Aegis)
 
-**Why first:** the Aegis step blocks PR #20 and PR #36 before their other CI gates run. A known false-positive defect was fixed upstream; WebOS still pins the older scanner.
+**Status: complete.** On 2026-12-14, checksum-verified Aegis v0.6.7 was
+adopted through PR #107 and merged as `c4be148d7e558ceb130ec32f7d322e6c21bd560d`.
+The generated baseline passes scan/check at 1,477 findings with zero semantic
+changes. The older v0.6.4/v0.6.6 inventory below is historical context, not a
+current instruction to re-verify or re-pin those versions.
 
-Evidence:
-- packaging/aegis-scan.sh pins Aegis v0.6.4 and its old checksum.
-- Aegis issue #186 was closed after PR #189 fixed the unbounded SSN marker that matched the ssN substring in React className.
-- Aegis v0.6.6 was published Nov 24, 2026.
-- The v0.6.6 Linux x86_64 asset advertises SHA-256 407baf725069f7075f3ed6e05538a8b17f6033286d6bce90302136669929d65d.
-- PR #20 Aegis v0.6.4 scan reported 74 findings, including the className false positives but also independent accessibility, performance and URL findings.
-- PR #36 Aegis v0.6.4 scan reported 12 new findings, including a MEDIUM expensive-computation-loop in backup.js:89. Other low findings include broad try/catch, magic-number, ZIP-code false positive and file-size-outlier signals.
-
-Tasks:
-1. Read the Aegis v0.6.6 release and issue #186/#189 changes. Verify the published asset digest and downloaded binary independently. Do not trust the digest merely because it appears in this audit.
-2. Update the pinned version and checksum together in packaging/aegis-scan.sh, including its usage comment and documentation that refers to v0.6.4.
-3. Run the scanner on unchanged main and record the full structured output.
-4. Compare findings semantically against the existing baseline. Compare pattern, category, severity, file and description separately from line-number movement. A scanner-version update may change fingerprints; that alone does not authorize accepting newly introduced findings.
-5. Fix real findings. Add negative/positive regression fixtures where a rule is wrong. For unavoidable false positives, record narrow rationale and owner using the scanner's supported mechanisms.
-6. Regenerate the baseline only using the pinned scanner after the semantic diff shows no unexplained findings. Never hand-edit baseline JSON.
-7. Commit the scanner pin, any scanner-related source fixes, fixtures and baseline as a coherent PR. Run Aegis on the PR head and again on main after merge.
-
-**Exit gate:** reproducible Aegis v0.6.6 scan, checksum verified, no unexplained findings, semantic baseline comparison reviewed, full CI including all later jobs runs instead of being skipped.
+Historical rationale and the original v0.6.4/v0.6.6 evidence are preserved in
+the dated 2026-11-30 and 2026-12-01 audit/session records. They are not active
+instructions. Current scanner policy is: pin Aegis v0.6.7 with the verified
+checksum, scan early, use the repository generator for baseline metadata, and
+review semantic changes. The current scan/baseline exit gate is complete; see
+the [2026-12-14 theme merge session](SESSIONS.md#2026-12-14--theme-pr-107-merge-and-current-refresh).
 
 ## Phase 2 — Merge low-risk, green dependency PRs
+
+**Status: complete.** PRs #32, #35 and #38 were merged in the earlier
+remediation sequence. The remaining numbered steps below preserve the original
+decision record; do not rerun them unless current evidence identifies a
+regression. See the dated session records and current PR inventory.
 
 Candidates from the audit:
 - #32 Wrangler action update — CI and CodeQL both passed on its observed head.
@@ -113,6 +110,11 @@ For each:
 **Exit gate:** #32, #35 and #38 are either merged with fresh green evidence or closed with a specific reason. No stale success badge is used as evidence.
 
 ## Phase 3 — Repair CodeQL action version skew (#42/#43)
+
+**Status: complete.** The paired CodeQL action update and Dependabot grouping
+were delivered through successor PRs; #42/#43 were superseded. Current
+authenticated alert and required-check state is recorded in
+[PR/branch reconciliation](PR-AND-BRANCH-RECONCILIATION.md).
 
 Observed cause:
 - The Dependabot split #42 and #43 updates across the two uses of github/codeql-action.
@@ -132,7 +134,18 @@ Tasks:
 
 ## Phase 4 — Complete backup/restore PR #36 and issue #17
 
-#36 is the current candidate for issue #17 and has a substantive first implementation. Its historical CI failed at Aegis, so downstream lint/docs/tests/build/E2E steps were skipped. CodeQL passed. Do not describe the PR as fully validated.
+**Status: complete.** PR #36 and its backup/restore follow-ups were merged;
+issue #17 acceptance was completed using a populated disposable browser
+profile, including byte preservation, unknown-key preservation, tampering,
+quota failure, interrupted writes and rollback. The exact acceptance evidence
+is recorded in the remediation task and dated session receipts. These original
+candidate-specific steps are historical; do not rebase or merge #36 again.
+
+At the original audit snapshot, #36 was the candidate for issue #17 and had
+not yet passed all acceptance checks. That status was superseded by the
+completed #36/#57 work and populated disposable-profile recovery evidence
+recorded above. The following details preserve the initial risk analysis;
+they are not current blockers or instructions to reopen #36.
 
 Known scope from the PR:
 - Schema-v1 data-only JSON export with Base64 binary values and SHA-256 integrity.
@@ -170,7 +183,16 @@ Plan:
 
 ## Phase 5 — Reconcile Page Agent PR #20
 
-PR #20 is a draft, non-mergeable and based on an older main. The browser proxy removal has already shipped separately in PR #26; issue #12 is closed. Do not merge the old PR wholesale.
+**Status: complete.** The unique Page Agent integration was recovered through
+successor PR #54, and issue #20 was closed as superseded. The same-origin
+browser proxy remains removed by #26. The details below explain the original
+scope and security constraints; they are not an instruction to revive #20.
+
+At the original audit snapshot, PR #20 was a draft, non-mergeable and based on
+an older main. It was later closed as superseded after unique Page Agent work
+was recovered through #54; the browser proxy removal shipped separately in
+#26 and issue #12 is closed. The following details preserve the original
+security constraints, not a direction to reopen or merge #20.
 
 Tasks:
 1. Compare PR #20 against current main and identify files/commits that are still unique. Recover the Page Agent panel/bridge and AI-first architecture documents only where still current.
@@ -185,6 +207,12 @@ Tasks:
 **Exit gate:** unique PR scope only, accurate support claims, no secrets or authorization bypass, fresh full checks and explicit product decision.
 
 ## Phase 6 — Resolve major package upgrade PRs (#10 and #11)
+
+**Status: complete.** PR #10 was superseded by the paired React/ReactDOM
+upgrade in #51. PR #11 was closed after review showed the ESLint 10 toolchain
+was incompatible with the current plugins; it remains an explicit deferral,
+not an unrecorded open upgrade. The historical compatibility analysis below
+is retained for context.
 
 ### React 19 (#10)
 The observed head upgraded react to 19.3.1 but left react-dom at 18.3.1. CI failed during npm install with ERESOLVE because react-dom 18.3.1 requires React 18.3.1. The old react-dom PR #4 is closed and is not a usable current dependency pair.
@@ -214,6 +242,13 @@ A historical PR #11 install log reported 10 npm audit vulnerabilities (8 moderat
 
 ## Phase 7 — Recover untracked branches and recent platform work
 
+**Status: refreshed inventory required.** The branch names and ahead/behind
+counts below are the original audit snapshot and are historical, not current
+cleanup directions. Current refs and their latest compare counts are in
+[PR/branch reconciliation](PR-AND-BRANCH-RECONCILIATION.md). Eight non-main
+refs remain preserved; review their tree content and disposition individually.
+Do not delete any unreconciled branch.
+
 - codex/sweep-assertpoll-hardening is 11 commits ahead and 15 behind main. It includes dependency-review workflow, E2E sweep, lint, version, service worker and coverage config work. Inspect each unique commit. Cherry-pick only changes still useful and not superseded; do not merge the branch wholesale.
 - codex/webos-production-roadmap is one commit ahead and only adds a PRODUCTION-ROADMAP.md. Compare it to issue #37 and PLATFORM-ARCHITECTURE-ROADMAP.md. Migrate any unique scenarios into the current canonical roadmap, then close/archive the old branch.
 - docs/firecraft-wasm-package-runtime-roadmap-2026-11-27 is 19 commits ahead and contains recent, unique docs, packaging, registry, bridge, E2E and test changes. Preserve it. Review and run full checks; create a separate PR for this work. Do not delete it as an orphan.
@@ -223,6 +258,13 @@ A historical PR #11 install log reported 10 npm audit vulnerabilities (8 moderat
 - Keep all open PR branches until their final outcome is recorded. Delete a merged Dependabot branch only after the corresponding merge is present on main.
 
 ## Phase 8 — GitHub Security and Quality resolution
+
+**Status: current alert remediation complete; keep monitoring.** Authenticated
+GitHub alert APIs returned zero open CodeQL, Dependabot and secret-scanning
+alerts on 2026-12-14. Current Aegis, ruleset and dependency-audit evidence is
+recorded in the live reconciliation record. Re-query before any future
+security closeout; the original checklist below is a standing policy, not a
+claim that scans should be skipped.
 
 Follow planning/SECURITY-QUALITY-RUNBOOK.md. Required outcomes:
 - Every open CodeQL alert, Dependabot alert and secret-scanning alert is inventoried, assigned a severity and owner, and either fixed or triaged with a reason and deadline.
@@ -238,6 +280,11 @@ Do not claim “Security and Quality resolved” while alert APIs have not been 
 
 ## Phase 9 — Issues and milestone closure
 
+**Status: reconciled.** Issues #12 and #17 are closed after their acceptance
+work; #13, #16, #18, #19, #21 and #37 remain open with explicit dispositions
+and next actions in [PR/branch reconciliation](PR-AND-BRANCH-RECONCILIATION.md).
+The criteria below describe closure rules, not current issue status.
+
 - #12 is already closed after the proxy was removed. Update stale references in SECURITY.md/docs; do not reopen it without new evidence.
 - #17 closes only after backup/restore acceptance and disposable-profile receipt.
 - #37 closes only after the local-first productivity MVP scenarios, backup/recovery, supported app workflows, clean-profile test and deployed build are all verified.
@@ -247,6 +294,12 @@ Do not claim “Security and Quality resolved” while alert APIs have not been 
 - #16 remains onboarding/persona work until its acceptance criteria are implemented and tested.
 
 ## Phase 10 — Branch, issue and documentation closure
+
+**Status: partial; remaining closeout is tracked in the active task.** All
+original 9 audit-snapshot PRs have dispositions, but draft #96 remains open,
+docs PR #108 is being reviewed, eight non-main branches remain preserved, and
+deployment plus product acceptance are incomplete. The current inventory and
+next actions supersede the original snapshot wording below.
 
 - Confirm all 9 audit-snapshot open PRs have an outcome: merged or closed as superseded/rejected with rationale and replacement links.
 - Refresh issues and branches; the starting inventory is not the completion inventory.
