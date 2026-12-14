@@ -2,20 +2,27 @@
 
 ## Current verified state (2026-12-14)
 
-Main is `ca104014f42fd4c1493ca1db542a20544dc13146`; post-merge CI/E2E run
-`49261688220` and CodeQL run `49261688171` passed. Authenticated alert API
-queries returned zero open CodeQL, Dependabot and secret-scanning alerts.
-The active `Safeguards` ruleset requires the exact full WebOS CI and CodeQL
-contexts with strict up-to-date checks; PRs #103 and #104 merged through
-protection. Draft PRs #96/#102 and issues
-#13/#16/#18/#19/#21/#37 remain open. PR #102 is blocked by Aegis issue #304's
-magic-number false positive; Aegis PR #308 merged after passing refreshed
-cross-platform tests and coverage. Aegis v0.6.6 is still the latest release;
-issue #304 awaits its separate version-bump PR. Production still serves v3.25.0;
-Cloudflare token verification returned HTTP 401/error 1000. GitForge local
-validation remains blocked by missing authentication and its generic
-`check --full` expects a Cargo project. Eight legacy non-main ArtCraft
-branches remain preserved with unique commits.
+Main is `2272a1415f60b3037b2f12f12abbc9f5c8eed126`. Authenticated GitHub API
+queries on 2026-12-14 returned zero open CodeQL, Dependabot, and secret-scanning
+alerts. The active `Safeguards` ruleset requires the full WebOS CI and CodeQL
+contexts with strict up-to-date checks. Open PRs are #107 (theme work), draft
+#102 (prior theme work, preserved), and draft #96 (long-range roadmap); open
+issues are #13, #16, #18, #19, #21, and #37. Aegis v0.6.7 is now latest; issue
+#304 remains open upstream. Production deployment and GitForge validation remain
+unverified/blocked as recorded in the relevant task receipts. Nine non-main
+branches are preserved; inspect unique commits before any deletion.
+
+PR #107 currently points at `6957cf4e86ca78dbf2db6fb86ee27aebfcdb1743`.
+It carries the persona/theme integration, verified FireCraft v0.4.0 pins,
+System/Light/Dark appearance, and forced-colors shell fallback. Local `npm run
+ci` passed (106 files, 1,727 tests, 98.79% statements, 94.90% branches, 99.03%
+functions, 99.86% lines); Aegis 0.6.7 reports 1,477 triaged findings with no
+semantic baseline changes. The full hosted CI/E2E and CodeQL checks for this
+exact head are running as `49355810942` and `49355810866`. Hosted CI on prior
+head `c31ddf3` passed all gates and 37 E2E phases; the local Chromium attempt
+failed before setup due to a screenshot timeout and is not counted as a pass.
+TH-106 and TH-107 remain partial pending the latest hosted run and manual
+keyboard, zoom, assistive-technology, and persona visual reviews.
 See the [current system improvement audit](SYSTEM-IMPROVEMENT-PLAN.md) and
 [active execution task](../tasks/active/SYSTEM-IMPROVEMENT.md).
 
