@@ -27,22 +27,24 @@ Acceptance criteria and phase status are tracked in the [system-improvement plan
 
 ### Current checkpoint — 2026-12-14
 
-Current main `6db86093ca7c42c880f9438b051f6bb6a90d5f4d` passes the local
-`npm run ci` gate and the post-merge GitHub CI/E2E run `49314015128` and
-CodeQL run `49314014759`. Two clean coverage measurements agree at 106 test
-files / 1,708 tests: 98.78% statements, 94.86% branches, 99.03% functions,
-99.86% lines. The configured floors pass; the requested 99% target remains
-open for statements and branches. Clean `npm ci` found zero vulnerabilities.
-Open PRs are #96 and #102; open issues are #13, #16, #18, #19, #21 and #37.
-Authenticated GitHub alert APIs report zero open CodeQL, Dependabot and
-secret-scanning alerts. Documentation coverage is measured as the share of
+Current main `c4be148d7e558ceb130ec32f7d322e6c21bd560d` passes PR #107 exact-head
+CI/E2E `49355996375`, CodeQL `49355996521`, post-merge CI/E2E `49357057694`,
+and CodeQL `49357056261`. Local `npm run ci` passed with 106 files / 1,727
+tests: 98.79% statements, 94.90% branches, 99.03% functions, 99.86% lines.
+The configured floors pass; the requested 99% target remains open for
+statements and branches. `npm audit --audit-level=low` found zero vulnerabilities.
+Only draft PR #96 remains open; PR #102 was closed as superseded and its branch
+is preserved. Open issues are #13, #16, #18, #19, #21 and #37. Authenticated
+GitHub alert APIs report zero open CodeQL, Dependabot and secret-scanning
+alerts. Aegis v0.6.7 is released and pinned at 1,477 triaged findings with no
+semantic baseline change. Production still serves `webos-v3.25.0`; the local
+Cloudflare build token is active but write scope is not proven. GitForge
+authentication remains unavailable. Documentation coverage is measured as the share of
 unique in-scope acceptance-requirement rows with source, owner/status,
 canonical docs, acceptance criteria and implementation/test evidence when
 implemented; the target is at least 99% overall and 100% of P0 rows. The
-initial matrix and validator are not yet built. Aegis #313 is the active
-v0.6.7 release gate; its exact-head macOS test retry is waiting in GitHub
-Actions. See the current
-[session receipt](../../planning/SESSIONS.md#2026-12-14--current-main-revalidation-and-release-gate).
+initial matrix and validator are not yet built. See the current
+[theme merge receipt](../../planning/SESSIONS.md#2026-12-14--theme-pr-107-merge-and-current-refresh).
 
 ## Non-goals
 
@@ -75,7 +77,7 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 
 ## Current evidence
 
-The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Current main's CI-built bundle passes the automated core browser workflow sweep, and Files visibly reports quota failure plus successful rollback. Remaining #37 gates are complete app handoff coverage, screen-reader acceptance under Phase C, and deployment plus acceptance of the tagged release candidate. Issue #37 remains open until its P0 workflow and release criteria pass. Latest live refresh: main `ca104014f42fd4c1493ca1db542a20544dc13146`; PRs #96/#102 and six open product issues (#13, #16, #18, #19, #21, #37); zero open CodeQL/Dependabot/secret-scanning alerts. PR #104 merged through protection, and post-merge CI/E2E and CodeQL passed. The deployment still serves v3.25.0, and Cloudflare token verification returned HTTP 401.
+The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Current main `c4be148d7e558ceb130ec32f7d322e6c21bd560d` passes post-merge CI/E2E `49357057694` and CodeQL `49357056261`; PR #107's exact-head checks also passed. Current coverage is 98.79% statements, 94.90% branches, 99.03% functions and 99.86% lines; statements/branches remain below 99%. Only draft PR #96 is open; six product issues remain open; authenticated Security APIs show zero open alerts. The deployment still serves v3.25.0; Cloudflare write scope and GitForge authentication are unverified. Issue #37 remains open until its P0 workflow and release criteria pass.
 
 ### Expanded audit task — 2026-12-14
 
@@ -151,6 +153,8 @@ branch deletion was performed.
 2026-12-01 — PR #62 head `a1741ccd786496c215d3defdcdf42ddb9376bf51`: CI/E2E run `46722868835` passed (32/32 phases; 51 screenshots); CodeQL run `46722868831` passed. Independent Standards and Spec reviews completed. The first review exposed a false-green keyboard fallback; the current head now asserts Enter activation without a programmatic click and resets file-picker interception in `finally`. At the time this entry was written, PR merge/release/deployment had not happened; the current-evidence section below records the later merge and post-merge receipts. Remaining #37 acceptance gaps are in the plan table; do not close #37 until those and exact deployed-bundle acceptance are resolved.
 
 Append dated implementation, review, test, merge, deployment and issue receipts here. Do not close this task or issue #37 while any P0 workflow or release criterion remains unverified.
+
+2026-12-14 — PR #107 merged as `c4be148d7e558ceb130ec32f7d322e6c21bd560d` after independent Standards and Spec review. Exact-head CI/E2E `49355996375`, CodeQL `49355996521`, post-merge CI/E2E `49357057694`, and CodeQL `49357056261` passed. PR #102 was closed as superseded after tree comparison showed no files unique to its branch; the branch remains preserved. Open product issues #13, #16, #18, #19, #21 and #37 remain. Statements/branches remain below the requested 99%; full manual accessibility, responsive visual review, release/deployment, GitForge authentication, and acceptance-matrix work are still open. Production remains `webos-v3.25.0`; no release or deploy occurred.
 
 2026-12-02 — PR #79 merged as `2e78d912696aaef4cc16ccea1c91029d4f476085`. Exact-head CI/Aegis/E2E `46806558267` and CodeQL `46806558348` / check `143205954528` passed; post-merge main CI/Aegis/E2E `46807109224` and CodeQL `46807109389` / check `143207790005` passed. The current main/state, issue, alert, safeguard, production and branch receipts are refreshed in the [plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). #37 remains open: deployment still awaits a valid Cloudflare Actions token, and manual screen-reader acceptance plus the full per-app handoff matrix are incomplete.
 

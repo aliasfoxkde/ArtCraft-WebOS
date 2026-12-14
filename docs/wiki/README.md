@@ -1,9 +1,9 @@
 # GitHub Wiki publication source
 
-Status: current Wiki published; one new OS feature/theme plan link is prepared and awaits the PR #107 merge before publication<br>
+Status: current Wiki published, including the OS feature/theme plan link<br>
 Last reviewed: 2026-12-14
 
-The `ArtCraft-WebOS.wiki` repository is enabled and published. The remote Wiki currently ends at `bda0f051ae21fdcb43fd96d4cc6ec308d66278a7`. Home and Sidebar were last edited at Wiki commit `f23ada112772aec36b6aabcf26c0158aa14329a7`, preserving existing focused pages; rendered Home and Sidebar were previously verified at HTTP 200. This PR adds a Home link to the canonical OS feature/theme plan. After PR #107 merges, publish only Home from this prepared source, preserve Sidebar and focused pages, then verify the rendered page and link. This Wiki remains a navigation aid, not a second status database.
+The `ArtCraft-WebOS.wiki` repository is enabled and published. After PR #107 merged as `c4be148d7e558ceb130ec32f7d322e6c21bd560d`, only Home was updated from this source and pushed to Wiki commit `a3ef3024ec734fc68036ac48fe3e891b242953de`. The existing Sidebar and focused pages were preserved. Rendered Home contains the OS feature/theme plan link; both the Wiki page and canonical plan returned HTTP 200. This Wiki remains a navigation aid, not a second status database.
 
 The Wiki is intentionally a reader-friendly index over canonical docs. It must not become a second plan/status database. Keep detailed technical content in docs/ and make Wiki pages link back to the corresponding files on the default branch.
 

@@ -24,6 +24,26 @@ This is a sequence of gates, not a bulk-merge script. “Merge all PRs” means 
 
 See ../research/GITHUB-STATE-AUDIT-2026-11-30.md for exact evidence and PR-AND-BRANCH-RECONCILIATION.md for the full table.
 
+## Current execution checkpoint — 2026-12-14
+
+Main is `c4be148d7e558ceb130ec32f7d322e6c21bd560d`. PR #107 merged through
+protection; exact-head CI/E2E `49355996375`, CodeQL `49355996521`, and post-merge
+CI/E2E/CodeQL `49357057694` / `49357056261` passed. Draft #102 is closed as
+superseded with its branch preserved; draft #96 and issues #13/#16/#18/#19/#21/#37
+remain open. Authenticated Security APIs returned zero CodeQL, Dependabot and
+secret-scanning alerts. Aegis v0.6.7 is pinned with a generated baseline at
+1,477 triaged findings and zero semantic changes. GitHub Wiki is enabled and
+its Home link to the theme plan was published and verified at Wiki commit
+`a3ef3024ec734fc68036ac48fe3e891b242953de`.
+
+Remaining blockers are explicit: 98.79% statements / 94.90% branches remain
+below the user's 99% target; manual accessibility and all-persona responsive
+review remain; production serves `webos-v3.25.0`; Cloudflare Pages/R2 write
+scope and GitForge authentication are unverified; the eight non-main branches
+need semantic disposition. Follow the newer [system improvement execution
+ledger](SYSTEM-IMPROVEMENT-PLAN.md) and [PR/branch reconciliation](PR-AND-BRANCH-RECONCILIATION.md)
+for the next actionable slice. The November snapshot below remains historical.
+
 ## Hill-climb rules
 
 1. Protect the known-good main SHA. Do not start by merging or deleting.

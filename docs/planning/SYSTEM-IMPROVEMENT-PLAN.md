@@ -219,6 +219,36 @@ the coordinated pin change and passes after it. Updated exact-head CI/E2E,
 screenshots, and final Standards/Spec review are pending. Do not merge PR #107
 or close original draft PR #102 until current exact-head required checks pass.
 
+### 2026-12-14 continuation — theme merge and current-state refresh
+
+PR #107 merged through protection as `c4be148d7e558ceb130ec32f7d322e6c21bd560d`.
+Exact-head CI/E2E `49355996375`, CodeQL `49355996521`, post-merge main CI/E2E
+`49357057694`, and CodeQL `49357056261` passed. The merge includes the
+System/Light/Dark preference, verified FireCraft v0.4.0 pins, and forced-colors
+fallback. Standards and Spec reviews found no remaining issues after updating
+the progress board and strengthening the browser assertions. Reviewed Light and
+forced-colors screenshots; the latter shows a system-colored surface and
+visible keyboard focus. Local `npm run ci` reports 106 files / 1,727 tests,
+98.79% statements, 94.90% branches, 99.03% functions, and 99.86% lines; the
+requested statement/branch targets remain unmet. Aegis v0.6.7 is pinned and
+passes at 1,477 findings with zero semantic baseline changes.
+
+Draft PR #102 was closed as superseded after comparing its current tree with
+main: it adds no files absent from main and its theme changes are earlier
+snapshots of the migrated work. The branch `feat/os-themes-polish-2026-12-14`
+is preserved. Eight non-main branches remain; compare counts and recovery
+owners are recorded in [PR and branch reconciliation](PR-AND-BRANCH-RECONCILIATION.md).
+GitHub reports zero open CodeQL, Dependabot, and secret-scanning alerts. The
+production site still serves `webos-v3.25.0`; the active local Cloudflare build
+token has no verified Pages/R2 write scope, so no release/deployment was made.
+GitForge authentication is unavailable. Next execution: build the acceptance
+matrix, close risk-ranked statement/branch coverage gaps, complete TH-106/107
+manual and responsive review, then resume Phase 2/3 MVP workflows. Keep #37
+open until release-bundle and manual AT acceptance are proven. Published the
+prepared Wiki Home link after merge at commit
+`a3ef3024ec734fc68036ac48fe3e891b242953de`; rendered Home and its canonical
+plan link returned HTTP 200.
+
 #### Expanded executable phases
 
 Close each task only with an exact commit, focused regression evidence,
@@ -232,7 +262,7 @@ record. Dependencies are ordered; each task remains independently reviewable.
 | 2 Release | 2.1 Re-read release runbook and tag workflow. 2.2 Validate credential scopes without disclosing secrets. 2.3 If denied, request an authorized administrator rotation. 2.4 Verify rollback, deploy, then compare served assets/SW/cache and release metadata to the exact build. | Tagged build from verified main is live byte-for-byte with rollback recorded. | v3.25.0 is last known release; write access unproven. |
 | 3 MVP | 3.1 Refresh #37 matrix. 3.2 Verify each supported app handoff one at a time. 3.3 Run populated disposable-profile restore and tamper/quota/interruption/rollback on release build. 3.4 Complete keyboard, zoom, screen-reader and manual AT acceptance. 3.5 Close #37 only after all P0 proof. | Issue-linked workflow/browser/AT evidence with limits. | Release, full handoff and manual AT gaps. |
 | 4 Frontend/accessibility | 4.1 Define browser/device/zoom/input matrix. 4.2 Audit complete critical pages/processes against WCAG 2.1 AA. 4.3 Fix one verified defect per TDD slice. 4.4 Inspect responsive screenshots, reduced motion, contrast and focus. | No critical A/AA failures in declared complete flows; AAA enhancements tracked separately. | Token contrast checks are scoped; full process/device audit pending. |
-| 5 Test quality | 5.1 Recompute clean-main coverage. 5.2 Prioritize gaps in data loss, authorization, bridge trust and recovery. 5.3 Add public-seam tests one failing case at a time. 5.4 Raise floors monotonically only with meaningful behavior. 5.5 Consider bounded mutation testing after cost/target review. | Reproducible per-metric results and useful critical-path assertions. | Current branch coverage is 94.86% (ratchet 94.85%); close remaining 4.14 points by risk-ranked uncovered behavior, never by asserting meaningless lines. |
+| 5 Test quality | 5.1 Recompute clean-main coverage. 5.2 Prioritize gaps in data loss, authorization, bridge trust and recovery. 5.3 Add public-seam tests one failing case at a time. 5.4 Raise floors monotonically only with meaningful behavior. 5.5 Consider bounded mutation testing after cost/target review. | Reproducible per-metric results and useful critical-path assertions. | Current main branch coverage is 94.90% (configured ratchet 94.85%); close the remaining 4.10 points by risk-ranked uncovered behavior, never by asserting meaningless lines. Statement coverage is 98.79%, 0.21 points below target. |
 | 6 Architecture/security | 6.1 Review broker, iframe RPC, persistence, terminal fallback and third-party boundaries. 6.2 Record evidence-based smells. 6.3 Refactor only for a verified defect or locality benefit. 6.4 Adopt checksum-verified Aegis v0.6.7 and compare findings semantically; keep the generated baseline in sync. | No high-impact unresolved finding; residuals have owners and boundaries. | Aegis v0.6.7 adopted with zero added findings; wider architecture review pending. |
 | 7 Docs/Wiki | 7.1 Refresh stale receipts/indexes. 7.2 Keep task lifecycle, links and module index verified. 7.3 Compare publish-ready Wiki with canonical docs and publish actual drift. 7.4 Document decisions that alter implementation. 7.5 Build a deduplicated acceptance-requirement matrix from active issues, accepted plans, and open PR specs. 7.6 Validate required fields and links in each matrix row. | Current indexes, complete active task evidence and matching Wiki commit; ≥99% of in-scope requirement rows complete and linked, with 100% of P0 rows complete. | Denominator and completeness schema now defined below; row inventory, baseline percentage, and validator remain to be built. |
 | 8 Backlog/branches | 8.1 Review #96 against current scope. 8.2 Compare each branch's unique commits and tree semantics. 8.3 Recover only non-superseded work via reviewed PR. 8.4 Close PRs with rationale; delete branches only after proving no unique/dependent work. | Every issue/PR/ref has a current, evidence-backed disposition. | Eight legacy non-main branches contain unique work; preserve. |

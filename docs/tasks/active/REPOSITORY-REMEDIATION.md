@@ -14,7 +14,7 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 ## Completed
 
 - Refreshed the PR, issue, branch, workflow, alert and ruleset state on 2026-12-01. In the post-#58 snapshot captured before `docs/remediation-final` was pushed, GitHub showed no open PRs, six open product issues (#13, #16, #18, #19, #21, #37), and seven remote branches (main plus the six preserved work branches). PR #59 is a follow-up docs receipt and index correction.
-- Verified the Aegis v0.6.6 checksum, regenerated the baseline through the repository script, and compared findings semantically. The 2026-12-14 scan has 1,508 findings, zero fingerprint movement, and passes `--check`.
+- Historical Aegis v0.6.6 baseline verification was superseded by the 2026-12-14 v0.6.7 adoption recorded below; the current generated baseline is checked with the pinned scanner and never hand-edited.
 - Merged #32, #35, #36, #38, #44, #45, #46, #47 and #51–#57 in separate PRs. PR #36 established backup/restore; successor PR #57 fixed the large-payload failure.
 - Closed #42/#43 as superseded by paired CodeQL update #44; closed #10 as superseded by paired React/ReactDOM #51; closed #11 after the coordinated ESLint 10 toolchain proved incompatible with current plugins; closed #20 as superseded by Page Agent recovery #54 and proxy removal #26.
 - Completed populated headed-Chrome restore acceptance on PR #57 code: tamper rejection before mutation, unknown-key preservation, exact SQLite/file bytes and SHA-256, directory preservation, destination-only file removal, reload persistence, injected quota error rollback, and interrupted settings-write rollback.
@@ -28,7 +28,11 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 
 ## Current receipts
 
-- Current main is `ca104014f42fd4c1493ca1db542a20544dc13146`; PR #104 exact-head CI/E2E `49260636518`, CodeQL `49260636426` and separate CodeQL `151553947790` passed before its protected merge. Post-merge main CI/E2E `49261688220` and CodeQL `49261688171` passed. The authenticated open-alert inventory remains 0/0/0.
+- Current main is `c4be148d7e558ceb130ec32f7d322e6c21bd560d`. PR #107 merged through protection; exact-head CI/E2E `49355996375`, CodeQL `49355996521`, post-merge main CI/E2E `49357057694` and CodeQL `49357056261` passed. PR #102 was closed as superseded after tree comparison and its branch remains preserved. PR #96 is the only open PR; issues #13/#16/#18/#19/#21/#37 remain open. Authenticated alert APIs returned zero open CodeQL, Dependabot and secret-scanning alerts.
+- Aegis v0.6.7 is latest and pinned in main; the scanner-generated baseline passes at 1,477 triaged findings with zero semantic change. `npm audit --audit-level=low` found zero vulnerabilities. Local `npm run ci` passed 106 files / 1,727 tests at 98.79% statements, 94.90% branches, 99.03% functions and 99.86% lines; statements/branches remain below the user's 99% target.
+- Eight non-main refs remain after GitHub auto-deleted the merged #107 branch. The closed #102 branch and other seven refs are preserved pending semantic review; see current ahead/behind counts in [PR reconciliation](../../planning/PR-AND-BRANCH-RECONCILIATION.md).
+- Production responds HTTP 200 and serves `webos-v3.25.0`. `CLOUDFLARE_BUILD_TOKEN` verifies active, but Pages/R2 write scope is not verified; `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ALL_ACCESS_TOKEN` return HTTP 401. GitForge auth remains unavailable.
+- Wiki Home was updated at `a3ef3024ec734fc68036ac48fe3e891b242953de`; the rendered page and linked canonical plan both returned HTTP 200. Sidebar and focused pages were preserved.
 
 - Application code SHA after the last runtime PR: `a24c2bd45de5eb824f710da359b0c2515f339d50`. Docs-only PRs #58–#60 updated the audit and handoff; query GitHub's `main` ref for the latest docs commit SHA.
 - PR #57 exact-head CI: run `46634984735` (CI and E2E passed); CodeQL `46634984665` passed.
@@ -52,7 +56,7 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 - Reconcile the eight currently preserved unique branches using the refreshed compare counts in [PR-AND-BRANCH-RECONCILIATION.md](../../planning/PR-AND-BRANCH-RECONCILIATION.md). Do not delete branches with unreconciled work.
 - Production currently responds HTTP 200 but still serves bundle `index-Dngo8Y6x.js`, CSS `index-DFkpqkYJ.css`, and service-worker version v3.25.0; current-main deployment is not verified. Cloudflare token verification returned HTTP 401/error 1000. Obtain an authorized valid token, deploy only via the release procedure after product acceptance, then compare deployed bytes with a clean current-main build.
 - FireCraft/runtime branch follow-up: fix CI provisioning for ignored app bundles, update its stale lockfile against main, correct its app-count and H8.1/H8.2 checklist docs, then rerun full checks before proposing a PR.
-- Draft PRs #96/#102 and issues #13, #16, #18, #19, #21 and #37 remain open. Aegis PR #308 merged the #304 scanner fix; PR #102 waits on the separate Aegis v0.6.7 version bump and release before rebase. Issue #37 remains open until user workflow and deployed-build acceptance is complete. Physical-device certification is outstanding.
+- Draft PR #96 and issues #13, #16, #18, #19, #21 and #37 remain open. PR #102 is closed as superseded; its branch remains preserved. Upstream Aegis issue #304 is still open, but v0.6.7 is released and adopted. Issue #37 remains open until user workflow and deployed-build acceptance is complete. Physical-device certification is outstanding.
 
 ## Acceptance boundary
 

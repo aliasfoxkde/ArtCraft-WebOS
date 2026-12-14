@@ -8,7 +8,17 @@ Refresh every row from GitHub before action. PR status, mergeability and checks 
 
 Execution outcome and current exceptions are recorded in [the 2026-12-01 closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md). The tables below are the historical starting inventory, not current state.
 
-## Live refresh — 2026-12-14 after PR #104
+## Live refresh — 2026-12-14 after PR #107
+
+- Main is `c4be148d7e558ceb130ec32f7d322e6c21bd560d`. PR #107 merged through protection; exact-head CI/E2E `49355996375`, CodeQL `49355996521`, and post-merge CI/E2E/CodeQL `49357057694` / `49357056261` passed.
+- Open PR: #96 (draft long-range AI-native/ISO plan). PR #102 is closed as superseded after a tree comparison found no files unique to its branch; the branch `feat/os-themes-polish-2026-12-14` remains preserved. Open product issues: #13, #16, #18, #19, #21, and #37.
+- Authenticated Security APIs returned zero open CodeQL, Dependabot, and secret-scanning alerts. The active `Safeguards` ruleset `26216868` still requires strict up-to-date WebOS CI and CodeQL contexts. `npm audit --audit-level=low` found zero vulnerabilities.
+- Aegis v0.6.7 is the latest release and is pinned in main; issue #304 remains open upstream. The ArtCraft baseline has 1,477 triaged findings with zero semantic changes.
+- Eight non-main branches remain (ahead/behind `main`): `codex/ai-first-page-agent` 10/120; `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` 19/105; `feat/mvp-01-backup-restore` 65/107; `feat/os-themes-polish-2026-12-14` 7/5; `plan/repository-hygiene-context-graph` 31/105; `plan/webos-mobile-unkernel-page-agent` 18/105; `planning/ai-native-bootable-webos-iso-platform-2026-12` 3/11; `planning/native-ai-os-local-inference-platform-2026-12` 1/11. Counts are commit graph comparisons, not proof of unique behavior. Keep these refs until semantic migration/disposition is recorded. The merged #107 branch was automatically removed by repository settings.
+- Production `https://artcraft-webos.pages.dev/` returns HTTP 200 and `/sw.js` still declares `webos-v3.25.0`. No release/deployment was made. `CLOUDFLARE_BUILD_TOKEN` verifies active, but Pages/R2 write scope remains unproven; `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ALL_ACCESS_TOKEN` return HTTP 401. GitForge CLI authentication remains unavailable.
+- The enabled GitHub Wiki Home now links to the canonical theme plan. Wiki commit `a3ef3024ec734fc68036ac48fe3e891b242953de` was verified via the rendered Home page and HTTP 200 response from the linked plan; Sidebar and other pages were preserved.
+
+## Historical live refresh — 2026-12-14 after PR #104 (superseded below)
 
 - Main is merge commit `ca104014f42fd4c1493ca1db542a20544dc13146`; post-merge CI/E2E `49261688220` and CodeQL `49261688171` passed.
 - Open PRs: #96 (draft long-range AI-native/ISO plan) and #102 (draft persona/theme modernization). #102 remains blocked on Aegis v0.6.6 `magic-number` false positives on CSS hex colors; Aegis issue #304's scanner fix merged in PR #308, and a separate v0.6.7 version-bump/release is pending. Open ArtCraft issues remain #13, #16, #18, #19, #21 and #37.
