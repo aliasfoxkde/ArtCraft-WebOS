@@ -1398,3 +1398,7 @@ CI/E2E, then refresh issues, alerts, branches, Wiki and deployment state.
 - Focused tests passed: 87 tests across persona/theme/state/CSS suites. Changed-file ESLint and `git diff --check` passed using the root checkout's shared dependency link. `tests/terminal.test.jsx` could not transform the linked `sql.js` WASM asset because Vite resolves it outside the isolated worktree; no clean `npm ci`, full CI, browser screenshot review or E2E result was claimed on that original branch.
 - Verified `CLOUDFLARE_BUILD_TOKEN` could read the `artcraft-webos` Pages project. Preview write and URL reviewability were not proven by that check. No production deploy/release occurred.
 - The unique theme implementation is now being migrated onto current main in isolated branch `feat/os-themes-polish-v0-6-7-2026-12-14`; this continuation records the new-head validation separately.
+
+### 2026-12-14 — original theme candidate scanner block
+
+Original PR #102 head `647131829ff684a81cf5a9b399d5ab80e9ace200` passed CodeQL run `49244387640`; CI run `49244387374` stopped at the pinned Aegis v0.6.6 scan. The candidate comparison reported 1,508 baseline findings, 1,516 candidate findings, 71 line-shifted fingerprints, 10 new semantic `magic-number` findings on added palette literals, and two removed semantic findings. The baseline was not changed. Coverage, build, and E2E did not run on that old head. This continuation migrates unique work onto current main and will use the released Aegis v0.6.7 before rescanning.

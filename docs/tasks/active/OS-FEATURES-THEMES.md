@@ -11,6 +11,49 @@ Product sources: [MVP issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/i
 
 Audit and improve real desktop/PWA workflows; make OS-inspired personas accurate, complete, accessible and visually distinct; maintain a phased capability/task ledger; and publish each reviewed milestone to a Cloudflare Pages preview for product-owner review.
 
+## Scope and non-goals
+
+Scope is the browser/PWA shell, its first-party utilities and permissioned integrations, tested local persistence, theme/persona design, documentation, CI and non-production Pages previews. Keep data local-first and label cross-origin, browser API, offline and storage limits in the actual workflow. Each change must use the real browser or device API; no simulated status or placeholder feature is accepted.
+
+Non-goals for this plan are native OS/bootable ISO, Linux guest, arbitrary WASM/WASI runtime, mandatory accounts/SSO/cloud sync, broad AI agent execution, and upstream app forks. Those tracks need separate issue scope, threat model, architecture and gates. Physical-device or screen-reader checks are not inferred from desktop automation.
+
+## Execution contracts
+
+Each ledger item below has a dependency, behavior seam and evidence target. Use the named existing tests as discovery points; add a test before behavior changes and demonstrate the failing case before fixing it. Add E2E only when a real user workflow or viewport behavior changes.
+
+| Task | Depends on | Public behavior seam | Test-first and exit evidence |
+|---|---|---|---|
+| OS-001 | none | docs baseline/research index | Recheck main SHA, GitHub issue/PR/check state; link dated receipts. |
+| OS-002 | OS-001 | GitForge supported auth/profile | Authenticated read-only inventory first; record a denied state as blocked, never start an unmanaged runner. |
+| OS-003 | OS-001 | user workflows in shell and apps | Build a status matrix with source/test/error-recovery evidence per workflow; do not count app launch as completion. |
+| TH-101 | OS-001 | `personaOf`, `setPersona`, Welcome, Appearance and Terminal | Red/green legacy `bsd` load, canonical KDE persistence, fallback, labels and command list. |
+| TH-102 | TH-101 | `setPersona('chromeos')`, shelf, launcher and tray | Verify saved persona, screen reader labels, shelf clipping and launcher placement at narrow/wide viewports. |
+| TH-103 | TH-101 | `THEME_PRESETS`, `resolveTheme`, theme picker | Test complete role fields, light/dark pairs, AAA paper/chrome contrast and accent/danger/focus behavior. |
+| TH-104 | TH-103 | persona CSS and shared shell surfaces | Assert persistent/transient material boundaries and reduced-transparency fallback; inspect Windows/Mac/GNOME/KDE/Android/ChromeOS/Omarchy screenshots. |
+| TH-105 | TH-103 | Appearance preference, reducer state and CSS media query | Test system/light/dark, OS preference change, explicit override, reset and legacy storage. |
+| TH-106 | TH-103, TH-104 | focus/selection/forced-color/reduced-motion tokens | Automated contrast and forced-colors checks; record manual keyboard and assistive-technology evidence separately. |
+| TH-107 | TH-101–106 | documented visual-review matrix | Capture actual shell states at phone/tablet/desktop dimensions; score by the rubric and fix every score below 8. |
+| OS-201 | OS-003 | window reducer, drag, snap and taskbar actions | Red/green focus/order/resize/snap/restore tests plus pointer/keyboard E2E. |
+| OS-202 | OS-003 | screen/workspace actions and persistence | Test create/switch/remove/reload and window membership; E2E the user-visible switch path. |
+| OS-203 | OS-003 | launcher/search and safe Terminal commands | Test app/file/category discovery, keyboard traversal, empty/error and destructive confirmation. |
+| OS-204 | OS-003 | notification model and tray actions | Test grouping/dismiss/action/persistence/live region/focus, then E2E one real notification. |
+| OS-205 | OS-201, OS-202 | startup restoration and local persistence | Test safe reload recovery, corrupt/old state fallback and preservation of Files data. |
+| OS-301 | OS-003 | Files disk/browser APIs | Test find/filter/sort/move/copy/delete/preview/import/export/quota and recovery; E2E representative byte flow. |
+| OS-302 | OS-301 | typed open-with/save-back protocol | Test valid and invalid type/size/origin, cancellation, timeout, offline and byte-for-byte round trip per supported app. |
+| OS-303 | OS-301 | backup export/import and restore transaction | Test clean-profile round trip, conflicts, corruption, interruption, quota rollback and excluded secrets. |
+| OS-304 | OS-003 | app registry, release metadata and store | Verify upstream source, release assets, permissions and actual integration; test each catalog claim. |
+| OS-401 | OS-003 | each built-in app's visible user task | Add a focused behavior test per app; verify real data and permission-denial/error recovery before declaring usable. |
+| OS-402 | OS-401 | candidate workflow and capability API | Require evidence of a gap and privacy boundary before adding a utility; prove its core task end-to-end. |
+| OS-403 | OS-003 | capability/permission broker | Test denial, revocation, cancellation and context disclosure; never grant from untrusted page content. |
+| OS-404 | TH-107, OS-201 | responsive layout and pointer/keyboard handlers | Test reflow at width/height boundaries, orientation, touch, keyboard, mouse and available stylus events. |
+| OS-405 | OS-301, OS-303 | service worker, install and offline storage | Test install metadata, update, stale cache, reload, offline/reconnect and quota with preserved user data. |
+| OS-501 | OS-001 | Vitest coverage report and ratchets | Record four exact metrics; raise each toward 99% with risk-based tests; leave every floor untouched. |
+| OS-502 | OS-001 | Actions workflows and scanners | Test permissions, pins, caches, artifact provenance, Aegis, CodeQL and dependency review at exact head. |
+| OS-503 | all changed modules | docs indexes, links and capability records | Pass docs-reference/module-index gates and verify all task/session receipts point to real evidence. |
+| OS-504 | implementation task(s) | exact commit on PR head | Require current CI, CodeQL, Aegis, docs, browser E2E and screenshot review; record each run URL and SHA. |
+| OS-505 | OS-504 | Wrangler Pages non-production branch | Deploy exact checked SHA, then test preview access, console/network, JS/CSS/SW hashes and review link. |
+| OS-506 | OS-504, OS-505, owner approval | documented tag/release workflow | Release only a reviewed main SHA; check checksums, production hashes, smoke and rollback receipts. |
+
 ## Baseline receipt
 
 - Source: `origin/main` `35c6625f09f98220351b4bceecc98b53b83f4940`, refreshed 2026-12-14.
@@ -85,9 +128,11 @@ Audit and improve real desktop/PWA workflows; make OS-inspired personas accurate
 ## Blockers and deferrals
 
 - GitForge pipelines/runners are not inspectable until GitForge CLI/API authentication is available. GitHub Actions checks are passing on the baseline; this is not a claim that GitForge CI passed.
+- PR [#102](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/102) exact head `3b381792a3b36e2044cd2741c9f768aa9990abe4`: CodeQL run `49244387640` passed; CI run `49244387374` stopped at Aegis because new `magic-number` findings were reported on added palette literals, alongside fingerprint movements. The pinned-scanner candidate reports 1,508 baseline findings vs 1,516 candidate findings, 71 moved fingerprints, 10 semantic additions and 2 semantic removals. No baseline was changed. The finding set needs scanner/source triage before Aegis can pass; later CI gates did not run on this head.
+- Cloudflare `CLOUDFLARE_BUILD_TOKEN` is active and can read the `artcraft-webos` Pages project, but preview upload and review URL access have not been proven. Do not call the preview complete until upload and access are verified.
 - Cross-device sync, SSO, native OS, Linux guest/ISO, arbitrary WASM/WASI and general AI agent behavior remain separate tracks from this browser-first plan.
 - Physical-device certification and manual screen-reader acceptance require actual target devices/assistive technology and must not be reported as simulated or complete from desktop automation.
 
 ## Progress receipt
 
-2026-12-14 — Refreshed main at `35c6625`; main CI/CodeQL pass. Audited persona/theme source and official platform HIGs. Created the phased plan and task ledger. First theme slice adds the KDE Plasma migration alias and persona, ChromeOS palette/shelf, seven OS-inspired light palettes plus six dark pairs, AAA contrast coverage, and separates Windows Mica-like persistent chrome/Acrylic-like flyouts from macOS Liquid Glass. Focused tests: 87 passed; changed-file ESLint and `git diff --check` passed using the shared old dependency tree. The terminal test could not load `sql.js` WASM through the temporary dependency symlink; run exact-head GitHub CI for authoritative validation. Full CI/browser visual inspection and Cloudflare preview remain open. Implementation SHA, screenshot review and preview URL will be appended after those gates.
+2026-12-14 — Refreshed main at `35c6625`; main CI/CodeQL pass. Audited persona/theme source and official platform HIGs. Created the phased plan and task ledger with scope, dependencies, behavior seams and test/E2E exits. First theme slice adds the KDE Plasma migration alias and persona, ChromeOS palette/shelf, seven OS-inspired light palettes plus six dark pairs, AAA contrast coverage, and separates Windows Mica-like persistent chrome/Acrylic-like flyouts from macOS Liquid Glass. Focused tests: 87 passed; changed-file ESLint and `git diff --check` passed using the shared old dependency tree. The terminal test could not transform the linked `sql.js` WASM asset because Vite resolves it outside the isolated worktree. Pushed `3b38179`; draft PR [#102](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/102) exact-head CI `49244387374` stopped at Aegis: 10 semantic `magic-number` findings on the new palette literals and 2 removed findings; the candidate baseline was not installed. CodeQL `49244387640` passed. The CI job stopped before coverage/build/E2E. Full browser visual review and Cloudflare preview remain open. Next: resolve the pinned-scanner finding semantics without weakening or hand-editing the baseline; then run exact-head CI/E2E, review screenshots, and deploy/verify an exact-commit preview.
