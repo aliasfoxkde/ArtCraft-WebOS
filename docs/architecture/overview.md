@@ -47,3 +47,8 @@ webos/src/
 
 Any backticked repo path cited in `README.md`, `CLAUDE.md`, or
 `docs/**/*.md` must exist — enforced by `webos/tests/docs-references.test.js`.
+
+
+## Future installed OS target
+
+The current implementation is a browser desktop. The long-term full product is an installable, bootable WebOS with its own Linux-based system image, drivers/services, installer, local model inference and OS resource management. Browser/PWA remains a separate access mode with a reduced capability boundary. The full program is documented in [AI-NATIVE-BOOTABLE-OS-ROADMAP.md](../planning/AI-NATIVE-BOOTABLE-OS-ROADMAP.md).

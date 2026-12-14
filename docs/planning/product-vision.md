@@ -211,3 +211,18 @@ govern near-term delivery; [roadmap issue #13](https://github.com/aliasfoxkde/Ar
 tracks the broader user-owned OS vision. Implementation status belongs in
 code, tests and release receipts. Keep historical plans as historical
 records rather than competing active task lists.
+
+
+## Long-term primary deployment: bootable, installed WebOS
+
+The near-term milestone remains the browser/PWA productivity beta. The long-term full-product target is different: users should be able to download a signed ISO, boot installation media, install WebOS to local storage and boot the installed system directly on supported hardware.
+
+Installed WebOS should provide its own OS-level service and hardware lifecycle, local files/app environment, system management and AI inference/resource manager. A single machine runs its models locally; there is no mandatory separate inference server or cloud account. Remote inference remains optional and explicit.
+
+The browser/PWA experience is a parallel mode for zero-install trial, secondary access and remote management. It is not the primary deployment recommendation for the completed OS, and it cannot own the host's kernel, drivers, device management or unrestricted system services.
+
+The sensible starting architecture is a reproducible Linux-based image using an established kernel and maintained driver stack—not a bespoke kernel. Compare Fedora Atomic/OSTree-style image deployment, NixOS declarative generations and alternatives. Defer custom kernel/scheduler/driver work until benchmark evidence identifies a requirement that cannot be met safely through upstream interfaces.
+
+This future program includes a signed live ISO, installer, hardware support matrix, Secure Boot/signing, storage/encryption, atomic updates and rollback, recovery, local AI service, model storage, CPU/GPU/NPU capability manager, safe resource/performance profiles, permission-scoped local agents and OS-level benchmarks against a reference Linux installation.
+
+This direction does not change the current browser-first MVP or claim that the current prototype boots or installs. The [AI-native bootable OS roadmap](AI-NATIVE-BOOTABLE-OS-ROADMAP.md) is the detailed planning authority; its task ledger is [AI-NATIVE-BOOTABLE-OS.md](../tasks/active/AI-NATIVE-BOOTABLE-OS.md).

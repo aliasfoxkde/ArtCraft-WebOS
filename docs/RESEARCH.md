@@ -5,6 +5,11 @@ Last reviewed: 2026-12-07
 
 Research stores dated evidence and analysis before a decision is accepted into a plan. Clearly separate observed facts, interpretation, unknowns and recommendations.
 
+## Native OS / local AI platform
+
+- [Base distribution decision research](research/AI-NATIVE-OS-BASE-DISTRO-DECISION.md)
+- [AI-native bootable OS roadmap](planning/AI-NATIVE-BOOTABLE-OS-ROADMAP.md)
+
 ## Current investigations
 
 - [Upstream app candidates and Web/WASM support](reference/upstream-app-candidates.md) — living catalog, fork provenance, release evidence and maintainer-first adoption policy.

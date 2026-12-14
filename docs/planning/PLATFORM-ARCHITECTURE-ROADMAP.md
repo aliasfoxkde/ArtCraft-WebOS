@@ -385,3 +385,27 @@ Do not call WebOS a daily driver until all of the following are independently de
 8. An opt-in pilot demonstrates that people who did not build WebOS can use it for sustained work without maintainer intervention or unresolved data-loss risks.
 
 The path to this target is staged: local browser beta and data safety first; daily productivity workflows and usability second; identity and optional continuity third; ecosystem and game platform fourth; native browser/system hosts only when their separate host/security requirements are satisfied.
+
+
+## 13. AI-native bootable WebOS — intended full-product deployment
+
+The long-range full WebOS product is an **installed, bootable operating system**. Users obtain signed ISO media, boot the live environment, install WebOS onto local hardware and boot directly into the installed system. The OS owns system services, supported device/driver lifecycle, local storage, resource policy and local AI execution. It should run useful local inference and agent workflows on the same machine; a separate inference server or remote machine is not required for ordinary local use.
+
+The browser/PWA shell remains a parallel zero-install mode for trial, secondary access and remote management. It is not the completed OS and cannot replace kernel/driver/installer/system-service ownership.
+
+The current browser/PWA productivity MVP remains the near-term execution gate; the installed OS is a separate long-range program and must not displace issue #37 acceptance. See the [AI-native bootable OS roadmap](AI-NATIVE-BOOTABLE-OS-ROADMAP.md) and [atomic work ledger](../tasks/active/AI-NATIVE-BOOTABLE-OS.md).
+
+### OS technical direction
+
+- Start from a proven Linux distribution, upstream kernel and maintained driver stack. Evaluate Fedora Atomic/OSTree-style image deployments against NixOS declarative system generations and other viable image builders.
+- Do not begin with a custom kernel, driver stack or scheduler. Introduce low-level changes only for measured requirements and isolated prototypes.
+- Build a reproducible signed ISO, live environment, installer, explicit disk/encryption layout, recovery path and atomic update/rollback strategy.
+- Maintain an explicit CPU/GPU/NPU/firmware/driver support matrix. Capability detection and safe fallbacks are mandatory; “any hardware” is not a support claim.
+- Keep inference in least-privilege user-space services. OS resource management controls CPU affinity, memory locality, device scheduling, power/thermal profiles and workload priority through supported interfaces.
+- Make local model storage/inference, agent permissions, capability discovery and benchmark tooling first-class platform services.
+
+### Ownership boundary
+
+ArtCraft-WebOS owns boot, distribution/image, installer, kernel/driver policy, OS update/recovery, hardware services, shell and system permission model. llm.asm may provide one local inference runtime/provider and its correctness/performance evidence through a versioned service contract. The projects keep independent release cycles and do not copy or merge each other's implementation.
+
+The complete [AI-native bootable OS roadmap](AI-NATIVE-BOOTABLE-OS-ROADMAP.md) defines the base-OS comparison, boot/install/storage, hardware support, AI service, resource manager, browser/WASM mode, benchmarking and phased acceptance.
