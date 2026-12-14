@@ -207,6 +207,17 @@ the accepted Phase 5 actions above remain active. Current planning acceptance
 also leaves Omarchy light/dark parity, explicit System/Light/Dark preference
 behavior, complete WCAG workflow review, and hosted visual acceptance open.
 
+### 2026-12-14 continuation — FireCraft 0.4.0 live release drift
+
+PR #107's hosted sweep `49342956279` passed 35/37 phases and exposed a
+version-only FireCraft mismatch: production serves 0.4.0 while the WebOS
+registry, fetch script and PWA cache stamp expected 0.3.22. The official
+upstream release archive checksum and deployed JS/WASM/service-worker bytes
+were verified against the release. The version regression test failed before
+the coordinated pin change and passes after it. Updated exact-head CI/E2E,
+screenshots, and final Standards/Spec review are pending. Do not merge PR #107
+or close original draft PR #102 until current exact-head required checks pass.
+
 #### Expanded executable phases
 
 Close each task only with an exact commit, focused regression evidence,

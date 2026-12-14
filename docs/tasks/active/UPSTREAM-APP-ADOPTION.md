@@ -1,6 +1,6 @@
 # Upstream app adoption and Web/WASM support
 
-**Status:** FireCraft v0.3.22 registry/fetch/cache alignment merged and exact-head E2E verified; broader app adoption and issue #37 handoff acceptance remain active<br>
+**Status:** FireCraft v0.4.0 alignment is in progress on PR #107 after production release drift; broader app adoption and issue #37 handoff acceptance remain active<br>
 **Owner:** WebOS maintainers<br>
 **Source:** user request to audit OpenPlayground and `artcraft-candidates`, use upstream repositories, add Paint.RS, and track apps without Web/WASM releases.<br>
 **Canonical list and policy:** [Upstream app candidates](../../reference/upstream-app-candidates.md)
@@ -130,3 +130,16 @@ PR #103 CI/E2E `49252780243`, CodeQL `49252780286`, and required contexts
 and CodeQL `49253852026` passed. If upstream publishes another release,
 refresh metadata and archive evidence before changing the pin again. The
 published WebOS release remains v3.25.0 and production has not been updated.
+
+### FireCraft v0.4.0 alignment — 2026-12-14
+
+PR #107's exact-head E2E run `49342956279` passed 35/37 phases and reported
+that live production served FireCraft 0.4.0 while WebOS expected 0.3.22. The
+upstream stable release manifest identifies source
+`ab7c31344ce5e7ef4bcbad4a117167bde488bf1e`; its web archive SHA-256
+`4f6080741c92e56cb507acb191252881e0cbefec9183976552fb6161c35614de` matches
+the published checksum file. Current production `BUILD-INFO.txt` and JS/WASM/
+service-worker bytes match that release. Registry, fetch, PWA cache and the
+live-release regression test now align at 0.4.0. The focused test failed
+before the pin updates and passes afterward. Fresh full CI/E2E is required
+before merge; historical 0.3.22 evidence above remains unchanged.
