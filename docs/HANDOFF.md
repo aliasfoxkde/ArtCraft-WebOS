@@ -9,11 +9,13 @@ The current feature/theme task is [OS-FEATURES-THEMES.md](tasks/active/OS-FEATUR
 with its [phased plan](planning/OS-FEATURES-AND-THEMES.md) and dated
 [research receipt](research/OS-FEATURES-AND-THEMES-2026-12-14.md).
 
-Main is `6db86093ca7c42c880f9438b051f6bb6a90d5f4d` (refreshed 2026-12-14).
-PR #105 merged through protection; exact-head CI/E2E `49264669754` and CodeQL
-`49264669581` passed. Post-merge main CI/E2E `49314015128` and CodeQL
-`49314014759` passed. Draft PRs #96 and #102 remain open; PR #102 awaits
-Aegis v0.6.7 publication before rebase and exact-head checks. See the
+Main is `2272a1415f60b3037b2f12f12abbc9f5c8eed126` (refreshed 2026-12-14).
+PR #106 merged through protection after exact-head CI/E2E and CodeQL passed.
+Post-merge main CI `49333232378` and CodeQL `49333232170` are running. The
+unique work from draft PR #102 has been migrated to
+`feat/os-themes-polish-v0-6-7-2026-12-14`, rebased onto this main, and is not
+yet pushed or opened as a replacement PR. Aegis v0.6.7 is tagged but its
+release awaits a protected workflow fix and green post-merge Aegis CI. See the
 [current system improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md) and
 [session log](planning/SESSIONS.md).
 
