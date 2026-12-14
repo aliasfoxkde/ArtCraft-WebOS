@@ -1402,3 +1402,7 @@ CI/E2E, then refresh issues, alerts, branches, Wiki and deployment state.
 ### 2026-12-14 — original theme candidate scanner block
 
 Original PR #102 head `647131829ff684a81cf5a9b399d5ab80e9ace200` passed CodeQL run `49244387640`; CI run `49244387374` stopped at the pinned Aegis v0.6.6 scan. The candidate comparison reported 1,508 baseline findings, 1,516 candidate findings, 71 line-shifted fingerprints, 10 new semantic `magic-number` findings on added palette literals, and two removed semantic findings. The baseline was not changed. Coverage, build, and E2E did not run on that old head. This continuation migrates unique work onto current main and will use the released Aegis v0.6.7 before rescanning.
+
+### 2026-12-14 — upstream scanner fix and v0.6.7 adoption gate
+
+Aegis issue #304's CSS-hex false positive was fixed in upstream PR #308, merged at `0f41fcb67e9944a6d557f90c569470a869ff02ad` after positive and negative fixture coverage. Aegis version-bump PR #313 has now merged through protection at `2eee98d8ca72c7bf6e8a4622414ef0615d2222aa`, with all exact-head CI and security checks passing, including the retried macOS lane. The v0.6.7 tag/release is not yet published. ArtCraft #102 remains open and must be rescanned with the released binary before its full CI/E2E merge gate can pass.
