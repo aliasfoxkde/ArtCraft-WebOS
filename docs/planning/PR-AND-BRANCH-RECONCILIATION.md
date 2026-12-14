@@ -1,24 +1,24 @@
 # Pull request and branch reconciliation
 
 Status: audit snapshot, not live state<br>
-Last reviewed: 2026-12-13<br>
+Last reviewed: 2026-12-14<br>
 Repository: aliasfoxkde/ArtCraft-WebOS
 
 Refresh every row from GitHub before action. PR status, mergeability and checks can change between reads.
 
 Execution outcome and current exceptions are recorded in [the 2026-12-01 closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md). The tables below are the historical starting inventory, not current state.
 
-## Live refresh — 2026-12-13
+## Live refresh — 2026-12-14
 
-- Main: `3bde45630a0d4401b417e38d583d06e7a3324a2b`. Latest main CI/E2E `49148616838` and CodeQL `49148616821` passed.
+- Main: `35c6625f09f98220351b4bceecc98b53b83f4940`. Latest main CI/E2E `49152549508` and CodeQL `49152549462` passed.
 - Open PR: #96 only, draft long-range AI-native/ISO plan. Open issues: #13, #16, #18, #19, #21 and #37.
-- PR #95 merged FireCraft v0.3.19 pins (`32651402e62b3bfebe5c59a2078a4244ac62e0eb`); #97 paired CodeQL v4.39.6 (`06aa30edbec3c1228c822091efa1c47166f3ff35`); #99 changed dependency review to the read-only `pull_request` trigger (`c53bd314c544428c9f70c0511042ae35879a7ff5`); and #98 updated fake-indexeddb/Vite (`3bde45630a0d4401b417e38d583d06e7a3324a2b`). PR #98 exact head `e1132b68231838877d1f4f8afd5dccccfa1a8767` passed CI/E2E `49148042519`, CodeQL `49148042567` (also CodeQL check `151188531425`) and dependency review `49148042566`. Post-merge checks passed on main. Full receipts are in [SESSIONS.md](SESSIONS.md).
+- PRs #95, #97, #98, #99, #100 and #101 merged individually. #100 merged at `05daf93062e6f224a9cc07194c8c5fbbd0cd55ff`; #101 merged at current main `35c6625f09f98220351b4bceecc98b53b83f4940`. Exact and post-merge receipts are in [SESSIONS.md](SESSIONS.md).
 - Authenticated Security APIs returned 0 open CodeQL, Dependabot and secret-scanning alerts. `npm audit` on main reported 0 vulnerabilities.
-- Active ruleset `26216868` (`Safeguards`) enforces deletion protection, no non-fast-forward, PRs and linear history, with no bypass actors. It does not define required status-check names. The legacy `branches/main/protection` API returns 404; do not claim required checks are branch-protected.
-- Seven non-main branches are preserved (ahead / behind main): `codex/ai-first-page-agent` 10/113; `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` 19/98; `feat/mvp-01-backup-restore` 65/100; `plan/repository-hygiene-context-graph` 31/98; `plan/webos-mobile-unkernel-page-agent` 18/98; `planning/ai-native-bootable-webos-iso-platform-2026-12` 3/4; `planning/native-ai-os-local-inference-platform-2026-12` 1/4. Each contains branch-only commits; none is eligible for deletion. PR #20's unique Page Agent integration was recovered in #54, and its removed same-origin proxy must not return.
+- Active ruleset `26216868` (`Safeguards`) enforces deletion protection, no non-fast-forward, PRs, linear history, and required CI/CodeQL checks with strict up-to-date policy; it has no bypass actors. A test PR must verify the new status requirements. The legacy `branches/main/protection` API returns 404.
+- Nine non-main branches are currently preserved (ahead / behind main): `codex/ai-first-page-agent` 10/115; `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` 19/100; `feat/mvp-01-backup-restore` 65/102; `feat/os-themes-polish-2026-12-14` 2/0; `plan/quality-improvement-program-2026-12` 2/0; `plan/repository-hygiene-context-graph` 31/100; `plan/webos-mobile-unkernel-page-agent` 18/100; `planning/ai-native-bootable-webos-iso-platform-2026-12` 3/6; `planning/native-ai-os-local-inference-platform-2026-12` 1/6. Counts were refreshed against main on 2026-12-14. Each contains unique commits; none is eligible for deletion until reviewed and dispositioned. PR #20's unique Page Agent integration was recovered in #54, and its removed same-origin proxy must not return.
 - Follow-up content check: `codex/ai-first-page-agent` is the closed PR #20 head. Its PageAgentPanel version predates #54's coordinator-backed integration and would remove that coordinator wiring; do not cherry-pick the old panel or worker/proxy history. Keep the branch until its other unique commits are reviewed. `plan/webos-mobile-unkernel-page-agent` is an ancestor of `plan/repository-hygiene-context-graph`; treat it as related history, not an independent workstream. Keep both refs pending full content disposition.
 - Production root and service worker return HTTP 200, but the HTML references `index-Dngo8Y6x.js`, the previously recorded v3.25.0 bundle. Current-main asset deployment is unverified. The last known Cloudflare production token check returned HTTP 401; no release or production deployment was made.
-- The merged #95/#97/#98/#99 branches are absent from the remote branch list. They were auto-deleted on merge; the seven unique branches above remain intact.
+- The merged #95/#97/#98/#99/#100/#101 branches are absent from the remote branch list. They were auto-deleted on merge; the nine unique branches above remain intact.
 
 ## Open PRs at audit time
 

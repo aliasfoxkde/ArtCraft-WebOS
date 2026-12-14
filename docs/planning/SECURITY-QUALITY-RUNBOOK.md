@@ -1,7 +1,7 @@
 # GitHub Security and Quality runbook
 
 Status: active runbook<br>
-Last reviewed: 2026-12-13<br>
+Last reviewed: 2026-12-14<br>
 Owner: repository maintainer / security triage
 
 ## Purpose
@@ -10,7 +10,7 @@ Make the GitHub Security and Quality surfaces accurate and actionable without we
 
 ## Scope and audit limitation
 
-The Nov 30 audit's visibility limitation was resolved on 2026-12-01 using authenticated GitHub CLI/API access. On 2026-12-13, authenticated API queries returned 0 open CodeQL, 0 Dependabot and 0 secret-scanning alerts. Refresh these surfaces before any later zero-alert claim. Do not paste secret values, token fragments or private payloads into audit docs. The 2026-12-13 run receipts and branch/ruleset state are recorded in [the current remediation task](../tasks/active/REPOSITORY-REMEDIATION.md) and [session log](SESSIONS.md).
+The Nov 30 audit's visibility limitation was resolved on 2026-12-01 using authenticated GitHub CLI/API access. On 2026-12-14, authenticated API queries returned 0 open CodeQL, 0 Dependabot and 0 secret-scanning alerts. Refresh these surfaces before any later zero-alert claim. Do not paste secret values, token fragments or private payloads into audit docs. The dated run receipts and branch/ruleset state are recorded in [the current remediation task](../tasks/active/REPOSITORY-REMEDIATION.md) and [session log](SESSIONS.md).
 
 ## Required inventory
 
@@ -112,7 +112,7 @@ Never copy the credential into an issue, PR comment, test fixture, memory or log
 
 ## Branch protection and required checks
 
-Keep main protected. Verify current rulesets rather than relying on remembered settings. Required checks should include the full WebOS CI and current CodeQL, plus Aegis and dependency review where configured. A PR cannot merge on a historical success or when a required job was skipped because an earlier job failed.
+Keep main protected. The active Safeguards ruleset `26216868` now requires the exact contexts `webos — lint, test, coverage gate, contrast audit, build, e2e` and `Analyze JavaScript and TypeScript`, both from GitHub Actions integration `15368`, with strict up-to-date checks. This policy was added 2026-12-14; verify enforcement on the current candidate PR before relying on it. Dependency review is conditional on package manifest changes and is not a universal required context. A PR cannot merge on a historical success or when a required job was skipped because an earlier job failed.
 
 Do not:
 - disable Aegis/CodeQL to clear a red check;

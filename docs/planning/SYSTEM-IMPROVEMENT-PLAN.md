@@ -12,9 +12,9 @@ This plan is a task ledger, not another live GitHub status database. GitHub is a
 
 ### 2026-12-08 safeguards and release refresh
 
-The active `Safeguards` ruleset (ID `26216868`) currently requires a pull
-request, linear history, and deletion/non-fast-forward protection. Required
-status checks are absent; separate code-scanning, code-quality, dedicated
+At the 2026-12-08 snapshot, `Safeguards` (ID `26216868`) required a pull
+request, linear history and deletion/non-fast-forward protection, with no
+named checks. Separate code-scanning, code-quality, dedicated
 coverage-restriction and automatic Copilot-review rules are disabled. PR #90
 has since merged at `7b9916e469a4ec1526692f5fd7c92a914ef8efb0`. PR #93 is the
 only open PR, at `55080db37dde0df4fb90d11cf4261288647a631a`; exact-head docs
@@ -47,11 +47,45 @@ passed. Draft #96 is the only open PR; issues #13, #16, #18, #19, #21 and #37
 remain open. Authenticated APIs report zero open CodeQL, Dependabot and
 secret-scanning alerts. These counts are a dated snapshot.
 
-Safeguards ruleset `26216868` enforces pull requests, linear history and
-deletion/non-fast-forward protection, but has no named required checks, review
-count or required review-thread resolution. Before relying on merge protection,
-propose exact current CI and CodeQL contexts, obtain owner approval, then prove
-the rule with a test PR. Production/release evidence remains at v3.25.0 and a
+On implementation commit `100de92c4ad6918f35556d526646eed0cf353891`, with the
+focused Files URL-lifecycle test, `npm run ci` passes: 106 test files,
+1,708 tests; 98.78% statements,
+94.86% branches, 99.03% functions and 99.86% lines. The fake-timer assertion
+verifies the object URL remains valid through 4,999 ms and is revoked at
+5,000 ms. `npm audit --audit-level=low` reports zero vulnerabilities. Pinned Aegis
+v0.6.6 reports 1,508 findings before/after, zero fingerprint moves; baseline
+check and scan pass. The working tree was installed with clean `npm ci` before
+this commit; no dependency manifest changed in this slice. `actionlint` and
+the CI-equivalent `shellcheck -x` pass.
+The local browser sweep stalled without completing a phase after 12 minutes
+and was stopped; exact-PR CI is needed for E2E proof. npm warns that ESLint 9.39.5 is end-of-life;
+the current React and JSX-a11y ESLint plugins still declare peer support only
+through ESLint 9, so ESLint 10 cannot yet be installed as a supported stack.
+GitForge's `check --full` assumes a Cargo workspace and cannot validate this
+Node/Vite repository; its pipeline API returns 401 because no GitForge token is
+configured. The `.gitforce.yml` Shellcheck step ran from the wrong directory
+and has been corrected in this branch.
+
+The Modern Web Guidance deterministic scan covered 147 source files and 52
+rules, reporting 12 candidates. Five IME findings are false positives: all
+handlers use `isImeComposing`, which checks `isComposing` and Safari's `229`,
+and Chat has a partial-message regression test. Six copy-before-sort findings
+suggest `toSorted`; retain them as compatibility-dependent cleanup until the
+supported-browser matrix is explicit. One JSON deep-copy suggestion in
+wallpaper editing is a candidate only after data-shape and browser-support
+review. This deterministic scan covers only part of the guidance catalog and
+is not a full accessibility/security audit. Branch coverage inspection ranks
+WASI terminal (22/264 uncovered branch paths), Task Manager (14/104), Editor
+(12/86), Photos image operations (12/144), and EmbedFrame (12/89) for
+risk-based manual review; counts identify test targets, not defects.
+
+Safeguards ruleset `26216868` now enforces pull requests, linear history,
+deletion/non-fast-forward protection, and exact CI and CodeQL checks with a
+strict up-to-date policy. It has no review count or required review-thread
+resolution. Candidate PR enforcement is pending; do not claim the new policy
+is validated until GitHub reports both checks required and successful on its
+exact head.
+Production/release evidence remains at v3.25.0 and a
 prior Cloudflare credential probe returned HTTP 401; validate current deploy
 access without exposing credentials before attempting a release.
 
@@ -63,31 +97,47 @@ record. Dependencies are ordered; each task remains independently reviewable.
 
 | Phase | Actionable sequence | Exit evidence | Current gap |
 |---|---|---|---|
-| 0 Baseline | 0.1 Clean install and run `npm run ci`, pinned Aegis + semantic baseline check, `npm audit`, Shellcheck, docs gates, workflow lint and GitForge full check. 0.2 Record statements/branches/functions/lines and map uncovered critical behavior. 0.3 Tie every result to one SHA. | Reproducible receipts; no lowered floors or hand-edited baseline. | Remote CI/CodeQL pass; local baseline pending. |
-| 1 Controls | 1.1 Audit workflow permissions, action SHA pins, untrusted inputs, concurrency, artifact provenance and secrets. 1.2 Propose named CI/CodeQL required checks. 1.3 Validate approved ruleset and a failing-check PR. 1.4 Verify dependency-review startup. | Least privilege and protected contexts proven on a test PR. | Ruleset has no required contexts; workflow audit pending. |
+| 0 Baseline | 0.1 Clean install and run `npm run ci`, pinned Aegis + semantic baseline check, `npm audit`, Shellcheck, docs gates, workflow lint and GitForge full check. 0.2 Record statements/branches/functions/lines and map uncovered critical behavior. 0.3 Tie every result to one SHA. 0.4 If local or remote browser sweep stalls, record its last active phase and add a bounded run-level timeout/progress receipt before treating the gate as diagnosable. | Reproducible receipts; no lowered floors or hand-edited baseline. | `npm run ci`, Aegis, audit, Shellcheck and actionlint pass; the local browser sweep stalled without completing a phase after 12 minutes and was stopped. GitForge auth is absent and generic Cargo check is incompatible. Exact PR E2E is the next validation. |
+| 1 Controls | 1.1 Audit workflow permissions, action SHA pins, untrusted inputs, concurrency, artifact provenance and secrets. 1.2 Validate required CI/CodeQL checks on this PR and prove a failing-check PR cannot merge. 1.3 Verify dependency-review startup. 1.4 Upgrade ESLint 9 EOL stack when React and JSX-a11y plugins publish compatible peers; do not force peer overrides or remove rules to pass. | Least privilege and protected contexts proven on a test PR; supported lint stack without weakened rules. | CI and CodeQL required with strict up-to-date checks; candidate enforcement pending. ESLint 9 is EOL; two plugins cap peers at 9. |
 | 2 Release | 2.1 Re-read release runbook and tag workflow. 2.2 Validate credential scopes without disclosing secrets. 2.3 If denied, request an authorized administrator rotation. 2.4 Verify rollback, deploy, then compare served assets/SW/cache and release metadata to the exact build. | Tagged build from verified main is live byte-for-byte with rollback recorded. | v3.25.0 is last known release; write access unproven. |
 | 3 MVP | 3.1 Refresh #37 matrix. 3.2 Verify each supported app handoff one at a time. 3.3 Run populated disposable-profile restore and tamper/quota/interruption/rollback on release build. 3.4 Complete keyboard, zoom, screen-reader and manual AT acceptance. 3.5 Close #37 only after all P0 proof. | Issue-linked workflow/browser/AT evidence with limits. | Release, full handoff and manual AT gaps. |
 | 4 Frontend/accessibility | 4.1 Define browser/device/zoom/input matrix. 4.2 Audit complete critical pages/processes against WCAG 2.1 AA. 4.3 Fix one verified defect per TDD slice. 4.4 Inspect responsive screenshots, reduced motion, contrast and focus. | No critical A/AA failures in declared complete flows; AAA enhancements tracked separately. | Token contrast checks are scoped; full process/device audit pending. |
-| 5 Test quality | 5.1 Recompute clean-main coverage. 5.2 Prioritize gaps in data loss, authorization, bridge trust and recovery. 5.3 Add public-seam tests one failing case at a time. 5.4 Raise floors monotonically only with meaningful behavior. 5.5 Consider bounded mutation testing after cost/target review. | Reproducible per-metric results and useful critical-path assertions. | Historical lines/statements near 99%, branches below 99%; remeasure. |
+| 5 Test quality | 5.1 Recompute clean-main coverage. 5.2 Prioritize gaps in data loss, authorization, bridge trust and recovery. 5.3 Add public-seam tests one failing case at a time. 5.4 Raise floors monotonically only with meaningful behavior. 5.5 Consider bounded mutation testing after cost/target review. | Reproducible per-metric results and useful critical-path assertions. | Current branch coverage is 94.86% (ratchet 94.85%); close remaining 4.14 points by risk-ranked uncovered behavior, never by asserting meaningless lines. |
 | 6 Architecture/security | 6.1 Review broker, iframe RPC, persistence, terminal fallback and third-party boundaries. 6.2 Record evidence-based smells. 6.3 Refactor only for a verified defect or locality benefit. 6.4 Keep Aegis v0.6.6 pinned; compare findings semantically. | No high-impact unresolved finding; residuals have owners and boundaries. | No current alerts; source review pending. |
-| 7 Docs/Wiki | 7.1 Refresh stale receipts/indexes. 7.2 Keep task lifecycle, links and module index verified. 7.3 Compare publish-ready Wiki with canonical docs and publish actual drift. 7.4 Document decisions that alter implementation. | Current indexes, complete active task evidence and matching Wiki commit. | Quality/handoff entries lag #100/#101; Wiki comparison pending. |
-| 8 Backlog/branches | 8.1 Review #96 against current scope. 8.2 Compare each branch's unique commits and tree semantics. 8.3 Recover only non-superseded work via reviewed PR. 8.4 Close PRs with rationale; delete branches only after proving no unique/dependent work. | Every issue/PR/ref has a current, evidence-backed disposition. | Seven remote non-main branches contain unique work; preserve. |
+| 7 Docs/Wiki | 7.1 Refresh stale receipts/indexes. 7.2 Keep task lifecycle, links and module index verified. 7.3 Compare publish-ready Wiki with canonical docs and publish actual drift. 7.4 Document decisions that alter implementation. | Current indexes, complete active task evidence and matching Wiki commit. | This audit refreshes the handoff and quality receipts; compare and publish the remaining Home-page drift after merge. |
+| 8 Backlog/branches | 8.1 Review #96 against current scope. 8.2 Compare each branch's unique commits and tree semantics. 8.3 Recover only non-superseded work via reviewed PR. 8.4 Close PRs with rationale; delete branches only after proving no unique/dependent work. | Every issue/PR/ref has a current, evidence-backed disposition. | Nine remote non-main branches contain unique work; preserve. |
 
 #### Research basis and limits
 
 The 99% target is an aspiration, not proof of defect absence: executed-line
-coverage cannot show assertion quality. WCAG applies to complete pages and
+coverage cannot show assertion quality. Current branch coverage is 94.86%,
+4.14 percentage points below the aspirational target; the configured ratchet
+remains 94.85%. Prioritize uncovered branches in backup/restore, capability
+authorization, iframe message validation and the highest-gap modules in the
+coverage report. Docs gates currently measure resolvable references and
+source-module index completeness; they do not provide a meaningful 99%
+content-quality score. Add document-type coverage only where requirements can
+be tested mechanically, and review factual completeness manually. WCAG applies to complete pages and
 processes; W3C cautions against requiring AAA for an entire site. Use WCAG 2.1
 AA for declared conformance and pursue AAA enhancements where appropriate.
 GitHub recommends least-privilege token permissions and full-length SHA pins
 for actions. Vite's CI is a comparison for empty workflow permissions,
 disabled checkout credential persistence, cancellation of stale runs and an
-explicit platform/runtime matrix; adopt selectively for this PWA.
+explicit platform/runtime matrix; adopt selectively for this PWA. Playwright
+recommends a single CI worker for stability, explicit global timeouts, and
+sharding only when a suite needs parallelism. The WebOS custom CDP sweep is
+sequential, but needs a diagnosable run-level bound when a local phase hangs.
+The official ESLint support table marks v9 end-of-life on 2026-08-06. Current
+npm peer metadata for `eslint-plugin-react` and `eslint-plugin-jsx-a11y` still
+excludes ESLint 10; keep lint rules intact and track a supported coordinated
+upgrade.
 
 Sources: [WCAG 2.1 conformance](https://www.w3.org/TR/WCAG21/#conformance),
 [Google coverage guidance](https://testing.googleblog.com/2020/08/code-coverage-best-practices.html),
 [GitHub Actions secure use](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions),
 [Vite CI workflow](https://github.com/vitejs/vite/blob/main/.github/workflows/ci.yml),
+[Playwright CI guidance](https://playwright.dev/docs/ci),
+[ESLint version support](https://eslint.org/version-support/),
 [Diátaxis](https://diataxis.fr/).
 
 GitForge authenticated API validation is separate from GitHub Actions. If

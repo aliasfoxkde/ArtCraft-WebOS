@@ -12,6 +12,7 @@ Last reviewed: 2026-12-14 (main, PR, issue, alert, ruleset and release snapshot 
 - [Progress board](PROGRESS.md) — latest status and current blockers.
 - [2026-12-01 GitHub state audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md) — PR #58 checks, alert dispositions, branch preservation, Wiki publication and deployment evidence.
 - [System improvement plan](SYSTEM-IMPROVEMENT-PLAN.md) — active execution ledger; refresh its evidence before acting.
+- [System improvement task](../tasks/active/SYSTEM-IMPROVEMENT.md) — atomic work ledger and completion criteria for the current quality/product audit.
 
 ## Product and platform plans
 

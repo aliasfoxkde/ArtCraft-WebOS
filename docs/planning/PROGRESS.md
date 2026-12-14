@@ -1,5 +1,19 @@
 # Progress — ArtCraft WebOS
 
+## Current verified state (2026-12-14)
+
+Main is `35c6625f09f98220351b4bceecc98b53b83f4940`; its CI/E2E run
+`49152549508` and CodeQL run `49152549462` passed. Authenticated alert API
+queries returned zero open CodeQL, Dependabot and secret-scanning alerts.
+The active `Safeguards` ruleset now requires the exact full WebOS CI and
+CodeQL contexts with strict up-to-date checks; candidate-PR enforcement is
+the remaining proof. Only draft PR #96 and issues #13/#16/#18/#19/#21/#37
+remain open. Production still serves the v3.25.0 bundle; current-main deploy
+is unverified. GitForge local validation is blocked because no GitForge
+token is configured, and its generic `check --full` expects a Cargo project.
+See the [current system improvement audit](SYSTEM-IMPROVEMENT-PLAN.md) and
+[active execution task](../tasks/active/SYSTEM-IMPROVEMENT.md).
+
 ## Release promotion and upstream FireCraft correction (2026-12-08; in progress)
 
 PR #92 merged into `main` as `3d418a255904c4358336cbbf4247a8dc9fb8b78a`. PR #93 carries unique upstream app audit and Paint.RS Store work and is synchronized with current main. Safeguards ruleset `26216868` is active with PR/linear-history/deletion/non-fast-forward protections; required status checks and the other user-disabled result requirements are absent. Main CI run `48188477749` failed only the two FireCraft metadata phases; CodeQL `48188477748` passed.

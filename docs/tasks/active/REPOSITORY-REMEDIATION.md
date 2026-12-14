@@ -2,7 +2,7 @@
 
 Status: PR/security closeout and Wiki publication complete; unique branch review, product acceptance and current-main deployment remain<br>
 Created: 2026-11-30<br>
-Updated: 2026-12-13<br>
+Updated: 2026-12-14<br>
 Owner: repository maintainer<br>
 Primary plan: [remediation hill climb](../../planning/REMEDIATION-HILLCLIMB.md)<br>
 Evidence: [2026-12-01 closeout audit](../../research/GITHUB-STATE-AUDIT-2026-12-01.md)
@@ -14,16 +14,16 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 ## Completed
 
 - Refreshed the PR, issue, branch, workflow, alert and ruleset state on 2026-12-01. In the post-#58 snapshot captured before `docs/remediation-final` was pushed, GitHub showed no open PRs, six open product issues (#13, #16, #18, #19, #21, #37), and seven remote branches (main plus the six preserved work branches). PR #59 is a follow-up docs receipt and index correction.
-- Verified the Aegis v0.6.6 checksum, regenerated the baseline through the repository script, and compared findings semantically. The current scan has 1,399 findings, zero fingerprint movement, and passes `--check`.
+- Verified the Aegis v0.6.6 checksum, regenerated the baseline through the repository script, and compared findings semantically. The 2026-12-14 scan has 1,508 findings, zero fingerprint movement, and passes `--check`.
 - Merged #32, #35, #36, #38, #44, #45, #46, #47 and #51–#57 in separate PRs. PR #36 established backup/restore; successor PR #57 fixed the large-payload failure.
 - Closed #42/#43 as superseded by paired CodeQL update #44; closed #10 as superseded by paired React/ReactDOM #51; closed #11 after the coordinated ESLint 10 toolchain proved incompatible with current plugins; closed #20 as superseded by Page Agent recovery #54 and proxy removal #26.
 - Completed populated headed-Chrome restore acceptance on PR #57 code: tamper rejection before mutation, unknown-key preservation, exact SQLite/file bytes and SHA-256, directory preservation, destination-only file removal, reload persistence, injected quota error rollback, and interrupted settings-write rollback.
 - Fixed the current CodeQL alerts through #53–#56. Live authenticated API reads returned 0 open CodeQL, Dependabot and secret-scanning alerts. Main `npm audit` returned 0 vulnerabilities.
-- Verified the active `Safeguards` ruleset, its PR and linear-history rules, and deletion/non-fast-forward restrictions. Later live refresh found that no required status-check names are configured; preserve this distinction in current reports.
+- Verified the active `Safeguards` ruleset, its PR and linear-history rules, and deletion/non-fast-forward restrictions. On 2026-12-14, added current CI and CodeQL contexts as strict required checks; validate enforcement on the active candidate PR.
 - Reviewed and preserved `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27`; its clean-checkout build currently fails because fetched app bundles are gitignored and not provisioned in CI. Its older lockfile reports two high and one critical npm audit vulnerabilities. Review also found two stale documentation items. Do not merge or delete it until those are addressed and revalidated.
 - Merged PR #95 FireCraft v0.3.19 pin alignment, #97 matching CodeQL v4.39.6 pins, #99 dependency-review trigger correction, and #98 grouped fake-indexeddb/Vite updates. Each merged separately after exact-head checks; #98's dependency-review job passed on the corrected trigger.
-- Refreshed live GitHub state on 2026-12-13: only draft PR #96 remains open; issues #13, #16, #18, #19, #21 and #37 remain open. Authenticated alert APIs returned zero open CodeQL, Dependabot and secret-scanning alerts. Current-main `npm audit` returned zero vulnerabilities.
-- Refreshed all seven non-main remote branches against main; each contains unique commits and remains preserved. No remote feature branch was deleted. PR #20's unique Page Agent work is already in #54; do not restore the same-origin proxy removed in #26.
+- Refreshed live GitHub state on 2026-12-14: main is `35c6625f09f98220351b4bceecc98b53b83f4940`; #96 remains the only open draft PR, and issues #13, #16, #18, #19, #21 and #37 remain open. Authenticated alert APIs returned zero open CodeQL, Dependabot and secret-scanning alerts. Current-main `npm audit` returned zero vulnerabilities. `Safeguards` now requires exact full CI and CodeQL contexts with strict up-to-date checks.
+- Refreshed all nine non-main remote branches against main; each contains unique commits and remains preserved. No remote feature branch was deleted. PR #20's unique Page Agent work is already in #54; do not restore the same-origin proxy removed in #26.
 
 ## Current receipts
 
@@ -41,12 +41,12 @@ Resolve the audited PR, issue, Security/Quality and documentation work without w
 - PR #99 exact-head `41da3b172ed1676dfb857536ed1abee4ef5218a6`: CI/E2E `49146911839`, CodeQL `49146911806` (CodeQL check `151184931693`); post-merge main CI/E2E `49147474486`, CodeQL `49147474457`.
 - PR #98 exact-head `e1132b68231838877d1f4f8afd5dccccfa1a8767`: CI/E2E `49148042519`, CodeQL `49148042567` (CodeQL check `151188531425`), dependency review `49148042566`; post-merge main CI/E2E `49148616838`, CodeQL `49148616821`.
 - `npm audit` against the current main manifest/lockfile returned 0 vulnerabilities. The production root and `/sw.js` respond HTTP 200, but production HTML references old bundle `index-Dngo8Y6x.js`; current-main deployment and deployed-byte verification remain incomplete. Latest GitHub release is `v3.25.0` (2026-11-03). Last known production API token verification returned HTTP 401; no release/deployment was attempted.
-- The active `Safeguards` ruleset `26216868` enforces PRs, linear history and deletion/non-fast-forward restrictions, has no bypass actors, and defines no required status-check names. Legacy branch protection API returns 404. Do not claim required-check protection is configured.
+- The active `Safeguards` ruleset `26216868` enforces PRs, linear history and deletion/non-fast-forward restrictions, has no bypass actors, and requires CI plus CodeQL with strict up-to-date checks. This audit PR is the enforcement probe; verify the exact contexts on its head. Legacy branch protection API returns 404.
 
 ## Remaining work
 
 - Reconcile remaining branches by tree content. Preserve FireCraft/runtime, Page Agent architecture, sweep-hardening, MVP, and plan work until their unique content is merged, migrated, or explicitly deferred.
-- Reconcile the seven currently preserved unique branches using the refreshed compare counts in [PR-AND-BRANCH-RECONCILIATION.md](../../planning/PR-AND-BRANCH-RECONCILIATION.md). Do not delete branches with unreconciled work.
+- Reconcile the nine currently preserved unique branches using the refreshed compare counts in [PR-AND-BRANCH-RECONCILIATION.md](../../planning/PR-AND-BRANCH-RECONCILIATION.md). Do not delete branches with unreconciled work.
 - Production currently responds HTTP 200 but still references bundle `index-Dngo8Y6x.js`; current-main deployment is not verified. Verify Cloudflare write credentials, deploy only via the release procedure, then compare deployed bytes with a clean current-main build. No release or deployment was attempted.
 - FireCraft/runtime branch follow-up: fix CI provisioning for ignored app bundles, update its stale lockfile against main, correct its app-count and H8.1/H8.2 checklist docs, then rerun full checks before proposing a PR.
 - Draft PR #96 and issues #13, #16, #18, #19, #21 and #37 remain intentionally open. Issue #37 remains open until user workflow and deployed-build acceptance is complete. Physical-device certification is outstanding.

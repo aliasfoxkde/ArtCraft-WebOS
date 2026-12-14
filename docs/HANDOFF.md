@@ -1,7 +1,7 @@
 # Handoff index
 
 Status: active<br>
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-14
 
 ## Start or resume work
 
@@ -10,13 +10,13 @@ PRs #100 and #101 are merged; main CI/E2E `49152549508` and CodeQL
 `49152549462` passed. PR #96 is the only open PR. Exact prior merge receipts
 are in the [session log](planning/SESSIONS.md).
 
-Authenticated GitHub APIs currently report 0 open CodeQL, Dependabot and
+Authenticated GitHub APIs on 2026-12-14 report 0 open CodeQL, Dependabot and
 secret-scanning alerts. `npm audit` on main reports 0 vulnerabilities. Open
 PR #96 is a draft long-range AI/ISO plan. Open issues #13, #16, #18, #19, #21
-and #37 remain product/roadmap work. Seven non-main remote branches have
-unique commits and remain preserved. The active Safeguards ruleset requires
-PRs and linear history but defines no required status checks; the legacy
-branch-protection endpoint returns 404.
+and #37 remain product/roadmap work. Nine non-main remote branches have
+unique commits and remain preserved. Safeguards requires CI and CodeQL, in
+addition to PRs, linear history and deletion/non-fast-forward protection. The
+current candidate PR will verify the newly added required contexts.
 
 Production is reachable (HTTP 200) but still serves the older
 `index-Dngo8Y6x.js` bundle; current-main deployment and byte verification are

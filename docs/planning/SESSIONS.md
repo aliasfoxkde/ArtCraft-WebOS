@@ -1226,3 +1226,36 @@ password hashing code, and the baseline must not be edited to silence them.
 - Compared the remaining remote branch heads with current main and checked PR history. The `codex/ai-first-page-agent` ref is the closed #20 head; its PageAgentPanel removes #54's coordinator wiring, so that old implementation is not a recovery candidate. Keep the remote branch while its other unique commits are reviewed; do not restore the browser proxy.
 - Confirmed `plan/webos-mobile-unkernel-page-agent` is an ancestor of `plan/repository-hygiene-context-graph` (the latter has 13 commits beyond that ancestor at the refreshed refs). Preserve both refs until their full content and active ownership are reconciled.
 - Worktree inspection found existing local worktrees on unrelated storage-acceptance, FireCraft, mobile/Blender and release branches; these were left untouched. No branch deletion or cherry-pick was attempted during this content-only triage.
+
+## 2026-12-14 — Quality and repository system audit
+
+Refreshed GitHub on main `35c6625f09f98220351b4bceecc98b53b83f4940`:
+draft PR #96 is the only open PR; issues #13, #16, #18, #19, #21 and #37 are
+open. Current-main CI/E2E `49152549508` and CodeQL `49152549462` passed.
+Authenticated alert API queries returned 0 open CodeQL, Dependabot and
+secret-scanning alerts. The active `Safeguards` ruleset `26216868` requires
+the full CI and CodeQL contexts with strict up-to-date checks; enforcement on
+this audit PR is pending. Nine non-main branches were compared against main;
+all have unique commits and remain preserved.
+
+The active quality branch's implementation commit
+`100de92c4ad6918f35556d526646eed0cf353891` adds checkout credential
+hardening and a deterministic Files download object-URL lifetime test; its
+preceding commit corrects the local GitForge Shellcheck working directory.
+On the exact implementation commit, `npm run ci` passed 106 test files /
+1,708 tests with 98.78% statement, 94.86% branch, 99.03% function and 99.86%
+line coverage; build succeeded. Aegis v0.6.6 passed with the generated
+baseline; `actionlint`, ShellCheck and `npm audit --audit-level=low` passed,
+with zero npm vulnerabilities. Local browser E2E stalled before completing
+any phase and was stopped; do not report a local E2E pass. GitForge reports no
+configured token, and its `check --full` is Cargo-specific, so requested
+pipeline validation remains blocked. Exact candidate CI/E2E, CodeQL and
+required-context enforcement must be captured from GitHub before merge.
+
+The plan separates the aspirational 99% coverage target from the current
+94.86% branch metric and notes that docs-reference/module-index gates cannot
+serve as a 99% content-quality measure. WCAG 2.1 AA is the complete-flow
+conformance target; AAA criteria remain enhancements by page/process where
+feasible. Production returns HTTP 200 for the root and `/sw.js`, but still
+serves the v3.25.0 build; latest GitHub release is v3.25.0. No release,
+deployment, Wiki push, issue closure or branch deletion was performed.

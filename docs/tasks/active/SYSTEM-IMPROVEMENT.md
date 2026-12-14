@@ -21,7 +21,7 @@ Bring the current product acceptance, quality evidence, architecture boundaries,
 - Keep docs indexes, session history and Wiki navigation aligned; publish only after review and link checks.
 - Run full candidate CI/Aegis/CodeQL/dependency review/E2E and verify the deployed asset hashes.
 
-## Latest verified state (GitHub state refreshed 2026-12-02 06:52 UTC)
+## Latest verified state (GitHub state refreshed 2026-12-14)
 
 Acceptance criteria and phase status are tracked in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). The dated GitHub, branch and deployment evidence is in the [2026-12-02 state audit](../../research/GITHUB-STATE-AUDIT-2026-12-02.md); refresh GitHub and production before acting. This task record owns the remaining product acceptance work and its historical session notes.
 
@@ -56,11 +56,13 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 
 ## Current evidence
 
-The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Current main's CI-built bundle passes the full core browser workflow sweep, and Files visibly reports quota failure plus successful rollback. Remaining #37 gates are complete app handoff coverage, screen-reader acceptance under Phase C, and deployment plus acceptance of the tagged release candidate. Issue #37 remains open until its P0 workflow and release criteria pass.
+The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Current main's CI-built bundle passes the automated core browser workflow sweep, and Files visibly reports quota failure plus successful rollback. Remaining #37 gates are complete app handoff coverage, screen-reader acceptance under Phase C, and deployment plus acceptance of the tagged release candidate. Issue #37 remains open until its P0 workflow and release criteria pass. Latest live refresh: main `35c6625f09f98220351b4bceecc98b53b83f4940`, draft PR #96, six open product issues (#13, #16, #18, #19, #21, #37), zero open CodeQL/Dependabot/secret-scanning alerts. The deployment still serves the older v3.25.0 bundle.
 
 ### Expanded audit task — 2026-12-14
 
-**Status:** active; phase 0 baseline started. **Source:** user request and
+**Status:** active; phase 0 automation is partially complete. Local E2E
+stalled, GitForge validation is blocked, and remote exact-head checks are
+pending. **Source:** user request and
 GitHub issue #37 plus active roadmap issues. **Owner:** repository
 maintainers. **Dependencies:** current `main` baseline and issue/PR/alert
 refresh. **Canonical sequence:** [System improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md),
@@ -77,8 +79,24 @@ visible with dependencies and stop reasons; update task/index/history records
 at each milestone. Do not claim deployment, 99% conformance, zero alerts, or
 GitForge validation without current evidence. Audit SHA is
 `35c6625f09f98220351b4bceecc98b53b83f4940`; CI and CodeQL passed; six product
-issues and draft #96 remain open; Safeguards has no named required checks; a
-prior production credential probe returned HTTP 401.
+issues and draft #96 remain open. Safeguards now requires the current CI and
+CodeQL contexts; this candidate PR must verify their exact-head enforcement.
+Implementation commit `100de92c4ad6918f35556d526646eed0cf353891` passed CI:
+106 files / 1,708 tests at 98.78% statements,
+94.86% branches, 99.03% functions, and 99.86% lines. Aegis, actionlint,
+ShellCheck, and `npm audit` also passed. Local browser sweep stalled before
+completing a phase; GitForge has no configured token and cannot run its
+pipeline. Prior Cloudflare probes show an active local identity credential,
+but production write scopes and the GitHub Actions secret remain unverified.
+
+2026-12-14 — Expanded audit baseline. Refreshed live main, PR, issue, alert,
+ruleset, branch and release state; updated the phased quality/product plan and
+task indexes. Added a fake-timer regression test for the five-second download
+URL lifetime, disabled persisted checkout credentials in the four GitHub
+workflows that check out code, and corrected `.gitforce.yml` Shellcheck's
+working directory in the preceding commit. Full local CI passed; exact PR
+checks and required-context enforcement remain pending. No release, deploy,
+Wiki push, issue closure or branch deletion was performed.
 
 2026-12-02 — Browser-download-to-Files candidate started on isolated branch `feat/browser-download-files-20261202`, based on main `a501e1625b229529d595e772a10d0758e814766a`. The Browser now has a user-activated Files action; focused coverage confirms it opens Files. A targeted E2E phase is drafted to download an attachment from a cross-origin fixture, explicitly select it through Files Upload, compare exact bytes, and assert the parent cannot inspect the page DOM. Files now also announces storage failure through an accessible status message; a quota-rejection test confirms the failed file is not imported, and existing tests cover picker cancellation. Phase selection, CI registration, and quality docs are updated. Local `npm run ci` passes after correcting the docs-reference test's scope (README/CLAUDE/docs only; scratch `tmp/` is not a Craft sibling): lint, 103 files / 1,594 tests, 98.82% statements / 94.87% branches / 98.97% functions / 99.90% lines, and Vite build. The targeted E2E has not passed: browser-level CDP responds, but page-target navigation/evaluation stalls in local Chrome; Playwright also timed out navigating the same production bundle. No screenshot or browser acceptance claim is made. Independent Standards review found and removed a duplicate hover declaration; Spec review marks acceptance partial pending exact E2E/screenshot evidence. Next: get exact-head CI/E2E and screenshot review in GitHub, then resolve any failure before merge. No PR/issue merge, release or deployment occurred; `origin/main` still matches base SHA `a501e1625b229529d595e772a10d0758e814766a`.
 

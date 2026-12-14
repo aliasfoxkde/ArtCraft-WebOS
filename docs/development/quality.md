@@ -21,22 +21,20 @@ program record; current product acceptance is in
 | CodeQL | `.github/workflows/codeql.yml` | pinned JavaScript/TypeScript security-extended scan on pull requests, main pushes, and weekly |
 
 Application and repository gates run in `.github/workflows/ci.yml` and
-`.gitforce.yml`. CodeQL runs separately. The active GitHub Safeguards ruleset
-requires the full WebOS CI status; CodeQL runs on PRs but is not currently a
-required ruleset status. The ruleset does not currently enable separate
-code-scanning, code-quality, dedicated coverage-restriction, or automatic
-Copilot-review rules. The coverage ratchet remains part of required WebOS CI.
-The effective merge gate was verified on PR #78 and its post-merge main checks:
-full CI/Aegis/E2E and CodeQL passed on the exact PR head and main; dependency
-review also passed because the candidate changed package version metadata. Do not
-infer a check's behavior only from ruleset settings.
+`.gitforce.yml`. CodeQL runs separately. GitHub Safeguards ruleset `26216868`
+requires the exact CI and CodeQL contexts below, with strict up-to-date checks.
+It does not require review count or review-thread resolution. Verify the policy
+on the exact candidate PR before treating it as validated. Dependency review
+runs for PRs that change WebOS manifests. Current exact-main receipts and
+candidate enforcement status are tracked in the
+[system improvement audit](../planning/SYSTEM-IMPROVEMENT-PLAN.md#2026-12-14-quality-and-system-audit).
 
-Latest verified main receipts (`a33ad8d4621310f3a9ffdb8eaebc1891683fa740`; checked 2026-12-02 03:38 UTC):
+Latest verified main receipts (`35c6625f09f98220351b4bceecc98b53b83f4940`; checked 2026-12-14):
 
 - Full CI, including Aegis, lint, tests/coverage, contrast/documentation gates,
-  build and full browser E2E: [run 46802474735](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46802474735)
-  — passed 35/35 phases with 0 page errors.
-- CodeQL: [run 46802474760](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46802474760)
+  build and full browser E2E: [run 49152549508](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49152549508)
+  — passed.
+- CodeQL: [run 49152549462](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49152549462)
   — passed.
 - PR #78 exact head `cc3c0a3fae0d0e19c3614903c41bcee810a69a24`: full CI/E2E
   [run 46801932560](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46801932560),
@@ -46,11 +44,10 @@ Latest verified main receipts (`a33ad8d4621310f3a9ffdb8eaebc1891683fa740`; check
 - Tag `v3.26.0` workflow [run 46803126714](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46803126714)
   passed CI/Aegis/E2E, CodeQL, PWA/registry asset validation, checksums and SBOM,
   then failed before deploy because Cloudflare rejected the configured
-  `CLOUDFLARE_API_TOKEN` (9109). Production remains v3.25.0; no GitHub release
-  was created. Rerun only after an administrator updates the token secret.
-  Follow-up on 2026-12-08: the repository secret was updated from an active
-  environment token that can read the `artcraft-webos` project. Deployment
-  permission remains unproven until a tag workflow successfully deploys.
+  `CLOUDFLARE_API_TOKEN` (9109). The latest published release remains v3.25.0;
+  deployment of current main is unverified. A later credential update was
+  reported, but deploy permission still requires a successful release workflow
+  and served-byte verification.
 
 - PR #70 exact-head CI/E2E [run 46780060374](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46780060374),
   CodeQL analysis [run 46780060422](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46780060422),
@@ -59,14 +56,14 @@ Latest verified main receipts (`a33ad8d4621310f3a9ffdb8eaebc1891683fa740`; check
 - PR #71 exact-head CI/E2E [run 46781427042](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46781427042),
   CodeQL analysis [run 46781427340](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/46781427340),
   CodeQL check `143120878600`, and dependency review `46781423620` passed.
-- Authenticated open-alert inventory at 2026-12-02 03:38 UTC: CodeQL 0,
-  Dependabot 0, secret scanning 0. A clean `npm ci` and `npm audit` after PR
-  #71 report zero vulnerabilities. Refresh before each release; alert counts
-  are time-sensitive.
-- Production still serves cache `webos-v3.25.0` and assets
-  `index-Dngo8Y6x.js` / `index-DFkpqkYJ.css` at 03:38 UTC. Main contains
-  later runtime changes, so these CI receipts do not establish that those
-  changes are deployed. See [the active system improvement ledger](../planning/SYSTEM-IMPROVEMENT-PLAN.md).
+- Authenticated open-alert inventory at 2026-12-14: CodeQL 0, Dependabot 0,
+  secret scanning 0. Clean `npm ci` and `npm audit --audit-level=low` on this
+  branch's base SHA reported zero vulnerabilities. Refresh before release;
+  these counts are time-sensitive.
+- Current-main CI and CodeQL do not prove deployment. The latest release is
+  v3.25.0; recheck production bundle hashes and service-worker/cache behavior
+  before claiming current-main promotion. See the
+  [active system improvement ledger](../planning/SYSTEM-IMPROVEMENT-PLAN.md).
 
 Receipts validate only the exact SHA and tested environment recorded in each
 run. Recheck GitHub for the exact candidate commit before merge or release.
