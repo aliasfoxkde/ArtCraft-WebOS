@@ -27,7 +27,7 @@ It does not require review count or review-thread resolution. Verify the policy
 on the exact candidate PR before treating it as validated. Dependency review
 runs for PRs that change WebOS manifests. Current exact-main receipts and
 candidate enforcement status are tracked in the
-[system improvement audit](../planning/SYSTEM-IMPROVEMENT-PLAN.md#2026-12-14-quality-and-system-audit).
+[current system improvement checkpoint](../planning/SYSTEM-IMPROVEMENT-PLAN.md#current-checkpoint--2026-12-14-after-pr-112).
 
 Latest verified main receipts (`815083e611a1d9ecce7aa76eba398424498b627b`; checked 2026-12-14):
 
