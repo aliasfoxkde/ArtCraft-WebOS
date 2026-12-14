@@ -1414,3 +1414,7 @@ On the then-current old PR #102 head `4dc37be2f45fa78af150f94752c9b9e371412cb2`,
 ### 2026-12-14 — PR #102 final original-head receipt
 
 The original PR #102 head `e0b16d968ebbf2f9bc8a48445c8aca0352a3e25f` passed CodeQL run `49248370483`; CI run `49248370361` stopped at pinned Aegis v0.6.6 because of the same CSS-hex findings. This original shared head is not being force-pushed; its unique work is being migrated to a fresh current-main branch after the upstream scanner release.
+
+### 2026-12-14 — original theme preview and security blocker
+
+The final original PR #102 follow-up head `f41e78db585d979ceec9a8b5b5fea50069312416` passed CodeQL `49248370483`; CI `49248865310` failed at the Aegis Security scan and did not reach lint, coverage, contrast, build, or E2E. No preview was uploaded; Cloudflare access was proven for project read only. The shared draft branch remains preserved while its unique changes migrate onto a fresh current-main branch.
