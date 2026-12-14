@@ -99,6 +99,15 @@ describe('app CSS stays on tokens', () => {
     const chat = readFileSync('src/apps/chat/chat.css', 'utf8');
     expect(chat).toContain('background: var(--paper)');
   });
+
+  it('Notepad pairs the active theme text and paper tokens', () => {
+    const notepad = readFileSync('src/apps/notepad/notepad.css', 'utf8');
+    const surface = notepad.match(/\.notepad\s*\{[^}]*\}/)?.[0] || '';
+    expect(surface).toContain('background: var(--paper)');
+    expect(surface).toContain('color: var(--text)');
+    expect(notepad).toContain('.np-title:focus-visible, .np-text:focus-visible, .np-item:focus-visible');
+    expect(notepad).toContain('outline: 2px solid var(--text)');
+  });
 });
 
 /* The full ink×surface enumeration. Paper is the reading surface (AAA 1.4.6:
