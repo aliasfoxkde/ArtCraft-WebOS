@@ -2,24 +2,24 @@
 
 ## Current verified state (2026-12-14)
 
-Main is `c4be148d7e558ceb130ec32f7d322e6c21bd560d`, the protected squash merge
-of PR #107. Exact-head CI/E2E `49355996375`, CodeQL `49355996521`, post-merge
-main CI/E2E `49357057694`, and CodeQL `49357056261` passed. Authenticated
-GitHub API queries on 2026-12-14 returned zero open CodeQL, Dependabot, and
-secret-scanning alerts. The active `Safeguards` ruleset requires the full
-WebOS CI and CodeQL contexts with strict up-to-date checks. Draft PR #96 and
-docs reconciliation PR #108 are open. Draft PR #102 was closed as superseded
-after tree comparison, with its branch preserved. Open issues remain #13, #16,
-#18, #19, #21, and #37.
-Aegis v0.6.7 is latest; upstream issue #304 remains open. The merged #107
-branch was auto-deleted by repository settings; eight non-main branches remain,
-including the closed #102 branch, preserved pending semantic review.
+Main is `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`, the protected squash merge
+of PR #110. Exact-head CI/E2E `49370546278` and CodeQL `49370546065` passed;
+post-merge CodeQL `49371770437` and CI/E2E `49371770560` also passed. PR #109's
+exact-head and post-merge CI/E2E and CodeQL checks passed. Authenticated GitHub APIs on 2026-12-14 returned
+zero open CodeQL, Dependabot, and secret-scanning alerts. Active `Safeguards`
+requires the full WebOS CI and CodeQL contexts. Draft PR #96 and docs PR #108
+are open. PR #102 is closed as superseded, with its branch preserved. Open
+issues remain #13, #16, #18, #19, #21, and #37. Nine non-main branches remain:
+eight legacy branches pending semantic review and the active docs PR branch.
+Aegis v0.6.7 now reports 1,475 findings after the Notepad fix resolved two
+focus findings without adding any.
 
 The merged theme work includes the verified FireCraft v0.4.0 pins, KDE and
 ChromeOS personas, seven light/dark palette families, System/Light/Dark mode,
-and forced-colors shell support. Local `npm run ci` passed (106 files, 1,727
-tests, 98.79% statements, 94.90% branches, 99.03% functions, 99.86% lines);
-Aegis reports 1,477 triaged findings with zero semantic baseline changes.
+and forced-colors shell support. On PR #110 before the final focus-only
+selector assertion, local `npm run ci` passed (106 files, 1,728 tests, 98.79%
+statements, 94.90% branches, 99.03% functions, 99.86% lines). Exact PR #110
+hosted CI passed with the final diff and updated 1,475-finding baseline.
 Hosted screenshots for Light and forced-colors modes were reviewed; forced
 colors shows system surfaces and a visible keyboard focus outline. Manual
 keyboard-only, zoom, non-text contrast, assistive-technology, and all-persona

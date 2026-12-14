@@ -17,6 +17,7 @@ History is append-only and records completed work with dated evidence. Do not ed
 - [2026-12-14 FireCraft 0.4.0 pin correction](planning/SESSIONS.md#2026-12-14--firecraft-040-release-pin-correction) — live release evidence, test-first pin alignment and pending PR #107 hosted E2E.
 - [2026-12-14 appearance mode and Omarchy parity](planning/SESSIONS.md#2026-12-14--appearance-mode-and-omarchy-parity) — System/Light/Dark behavior, legacy preference preservation, AAA palette checks and listener-cleanup regression.
 - [2026-12-14 theme PR #107 merge](planning/SESSIONS.md#2026-12-14--theme-pr-107-merge-and-current-refresh) — protected merge, exact-head/post-merge checks, forced-colors screenshot review, PR #102 supersession, and current blockers.
+- [2026-12-14 offline Notepad and theme remediation](planning/SESSIONS.md#2026-12-14--offline-notepad-e2e-and-theme-remediation) — offline E2E focus-race fix, Notepad theme/focus remediation, Aegis findings resolved, exact-head and post-merge receipts, and remaining quality gaps.
 - [History folder](history/README.md) — focused snapshots and migration records.
 - [GitHub releases](https://github.com/aliasfoxkde/ArtCraft-WebOS/releases) — release tags and published artifacts.
 - [GitHub commits](https://github.com/aliasfoxkde/ArtCraft-WebOS/commits/main) — implementation history.

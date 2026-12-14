@@ -12,9 +12,11 @@ Evidence: [2026-12-01 closeout audit](../../research/GITHUB-STATE-AUDIT-2026-12-
 Resolve the audited PR, issue, Security/Quality and documentation work without weakening safeguards or deleting unique work. GitHub is authoritative for live state; this record preserves the dated evidence and remaining follow-ups.
 
 The 2026-11-30 starting snapshot had 9 open PRs and 7 open issues. Current
-state after the protected #107 merge and #102 supersession: draft PR #96,
+state after PRs #109 and #110 merged and #102 was superseded: draft PR #96,
 active documentation PR #108, and six open product issues (#13, #16, #18,
-#19, #21, #37). The current
+#19, #21, #37). Main is `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`; exact-head
+and post-merge CI/E2E and CodeQL receipts are indexed in the
+[quality page](../../development/quality.md). The current
 owner/milestone fields and deliberate next action for each issue are listed in
 the [live reconciliation record](../../planning/PR-AND-BRANCH-RECONCILIATION.md).
 
@@ -22,6 +24,8 @@ the [live reconciliation record](../../planning/PR-AND-BRANCH-RECONCILIATION.md)
 
 - Refreshed the PR, issue, branch, workflow, alert and ruleset state on 2026-12-01. In the post-#58 snapshot captured before `docs/remediation-final` was pushed, GitHub showed no open PRs, six open product issues (#13, #16, #18, #19, #21, #37), and seven remote branches (main plus the six preserved work branches). PR #59 is a follow-up docs receipt and index correction.
 - Historical Aegis v0.6.6 baseline verification was superseded by the 2026-12-14 v0.6.7 adoption recorded below; the current generated baseline is checked with the pinned scanner and never hand-edited.
+- Fixed the offline-reconnect E2E focus race in PR #109; exact-head and post-merge CI/E2E and CodeQL passed. The assertion now types only into the textarea in the focused Notepad window.
+- Fixed Notepad's unreadable fixed dark surface in PR #110 using active theme tokens and visible keyboard focus. Two existing Aegis focus findings were verified resolved; the scanner-generated baseline decreased from 1,477 to 1,475 with no new finding. Exact-head and post-merge CI/E2E and CodeQL passed; screenshots were reviewed.
 - Merged #32, #35, #36, #38, #44, #45, #46, #47 and #51–#57 in separate PRs. PR #36 established backup/restore; successor PR #57 fixed the large-payload failure.
 - Closed #42/#43 as superseded by paired CodeQL update #44; closed #10 as superseded by paired React/ReactDOM #51; closed #11 after the coordinated ESLint 10 toolchain proved incompatible with current plugins; closed #20 as superseded by Page Agent recovery #54 and proxy removal #26.
 - Completed populated headed-Chrome restore acceptance on PR #57 code: tamper rejection before mutation, unknown-key preservation, exact SQLite/file bytes and SHA-256, directory preservation, destination-only file removal, reload persistence, injected quota error rollback, and interrupted settings-write rollback.

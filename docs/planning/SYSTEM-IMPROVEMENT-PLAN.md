@@ -250,6 +250,29 @@ prepared Wiki Home link after merge at commit
 `a3ef3024ec734fc68036ac48fe3e891b242953de`; rendered Home and its canonical
 plan link returned HTTP 200.
 
+### 2026-12-14 continuation — offline sweep and Notepad accessibility
+
+PR #109 corrected the offline sweep so it waits for the textarea in the
+focused Notepad instance before typing. This removes a browser-test race
+caused by the app's single-instance lifecycle; exact-head and post-merge
+CI/E2E and CodeQL passed. Screenshot review of the offline note then exposed
+a separate fixed-dark-surface/theme-ink contrast defect. PR #110 replaced
+hard-coded Notepad surface, text, border and state colors with active theme
+tokens and restored visible `:focus-visible` outlines. Exact-head CI/E2E
+`49370546278`, CodeQL `49370546065`, post-merge CI/E2E `49371770560`, and
+CodeQL `49371770437` passed on main `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`.
+Independent Standards and Spec reviews found no actionable findings, and the
+initial, narrow-window, and offline screenshots were inspected. The Aegis
+candidate from the exact PR run removes two fixed missing-focus findings and
+adds none; its generated baseline is 1,475 findings and passes the pinned scan.
+
+Remaining system work is still open: statement coverage is 98.79% and branch
+coverage 94.90%, below the user's 99% goal; the #37 scenario evidence matrix,
+manual keyboard/zoom/assistive-technology and responsive review, branch
+semantic dispositions, release/deployment credential proof, served-byte
+verification, GitForge validation, and current docs PR #108 checks remain.
+See the latest [session receipt](SESSIONS.md#2026-12-14--offline-notepad-e2e-and-theme-remediation).
+
 #### Expanded executable phases
 
 Close each task only with an exact commit, focused regression evidence,

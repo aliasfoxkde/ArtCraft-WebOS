@@ -8,6 +8,15 @@ Refresh every row from GitHub before action. PR status, mergeability and checks 
 
 Execution outcome and current exceptions are recorded in [the 2026-12-01 closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md). The tables below are the historical starting inventory, not current state.
 
+## Latest live refresh — 2026-12-14 after PR #110
+
+- Main is `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`. PR #110 merged through protection after exact-head CI/E2E `49370546278` and CodeQL `49370546065` passed. Post-merge CI/E2E `49371770560` and CodeQL `49371770437` both passed. PR #109's focus-race fix passed exact-head CI/E2E `49365990134`, CodeQL `49365990090`, and post-merge CI/E2E/CodeQL `49366996208` / `49366996173`.
+- Open PRs are #96 (draft long-range AI-native/ISO plan) and #108 (documentation reconciliation). PR #102 is closed as superseded; its branch remains preserved. Open product issues are #13, #16, #18, #19, #21, and #37; all are unassigned and have no milestone.
+- Authenticated GitHub Security API queries returned zero open CodeQL, Dependabot, and secret-scanning alerts. Active ruleset `26216868` requires the exact WebOS CI and CodeQL contexts on protected main.
+- Nine non-main refs remain: eight legacy work branches and this documentation branch. PR #110's merged branch was automatically deleted. Refresh compare counts before making any branch disposition; the counts below are historical to the earlier main SHA.
+- Production still serves release v3.25.0; current-main deployment is not verified. Cloudflare Pages/R2 write scope remains unproven and GitForge CLI authentication remains unavailable.
+- Aegis v0.6.7 baseline is 1,475 findings after the new focus-visible treatment removed two existing Notepad findings. The candidate came from the exact PR-head workflow, had no added findings, and the pinned-scanner check passed.
+
 ## Live refresh — 2026-12-14 after PR #107
 
 - Main is `c4be148d7e558ceb130ec32f7d322e6c21bd560d`. PR #107 merged through protection; exact-head CI/E2E `49355996375`, CodeQL `49355996521`, and post-merge CI/E2E/CodeQL `49357057694` / `49357056261` passed.

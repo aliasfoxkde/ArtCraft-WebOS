@@ -27,24 +27,28 @@ Acceptance criteria and phase status are tracked in the [system-improvement plan
 
 ### Current checkpoint — 2026-12-14
 
-Current main `c4be148d7e558ceb130ec32f7d322e6c21bd560d` passes PR #107 exact-head
-CI/E2E `49355996375`, CodeQL `49355996521`, post-merge CI/E2E `49357057694`,
-and CodeQL `49357056261`. Local `npm run ci` passed with 106 files / 1,727
-tests: 98.79% statements, 94.90% branches, 99.03% functions, 99.86% lines.
+Current main `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed` passes PR #110 exact-head
+CI/E2E `49370546278`, CodeQL `49370546065`, post-merge CI/E2E `49371770560`,
+and CodeQL `49371770437`. PR #109's offline focus-race fix passed its own
+exact-head and post-merge CI/E2E and CodeQL checks. Local `npm run ci` on PR
+#110 before the final focus-only assertion passed with 106 files / 1,728 tests:
+98.79% statements, 94.90% branches, 99.03% functions, 99.86% lines.
 The configured floors pass; the requested 99% target remains open for
 statements and branches. `npm audit --audit-level=low` found zero vulnerabilities.
-Only draft PR #96 remains open; PR #102 was closed as superseded and its branch
-is preserved. Open issues are #13, #16, #18, #19, #21 and #37. Authenticated
+Draft PR #96 and documentation PR #108 remain open; PR #102 was closed as
+superseded and its branch is preserved. Open issues are #13, #16, #18, #19,
+#21 and #37. Authenticated
 GitHub alert APIs report zero open CodeQL, Dependabot and secret-scanning
-alerts. Aegis v0.6.7 is released and pinned at 1,477 triaged findings with no
-semantic baseline change. Production still serves `webos-v3.25.0`; the local
+alerts. Aegis v0.6.7 is released and pinned at 1,475 findings after PR #110
+resolved two Notepad focus findings without adding new findings. Production
+still serves `webos-v3.25.0`; the local
 Cloudflare build token is active but write scope is not proven. GitForge
 authentication remains unavailable. Documentation coverage is measured as the share of
 unique in-scope acceptance-requirement rows with source, owner/status,
 canonical docs, acceptance criteria and implementation/test evidence when
 implemented; the target is at least 99% overall and 100% of P0 rows. The
 initial matrix and validator are not yet built. See the current
-[theme merge receipt](../../planning/SESSIONS.md#2026-12-14--theme-pr-107-merge-and-current-refresh).
+[latest remediation receipt](../../planning/SESSIONS.md#2026-12-14--offline-notepad-e2e-and-theme-remediation).
 
 ## Non-goals
 

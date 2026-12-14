@@ -9,26 +9,22 @@ The current feature/theme task is [OS-FEATURES-THEMES.md](tasks/active/OS-FEATUR
 with its [phased plan](planning/OS-FEATURES-AND-THEMES.md) and dated
 [research receipt](research/OS-FEATURES-AND-THEMES-2026-12-14.md).
 
-Main is `2272a1415f60b3037b2f12f12abbc9f5c8eed126` (refreshed 2026-12-14).
-PR #106 merged through protection after exact-head CI/E2E and CodeQL passed.
-Post-merge main CI `49333232378` and CodeQL `49333232170` passed. The
-unique work from draft PR #102 has been migrated to
-`feat/os-themes-polish-v0-6-7-2026-12-14`, rebased onto this main, pushed, and
-opened as replacement PR [#107](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/107).
-Its exact-head checks are pending. Aegis v0.6.7 release run `49336580374`
-passed and all assets passed checksum verification. ArtCraft now uses the
-scanner-generated v0.6.7 baseline; scan and baseline check pass. PR #107 still
-needs current hosted E2E/screenshot review before merge. See the
-[current system improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md) and
-[session log](planning/SESSIONS.md).
+Main is `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed` (refreshed 2026-12-14).
+PR #110 merged through protection; exact-head and post-merge CI/E2E and CodeQL
+passed. Its Notepad theme/focus changes resolved two Aegis findings, leaving
+1,475 findings with no added findings. PR #109's offline test focus race fix
+also passed exact-head and post-merge checks. The active documentation PR is
+[#108](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/108); its refreshed
+checks are pending. See the [current system improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md),
+[remediation handoff](planning/AGENT-HANDOFF.md), and [session log](planning/SESSIONS.md).
 
 Authenticated GitHub APIs on 2026-12-14 report 0 open CodeQL, Dependabot and
 secret-scanning alerts. `npm audit` on main reports 0 vulnerabilities. Draft
-Open PRs #96 and #102 and issues #13, #16, #18, #19, #21 and #37 remain
-product/roadmap work. Eight non-main remote branches remain preserved pending
-compare and ownership review. Safeguards requires CI and CodeQL, in addition to PRs,
-linear history and deletion/non-fast-forward protection; PR #103 verified the
-exact required contexts before its protected merge.
+Open PRs #96 and #108 and issues #13, #16, #18, #19, #21 and #37 remain
+product, roadmap and documentation work. Nine non-main remote branches remain
+preserved pending compare and ownership review. Safeguards requires CI and
+CodeQL, in addition to PRs, linear history and deletion/non-fast-forward
+protection.
 
 Production is reachable (HTTP 200) but still serves `index-Dngo8Y6x.js`,
 `index-DFkpqkYJ.css`, and service-worker version `webos-v3.25.0`; current-main

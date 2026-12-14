@@ -1544,3 +1544,37 @@ uncommitted changes and must not be treated as current-head checks. Fresh
 Standards and Spec reviews found stale candidate instructions, phase states,
 and a coverage link targeting a pre-merge checkpoint; those were corrected.
 Current main remains `c4be148d7e558ceb130ec32f7d322e6c21bd560d`.
+
+### 2026-12-14 — Offline Notepad E2E and theme remediation
+
+PR #108's hosted E2E surfaced a race in the offline-reconnect phase: because
+Notepad is single-instance, the test could type into a covered, previously
+mounted textarea. PR #109 changed the selector to the focused Notepad window
+and asserted textarea focus before typing. Exact-head CI/E2E `49365990134` and
+CodeQL `49365990090` passed; post-merge main CI/E2E `49366996208` and CodeQL
+`49366996173` passed. Main advanced to `617effdcc7d3f0b6a4f7860ba9681e37eef399e8`.
+
+Screenshot review of the offline note exposed a separate Notepad theme defect:
+the component combined a fixed dark surface with theme-dependent dark text.
+Using active surface/ink, border, dim, accent and danger tokens restored
+readability; visible `:focus-visible` outlines replaced removed native focus
+indicators. TDD reproduced the fixed-surface issue in the contrast audit
+before the CSS change. Focused contrast/Notepad tests passed (63 tests), then
+local `npm run ci` passed 106 files / 1,728 tests at 98.79% statements, 94.90%
+branches, 99.03% functions and 99.86% lines. The full local CI preceded the
+final focus-only selector assertion; hosted exact-head CI covered that final
+diff.
+
+The first PR #110 CI run found two existing Aegis missing-focus-indicator
+findings removed by the fix and no added findings. The normalized candidate
+from that exact-head CI artifact was reviewed and installed without manual
+editing; pinned Aegis then verified 1,475 findings with zero drift. Independent
+Standards and Spec reviews found no actionable findings. Exact-head CI/E2E
+`49370546278` and CodeQL `49370546065` passed on `412edd78cd31d10436eb59e411540a9eb7da3f52`.
+Reviewed the initial Notepad, narrow-window, and offline-note screenshots; text,
+metadata, error message and layout remained legible. PR #110 merged through
+protection as `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`. Post-merge CodeQL
+`49371770437` and post-merge CI/E2E `49371770560` passed. Focused docs
+coverage/reference tests passed 4/4 after
+syncing the documentation PR branch with current main; PR #108's new exact-head
+checks and independent diff reviews remain pending.

@@ -29,7 +29,21 @@ runs for PRs that change WebOS manifests. Current exact-main receipts and
 candidate enforcement status are tracked in the
 [system improvement audit](../planning/SYSTEM-IMPROVEMENT-PLAN.md#2026-12-14-quality-and-system-audit).
 
-Latest verified main receipts (`c4be148d7e558ceb130ec32f7d322e6c21bd560d`; checked 2026-12-14):
+Latest verified main receipts (`dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`; checked 2026-12-14):
+
+- PR #110 Notepad theme/focus fix exact-head CI/E2E:
+  [run 49370546278](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49370546278)
+  — passed; Aegis candidate was reviewed, removing two resolved focus findings
+  and adding none.
+- PR #110 exact-head CodeQL:
+  [run 49370546065](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49370546065)
+  — passed.
+- Post-merge main CI/E2E:
+  [run 49371770560](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49371770560)
+  — passed on exact main SHA `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`.
+- Post-merge main CodeQL:
+  [run 49371770437](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49371770437)
+  — passed.
 
 - PR #107 exact-head CI/E2E:
   [run 49355996375](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49355996375)
