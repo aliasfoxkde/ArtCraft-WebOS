@@ -9,22 +9,29 @@ The current feature/theme task is [OS-FEATURES-THEMES.md](tasks/active/OS-FEATUR
 with its [phased plan](planning/OS-FEATURES-AND-THEMES.md) and dated
 [research receipt](research/OS-FEATURES-AND-THEMES-2026-12-14.md).
 
-Main is `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed` (refreshed 2026-12-14).
-PR #110 merged through protection; exact-head and post-merge CI/E2E and CodeQL
-passed. Its Notepad theme/focus changes resolved two Aegis findings, leaving
-1,475 findings with no added findings. PR #109's offline test focus race fix
-also passed exact-head and post-merge checks. The active documentation PR is
-[#108](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/108); its refreshed
-checks are pending. See the [current system improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md),
+Main is `815083e611a1d9ecce7aa76eba398424498b627b` (refreshed 2026-12-14).
+PRs #108–#112 have merged through protection after exact-head CI/E2E and CodeQL.
+On previous main `aac0f86`, CodeQL passed and CI/E2E passed on hosted rerun
+(37/37 phases) after an initial timing-sensitive offline Notepad focus failure
+(36/37). PR #112 hardened that readiness assertion and its exact-head full
+CI/E2E passed. Post-merge CodeQL and CI/E2E on `815083e` both passed. CI also
+passed Aegis and baseline verification, Shellcheck,
+docs coverage, WCAG contrast, unit tests and build. PR #111 fixed nested Files
+action buttons, blank Recent Apps image sources and narrow-window toolbar
+overlap. Screenshot review showed no overlaps; its Aegis semantic finding set
+was unchanged (1,475 findings).
+
+Only draft PR #96 remains open. Open issues are #13, #16, #18, #19, #21 and #37.
+Authenticated GitHub APIs report zero open CodeQL, Dependabot and
+secret-scanning alerts. Eight non-main remote branches remain; all have unique
+commits relative to current main and are preserved for review. See the
+[current system improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md),
 [remediation handoff](planning/AGENT-HANDOFF.md), and [session log](planning/SESSIONS.md).
 
 Authenticated GitHub APIs on 2026-12-14 report 0 open CodeQL, Dependabot and
-secret-scanning alerts. `npm audit` on main reports 0 vulnerabilities. Draft
-Open PRs #96 and #108 and issues #13, #16, #18, #19, #21 and #37 remain
-product, roadmap and documentation work. Nine non-main remote branches remain
-preserved pending compare and ownership review. Safeguards requires CI and
-CodeQL, in addition to PRs, linear history and deletion/non-fast-forward
-protection.
+secret-scanning alerts. The open draft PR and issue list above is current as of
+`aac0f86`. Safeguards requires CI and CodeQL, in addition to PRs, linear history
+and deletion/non-fast-forward protection.
 
 Production is reachable (HTTP 200) but still serves `index-Dngo8Y6x.js`,
 `index-DFkpqkYJ.css`, and service-worker version `webos-v3.25.0`; current-main

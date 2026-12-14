@@ -35,6 +35,67 @@ temporary object write/delete, but do not prove a production deployment.
 
 The dated GitHub, branch, workflow and deployment snapshot is maintained in the [2026-12-02 state audit](../research/GITHUB-STATE-AUDIT-2026-12-02.md). Refresh its sources before taking action; GitHub and production remain authoritative. This plan owns phase status, acceptance criteria and execution order.
 
+### Current checkpoint — 2026-12-14 after PR #112
+
+- Main is `815083e611a1d9ecce7aa76eba398424498b627b`. PRs #108–#112 merged
+  through protection after exact-head checks. PR #112's CI/E2E `49387633096`
+  and CodeQL `49387633123` passed. Post-merge CodeQL `49388618115` and CI/E2E
+  `49388618187` both passed on the merge SHA. The preceding main CI run
+  `49384611554` initially failed the offline-note focus assertion after 36/37
+  phases; its hosted rerun passed 37/37 phases on the same SHA. The follow-up
+  waits for the newly created note to render before checking focus.
+- Local full `npm run ci` on the Files markup head reported 106 test files /
+  1,731 tests and coverage 98.79% statements, 94.88% branches, 99.03%
+  functions and 99.86% lines. The 99% statement and branch target remains
+  unmet; measure exact current main again before accepting additional coverage
+  slices. Coverage percentage alone is not an assertion-quality metric.
+- Authenticated GitHub queries report zero open CodeQL, Dependabot and
+  secret-scanning alerts. Safeguards ruleset `26216868` remains active with
+  strict required WebOS CI and CodeQL contexts and no bypass actors.
+- Only draft PR #96 remains open. Six issues (#13, #16, #18, #19, #21, #37)
+  remain.
+  Eight non-main branches have unique commits by graph comparison and remain
+  preserved pending semantic review. Current counts and ownership cautions are
+  in [PR/branch reconciliation](PR-AND-BRANCH-RECONCILIATION.md).
+- Production returns HTTP 200 and serves `webos-v3.25.0`; latest release is
+  still v3.25.0. Current shell token inspection did not prove Pages/R2 deploy
+  scope. The 2026-12-08 temporary object write/delete receipt is not proof of
+  production deploy authorization for the currently available credential.
+  No release or deployment was made. Wiki Home publication was previously
+  verified; the Wiki API endpoint was unavailable in the latest refresh.
+- GitForge authentication and pipeline API access are unavailable. Do not
+  claim a GitForge validation run; keep the GitHub CI mirror as the validated
+  gate until credentials/access are restored.
+
+#### Next work, in dependency order
+
+1. Main CI/E2E `49388618187` and CodeQL `49388618115` are green on `815083e`.
+   Continue to refresh these gates on every future merge.
+2. Review the eight preserved branches one at a time: compare file-level
+   changes, identify upstream/migrated work, preserve unique product behavior,
+   and record a rationale before any PR closure or branch deletion. Prioritize
+   backup/restore (#36 successor), FireCraft/runtime, Page Agent, and mobile
+   integration; never reintroduce the removed browser proxy.
+3. Turn issue #37 into a release acceptance matrix: first-run, notes/editor,
+   Files import/export and byte integrity, populated-profile restore and
+   rollback, keyboard-only paths, offline/reconnect, accessible disclosure,
+   responsive layouts, and manual assistive-technology checks. Track each
+   row's user behavior, public seam, automated/manual evidence, and owner.
+4. Improve statement/branch coverage by risk-ranked vertical slices with
+   failing tests first. Target uncovered error/rollback and capability seams;
+   retain strict existing floors. Require >=99% statements and branches only
+   after the test assertions are reviewed for meaningful behavior.
+5. Complete WCAG 2.1 AAA review beyond contrast: keyboard, focus order, zoom,
+   reflow, non-text contrast, reduced motion, screen-reader names/states, and
+   manual AT/browser combinations. Record each unresolved criterion and owner.
+6. Sequence #16 onboarding after MVP acceptance; keep #13 as long-range
+   umbrella; require reviewed provider/capability contracts before #21/#18;
+   require a documented browser WASM sandbox and resource limits before #19.
+7. Revalidate dependencies, scanners, GitHub alert collections, branch
+   protection and Wiki links before release. Deploy only after exact-release
+   acceptance and verified production write scope; compare production-served
+   assets and service-worker version to the clean tagged build.
+
 ### 2026-12-14 quality and system audit
 
 This is the current baseline for the expanded improvement work. PR #103
@@ -267,7 +328,7 @@ candidate from the exact PR run removes two fixed missing-focus findings and
 adds none; its generated baseline is 1,475 findings and passes the pinned scan.
 
 Remaining system work is still open: statement coverage is 98.79% and branch
-coverage 94.90%, below the user's 99% goal; the #37 scenario evidence matrix,
+coverage 94.88%, below the user's 99% goal; the #37 scenario evidence matrix,
 manual keyboard/zoom/assistive-technology and responsive review, branch
 semantic dispositions, release/deployment credential proof, served-byte
 verification, GitForge validation, and current docs PR #108 checks remain.
@@ -500,7 +561,7 @@ Record the score, evidence, untested boundaries and owner in the relevant task r
 3. Implement the smallest missing P0 vertical slice at confirmed user-facing seams. Run focused tests after each slice; do not grow scope into AI, general OS parity, WASM execution, or native delivery.
 4. Finish the remaining C and G accessibility/responsive acceptance; D, E and F are complete and should only be revisited for new evidence.
 5. Improve G only with a measured visual target and screenshot review; avoid a wholesale stylesheet rewrite.
-6. Complete H, then I. The Wiki is published; merge PR #108 only after exact-head checks, and deploy only after the exact reviewed candidate passes repository gates and the credential scope is verified.
+6. Complete H, then I. The Wiki Home has published evidence; revalidate it when Wiki API access returns. Merge PR #112 only after its exact-head checks pass, then refresh main. Deploy only after the exact reviewed candidate passes repository gates and current credential scope is verified.
 
 ## Remaining issue and branch reconciliation
 

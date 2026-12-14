@@ -12,13 +12,23 @@ Evidence: [2026-12-01 closeout audit](../../research/GITHUB-STATE-AUDIT-2026-12-
 Resolve the audited PR, issue, Security/Quality and documentation work without weakening safeguards or deleting unique work. GitHub is authoritative for live state; this record preserves the dated evidence and remaining follow-ups.
 
 The 2026-11-30 starting snapshot had 9 open PRs and 7 open issues. Current
-state after PRs #109 and #110 merged and #102 was superseded: draft PR #96,
-active documentation PR #108, and six open product issues (#13, #16, #18,
-#19, #21, #37). Main is `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`; exact-head
-and post-merge CI/E2E and CodeQL receipts are indexed in the
-[quality page](../../development/quality.md). The current
+state after PRs #108–#112 merged and #102 was superseded: draft PR #96 and six
+open product issues (#13, #16, #18, #19, #21, #37). Main is
+`815083e611a1d9ecce7aa76eba398424498b627b`. Exact-head and post-merge receipts
+are indexed in the [quality page](../../development/quality.md). The current
 owner/milestone fields and deliberate next action for each issue are listed in
 the [live reconciliation record](../../planning/PR-AND-BRANCH-RECONCILIATION.md).
+
+PR #112 hardened the offline Notepad readiness assertion and merged after
+exact-head CI/E2E `49387633096` and CodeQL `49387633123` passed. Main CI/E2E
+`49384611554` initially failed one offline Notepad focus assertion after
+36/37 phases, then passed 37/37 on its hosted rerun at the same SHA. New main
+CI/E2E `49388618187` and CodeQL `49388618115` both passed on the merge SHA.
+Authenticated alert APIs report zero open CodeQL,
+Dependabot and secret-scanning alerts. Eight non-main branches all have unique
+commits against current main and remain preserved. Production still serves
+v3.25.0. GitForge auth/API access remains unavailable; no GitForge run is
+claimed. See the 2026-12-14 [session record](../../planning/SESSIONS.md).
 
 ## Completed
 
@@ -39,7 +49,18 @@ the [live reconciliation record](../../planning/PR-AND-BRANCH-RECONCILIATION.md)
 
 ## Current receipts
 
-- Current main is `c4be148d7e558ceb130ec32f7d322e6c21bd560d`. PR #107 merged through protection; exact-head CI/E2E `49355996375`, CodeQL `49355996521`, post-merge main CI/E2E `49357057694` and CodeQL `49357056261` passed. PR #102 was closed as superseded after tree comparison and its branch remains preserved. Draft PR #96 and docs PR #108 are open; issues #13/#16/#18/#19/#21/#37 remain open. Authenticated alert APIs returned zero open CodeQL, Dependabot and secret-scanning alerts.
+- Main `815083e611a1d9ecce7aa76eba398424498b627b` is PR #112's protected
+  merge. Exact-head CI/E2E `49387633096` and CodeQL `49387633123` passed.
+  Post-merge CodeQL `49388618115` and main CI/E2E `49388618187` passed on the
+  exact merge SHA. Previous main `aac0f86` E2E passed 37/37 phases on hosted rerun
+  after an initial offline-note focus assertion failure; see the linked
+  2026-12-14 session entry for the limitation and resolution.
+- Refreshed authenticated GitHub state: only draft PR #96 and issues
+  #13/#16/#18/#19/#21/#37 remain open; open CodeQL, Dependabot and secret-
+  scanning alerts are zero. Eight non-main branches remain preserved with
+  unique graph commits. Production still serves `webos-v3.25.0`; current-main
+  deployment is unverified.
+- At the post-#107 snapshot, main was `c4be148d7e558ceb130ec32f7d322e6c21bd560d`; PR #107 merged through protection; exact-head CI/E2E `49355996375`, CodeQL `49355996521`, post-merge main CI/E2E `49357057694` and CodeQL `49357056261` passed. PR #102 was closed as superseded after tree comparison and its branch remains preserved. Draft PR #96 and docs PR #108 are open; issues #13/#16/#18/#19/#21/#37 remain open. Authenticated alert APIs returned zero open CodeQL, Dependabot and secret-scanning alerts.
 - Aegis v0.6.7 is latest and pinned in main; the scanner-generated baseline passes at 1,477 triaged findings with zero semantic change. `npm audit --audit-level=low` found zero vulnerabilities. Local `npm run ci` passed 106 files / 1,727 tests at 98.79% statements, 94.90% branches, 99.03% functions and 99.86% lines; statements/branches remain below the user's 99% target.
 - Eight non-main refs remain after GitHub auto-deleted the merged #107 branch. The closed #102 branch and other seven refs are preserved pending semantic review; see current ahead/behind counts in [PR reconciliation](../../planning/PR-AND-BRANCH-RECONCILIATION.md).
 - Production responds HTTP 200 and serves `webos-v3.25.0`. `CLOUDFLARE_BUILD_TOKEN` verifies active, but Pages/R2 write scope is not verified; `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ALL_ACCESS_TOKEN` return HTTP 401. GitForge auth remains unavailable.
@@ -67,7 +88,7 @@ the [live reconciliation record](../../planning/PR-AND-BRANCH-RECONCILIATION.md)
 - Semantically review the eight preserved non-main branches using the refreshed compare counts in [PR-AND-BRANCH-RECONCILIATION.md](../../planning/PR-AND-BRANCH-RECONCILIATION.md). Commit counts do not establish unique behavior; do not delete branches with unreconciled work.
 - Production currently responds HTTP 200 but still serves bundle `index-Dngo8Y6x.js`, CSS `index-DFkpqkYJ.css`, and service-worker version v3.25.0; current-main deployment is not verified. `CLOUDFLARE_BUILD_TOKEN` verifies as active, but its Pages/R2 write scope is unverified; the other tested token candidates returned HTTP 401/error 1000. Obtain an authorized credential with verified deployment scope, deploy only via the release procedure after product acceptance, then compare deployed bytes with a clean current-main build.
 - FireCraft/runtime branch follow-up: fix CI provisioning for ignored app bundles, update its stale lockfile against main, correct its app-count and H8.1/H8.2 checklist docs, then rerun full checks before proposing a PR.
-- Draft PR #96 and docs PR #108 are open. Issues #13, #16, #18, #19, #21 and #37 remain open. PR #102 is closed as superseded; its branch remains preserved. Upstream Aegis issue #304 is still open, but v0.6.7 is released and adopted. Issue #37 remains open until user workflow and deployed-build acceptance is complete. Physical-device certification is outstanding.
+- At the 2026-12-14 pre-#108 refresh, draft PR #96 and docs PR #108 were open. Issues #13, #16, #18, #19, #21 and #37 remain open. PR #102 is closed as superseded; its branch remains preserved. Upstream Aegis issue #304 remains open, while v0.6.7 is released and adopted. Issue #37 remains open until user workflow and deployed-build acceptance is complete. Physical-device certification is outstanding.
 
 ## Acceptance boundary
 

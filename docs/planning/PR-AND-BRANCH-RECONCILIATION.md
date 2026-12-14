@@ -10,12 +10,75 @@ Execution outcome and current exceptions are recorded in [the 2026-12-01 closeou
 
 ## Latest live refresh — 2026-12-14 after PR #110
 
+> Superseded by the current-main refresh below. The entries following remain
+> as dated audit evidence.
+
 - Main is `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`. PR #110 merged through protection after exact-head CI/E2E `49370546278` and CodeQL `49370546065` passed. Post-merge CI/E2E `49371770560` and CodeQL `49371770437` both passed. PR #109's focus-race fix passed exact-head CI/E2E `49365990134`, CodeQL `49365990090`, and post-merge CI/E2E/CodeQL `49366996208` / `49366996173`.
 - Open PRs are #96 (draft long-range AI-native/ISO plan) and #108 (documentation reconciliation). PR #102 is closed as superseded; its branch remains preserved. Open product issues are #13, #16, #18, #19, #21, and #37; all are unassigned and have no milestone.
 - Authenticated GitHub Security API queries returned zero open CodeQL, Dependabot, and secret-scanning alerts. Active ruleset `26216868` requires the exact WebOS CI and CodeQL contexts on protected main.
 - Nine non-main refs remain. Fresh ahead/behind counts against `dfc0dd12` are: `codex/ai-first-page-agent` 10/122; `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` 19/107; `feat/mvp-01-backup-restore` 65/109; `feat/os-themes-polish-2026-12-14` 7/7; `plan/repository-hygiene-context-graph` 31/107; `plan/webos-mobile-unkernel-page-agent` 18/107; `planning/ai-native-bootable-webos-iso-platform-2026-12` 3/13; `planning/native-ai-os-local-inference-platform-2026-12` 1/13; and `docs/theme-merge-reconciliation-2026-12-14` 5/0. These are commit-graph comparisons only; do not infer semantic uniqueness. PR #110's merged branch is absent from the remote refs, which confirms it was deleted after merge.
 - Production still serves release v3.25.0; current-main deployment is not verified. Cloudflare Pages/R2 write scope remains unproven and GitForge CLI authentication remains unavailable.
 - Aegis v0.6.7 baseline is 1,475 findings after the new focus-visible treatment removed two existing Notepad findings. The candidate came from the exact PR-head workflow, had no added findings, and the pinned-scanner check passed.
+
+## Latest live refresh — 2026-12-14 after PR #112
+
+- Main is `815083e611a1d9ecce7aa76eba398424498b627b`. PR #112 merged after
+  exact-head CI/E2E `49387633096` and CodeQL `49387633123` passed. Post-merge
+  CodeQL `49388618115` and CI/E2E `49388618187` both passed. The previous main
+  `aac0f86` CI rerun passed all
+  37/37 phases after a first attempt exposed the timing-sensitive offline-note
+  focus assertion; #112 waits for the new note row before checking focus.
+- Only open PR is #96 (draft). Open issues remain #13, #16, #18, #19, #21 and
+  #37. Authenticated GitHub alert APIs report zero open CodeQL, Dependabot and
+  secret-scanning alerts; Safeguards `26216868` remains active with strict CI
+  and CodeQL checks and no bypass actors.
+- Eight non-main branches remain. Fresh ahead/behind counts versus `815083e`
+  are: `codex/ai-first-page-agent` 10/125;
+  `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` 19/110;
+  `feat/mvp-01-backup-restore` 65/112;
+  `feat/os-themes-polish-2026-12-14` 7/10;
+  `plan/repository-hygiene-context-graph` 31/110;
+  `plan/webos-mobile-unkernel-page-agent` 18/110;
+  `planning/ai-native-bootable-webos-iso-platform-2026-12` 3/16; and
+  `planning/native-ai-os-local-inference-platform-2026-12` 1/16. All remain
+  preserved. These graph counts do not replace file-level semantic review.
+- Production responds HTTP 200 but `/sw.js` declares `webos-v3.25.0`; current
+  main is not deployed. The current available Cloudflare token's Pages/R2 write
+  scope remains unverified. Wiki Home publication was verified previously;
+  the Wiki API endpoint was unavailable in this refresh. GitForge auth and
+  pipeline API access remain unavailable.
+
+## Earlier live refresh — 2026-12-14 after PR #111 (superseded)
+
+- Main is `aac0f86dc9a74c75ad95e8561a853ac0fade5213`. PR #111 merged through
+  Safeguards after exact-head CI/E2E `49383205698` and CodeQL `49383205720`
+  passed; separate CodeQL check `151987779146` passed. Post-merge CodeQL
+  `49384611706` passed. Main CI `49384611554` initially failed only at the
+  offline Notepad editor focus assertion after 36/37 phases; its hosted rerun
+  passed all 37/37 phases. See the
+  [session record](SESSIONS.md#2026-12-14--remediation-follow-through-prs-109111).
+- Open PRs are #96 (draft long-range planning) and #112 (offline note E2E
+  readiness hardening). PR #112 CodeQL passed; its full CI/E2E is in progress.
+  Open issues are #13, #16, #18, #19, #21 and #37.
+  Authenticated GitHub APIs returned zero open CodeQL, Dependabot and
+  secret-scanning alerts. Safeguards ruleset `26216868` is active, has no bypass
+  actors, and requires strict CI and CodeQL contexts.
+- Eight non-main branches remain. Fresh ahead/behind counts versus `aac0f86`
+  are: `codex/ai-first-page-agent` 10/122;
+  `docs/firecraft-wasm-package-runtime-roadmap-2026-11-27` 19/107;
+  `feat/mvp-01-backup-restore` 65/109;
+  `feat/os-themes-polish-2026-12-14` 7/7;
+  `plan/repository-hygiene-context-graph` 31/107;
+  `plan/webos-mobile-unkernel-page-agent` 18/107;
+  `planning/ai-native-bootable-webos-iso-platform-2026-12` 3/13; and
+  `planning/native-ai-os-local-inference-platform-2026-12` 1/15. All have
+  unique commits in graph comparisons; none was deleted. Graph counts do not
+  establish whether the changes are semantically unique or already migrated.
+- Production returns HTTP 200 but serves service-worker cache `webos-v3.25.0`;
+  no current-main deployment or release is verified. The GitHub Wiki API
+  endpoint returned an error in this refresh; prior rendered Home publication
+  evidence remains in the session log. GitForge authentication/pipeline API
+  access remains unavailable.
 
 ## Live refresh — 2026-12-14 after PR #107
 

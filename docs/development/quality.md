@@ -29,7 +29,34 @@ runs for PRs that change WebOS manifests. Current exact-main receipts and
 candidate enforcement status are tracked in the
 [system improvement audit](../planning/SYSTEM-IMPROVEMENT-PLAN.md#2026-12-14-quality-and-system-audit).
 
-Latest verified main receipts (`dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`; checked 2026-12-14):
+Latest verified main receipts (`815083e611a1d9ecce7aa76eba398424498b627b`; checked 2026-12-14):
+
+- PR #112 offline-note readiness test exact-head CI/E2E:
+  [run 49387633096](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49387633096)
+  and CodeQL
+  [run 49387633123](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49387633123)
+  — passed.
+- Post-merge main CodeQL:
+  [run 49388618115](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49388618115)
+  — passed.
+- Post-merge main CI/E2E:
+  [run 49388618187](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49388618187)
+  — passed on exact main SHA `815083e611a1d9ecce7aa76eba398424498b627b`.
+
+- PR #111 exact-head CI/E2E:
+  [run 49383205698](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49383205698)
+  and CodeQL
+  [run 49383205720](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49383205720)
+  — passed; separate CodeQL check `151987779146` passed.
+- Post-merge main CodeQL:
+  [run 49384611706](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49384611706)
+  — passed.
+- Post-merge main CI/E2E:
+  [run 49384611554](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49384611554)
+  — the initial attempt failed one offline Notepad focus assertion after 36/37
+  phases; the hosted rerun passed all 37/37 phases on the same SHA. The rerun
+  confirms the current main gate is green; the E2E assertion is being hardened
+  in a follow-up test-only change.
 
 - PR #110 Notepad theme/focus fix exact-head CI/E2E:
   [run 49370546278](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49370546278)

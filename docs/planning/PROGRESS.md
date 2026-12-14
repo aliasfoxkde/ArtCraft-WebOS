@@ -2,17 +2,20 @@
 
 ## Current verified state (2026-12-14)
 
-Main is `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`, the protected squash merge
-of PR #110. Exact-head CI/E2E `49370546278` and CodeQL `49370546065` passed;
-post-merge CodeQL `49371770437` and CI/E2E `49371770560` also passed. PR #109's
-exact-head and post-merge CI/E2E and CodeQL checks passed. Authenticated GitHub APIs on 2026-12-14 returned
-zero open CodeQL, Dependabot, and secret-scanning alerts. Active `Safeguards`
-requires the full WebOS CI and CodeQL contexts. Draft PR #96 and docs PR #108
-are open. PR #102 is closed as superseded, with its branch preserved. Open
-issues remain #13, #16, #18, #19, #21, and #37. Nine non-main branches remain:
-eight legacy branches pending semantic review and the active docs PR branch.
-Aegis v0.6.7 now reports 1,475 findings after the Notepad fix resolved two
-focus findings without adding any.
+Main is `815083e611a1d9ecce7aa76eba398424498b627b`, protected squash merge of
+PR #112. PRs #108–#112 passed exact-head CI/E2E and CodeQL. Post-merge CodeQL
+`49388618115` and main CI/E2E `49388618187` both passed. On previous main
+`aac0f86`, CI/E2E `49384611554` initially failed one
+offline-Notepad focus assertion (36/37 phases), then passed on the same commit
+after hosted rerun (37/37 phases). The follow-up #112 makes the E2E readiness
+condition wait for the new note row before asserting editor focus. Main CI also
+passed Aegis and baseline verification, Shellcheck, docs coverage, WCAG
+contrast, unit tests and build.
+Authenticated GitHub APIs returned zero open CodeQL, Dependabot and
+secret-scanning alerts. Draft PR #96 and six issues (#13, #16, #18, #19, #21,
+#37) remain open. Eight non-main branches remain preserved for semantic
+review. Aegis v0.6.7 remains pinned at 1,475 findings; no baseline edits were
+made in PR #111.
 
 The merged theme work includes the verified FireCraft v0.4.0 pins, KDE and
 ChromeOS personas, seven light/dark palette families, System/Light/Dark mode,

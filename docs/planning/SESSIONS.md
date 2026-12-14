@@ -88,6 +88,78 @@
 - Refreshed the post-#58 state before `docs/remediation-final` was pushed: no open PRs, six open product issues (#13/#16/#18/#19/#21/#37), and six preserved work branches plus main. Compared branch trees; unique or behaviorally unreviewed changes remain preserved. Added the missing planning index at docs/planning/README.md. PR #59 was opened afterward for final receipt/index correction.
 - **Validation scope:** application main before docs PR `a24c2bd45de5eb824f710da359b0c2515f339d50` with CI/E2E `46635685658` and CodeQL `46635685743`; PR #57 CI/E2E `46634984735` and CodeQL `46634984665`; PR #58 and post-merge receipts above; headed persistent Chrome acceptance; npm audit; Aegis semantic baseline check; docs coverage/reference tests 4/4. No production deployment was made.
 
+## 2026-12-14 — PR #112 offline-note focus assertion and post-merge gate
+
+- The post-#111 main CI/E2E run `49384611554` first failed its offline Notepad
+  focus assertion after 36/37 phases. The hosted rerun passed all 37/37 phases
+  on `aac0f86`. The old readiness check could accept the previous empty
+  textarea before React rendered the newly created note. PR #112 changed the
+  browser seam to wait for the note list count to increase before checking
+  focus; no application runtime code changed.
+- PR #112 (`83e4b4c` → merge commit
+  `815083e611a1d9ecce7aa76eba398424498b627b`) passed exact-head CI/E2E
+  `49387633096` and CodeQL `49387633123`, then merged through Safeguards. Main
+  CodeQL `49388618115` and post-merge main CI/E2E `49388618187` both passed.
+- Standards and Spec were reviewed separately and sequentially because this
+  turn prohibited agent delegation; no parallel review is claimed. Standards
+  found the change scoped to a public browser E2E seam and consistent with the
+  existing wait/assert style. Spec found offline note creation, editing and
+  persistence remain covered with a stronger readiness condition. Neither
+  review found an actionable issue.
+- Local `npm run ci` on the isolated PR #112 worktree passed 106 files / 1,731
+  tests and built successfully: 98.79% statements, 94.88% branches, 99.03%
+  functions and 99.86% lines. The focused local Chromium run did not pass: CDP
+  screenshot capture timed out during boot and the offline network-panel
+  prerequisite failed. The exact-head hosted E2E passed; the local failure is
+  recorded as a harness limitation, not a pass.
+- Live GitHub state: only draft PR #96 remains open; issues #13/#16/#18/#19/#21
+  and #37 remain open; authenticated alert queries report zero open CodeQL,
+  Dependabot and secret-scanning alerts. Eight non-main branches remain
+  preserved with unique commits by graph comparison. Production still serves
+  `webos-v3.25.0`; no release/deployment was made. GitForge validation remains
+  unavailable; prior Wiki Home publication evidence exists, but the Wiki API
+  endpoint could not be queried in this refresh.
+- **Next:** continue the preserved-branch review and execute the #37 acceptance
+  matrix before taking on the remaining product
+  issues or considering a release.
+
+## 2026-12-14 — remediation follow-through: PRs #109–#111 and live-state refresh
+
+- Merged PR #111 (`530af518` → merge commit `aac0f86`) through the active
+  Safeguards ruleset after exact-head CI/E2E, CodeQL, Aegis semantic comparison,
+  screenshot review, and separate Standards and Spec reviews passed. It fixes
+  nested buttons and missing accessible labels in Files tiles, avoids blank
+  Recent Apps image sources, and wraps the Files toolbar based on app-window
+  width. The new E2E assertions verify non-overlapping toolbar controls. The
+  screenshot for the new-folder form showed readable controls and no overlap.
+- PRs #109 and #110, and documentation PR #108, were also merged through
+  protection in this continuation. Each exact-head CI/E2E and CodeQL passed;
+  post-merge CI/E2E and CodeQL passed for #109, #110 and #108. PR #110 resolved
+  two Aegis focus-indicator findings; PR #111 preserved the semantic Aegis
+  finding set at 1,475, with line-fingerprint movement reviewed rather than
+  hand-edited.
+- Current main is `aac0f86dc9a74c75ad95e8561a853ac0fade5213`. Its CodeQL run
+  49384611706 passed. CI run 49384611554 passed Aegis scan and pinned baseline
+  verification, Shellcheck, docs coverage, WCAG contrast, unit tests and build.
+  The initial E2E attempt failed the offline Notepad focus assertion after
+  36/37 phases; the hosted rerun passed all 37/37 phases on the same SHA. The
+  readiness assertion is being hardened in a test-only follow-up.
+- Refreshed authenticated GitHub state: one open draft PR (#96), six open issues
+  (#13, #16, #18, #19, #21, #37), and zero open CodeQL, Dependabot or
+  secret-scanning alerts. Safeguards remains active with strict required CI and
+  CodeQL checks and no bypass actors. Eight non-main branches remain; compare
+  data shows unique commits on each, so all are preserved for content review.
+- Production still responds HTTP 200 and serves `webos-v3.25.0`; no release or
+  deployment was made. GitForge authentication and API pipeline access remain
+  unavailable, so its run could not be validated. The local targeted E2E attempt
+  on PR #111 hit a Chrome DevTools screenshot timeout during browser startup;
+  the required exact-head and main E2E workflows on GitHub are the valid gate.
+- **Next:** complete the focused E2E assertion follow-up; continue branch-by-branch recovery,
+  then order remaining product work from issue #37's acceptance matrix. Only
+  consider release/deployment after the MVP acceptance criteria and credential
+  write scopes are verified. See the active remediation plan and current
+  [handoff index](../HANDOFF.md).
+
 ## 2026-11-30 — repository hygiene, Security/Quality and docs context graph plan
 
 - Audited GitHub issues, PRs, branch compares, default-branch and PR workflow runs/job logs, Aegis scanner findings and documentation structure.
