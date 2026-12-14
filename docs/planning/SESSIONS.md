@@ -1441,3 +1441,23 @@ registry-version tests passed after alignment. Updated the upstream adoption
 task and system plan; full CI, refreshed hosted checks, screenshot review and
 final parallel Standards/Spec review remain pending. No merge, release,
 deployment or issue/branch closure occurred.
+
+### 2026-12-14 — appearance mode and Omarchy parity
+
+Added persisted System/Light/Dark preference, a `prefers-color-scheme`
+listener, paired-preset resolution across persona changes, legacy-profile
+appearance inference, and System reset behavior. Added an Omarchy light
+palette and AAA contrast coverage. Test-first review found the coarse-pointer
+listener cleanup called `matchMedia` again instead of unsubscribing the exact
+`MediaQueryList`; the regression failed before the fix and passes after using
+the original query object.
+
+Focused state/UI/theme/docs suites passed (165 tests across nine files).
+`npm run ci` passed with 106 files / 1,726 tests and 98.79% statements, 94.90%
+branches, 99.03% functions, 99.86% lines; statement/branch coverage still miss
+the user's 99% goal. Aegis 0.6.7 scan passes at 1,477 findings; the generated
+baseline is semantically unchanged with zero moved fingerprints on its final
+check. The baseline was refreshed by the repository generator after source
+line shifts, not edited manually. Added E2E assertions/screenshots for Dark,
+Light and System modes; exact-head hosted CI/E2E and screenshot review are
+pending. Run fresh parallel Standards/Spec reviews before merge.

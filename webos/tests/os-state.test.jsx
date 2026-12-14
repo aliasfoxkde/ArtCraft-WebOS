@@ -428,6 +428,64 @@ describe('desktop groups + order', () => {
 });
 
 describe('theme + persona', () => {
+  it('follows OS color scheme in system mode and reacts to preference changes', () => {
+    let dark = true;
+    const listeners = new Set();
+    const original = window.matchMedia;
+    const meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.append(meta);
+    window.matchMedia = vi.fn((query) => ({
+      get matches() { return query === '(prefers-color-scheme: dark)' ? dark : false; },
+      addEventListener: (_name, fn) => listeners.add(fn),
+      removeEventListener: (_name, fn) => listeners.delete(fn),
+    }));
+    mount();
+    expect(cur.theme.mode).toBe('system');
+    expect(document.documentElement.style.getPropertyValue('--paper')).toBe(THEME_PRESETS['windows-11-dark'].paper);
+    expect(meta.content).toBe('#0b0e14');
+    dark = false;
+    act(() => listeners.forEach((fn) => fn({ matches: false })));
+    expect(document.documentElement.style.getPropertyValue('--paper')).toBe(THEME_PRESETS['windows-11'].paper);
+    expect(meta.content).toBe('#eef2f8');
+    expect(cur.theme.mode).toBe('system');
+    meta.remove();
+    window.matchMedia = original;
+  });
+
+  it('supports explicit light and dark overrides across persona changes', () => {
+    const original = window.matchMedia;
+    let systemDark = false;
+    const systemListeners = new Set();
+    window.matchMedia = vi.fn((query) => ({
+      get matches() { return query === '(prefers-color-scheme: dark)' && systemDark; },
+      addEventListener: (_name, fn) => { if (query === '(prefers-color-scheme: dark)') systemListeners.add(fn); },
+      removeEventListener: (_name, fn) => systemListeners.delete(fn),
+    }));
+    mount();
+    act6((o) => o.setThemeMode('dark'));
+    expect(cur.theme.mode).toBe('dark');
+    expect(stored('theme').mode).toBe('dark');
+    const darkPreference = cur.theme;
+    act6((o) => o.setThemeMode('sepia'));
+    expect(cur.theme).toEqual(darkPreference);
+    expect(document.documentElement.style.getPropertyValue('--paper')).toBe(THEME_PRESETS['windows-11-dark'].paper);
+    systemDark = true;
+    act(() => systemListeners.forEach((fn) => fn({ matches: true })));
+    expect(document.documentElement.style.getPropertyValue('--paper')).toBe(THEME_PRESETS['windows-11-dark'].paper);
+    act6((o) => o.setPersona('mac'));
+    expect(cur.theme.mode).toBe('dark');
+    expect(document.documentElement.style.getPropertyValue('--paper')).toBe(THEME_PRESETS['macos-tahoe-dark'].paper);
+    systemDark = false;
+    act(() => systemListeners.forEach((fn) => fn({ matches: false })));
+    expect(document.documentElement.style.getPropertyValue('--paper')).toBe(THEME_PRESETS['macos-tahoe-dark'].paper);
+    act6((o) => o.setThemeMode('light'));
+    expect(document.documentElement.style.getPropertyValue('--paper')).toBe(THEME_PRESETS['macos-tahoe'].paper);
+    act6((o) => o.resetLook());
+    expect(cur.theme.mode).toBe('system');
+    window.matchMedia = original;
+  });
+
   it('setTheme merges and persists', () => {
     mount();
     act6((o) => o.setTheme({ accent: '#f87171' }));
@@ -452,7 +510,7 @@ describe('theme + persona', () => {
     mount();
     expect(cur.persona).toBe('kde');
     expect(document.body.dataset.persona).toBe('kde');
-    expect(cur.theme).toMatchObject({ preset: 'cobalt', accent: '#a78bfa' });
+    expect(cur.theme).toMatchObject({ preset: 'cobalt', accent: '#a78bfa', mode: 'dark' });
   });
 
   it('applying KDE stores its canonical persona and Breeze preset', () => {

@@ -203,9 +203,10 @@ screenshot review remain required before a replacement PR. GitForge remains
 blocked by missing auth and Cargo-only validation for this Node/Vite project.
 
 The requested 99% coverage goal remains unmet for statements and branches;
-the accepted Phase 5 actions above remain active. Current planning acceptance
-also leaves Omarchy light/dark parity, explicit System/Light/Dark preference
-behavior, complete WCAG workflow review, and hosted visual acceptance open.
+the accepted Phase 5 actions above remain active. The current theme slice now
+includes Omarchy light/dark parity and explicit System/Light/Dark preference
+behavior. Complete WCAG workflow review, all-persona visual acceptance, and
+hosted preview review remain open.
 
 ### 2026-12-14 continuation — FireCraft 0.4.0 live release drift
 

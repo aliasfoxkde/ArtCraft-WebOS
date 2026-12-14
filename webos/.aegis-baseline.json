@@ -12710,20 +12710,36 @@
       "stable_id": "aegis-1dff97fa63f81cd347df56da6b5d3dc559c3a9b827056564ec56092668db5ae4"
     },
     {
-      "pattern": "slop-em-dash",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
+      "pattern": "event-listener-leak",
+      "category": "performance",
+      "severity": "medium",
+      "confidence": "medium",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 37,
-        "column": 61
+        "line": 28,
+        "column": 32
       },
-      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
+      "description": "Event listener added without removeEventListener",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/state.jsx:37:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-2de42351d3ef7fffafb1cd9dd9f533466d61f010aa249372256163e2eda46361"
+      "fingerprint": "event-listener-leak:src/os/state.jsx:28:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
+      "stable_id": "aegis-e8726947ce2c729304f7a441e7e7a08b686ad2de205ca66fcbadc7aaeaa45bf1"
+    },
+    {
+      "pattern": "event-listener-leak",
+      "category": "performance",
+      "severity": "medium",
+      "confidence": "medium",
+      "location": {
+        "file": "src/os/state.jsx",
+        "line": 29,
+        "column": 10
+      },
+      "description": "Event listener added without removeEventListener",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "event-listener-leak:src/os/state.jsx:29:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
+      "stable_id": "aegis-2864e352f5e306b33e080621f0fa90ff938adcaa5446f5ce950cd90f9fc64eee"
     },
     {
       "pattern": "slop-em-dash",
@@ -12732,14 +12748,30 @@
       "confidence": "low",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 40,
+        "line": 45,
+        "column": 61
+      },
+      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "slop-em-dash:src/os/state.jsx:45:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-6281d49e261f3bb048d1eb106f9a7c4a9f9768020c3c06345f720cc5ad2cc5e3"
+    },
+    {
+      "pattern": "slop-em-dash",
+      "category": "ai-slop",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/os/state.jsx",
+        "line": 48,
         "column": 50
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/state.jsx:40:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-faa62696186e23f49685019e43a1d5799b2a1c57cf4b641b58f871a2247ff814"
+      "fingerprint": "slop-em-dash:src/os/state.jsx:48:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-c785f5d84a7459f5f38048e5430556f203c752f3f5f30aff812b13e4781136e3"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -12748,14 +12780,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 41,
+        "line": 49,
         "column": 61
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/os/state.jsx:41:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-1841f0b4349ea5dcdb1a846ff2226ae169c4160dc2aeba7e79bcf8e51e064272"
+      "fingerprint": "slop-ellipsis-character:src/os/state.jsx:49:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-3fcd3aed6ecfced5f1cbd889bd746560deee2cf80e6768930c8f9cc3848bbb41"
     },
     {
       "pattern": "slop-em-dash",
@@ -12764,14 +12796,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 57,
+        "line": 65,
         "column": 26
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/state.jsx:57:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-723cb5c2d2e26452567d90ef44a5299df2d7979e12218764a7f59b97ec0a5c24"
+      "fingerprint": "slop-em-dash:src/os/state.jsx:65:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-5f8f9d3367a3f369715707f23ddb2dc7803ec8cd1858b89264f187720534c225"
     },
     {
       "pattern": "slop-em-dash",
@@ -12780,14 +12812,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 69,
+        "line": 77,
         "column": 60
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/state.jsx:69:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-0225112e381d8c5e5e5f02db5b2acf904b84e3cc6fa905c30238c0f9d971e89b"
+      "fingerprint": "slop-em-dash:src/os/state.jsx:77:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-df91c68dd511604277914c0d28c5b22ec01876e7a49a07106f68dafe3ea156eb"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -12796,14 +12828,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 101,
+        "line": 109,
         "column": 9
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/state.jsx:101:63e7caea33582a33765280fba696f86637e111d24771b29c838689226809ed57",
-      "stable_id": "aegis-fd0f0923ca15ddae4a6e4abb5db4032cd950bb9f3a9559a3b3849f6373aa3cd9"
+      "fingerprint": "react-missing-key-prop:src/os/state.jsx:109:63e7caea33582a33765280fba696f86637e111d24771b29c838689226809ed57",
+      "stable_id": "aegis-12d896a05149afa9ff220b0d19d3448618bbce12a03e74ae6c420402c43b3446"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -12812,30 +12844,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 141,
+        "line": 149,
         "column": 37
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/state.jsx:141:a517fd64b290ef78167f89ce116e05d63471586995a3014a256b08b88c0269ad",
-      "stable_id": "aegis-014578752c695693dc847180780415bc96d843d476525d5c48dff50d615b700e"
-    },
-    {
-      "pattern": "react-missing-key-prop",
-      "category": "frameworks",
-      "severity": "low",
-      "confidence": "high",
-      "location": {
-        "file": "src/os/state.jsx",
-        "line": 145,
-        "column": 32
-      },
-      "description": "React map without key prop detected.",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/state.jsx:145:a517fd64b290ef78167f89ce116e05d63471586995a3014a256b08b88c0269ad",
-      "stable_id": "aegis-a01bf4a9d101f50ccf67c307c593d2874dd68b6613cdbf716ed9ce2cd258c4d0"
+      "fingerprint": "react-missing-key-prop:src/os/state.jsx:149:a517fd64b290ef78167f89ce116e05d63471586995a3014a256b08b88c0269ad",
+      "stable_id": "aegis-24bbea31d69fe4abaa29bdc8626de3e33327edc62a2113db0509d28dc81c8b3c"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -12845,77 +12861,13 @@
       "location": {
         "file": "src/os/state.jsx",
         "line": 153,
-        "column": 75
+        "column": 32
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/state.jsx:153:97a0ddb6091a518250fbb652c1ffc1a4eaa59ba430eb6ad32c9bd70d0c4192e0",
-      "stable_id": "aegis-53a7c471de283dcb0b61292f1714ab236626321d69328dd9337dbad756414ea4"
-    },
-    {
-      "pattern": "slop-ellipsis-character",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/os/state.jsx",
-        "line": 159,
-        "column": 83
-      },
-      "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/os/state.jsx:159:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-31a86be94db4bc4f1bb11163b3d1ecd818c0bba5822d3b3d1b3edbce9efd3210"
-    },
-    {
-      "pattern": "slop-em-dash",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/os/state.jsx",
-        "line": 195,
-        "column": 16
-      },
-      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/state.jsx:195:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-004b6e7693a353b68a80ea6512076815902af72502f4d1f22b21756faf7548b1"
-    },
-    {
-      "pattern": "slop-em-dash",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/os/state.jsx",
-        "line": 203,
-        "column": 32
-      },
-      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/state.jsx:203:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-cb723be29615c128d97e6469fa8730e5fdac7209adc99c997ea2f452417780af"
-    },
-    {
-      "pattern": "slop-ellipsis-character",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/os/state.jsx",
-        "line": 208,
-        "column": 68
-      },
-      "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/os/state.jsx:208:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-f7d3aa0a30b25f7a89aba8d40b6f0b34f2982f680fbdb9974199edfa32e06c33"
+      "fingerprint": "react-missing-key-prop:src/os/state.jsx:153:a517fd64b290ef78167f89ce116e05d63471586995a3014a256b08b88c0269ad",
+      "stable_id": "aegis-5b5c54815a8b84ed2f95ff836b436c02af66681fb3b3709d13ea058f00a6ddea"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -12924,30 +12876,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 220,
-        "column": 35
+        "line": 170,
+        "column": 75
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/state.jsx:220:8d6053b48dbeeea8111ff122f8bd7a5abe90f1447200bc001da0c7c76767472d",
-      "stable_id": "aegis-15e12155c8777ae55e0c2585a76243823cdaf92c668a535c67287a3b31726ba0"
-    },
-    {
-      "pattern": "slop-em-dash",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/os/state.jsx",
-        "line": 226,
-        "column": 48
-      },
-      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/state.jsx:226:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-c2e0a10375b25adab617fb33bb12566f863acac48d4dc309d693129a01990d5e"
+      "fingerprint": "react-missing-key-prop:src/os/state.jsx:170:97a0ddb6091a518250fbb652c1ffc1a4eaa59ba430eb6ad32c9bd70d0c4192e0",
+      "stable_id": "aegis-407118ec6464f1b30a0f3b3770f9383d0a1dcc315f8b97257eaf509b696ffa0a"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -12956,14 +12892,110 @@
       "confidence": "low",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 227,
+        "line": 176,
+        "column": 83
+      },
+      "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "slop-ellipsis-character:src/os/state.jsx:176:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-0bc79442377a43ff64bff5c818ed57665469ee9947d91f6549e6f9c734a7f903"
+    },
+    {
+      "pattern": "slop-em-dash",
+      "category": "ai-slop",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/os/state.jsx",
+        "line": 213,
+        "column": 16
+      },
+      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "slop-em-dash:src/os/state.jsx:213:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-29f273ffc88c5a981afe149e87d4583045bdc716708fa130dccd596e988c87b1"
+    },
+    {
+      "pattern": "slop-em-dash",
+      "category": "ai-slop",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/os/state.jsx",
+        "line": 221,
+        "column": 32
+      },
+      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "slop-em-dash:src/os/state.jsx:221:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-5cc7dd5120421dff451f145db117fcb6440689972aba0d069165d1b39b7f22cc"
+    },
+    {
+      "pattern": "slop-ellipsis-character",
+      "category": "ai-slop",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/os/state.jsx",
+        "line": 226,
+        "column": 68
+      },
+      "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "slop-ellipsis-character:src/os/state.jsx:226:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-aa2d36c584aaa7e5dd359f3786f42296910a2faa87a52e6bba7d8c18c3e37e2c"
+    },
+    {
+      "pattern": "react-missing-key-prop",
+      "category": "frameworks",
+      "severity": "low",
+      "confidence": "high",
+      "location": {
+        "file": "src/os/state.jsx",
+        "line": 238,
+        "column": 35
+      },
+      "description": "React map without key prop detected.",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "react-missing-key-prop:src/os/state.jsx:238:8d6053b48dbeeea8111ff122f8bd7a5abe90f1447200bc001da0c7c76767472d",
+      "stable_id": "aegis-14c000d43d2dba63d7d072a395e58338a59db4ae0c922ad8315d6eb61c3b743d"
+    },
+    {
+      "pattern": "slop-em-dash",
+      "category": "ai-slop",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/os/state.jsx",
+        "line": 244,
+        "column": 48
+      },
+      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "slop-em-dash:src/os/state.jsx:244:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-7b623cf857d6f7f23ae68b9a7da83371d40c33fddaf7f0df5d933cf671c79217"
+    },
+    {
+      "pattern": "slop-ellipsis-character",
+      "category": "ai-slop",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/os/state.jsx",
+        "line": 245,
         "column": 58
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/os/state.jsx:227:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-93593e00d903a10012d7db71a2be602271506c26684b97c62786ca38d054181b"
+      "fingerprint": "slop-ellipsis-character:src/os/state.jsx:245:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-2523bab19350d52cfcff5da2144587220d6c75c0088e958c88a1f95b65543c5c"
     },
     {
       "pattern": "excess-line-length",
@@ -12972,14 +13004,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 234,
+        "line": 252,
         "column": 1
       },
       "description": "Excessively long line detected (>200 characters)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "excess-line-length:src/os/state.jsx:234:4530936163bea2b21facf8b48c6abea4b9982be732b31221da9db858ce876ad6",
-      "stable_id": "aegis-7afd706205d1bf22b984751974d5ca279546b692896c14841b16ed10437b1007"
+      "fingerprint": "excess-line-length:src/os/state.jsx:252:4530936163bea2b21facf8b48c6abea4b9982be732b31221da9db858ce876ad6",
+      "stable_id": "aegis-9c2283c6d1ac133122d700e84130dd0674bd599b0d9d903cc4d8e9623e8b1a6e"
     },
     {
       "pattern": "magic-number",
@@ -12988,14 +13020,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 244,
+        "line": 262,
         "column": 41
       },
       "description": "Magic number detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "magic-number:src/os/state.jsx:244:829f00a11ddfdebb51b67a913981eddb7937c3f8f01f4140415a24ff1cc29609",
-      "stable_id": "aegis-c5349e254d7ac4b829ef4ccd0e1781556531e4cecafb27fe620884a855b140db"
+      "fingerprint": "magic-number:src/os/state.jsx:262:829f00a11ddfdebb51b67a913981eddb7937c3f8f01f4140415a24ff1cc29609",
+      "stable_id": "aegis-40f68a0d028d6443faadd38d9835ddcc1d753c1ee8b6a17369438422571556b3"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -13004,14 +13036,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 284,
+        "line": 302,
         "column": 31
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/state.jsx:284:8d6053b48dbeeea8111ff122f8bd7a5abe90f1447200bc001da0c7c76767472d",
-      "stable_id": "aegis-7c1a09fbf165b3e0d54f9eb873fa4fed9f448c55ef50a8054cb69efd964f4701"
+      "fingerprint": "react-missing-key-prop:src/os/state.jsx:302:8d6053b48dbeeea8111ff122f8bd7a5abe90f1447200bc001da0c7c76767472d",
+      "stable_id": "aegis-22f1b433c747f37bbbeceb5c78c84a5c0afa691e8b51e37a46a1a8554ad75199"
     },
     {
       "pattern": "slop-em-dash",
@@ -13020,14 +13052,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 289,
+        "line": 307,
         "column": 25
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/state.jsx:289:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-edad1d558a3a0d02fee9cf9abdc9127cb46909a6995de60c658d4ec043d7b328"
+      "fingerprint": "slop-em-dash:src/os/state.jsx:307:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-e1ef8f29c5ad48021c6fa028f3ef5954b63c23753d1c35769a3b7af8f6de2391"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -13036,14 +13068,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 293,
+        "line": 311,
         "column": 48
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/state.jsx:293:8d6053b48dbeeea8111ff122f8bd7a5abe90f1447200bc001da0c7c76767472d",
-      "stable_id": "aegis-53b14b4edf6583948afd3895f9a84c34e6ec3d9db229abf90135db293af49a5b"
+      "fingerprint": "react-missing-key-prop:src/os/state.jsx:311:8d6053b48dbeeea8111ff122f8bd7a5abe90f1447200bc001da0c7c76767472d",
+      "stable_id": "aegis-1d3aa48c4b71d2f5e3fb6a8d2355edabff6ef08d3ec47b14f05f9ed7ff676bfc"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -13052,14 +13084,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 300,
+        "line": 318,
         "column": 48
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/state.jsx:300:8d6053b48dbeeea8111ff122f8bd7a5abe90f1447200bc001da0c7c76767472d",
-      "stable_id": "aegis-7bd1963414e7abfca8b4fddd2e24e6624c62f3867add32ed3bfa69ee1b05cf09"
+      "fingerprint": "react-missing-key-prop:src/os/state.jsx:318:8d6053b48dbeeea8111ff122f8bd7a5abe90f1447200bc001da0c7c76767472d",
+      "stable_id": "aegis-6ff684c5a709c4073d722bdd03c88093443443ab7464aef437d9f9337db2a2d9"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -13068,14 +13100,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 328,
+        "line": 346,
         "column": 31
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/state.jsx:328:8d6053b48dbeeea8111ff122f8bd7a5abe90f1447200bc001da0c7c76767472d",
-      "stable_id": "aegis-346aab8a619ba65cf3ea8bb6035c5ccdc9e443a2225acf15ae4484e199c6d422"
+      "fingerprint": "react-missing-key-prop:src/os/state.jsx:346:8d6053b48dbeeea8111ff122f8bd7a5abe90f1447200bc001da0c7c76767472d",
+      "stable_id": "aegis-0b64f9fa5679bf31efff440574450168cad75d7c3ce509d8f341049cb89b433d"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -13084,14 +13116,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 352,
+        "line": 370,
         "column": 53
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/os/state.jsx:352:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-fc3d626743f95601e19603e07291dc586d9b28335bb1910c5ae362c922cea202"
+      "fingerprint": "slop-ellipsis-character:src/os/state.jsx:370:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-fa3863751f4987666466a16f29f1d905a8489d719b072eb87d9d2d917ca382a8"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -13100,14 +13132,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 359,
+        "line": 377,
         "column": 38
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/state.jsx:359:87d189e26979c633b476dbbff85d19106a07d6686bcdaa51d45262e5a281db5c",
-      "stable_id": "aegis-4693fbdb933f74cc0c8daa85f9d08436c867cd783db4c120c2854c339969bae0"
+      "fingerprint": "react-missing-key-prop:src/os/state.jsx:377:87d189e26979c633b476dbbff85d19106a07d6686bcdaa51d45262e5a281db5c",
+      "stable_id": "aegis-a969612f8e3fb84af56a7f246829fb9a2a6b4f14214e967a039ce12c13ca6b64"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -13116,14 +13148,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 387,
+        "line": 405,
         "column": 34
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/state.jsx:387:63e7caea33582a33765280fba696f86637e111d24771b29c838689226809ed57",
-      "stable_id": "aegis-fcab39872d4a7c1badf27579a3b3914515d1fb283b256f19042c3360ab8d8082"
+      "fingerprint": "react-missing-key-prop:src/os/state.jsx:405:63e7caea33582a33765280fba696f86637e111d24771b29c838689226809ed57",
+      "stable_id": "aegis-72fa540e54d24b58cd61a22e0d2f7e47619bd56e52f0c0ab3f2dc6b1c29ecab0"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -13132,14 +13164,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 397,
+        "line": 415,
         "column": 34
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/state.jsx:397:365f0f3fa985b9b323191cbfc8f36d6e19ea6d8b3e48c7ec9158896e56e53b37",
-      "stable_id": "aegis-4926cd99e291b0bc775371acaea50791839ced3dec0b5e3540371bd4be5bc097"
+      "fingerprint": "react-missing-key-prop:src/os/state.jsx:415:365f0f3fa985b9b323191cbfc8f36d6e19ea6d8b3e48c7ec9158896e56e53b37",
+      "stable_id": "aegis-45cf10abacb078b0c14c04f7e2dab0c37f177c6421bd20463a8f691c8aeb1150"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -13148,14 +13180,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 403,
+        "line": 421,
         "column": 34
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/state.jsx:403:63e7caea33582a33765280fba696f86637e111d24771b29c838689226809ed57",
-      "stable_id": "aegis-0b6e6744b65a641d9643777fd478482113bbbc7a1df707b259ac88b3f6532f52"
+      "fingerprint": "react-missing-key-prop:src/os/state.jsx:421:63e7caea33582a33765280fba696f86637e111d24771b29c838689226809ed57",
+      "stable_id": "aegis-69dce7fcec980a9ca8e265f3a88cb3f4794e87de9911684abfac669551fa6d5a"
     },
     {
       "pattern": "slop-em-dash",
@@ -13164,46 +13196,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 434,
+        "line": 463,
         "column": 39
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/state.jsx:434:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-51731d1f6e9b3107f9b669ba2f1d63dbc8ad7f4f6f9b38402a8c877aab7e6885"
-    },
-    {
-      "pattern": "event-listener-leak",
-      "category": "performance",
-      "severity": "medium",
-      "confidence": "medium",
-      "location": {
-        "file": "src/os/state.jsx",
-        "line": 658,
-        "column": 12
-      },
-      "description": "Event listener added without removeEventListener",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "event-listener-leak:src/os/state.jsx:658:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
-      "stable_id": "aegis-3a43b82851d58f8a4a0f6fcd44b07f4f651e6d610827882d28226ee921c473cc"
-    },
-    {
-      "pattern": "event-listener-leak",
-      "category": "performance",
-      "severity": "medium",
-      "confidence": "medium",
-      "location": {
-        "file": "src/os/state.jsx",
-        "line": 659,
-        "column": 45
-      },
-      "description": "Event listener added without removeEventListener",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "event-listener-leak:src/os/state.jsx:659:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
-      "stable_id": "aegis-651b2de710942db3cf6256dd49399b489a2fdf06f7fcb98986f508b8501164d1"
+      "fingerprint": "slop-em-dash:src/os/state.jsx:463:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-03539dc86f406d416b2375850cb151d4966b867754b366116dfe50401e7f40e7"
     },
     {
       "pattern": "slop-em-dash",
@@ -13212,14 +13212,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 682,
+        "line": 724,
         "column": 41
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/state.jsx:682:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-1549ff7403a1ca657a927bdd6f39cace1845618e07e4bc656c4c95dfae7dd5ba"
+      "fingerprint": "slop-em-dash:src/os/state.jsx:724:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-adc944affbba0578a1351f7dccd502939a34f2779bdb1831c8b3624147e61490"
     },
     {
       "pattern": "double-negation",
@@ -13228,14 +13228,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 711,
+        "line": 753,
         "column": 55
       },
       "description": "Double negation (!!) detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "double-negation:src/os/state.jsx:711:0bda6c3c3b8b4d7a681fdf6381c24db079fd52a36378e84ba04b19c4ef4abb64",
-      "stable_id": "aegis-076a75d43c5247c0b1f17540e0c6f8e3b5ae20f786c400dbc7ecef282acb573b"
+      "fingerprint": "double-negation:src/os/state.jsx:753:0bda6c3c3b8b4d7a681fdf6381c24db079fd52a36378e84ba04b19c4ef4abb64",
+      "stable_id": "aegis-2f51aa4c052425d317ae2f2e4f35be67a97264f5ecfc34a977ddf7cf3c4d72ca"
     },
     {
       "pattern": "event-listener-leak",
@@ -13244,14 +13244,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 729,
+        "line": 771,
         "column": 14
       },
       "description": "Event listener added without removeEventListener",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "event-listener-leak:src/os/state.jsx:729:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
-      "stable_id": "aegis-70e22d33610518491b4c4bd121c0a593ab10977752c5567e2e2a9da2f2ea160c"
+      "fingerprint": "event-listener-leak:src/os/state.jsx:771:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
+      "stable_id": "aegis-84952af5c518565616d8536248f6db8e08a5ba9432b767064cc4d588463a77d4"
     },
     {
       "pattern": "generic-variable-names",
@@ -13260,14 +13260,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/state.jsx",
-        "line": 733,
+        "line": 775,
         "column": 3
       },
       "description": "Generic variable names detected (common in AI code)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "generic-variable-names:src/os/state.jsx:733:ce563c719f84aaeeb13b5bcb9ed82f7d8f3a4ae4d83b3f826d230afdc7fd8ed8",
-      "stable_id": "aegis-9fbeeda029496b52061e503b058df5cc8049b3823a2bcb64460ba86a05f364a5"
+      "fingerprint": "generic-variable-names:src/os/state.jsx:775:ce563c719f84aaeeb13b5bcb9ed82f7d8f3a4ae4d83b3f826d230afdc7fd8ed8",
+      "stable_id": "aegis-b85e28cbe91dd6677061afd6b4068ea69df94828927e055042d49c053fb00b77"
     },
     {
       "pattern": "slop-em-dash",
@@ -13613,14 +13613,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/themes.js",
-        "line": 282,
+        "line": 286,
         "column": 1
       },
       "description": "Excessively long line detected (>200 characters)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "excess-line-length:src/os/themes.js:282:44ff37ecd8a9aec91cf5fd20beec8b6bde10d12dfa1b4a7127ae84655d96f47d",
-      "stable_id": "aegis-57b7ce4d1e3cb6eb05eb7551bae7ac33e5363a4cde333d2b66022b39c36e5cc8"
+      "fingerprint": "excess-line-length:src/os/themes.js:286:44ff37ecd8a9aec91cf5fd20beec8b6bde10d12dfa1b4a7127ae84655d96f47d",
+      "stable_id": "aegis-cc93cfd4b1a4282c93a32507c36813515309f34297d91d89b6ad28671c1f1021"
     },
     {
       "pattern": "interpretability-tool",
@@ -13629,14 +13629,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/themes.js",
-        "line": 288,
+        "line": 309,
         "column": 4
       },
       "description": "Interpretability tool reference detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "interpretability-tool:src/os/themes.js:288:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
-      "stable_id": "aegis-b55971f6f57aacdc256b1f8743971fac2c2a652f21c5af6c6addefd96fd01896"
+      "fingerprint": "interpretability-tool:src/os/themes.js:309:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
+      "stable_id": "aegis-4ed9fdfdcece0132280c52eb11c9ff00f73edde60d10375f38c3f68d04079b96"
     },
     {
       "pattern": "slop-em-dash",
@@ -13645,14 +13645,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/themes.js",
-        "line": 290,
+        "line": 311,
         "column": 48
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/themes.js:290:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-7987cfaec2ad3547750f925d0dd26cb239ab096817dda143050e79228ab7fb59"
+      "fingerprint": "slop-em-dash:src/os/themes.js:311:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-613349eadd980139b3803028f2617c2bad9347b7be1f1004ef23a5515821f95b"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -13661,14 +13661,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/themes.js",
-        "line": 345,
+        "line": 366,
         "column": 62
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/os/themes.js:345:6bcceb2c21c37c14554b7da1cfda4bb02a73e735b06b13302e9b9313b6ed6372",
-      "stable_id": "aegis-4db4c03883111e10e86919d133aac3099b7225fcf06f9a9c85ac83858850186d"
+      "fingerprint": "react-missing-key-prop:src/os/themes.js:366:6bcceb2c21c37c14554b7da1cfda4bb02a73e735b06b13302e9b9313b6ed6372",
+      "stable_id": "aegis-2ce31979a7963a9df5335eea0afdb20336807c68712b2f363832c2662af10120"
     },
     {
       "pattern": "slop-em-dash",
@@ -13677,14 +13677,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/themes.js",
-        "line": 353,
+        "line": 374,
         "column": 41
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/themes.js:353:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-45318b73d1a49e31d3a69c1fce2468393d4c9042b69f3e4f9a187079d0b4e5ac"
+      "fingerprint": "slop-em-dash:src/os/themes.js:374:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-b93e8db828c221bd3a58d7c5b4bd3cd2b5177c4ded173577b58b2d8e71c1b8fa"
     },
     {
       "pattern": "role-play-override",
@@ -13693,14 +13693,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/os/themes.js",
-        "line": 353,
+        "line": 374,
         "column": 55
       },
       "description": "Role-play override attempt detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "role-play-override:src/os/themes.js:353:9bfe40692ba8f6332a971d07d7989de79d04ac8fc6d703d41b3968870ae386f9",
-      "stable_id": "aegis-feab41402aa7d0fddb84f14545cc4ca8d1f92c0b459e5f8142abfa6a8cfefa37"
+      "fingerprint": "role-play-override:src/os/themes.js:374:9bfe40692ba8f6332a971d07d7989de79d04ac8fc6d703d41b3968870ae386f9",
+      "stable_id": "aegis-946d3bf2a7fef4aecfd51821b06f996079d2fcb49cce6407cd41034418df6e96"
     },
     {
       "pattern": "slop-em-dash",
@@ -19209,10 +19209,10 @@
         "line": 1,
         "column": 0
       },
-      "description": "At 1102 lines this file is 4.5 standard deviations above the 68 .jsx mean of 176. Size outliers are where generated dumps and unsplit modules accumulate.",
+      "description": "At 1114 lines this file is 4.5 standard deviations above the 68 .jsx mean of 177. Size outliers are where generated dumps and unsplit modules accumulate.",
       "tags": [],
       "kind": "statistical",
-      "fingerprint": "file-size-outlier:src/shell/settings/Appearance.jsx:1:c885ed142322df4574eb5aba86cc8a8fd89658161e034605df4c151ab4662f98",
+      "fingerprint": "file-size-outlier:src/shell/settings/Appearance.jsx:1:21954e156091b4257aa23692941a0ac3fd0c257b9247fbde12c225c917b46c57",
       "stable_id": "aegis-8fa0244ced9f74836b09ee40dbb0e0ad1072142f3b1f9f0726b253d85500a62f"
     },
     {
@@ -19740,14 +19740,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 289,
+        "line": 301,
         "column": 41
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:289:2284a553e7e135b38664e781ac1109f5510f280ed58a2bbb002f015aad272347",
-      "stable_id": "aegis-c353d4febb5b0f6eade077ef78b87fef51ed674590a82441f379830be79fa4d8"
+      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:301:2284a553e7e135b38664e781ac1109f5510f280ed58a2bbb002f015aad272347",
+      "stable_id": "aegis-6ac01f37962be3cf6f412a2afce59f05ae2f939045cdcc8feba17a17f2e252dc"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -19756,14 +19756,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 309,
+        "line": 321,
         "column": 33
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:309:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
-      "stable_id": "aegis-3f1dd45b1df7dbe266649fc80ff61b87367e0a13a5cc0687fe34d2eeb98a9ade"
+      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:321:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
+      "stable_id": "aegis-8b17e52b76cf5dc52d03d1bcda0479221d0095d38439e00ae4d9d9b0064b9373"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -19772,14 +19772,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 309,
+        "line": 321,
         "column": 45
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:309:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
-      "stable_id": "aegis-0c838ca51b2b11568d92b3092e3cf26c8614fd58f1af1ec3bb359c12fdcad25b"
+      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:321:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
+      "stable_id": "aegis-0f7f87050f72a220bc1c0a66eaf69164843c5179da4e69a9655ad470b322cd4a"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -19788,14 +19788,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 320,
+        "line": 332,
         "column": 32
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:320:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
-      "stable_id": "aegis-66f8a4d26c693547a83d347d2e3ebcbdefe0d182633068a0ff4a50e632b0cdfd"
+      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:332:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
+      "stable_id": "aegis-b2b6f02a6821ab0493795d570d4ee949ef33ac040bebcf79b8059401e9445085"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -19804,14 +19804,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 320,
+        "line": 332,
         "column": 44
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:320:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
-      "stable_id": "aegis-9307f151f832311c2e0c4755af97de495bed85c7b00560d3280817e159962d88"
+      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:332:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
+      "stable_id": "aegis-ddf1ea319940132461793c1936dbcecc1a3a558c14a753320be099330298e316"
     },
     {
       "pattern": "autocomplete-missing",
@@ -19820,15 +19820,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 344,
+        "line": 356,
         "column": 17
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:344:4c066d65706954f6ae7566644ab2590f7c13c861aa3016e3db7e5d1445932961",
-      "stable_id": "aegis-04002e7bcf6b15e5cc4d5a4c745427fec81c99edde2b3839f6641b6da13b895d"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:356:4c066d65706954f6ae7566644ab2590f7c13c861aa3016e3db7e5d1445932961",
+      "stable_id": "aegis-7c3029a67402b01231e791cb6533d35a40168b3710542f970d1afca96e4c6a9d"
     },
     {
       "pattern": "missing-form-label",
@@ -19837,15 +19837,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 344,
+        "line": 356,
         "column": 17
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:344:4c066d65706954f6ae7566644ab2590f7c13c861aa3016e3db7e5d1445932961",
-      "stable_id": "aegis-e0fdc53f3c9efbd8ad803b5a6d22051663352c72af4d42820e4fb6a01f724686"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:356:4c066d65706954f6ae7566644ab2590f7c13c861aa3016e3db7e5d1445932961",
+      "stable_id": "aegis-f657df13baaf70efc1ef53a7bef19e32439fcd3280e9eba788c996eac5a7d4a7"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -19854,14 +19854,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 350,
+        "line": 362,
         "column": 139
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:350:e213b0b4a53974f5715735d68ca6d4a11b6c46c58419eebe0094033f741d1c45",
-      "stable_id": "aegis-2bbd42eaabb4ebec96df1fa235f588b0e6979c8706222c10125fe58acba9db87"
+      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:362:e213b0b4a53974f5715735d68ca6d4a11b6c46c58419eebe0094033f741d1c45",
+      "stable_id": "aegis-5ba15c289c29f0629192c974df7e4805cbda45188c2166020e973d13c1e39207"
     },
     {
       "pattern": "autocomplete-missing",
@@ -19870,15 +19870,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 353,
+        "line": 365,
         "column": 19
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:353:184a995459f391bad7a829c0fe7e825d1b590c9804312cffa3f9b01fffbabfbf",
-      "stable_id": "aegis-1a45da56b229f89a2c1c009fd9ca233992b69289df114f7b9237769ad3d3b72e"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:365:184a995459f391bad7a829c0fe7e825d1b590c9804312cffa3f9b01fffbabfbf",
+      "stable_id": "aegis-8fbfb97f938f03307050953bc2cc1810c41d577f2ecda39e58cd9b0c3aa36c5d"
     },
     {
       "pattern": "missing-form-label",
@@ -19887,15 +19887,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 353,
+        "line": 365,
         "column": 19
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:353:184a995459f391bad7a829c0fe7e825d1b590c9804312cffa3f9b01fffbabfbf",
-      "stable_id": "aegis-3e444dd01ff486ad0a9a0bc8c5a64f8c74a5a3647cb943feb72e03ecefcdf6a5"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:365:184a995459f391bad7a829c0fe7e825d1b590c9804312cffa3f9b01fffbabfbf",
+      "stable_id": "aegis-02ccb8f7796efd597fd1e520731389d591ee2ed3bb5ac036dbd34a3e8c361320"
     },
     {
       "pattern": "autocomplete-missing",
@@ -19904,15 +19904,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 363,
+        "line": 375,
         "column": 17
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:363:6940ce02d3e3be660aa5172c5c82028f799161761530ad2badb07e280752d0e6",
-      "stable_id": "aegis-e7561565b9c59b7462d435059c09981245342b3793303711ebd12cc9f09e22c6"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:375:6940ce02d3e3be660aa5172c5c82028f799161761530ad2badb07e280752d0e6",
+      "stable_id": "aegis-2cb65c99c24607de25bb1033aff3cbdd985168a63e6c98f109a0f69601d9e582"
     },
     {
       "pattern": "missing-form-label",
@@ -19921,15 +19921,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 363,
+        "line": 375,
         "column": 17
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:363:6940ce02d3e3be660aa5172c5c82028f799161761530ad2badb07e280752d0e6",
-      "stable_id": "aegis-fc62db62c0e36bc2f7f8df0c0924028c8fea07b082ad38ccc2f4f855afc74612"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:375:6940ce02d3e3be660aa5172c5c82028f799161761530ad2badb07e280752d0e6",
+      "stable_id": "aegis-48cad4d5d013bf8d02cac5d61b7e07a4b1b5f228cf9348aa7e82b91cd2d38ae5"
     },
     {
       "pattern": "autocomplete-missing",
@@ -19938,15 +19938,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 372,
+        "line": 384,
         "column": 17
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:372:4ef82b7e6ce1d01955dda1e394f8a990c775a81ee40f283184548dbf905961c7",
-      "stable_id": "aegis-8f948905b761c8347b7c639b033311c2e9991c22ee8599760fa47997a90d8dea"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:384:4ef82b7e6ce1d01955dda1e394f8a990c775a81ee40f283184548dbf905961c7",
+      "stable_id": "aegis-70d5f154a62a3b7ac6f498b8750ed3243d0e509f289b9f386b599d575923509d"
     },
     {
       "pattern": "missing-form-label",
@@ -19955,15 +19955,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 372,
+        "line": 384,
         "column": 17
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:372:4ef82b7e6ce1d01955dda1e394f8a990c775a81ee40f283184548dbf905961c7",
-      "stable_id": "aegis-1f2f87415d12472be17606bbe68d74d3becb1a99774dc191e8e2d3cde21005c3"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:384:4ef82b7e6ce1d01955dda1e394f8a990c775a81ee40f283184548dbf905961c7",
+      "stable_id": "aegis-5dc75137adcbc3cb988fb9ef250777445dcef1fa43aa3ac2908daebb8e242833"
     },
     {
       "pattern": "autocomplete-missing",
@@ -19972,15 +19972,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 381,
+        "line": 393,
         "column": 17
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:381:f1990e84faac9b8c234e77cb91bb4453d4fe9e5cbcf98e63bf8f2bece33add7a",
-      "stable_id": "aegis-0245afe64bb73dc693e1aaa76825fddb4f8bbee52c88b9d6012abb22b8307c17"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:393:f1990e84faac9b8c234e77cb91bb4453d4fe9e5cbcf98e63bf8f2bece33add7a",
+      "stable_id": "aegis-bc9135614a1143eca6d4d7b3a45b0e3d9204995d72399547d4f42df055172c2f"
     },
     {
       "pattern": "missing-form-label",
@@ -19989,15 +19989,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 381,
+        "line": 393,
         "column": 17
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:381:f1990e84faac9b8c234e77cb91bb4453d4fe9e5cbcf98e63bf8f2bece33add7a",
-      "stable_id": "aegis-930f2e523bc94242c781a82f072e4995ffccd2ff80f9166651f9a0dcc93e2dda"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:393:f1990e84faac9b8c234e77cb91bb4453d4fe9e5cbcf98e63bf8f2bece33add7a",
+      "stable_id": "aegis-8376b3c24a36aa5d258cf7fcc8b32b24fdbb0f367f4acc676f5525a4a8ae4fb8"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20006,15 +20006,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 390,
+        "line": 402,
         "column": 17
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:390:adc68f2c46bed9e161ce80eb55ebdd7b3dda437ec13ee01a51d5e1bbf88b3c3b",
-      "stable_id": "aegis-9f7b18d4adacf7a2e0665e87a9dd4c94c8b68f9cf0c77a749bc0d6ce60c90a2b"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:402:adc68f2c46bed9e161ce80eb55ebdd7b3dda437ec13ee01a51d5e1bbf88b3c3b",
+      "stable_id": "aegis-af9f8d3b9561cad37016c6ff07bd62cb242dbaed932d3441550b0170fac41473"
     },
     {
       "pattern": "missing-form-label",
@@ -20023,15 +20023,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 390,
+        "line": 402,
         "column": 17
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:390:adc68f2c46bed9e161ce80eb55ebdd7b3dda437ec13ee01a51d5e1bbf88b3c3b",
-      "stable_id": "aegis-ab604ecde45b08aafdc4c6e0c21954865e53621de7a54a59f5ae0802c80ed2a1"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:402:adc68f2c46bed9e161ce80eb55ebdd7b3dda437ec13ee01a51d5e1bbf88b3c3b",
+      "stable_id": "aegis-9b47c1c0f60df47a2d896d72ecb50086b5cbc23e1034d5b2dacdf9d6f83713ee"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -20040,14 +20040,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 410,
+        "line": 422,
         "column": 167
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:410:c4e03323077863c5614e943ac063084b22d343955d77f7f1568f7f00db6eb7c1",
-      "stable_id": "aegis-826cc6fd1b042c63b92acb003ce03cebb3ff2a7d2f013f5f4f894486bd9dee2d"
+      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:422:c4e03323077863c5614e943ac063084b22d343955d77f7f1568f7f00db6eb7c1",
+      "stable_id": "aegis-0ef3acd852f86ae01326dfb1a40cd77405e0d5d1dd35f26e6091e46b5eb30308"
     },
     {
       "pattern": "slop-em-dash",
@@ -20056,14 +20056,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 414,
+        "line": 426,
         "column": 47
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/settings/Appearance.jsx:414:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-9671b8230e66c78a4070af626d21b5f5774b2ea0329642f4abe427315654a2fa"
+      "fingerprint": "slop-em-dash:src/shell/settings/Appearance.jsx:426:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-d76094bf470ea2c0e1cadf56b1448bf216c35ba3e0e00ec555bc797c9273d443"
     },
     {
       "pattern": "finance-tofixed-currency",
@@ -20072,15 +20072,15 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 416,
+        "line": 428,
         "column": 35
       },
       "description": "toFixed used for currency rounding; binary rounding still applies beneath the formatting",
       "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "finance-tofixed-currency:src/shell/settings/Appearance.jsx:416:afb190aa3c1e064746abc1fbddb111141da758f4be3acc72ca2ee4924222afaa",
-      "stable_id": "aegis-d2e65e5f90bb89ea60c06048dd3149f4db17bcb67efe6969aaf1d6b8ba2da7d4"
+      "fingerprint": "finance-tofixed-currency:src/shell/settings/Appearance.jsx:428:afb190aa3c1e064746abc1fbddb111141da758f4be3acc72ca2ee4924222afaa",
+      "stable_id": "aegis-21ee50b6abe9fa61a9aec0b4caf56fb37f98d0bd6571ba608e090a7483b38a20"
     },
     {
       "pattern": "slop-em-dash",
@@ -20089,14 +20089,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 438,
+        "line": 450,
         "column": 69
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/settings/Appearance.jsx:438:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-1b9bd60823948703fa45e36f0a7eed935fd2d08f7db65285e3f7aaf9a305bc7f"
+      "fingerprint": "slop-em-dash:src/shell/settings/Appearance.jsx:450:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-d284d5bf6e2a1d28b445f8112c416a201a6483abcae172b911333a981b3a8679"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -20105,14 +20105,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 443,
+        "line": 455,
         "column": 58
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/shell/settings/Appearance.jsx:443:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-63509d8b2ba1e07bda532f5e20a4c85283c12ec401944a82aa986de0b8f8437d"
+      "fingerprint": "slop-ellipsis-character:src/shell/settings/Appearance.jsx:455:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-d476afb218c88186f8501bcd8f788c8400225da17f790798ae1c91e67d1fd1d9"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -20121,14 +20121,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 482,
+        "line": 494,
         "column": 53
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:482:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
-      "stable_id": "aegis-de8450650bb87f1cc01ac080b14dfd4d4bc9d292b09dc336e52a237d239eb86d"
+      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:494:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
+      "stable_id": "aegis-ec5b2f0f0a7f4833fd6fb5d37097f06521168e0c28a1f55d7f917d4b09b1b390"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -20137,14 +20137,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 482,
+        "line": 494,
         "column": 67
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:482:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
-      "stable_id": "aegis-30e0a3fb51ee73cca2938ecc183d78a7582a8fed97d7cba89ffb8036d1ae759a"
+      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:494:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
+      "stable_id": "aegis-187099ca230d01ade156e86cc8ebe605165bc7e940c710f370be5e49c53cb13f"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -20153,14 +20153,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 490,
+        "line": 502,
         "column": 19
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:490:4a63226eaf714d1bd23c608b9356ada5ea0ef6e65c567107dcac58a70f230bda",
-      "stable_id": "aegis-4dd8d05307eb868c3fc54d99d1a460c827fc159e209df04cfc3e9ab4a5339b5e"
+      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:502:4a63226eaf714d1bd23c608b9356ada5ea0ef6e65c567107dcac58a70f230bda",
+      "stable_id": "aegis-4ba121384e79c1c9809b3ca27063e33e03f380942a756af16c26941bd7571114"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20169,15 +20169,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 499,
+        "line": 511,
         "column": 11
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:499:af496f5cfd4eeedad53f10b17b82e1e49653bb06749912975a1378852b0e4280",
-      "stable_id": "aegis-4ee51ae6c85aceaf0ea0bb4d23fe4362c5fb133a457114e98c3d58ba28de8058"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:511:af496f5cfd4eeedad53f10b17b82e1e49653bb06749912975a1378852b0e4280",
+      "stable_id": "aegis-d0821edbf0f65e15d025106a03779aa5abf364921721130fbc90a1f48c7d2919"
     },
     {
       "pattern": "missing-form-label",
@@ -20186,15 +20186,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 499,
+        "line": 511,
         "column": 11
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:499:af496f5cfd4eeedad53f10b17b82e1e49653bb06749912975a1378852b0e4280",
-      "stable_id": "aegis-48d0ae9507f71e9e1fd2f124e7c9ea8fc133f2b976811946f54eb385e6f9c898"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:511:af496f5cfd4eeedad53f10b17b82e1e49653bb06749912975a1378852b0e4280",
+      "stable_id": "aegis-475f7ad0af81a564c6a827115cfc9b5dc17a4c2aa57d56c25f5d4b0839580884"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -20203,14 +20203,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 513,
+        "line": 525,
         "column": 43
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/shell/settings/Appearance.jsx:513:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-59e4b9c925464d4d3eb35557306e83f398984521f21de9712bd10621b41d9cba"
+      "fingerprint": "slop-ellipsis-character:src/shell/settings/Appearance.jsx:525:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-157983ce8f3eef7dfe036f608f13c0a9313a92f81c336a36789ca02e3a228cd4"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -20219,14 +20219,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 520,
+        "line": 532,
         "column": 16
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:520:4a63226eaf714d1bd23c608b9356ada5ea0ef6e65c567107dcac58a70f230bda",
-      "stable_id": "aegis-c54dfe30dbc787c107bfbf4b74e1f956eabc8cccf4f2ba70b949f4f7ebb06e0c"
+      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:532:4a63226eaf714d1bd23c608b9356ada5ea0ef6e65c567107dcac58a70f230bda",
+      "stable_id": "aegis-e5bde0bb3ab0569cf7f73582c78028dc4b41bf95c5e1e0d953791c7f70d3ea07"
     },
     {
       "pattern": "slop-em-dash",
@@ -20235,14 +20235,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 546,
+        "line": 558,
         "column": 57
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/settings/Appearance.jsx:546:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-fbac0accf1dcbc223f84c7b0e245f07103289ea5ec97f58bb685e5ee1ad48491"
+      "fingerprint": "slop-em-dash:src/shell/settings/Appearance.jsx:558:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-262cb9ff0575c4e6bdd4be722da77d03b750675e70097311c1b56b3d7da0c18d"
     },
     {
       "pattern": "missing-form-label",
@@ -20251,15 +20251,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 555,
+        "line": 567,
         "column": 11
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:555:75928f763c7074e4c88d627a1beee0ad1e1c3ee87737b5d6f3e669d33ee103e9",
-      "stable_id": "aegis-d903c038176a1c85da16a0f467013a4db79dabd13c090dc40d6d0e312c8c9e6a"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:567:75928f763c7074e4c88d627a1beee0ad1e1c3ee87737b5d6f3e669d33ee103e9",
+      "stable_id": "aegis-90bb6bc0430b839717a6e6216023fd2027db9afd1363dda759ff91cd1431f415"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -20268,14 +20268,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 557,
+        "line": 569,
         "column": 26
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/shell/settings/Appearance.jsx:557:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-c8004186d23b25936d59494908d7dfab8ef2f64f9a94b7eb2d1772ece4983e2c"
+      "fingerprint": "slop-ellipsis-character:src/shell/settings/Appearance.jsx:569:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-4cbf1e950cbc5a56385e4a3f038ce5240111bbcc0458bc6e6c59a29ac3a6320e"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -20284,14 +20284,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 561,
+        "line": 573,
         "column": 82
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/shell/settings/Appearance.jsx:561:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-41ef3e5c76f6623214354bba2369c4a58d22d29a9065ac86b9b0398d366269bc"
+      "fingerprint": "slop-ellipsis-character:src/shell/settings/Appearance.jsx:573:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-1af2d37439f08b308ebe2c150b7d63dc0f02b1258bb04495947a854fee2b6164"
     },
     {
       "pattern": "missing-form-label",
@@ -20300,15 +20300,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 562,
+        "line": 574,
         "column": 11
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:562:daeac0e7e9babb2440333175b77ad0f7a37b8fd1833e9309f0ced4e4bfd65393",
-      "stable_id": "aegis-f53f6d5c79767b27b68b49b9af93aa7d8978eb86b8c38e7fb99680d85c556fea"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:574:daeac0e7e9babb2440333175b77ad0f7a37b8fd1833e9309f0ced4e4bfd65393",
+      "stable_id": "aegis-55214b1e9c812e47aa6ed2e39a817da4c5dacd3a63355e6520dfafc1a8616221"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20317,15 +20317,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 568,
+        "line": 580,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:568:55fed1fbfcab3fe8bbec5538499705572603078f3fe1a22f181b17091aebc4d1",
-      "stable_id": "aegis-ea41d0e616400ba7423fa322cff0658ae618c0fd332ee3c9328c5d759abde671"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:580:55fed1fbfcab3fe8bbec5538499705572603078f3fe1a22f181b17091aebc4d1",
+      "stable_id": "aegis-4c8dfb28f06a87e39306e5a48283d8cb2f613cbbe9da469461e471348c27c1f6"
     },
     {
       "pattern": "missing-form-label",
@@ -20334,15 +20334,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 568,
+        "line": 580,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:568:55fed1fbfcab3fe8bbec5538499705572603078f3fe1a22f181b17091aebc4d1",
-      "stable_id": "aegis-b999e5562a4e3285deae7b6f0750b0b98a54990e921b249cf513a99431f3e11c"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:580:55fed1fbfcab3fe8bbec5538499705572603078f3fe1a22f181b17091aebc4d1",
+      "stable_id": "aegis-3829cf319ba1cb32af7d1b4a3e58ad4d30b92059e5367d2d38f60fba08537826"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -20351,14 +20351,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 588,
+        "line": 600,
         "column": 30
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:588:d34976b9895922573b04632311df2a382648db1f2246bcd446cc3561c516d284",
-      "stable_id": "aegis-9d7e1aea5b1e869774e17dacb39b16af43ee78bda1c556df21d9952db5b2a390"
+      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:600:d34976b9895922573b04632311df2a382648db1f2246bcd446cc3561c516d284",
+      "stable_id": "aegis-73ce5aaf9737cb3ff97f03c55e3ab972ae7bf6df1a7eadb43e4b06d1ee98d415"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -20367,14 +20367,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 594,
+        "line": 606,
         "column": 29
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:594:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
-      "stable_id": "aegis-42d7cf55bbab41ea80a97de71c0811d110971c201bcd3a106e15679ff2b0808b"
+      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:606:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
+      "stable_id": "aegis-7fea0afbe641b8778baa26c78f35e6aae411beef40b741d626feca95f17ed530"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -20383,14 +20383,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 594,
+        "line": 606,
         "column": 50
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:594:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
-      "stable_id": "aegis-e8f1e2f5ac0a513687bd9b73778f4cf1df5a28839235e45a2fa5230914fbfdaa"
+      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:606:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
+      "stable_id": "aegis-f690dcb242fbac752388210dd6c093bdb8724b2b862d6fee07db931aa1e2cf50"
     },
     {
       "pattern": "slop-em-dash",
@@ -20399,14 +20399,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 594,
+        "line": 606,
         "column": 59
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/settings/Appearance.jsx:594:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-2579a357ac77f641cdedfc668a72bf40e060275e544c90ad14cb0064f09097fc"
+      "fingerprint": "slop-em-dash:src/shell/settings/Appearance.jsx:606:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-08c00c67e4b11addb650ce9801b904dc7449d8ed2daad7e46a37312545889aa4"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20415,15 +20415,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 601,
+        "line": 613,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:601:9de64c1cc6d2ce554d006c6ea83301652a6fa0f5c4a02620f4e1c07bbb9b4c22",
-      "stable_id": "aegis-f741de1dd9cd4f866003bc866d372e8f4ed717fbede46022ad46bdaaeb8c99b0"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:613:9de64c1cc6d2ce554d006c6ea83301652a6fa0f5c4a02620f4e1c07bbb9b4c22",
+      "stable_id": "aegis-a38646c40da8e81fae56e6cc058669bd6745028142db5f1a6dcf14a2d8f18ec9"
     },
     {
       "pattern": "missing-form-label",
@@ -20432,15 +20432,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 601,
+        "line": 613,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:601:9de64c1cc6d2ce554d006c6ea83301652a6fa0f5c4a02620f4e1c07bbb9b4c22",
-      "stable_id": "aegis-43369c3bbb00774792061883c3339aaa5709985823ff60389797e86784903423"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:613:9de64c1cc6d2ce554d006c6ea83301652a6fa0f5c4a02620f4e1c07bbb9b4c22",
+      "stable_id": "aegis-d1d548f8c8c9e0e767bdaea316ee8bcc8208f18d4f9506e8fd0f02d02cefe699"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20449,15 +20449,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 606,
+        "line": 618,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:606:ea891d42f071232cbf855291cbe4aa8b91194e6d01d6ea80fc5406b1cacbf6b8",
-      "stable_id": "aegis-a3c68cc82c39330a007283e6970e9456453c36c3daf9b7e0a1ba77474dd135fb"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:618:ea891d42f071232cbf855291cbe4aa8b91194e6d01d6ea80fc5406b1cacbf6b8",
+      "stable_id": "aegis-b1d12ede654e5108841400524b783b09c539837b86915805bc253a4929c95917"
     },
     {
       "pattern": "missing-form-label",
@@ -20466,15 +20466,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 606,
+        "line": 618,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:606:ea891d42f071232cbf855291cbe4aa8b91194e6d01d6ea80fc5406b1cacbf6b8",
-      "stable_id": "aegis-d87233cb7e51f1bf4b632642d457499b76cb8eb3857c5e3f9a38d3c80cf8fac6"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:618:ea891d42f071232cbf855291cbe4aa8b91194e6d01d6ea80fc5406b1cacbf6b8",
+      "stable_id": "aegis-951e520a7a6183c6cf8fb307953bf635885cc08d2710d100e76a2ac126ba5e05"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20483,15 +20483,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 614,
+        "line": 626,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:614:75ea2e3db2f522e4aa18623d1ce1727e14a43126e7d9d693aee0030f6790a85c",
-      "stable_id": "aegis-d28baf1f44665205da01a57d4cdffb352d0bc9c6d00d681c156e01b553d042ce"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:626:75ea2e3db2f522e4aa18623d1ce1727e14a43126e7d9d693aee0030f6790a85c",
+      "stable_id": "aegis-741b38c230ed3353ffc78424dc11ced44af4145b250d1d9d043fee2fe15161b0"
     },
     {
       "pattern": "missing-form-label",
@@ -20500,15 +20500,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 614,
+        "line": 626,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:614:75ea2e3db2f522e4aa18623d1ce1727e14a43126e7d9d693aee0030f6790a85c",
-      "stable_id": "aegis-eda1e1c33fb3d277b732b7417dffcbe0e87a0c7218e983148a25970ce0458d62"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:626:75ea2e3db2f522e4aa18623d1ce1727e14a43126e7d9d693aee0030f6790a85c",
+      "stable_id": "aegis-59d44dfd2b000940d5da713950e962d4e984bb1b25bf0da745b20cf6d5cf7445"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20517,15 +20517,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 624,
+        "line": 636,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:624:e7c84ce25a36d439bed73bd8fb339fca72571631f087c9fb8e8e2f136f2e369b",
-      "stable_id": "aegis-193a931ac3170f1058f7b367665980bbf7a68689b9d5b558725d532ed3b88843"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:636:e7c84ce25a36d439bed73bd8fb339fca72571631f087c9fb8e8e2f136f2e369b",
+      "stable_id": "aegis-73b1cd2cfca1fb36351df7861f569bfc67bfa8f8b292a52aa399ae88df80f248"
     },
     {
       "pattern": "missing-form-label",
@@ -20534,15 +20534,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 624,
+        "line": 636,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:624:e7c84ce25a36d439bed73bd8fb339fca72571631f087c9fb8e8e2f136f2e369b",
-      "stable_id": "aegis-ff809384573a9d435398640f74af1e55f9f47e03f2d3afaa0f45bd34f8e10e98"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:636:e7c84ce25a36d439bed73bd8fb339fca72571631f087c9fb8e8e2f136f2e369b",
+      "stable_id": "aegis-b2b1fe9ddc4442d77a3d726e8bf92f869ae1701e60ff43ed08bebd5594aa96c3"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20551,15 +20551,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 633,
+        "line": 645,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:633:a6b240b5a38c11a16f3a7f135a988229ca48e0bfb2b4de06b32f1b19cad14cd5",
-      "stable_id": "aegis-cdebcf42d02df56abba5ece3ba1ac513ec1626d4126de7dd25c7dfbada90e428"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:645:a6b240b5a38c11a16f3a7f135a988229ca48e0bfb2b4de06b32f1b19cad14cd5",
+      "stable_id": "aegis-f9b25e9ce5eb50fcd4c745186b6206135587c76683336e4a9f93b36dd8395a9e"
     },
     {
       "pattern": "missing-form-label",
@@ -20568,15 +20568,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 633,
+        "line": 645,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:633:a6b240b5a38c11a16f3a7f135a988229ca48e0bfb2b4de06b32f1b19cad14cd5",
-      "stable_id": "aegis-92952dbc75381fd8af287398684cf0b3b2c61cabaa48f701886afbb9e82ef949"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:645:a6b240b5a38c11a16f3a7f135a988229ca48e0bfb2b4de06b32f1b19cad14cd5",
+      "stable_id": "aegis-a3088fd07b2de9a9870019e6d8f49f3db761a81a5122f8d27635a7f548b91d8a"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20585,15 +20585,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 640,
+        "line": 652,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:640:828ca78093e270f39cdc5c536d2dba29a074a6b0daf13ee0454c464a15a83786",
-      "stable_id": "aegis-bdbad41e937c848402f51a3b1a4cae6edb8c799d4eef0ed41df14a9674155e10"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:652:828ca78093e270f39cdc5c536d2dba29a074a6b0daf13ee0454c464a15a83786",
+      "stable_id": "aegis-e1590d2f08543be862d974a6262bd37fe5509cf1ac4c2a4207a0e6f85b93fa1c"
     },
     {
       "pattern": "missing-form-label",
@@ -20602,15 +20602,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 640,
+        "line": 652,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:640:828ca78093e270f39cdc5c536d2dba29a074a6b0daf13ee0454c464a15a83786",
-      "stable_id": "aegis-e1e0b3025cb9e71d310929e7bbfd60625b16449dfaae35a4ab17590254274791"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:652:828ca78093e270f39cdc5c536d2dba29a074a6b0daf13ee0454c464a15a83786",
+      "stable_id": "aegis-e2d93da0950746c0e443e8fc40cbfab3f089ff6b5c8c0a49057c4f3ba1af4822"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20619,15 +20619,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 649,
+        "line": 661,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:649:8a0f6314452c961799d00c367cbc94fcb3f8b8b53b6267102007103498d59f89",
-      "stable_id": "aegis-1855bd88daaae8ed3e32226fdafd51a6974a51720e0b2804e6e61a2b48b2c947"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:661:8a0f6314452c961799d00c367cbc94fcb3f8b8b53b6267102007103498d59f89",
+      "stable_id": "aegis-f77d4d6e439216282bec06241c928eb2b87e9710b6d45713a858f8a4ffd8a05b"
     },
     {
       "pattern": "missing-form-label",
@@ -20636,15 +20636,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 649,
+        "line": 661,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:649:8a0f6314452c961799d00c367cbc94fcb3f8b8b53b6267102007103498d59f89",
-      "stable_id": "aegis-05c0a3fca7ccc40789e490596fa13621b5908cb9d5ff3e717bd003abd531d7ca"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:661:8a0f6314452c961799d00c367cbc94fcb3f8b8b53b6267102007103498d59f89",
+      "stable_id": "aegis-0aa09832dba5943d028b8d67e3786ae3e5cfceba47b5f877bce7002d0815ca86"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20653,15 +20653,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 656,
+        "line": 668,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:656:dae59e11e95a38c5cc95b954200fed0240b0d0c97892bb3b51e6181f61b7f095",
-      "stable_id": "aegis-851d01c9b1ec782ab089871e56733463af2767cc7850de97f9e50d7261c6ba91"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:668:dae59e11e95a38c5cc95b954200fed0240b0d0c97892bb3b51e6181f61b7f095",
+      "stable_id": "aegis-dac2d1dacde0e62e9b6e11d904ab631ff2d88476c3335591bdf64d7c26ce9bbd"
     },
     {
       "pattern": "missing-form-label",
@@ -20670,15 +20670,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 656,
+        "line": 668,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:656:dae59e11e95a38c5cc95b954200fed0240b0d0c97892bb3b51e6181f61b7f095",
-      "stable_id": "aegis-cb97aff82f0ee79a1b25e8920a6b3de831f54fc1e00b2ee7e2711a00b0bfeafc"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:668:dae59e11e95a38c5cc95b954200fed0240b0d0c97892bb3b51e6181f61b7f095",
+      "stable_id": "aegis-dfc3f05e036b4f8e8b22f9ba04653b36d9af72d1fe7397851674e59d1a493925"
     },
     {
       "pattern": "double-negation",
@@ -20687,14 +20687,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 666,
+        "line": 678,
         "column": 26
       },
       "description": "Double negation (!!) detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "double-negation:src/shell/settings/Appearance.jsx:666:e7a3cfcb47558eef82b0ae4659538527a95db359bf9382cc08570139c3e99b79",
-      "stable_id": "aegis-22a0dd18e8b7e291b3d7e3da1a09a827a32775118cf4ddd26955f24d1dc58307"
+      "fingerprint": "double-negation:src/shell/settings/Appearance.jsx:678:e7a3cfcb47558eef82b0ae4659538527a95db359bf9382cc08570139c3e99b79",
+      "stable_id": "aegis-ea38226e98401a45cb3afdb0e270028fff9d87bbe082ae4d9857acf2e2ef8190"
     },
     {
       "pattern": "double-negation",
@@ -20703,14 +20703,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 671,
+        "line": 683,
         "column": 14
       },
       "description": "Double negation (!!) detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "double-negation:src/shell/settings/Appearance.jsx:671:e7a3cfcb47558eef82b0ae4659538527a95db359bf9382cc08570139c3e99b79",
-      "stable_id": "aegis-7c1bee49abdfa458c63d096da0b9532cd1436a7c008f0570a3b77354884e83ff"
+      "fingerprint": "double-negation:src/shell/settings/Appearance.jsx:683:e7a3cfcb47558eef82b0ae4659538527a95db359bf9382cc08570139c3e99b79",
+      "stable_id": "aegis-657f7ad02a31685b5a1ba4af901e70e14d6b2b1dd81ea1eb0482a0fc9e531601"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20719,15 +20719,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 674,
+        "line": 686,
         "column": 17
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:674:c49e34a044e1e17af2ccae1b54b2f843433aa6e90548f955dc35f8a07cc676a0",
-      "stable_id": "aegis-93884a52d1cbd60cd12f5ca654f672155037ddb11d541c7b7d65d3b9f36495de"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:686:c49e34a044e1e17af2ccae1b54b2f843433aa6e90548f955dc35f8a07cc676a0",
+      "stable_id": "aegis-b3b8ffe47e63b5e2757e65be9915fcc04ed2279c9cf887a3b922b3542e531ce4"
     },
     {
       "pattern": "missing-form-label",
@@ -20736,15 +20736,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 674,
+        "line": 686,
         "column": 17
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:674:c49e34a044e1e17af2ccae1b54b2f843433aa6e90548f955dc35f8a07cc676a0",
-      "stable_id": "aegis-6be64ece62b85c354a38c28de8db12d7b5137caa6e16817b1fa9a9ece3661cbb"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:686:c49e34a044e1e17af2ccae1b54b2f843433aa6e90548f955dc35f8a07cc676a0",
+      "stable_id": "aegis-29629450919de9b8b5a844a8e2899fd63baa1dff632049dca2db27d0153fcfe8"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20753,15 +20753,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 685,
+        "line": 697,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:685:c4e68b066d25c1aebb45a7f933590597fe6513614755ebbf473f52ca6f002824",
-      "stable_id": "aegis-745bd4e6fb8b4d22f15a68486d87494d791be67f1f7198f3e44e9d0a7a4e4cf1"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:697:c4e68b066d25c1aebb45a7f933590597fe6513614755ebbf473f52ca6f002824",
+      "stable_id": "aegis-a5515597fe4c39b846d09e25e3f12dd7e50791ae9852c6d8d80e73c6e7f5381a"
     },
     {
       "pattern": "missing-form-label",
@@ -20770,15 +20770,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 685,
+        "line": 697,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:685:c4e68b066d25c1aebb45a7f933590597fe6513614755ebbf473f52ca6f002824",
-      "stable_id": "aegis-ff8f5839e92a4b7d0fb87b4a35849f28b3c99ecfde91358b65589e615cbcde08"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:697:c4e68b066d25c1aebb45a7f933590597fe6513614755ebbf473f52ca6f002824",
+      "stable_id": "aegis-bad51de285aeca726dcdc9313b0353d63c7bf0b6dc2edfb6f9ff04d4ae689e4c"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20787,15 +20787,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 692,
+        "line": 704,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:692:d5e14406080168ae60a209177a19b5bdf2ed6636356538d95ff392e7b1c61229",
-      "stable_id": "aegis-6ef2faef7c4953086c78967880d2a56e22b6eec06ee5ecbf8e2944ef7995c088"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:704:d5e14406080168ae60a209177a19b5bdf2ed6636356538d95ff392e7b1c61229",
+      "stable_id": "aegis-f0613ed1b2c1daf10f0a3c5c00c75113ec3b7ff3431b2606d5a783d14894ffe9"
     },
     {
       "pattern": "missing-form-label",
@@ -20804,15 +20804,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 692,
+        "line": 704,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:692:d5e14406080168ae60a209177a19b5bdf2ed6636356538d95ff392e7b1c61229",
-      "stable_id": "aegis-273b50dffc2b87d8f2e830086bbac05ec6538e2ea411b59ba28e00290f114a01"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:704:d5e14406080168ae60a209177a19b5bdf2ed6636356538d95ff392e7b1c61229",
+      "stable_id": "aegis-defa98ae60d3155d7e625f2c8b5e5392a62225d4cc62cebd2b39fa45a158ade3"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -20821,14 +20821,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 714,
+        "line": 726,
         "column": 38
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:714:621e4d93ad6fcd607c1accb4711fec9e8020b2af13e2e1e6368fddd8a5f8e5ba",
-      "stable_id": "aegis-fe0acd516011dcf1d43f3312af09050963056b8347b88a52d54065a62d982eaf"
+      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:726:621e4d93ad6fcd607c1accb4711fec9e8020b2af13e2e1e6368fddd8a5f8e5ba",
+      "stable_id": "aegis-324de3480d97f84788a3ca2f96461ab85f4aaa53a47ae2fd25c1dcf0c5c74e78"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -20837,14 +20837,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 730,
+        "line": 742,
         "column": 29
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:730:c07ff5a0f5f966245b23987e23b6d591354845f2eb8c9d3d3400cfac06375d7f",
-      "stable_id": "aegis-5af72c1e72e9a40bb3ec34fc10ca8ca73da947d11c1fd0f8f83933863e73d667"
+      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:742:c07ff5a0f5f966245b23987e23b6d591354845f2eb8c9d3d3400cfac06375d7f",
+      "stable_id": "aegis-15dbb204b8ebf14f37f6f8d63fdb6dc62f3a65046eaefbf6c84b9646e4eb586a"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20853,15 +20853,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 744,
+        "line": 756,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:744:3bedb50eecdecc18f3612bc5a464d02db57eb367a00382ecd93759cd8c6657d8",
-      "stable_id": "aegis-2a8c221e36117af9bbe4c7f03ac341d5c7c3b2ec7fe9551408ea26d8bb572df1"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:756:3bedb50eecdecc18f3612bc5a464d02db57eb367a00382ecd93759cd8c6657d8",
+      "stable_id": "aegis-270ea3ce25e8446a39400e65b7fb185cd46ea9627cb6afb2eeabb89aa5991433"
     },
     {
       "pattern": "missing-form-label",
@@ -20870,15 +20870,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 744,
+        "line": 756,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:744:3bedb50eecdecc18f3612bc5a464d02db57eb367a00382ecd93759cd8c6657d8",
-      "stable_id": "aegis-d7b7ae9aeb303011b6642944b384876cbff1f2353a9eece0e231d7409a05fd3d"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:756:3bedb50eecdecc18f3612bc5a464d02db57eb367a00382ecd93759cd8c6657d8",
+      "stable_id": "aegis-b7c774285a0c9cd7075631be4403b0b6dd5a546c71f48bbf98bcd28e2f5d3605"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20887,15 +20887,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 753,
+        "line": 765,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:753:c3581cb08d146ed45ecc85e1e393aa0e9028e478ab26ba00989eb7f0924aee1b",
-      "stable_id": "aegis-e5fbccd0ef532d0a42ac1f10d4edd8e9f56edfeb1194070e053d5dde89fe98dd"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:765:c3581cb08d146ed45ecc85e1e393aa0e9028e478ab26ba00989eb7f0924aee1b",
+      "stable_id": "aegis-9a942075d355d93047a471e01b260eea1b1c32471aed41a464b7045a1d6a1370"
     },
     {
       "pattern": "missing-form-label",
@@ -20904,15 +20904,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 753,
+        "line": 765,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:753:c3581cb08d146ed45ecc85e1e393aa0e9028e478ab26ba00989eb7f0924aee1b",
-      "stable_id": "aegis-0659c34818ae91a4d5ac2f288c84b813b6fb35086b00e50fcbe4dab27df2ccd7"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:765:c3581cb08d146ed45ecc85e1e393aa0e9028e478ab26ba00989eb7f0924aee1b",
+      "stable_id": "aegis-7dfd414f55de4ee6e235d2772222cab92a7e5df14b4f876bc32f70c5c1a53791"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20921,15 +20921,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 762,
+        "line": 774,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:762:d96e6cb7f3da04953e25daf69c8c6452c4cf310980d55b742ea84e48fb3498a7",
-      "stable_id": "aegis-a3c0ec605d5685c761c3eddc8ec04fb594f386e6f534da6db76b1c20e9f00e2d"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:774:d96e6cb7f3da04953e25daf69c8c6452c4cf310980d55b742ea84e48fb3498a7",
+      "stable_id": "aegis-1d6a1bbe432db829f326d5ae25c651643c60f51049f72d5704707cf1002fb963"
     },
     {
       "pattern": "missing-form-label",
@@ -20938,15 +20938,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 762,
+        "line": 774,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:762:d96e6cb7f3da04953e25daf69c8c6452c4cf310980d55b742ea84e48fb3498a7",
-      "stable_id": "aegis-e4f98472b3937efcd0a2635b0002cd4d05db6ecab1a41cebbf57770d1553e057"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:774:d96e6cb7f3da04953e25daf69c8c6452c4cf310980d55b742ea84e48fb3498a7",
+      "stable_id": "aegis-468310fecdc078c6dadd675b3ae6efbabb02d525479ed305ca65a2cd4771ce3e"
     },
     {
       "pattern": "autocomplete-missing",
@@ -20955,15 +20955,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 771,
+        "line": 783,
         "column": 15
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:771:c30acd9e91d417225bb2c7fd07b30371c33eb79c0fdfe1473cddf4b295b2284b",
-      "stable_id": "aegis-f4bd0488f357ee31e863482ecd7a9a2631e6f5de3767151ca79195cf4ea8950d"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:783:c30acd9e91d417225bb2c7fd07b30371c33eb79c0fdfe1473cddf4b295b2284b",
+      "stable_id": "aegis-c7077fff02dcd006cc037f04669fbaa871ecc77f671f9a6bb17172bf6f843d85"
     },
     {
       "pattern": "missing-form-label",
@@ -20972,15 +20972,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 771,
+        "line": 783,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:771:c30acd9e91d417225bb2c7fd07b30371c33eb79c0fdfe1473cddf4b295b2284b",
-      "stable_id": "aegis-c8706613511dbff6aa8f899c205740d51d23231c4bf152bc9c8e5ebf44a37aad"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:783:c30acd9e91d417225bb2c7fd07b30371c33eb79c0fdfe1473cddf4b295b2284b",
+      "stable_id": "aegis-b94b2677ad4dc516e61c1173e4ccc25a000c572f5a085d121133f565f3196837"
     },
     {
       "pattern": "excess-line-length",
@@ -20989,14 +20989,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 786,
+        "line": 798,
         "column": 1
       },
       "description": "Excessively long line detected (>200 characters)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "excess-line-length:src/shell/settings/Appearance.jsx:786:6049b6dd44f4c499ecec3bc86236b5e688339331ac0d80f0a29b106a30fe5cf9",
-      "stable_id": "aegis-04045eb0cdf2c49d485a6cd4d1c48621121c52ca59826a9eddb05004a6ce3fae"
+      "fingerprint": "excess-line-length:src/shell/settings/Appearance.jsx:798:6049b6dd44f4c499ecec3bc86236b5e688339331ac0d80f0a29b106a30fe5cf9",
+      "stable_id": "aegis-68a49d3bdc6d295d618da05007fe0ac93051edf8271c9042d0a10b179aadccc2"
     },
     {
       "pattern": "interpretability-tool",
@@ -21005,14 +21005,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 786,
+        "line": 798,
         "column": 65
       },
       "description": "Interpretability tool reference detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "interpretability-tool:src/shell/settings/Appearance.jsx:786:5ced04e9876f2dd89b203ad79b464017f8e701412df656ca9149a71bbaa36f7d",
-      "stable_id": "aegis-d606aa882787fb228ea2d5a084953840be7a14827e552e615524f55208a91d32"
+      "fingerprint": "interpretability-tool:src/shell/settings/Appearance.jsx:798:5ced04e9876f2dd89b203ad79b464017f8e701412df656ca9149a71bbaa36f7d",
+      "stable_id": "aegis-cddca167cab8458cc94bdb534f615867465279fad09581266ebfe4254c361394"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -21021,14 +21021,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 786,
+        "line": 798,
         "column": 164
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:786:fbe7a43247c3ae64bacf6cc936b1532082faf51869b27a26c198ec4480af9c4b",
-      "stable_id": "aegis-ebf9654f07a58958e06eafad490afd5abadd89d66642fe1d2cd2f9f39bcc6b93"
+      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:798:fbe7a43247c3ae64bacf6cc936b1532082faf51869b27a26c198ec4480af9c4b",
+      "stable_id": "aegis-88dc3e2e443782a5e5f4ba04a99de234736508a344f4f98ac17b90efb32b60c8"
     },
     {
       "pattern": "slop-em-dash",
@@ -21037,14 +21037,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 786,
+        "line": 798,
         "column": 196
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/settings/Appearance.jsx:786:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-2edb378118cd1fda1f0ac190418c038a15777c5336b838c73d827b75dd3a999e"
+      "fingerprint": "slop-em-dash:src/shell/settings/Appearance.jsx:798:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-3d2413cf42261b920db468cfcd9785f4525176fe5862b435ab6176bdc161abb7"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -21053,14 +21053,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 805,
+        "line": 817,
         "column": 33
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:805:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
-      "stable_id": "aegis-0b8909e08e80cd97b64c51ff038298e5eb7b3c0a406f51fe3078851e34daea82"
+      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:817:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
+      "stable_id": "aegis-5e3e7e7b32cdf449e1434536e90c87d0296710cbcabbb46ea61b89c464839f2c"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -21069,14 +21069,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 805,
+        "line": 817,
         "column": 45
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:805:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
-      "stable_id": "aegis-ca67877eba9debe0e196508e65453b306655d596b101c0376a5a999a39c80fbe"
+      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:817:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
+      "stable_id": "aegis-8e4e98caf50823f6a5cee547b209803af4ef1b6558cfd35a9c2c9e4f1e7f90ff"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -21085,14 +21085,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 816,
+        "line": 828,
         "column": 32
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:816:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
-      "stable_id": "aegis-8252a215dd92c977cfea77975b716f0432e6115698a9c5d669573ca6e5c88bcd"
+      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:828:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
+      "stable_id": "aegis-4dad0f79c1e75e3241287ed75c81b5ea9174172019677a12e3ab94be44942496"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -21101,14 +21101,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 816,
+        "line": 828,
         "column": 44
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:816:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
-      "stable_id": "aegis-76119996bffb8fedb017ffb0238fe737e4cff853f6d807541b24dc2e526c7be1"
+      "fingerprint": "slop-typographic-quote:src/shell/settings/Appearance.jsx:828:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
+      "stable_id": "aegis-d22571cde57dfe290d15457cba7e76027b348f04b73690cf9dfd7f7edc6d9350"
     },
     {
       "pattern": "autocomplete-missing",
@@ -21117,15 +21117,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 840,
+        "line": 852,
         "column": 17
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:840:ac2c8674021a2710c80ffba08f23d576a7fa18fa6d4c3ea2618b85aba6ea834c",
-      "stable_id": "aegis-6a58b6d9727930b79213bae6734471763d2e25228cd713d6a962d9ce2f356bfd"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:852:ac2c8674021a2710c80ffba08f23d576a7fa18fa6d4c3ea2618b85aba6ea834c",
+      "stable_id": "aegis-240d56a7652894b488dfea520932717b71f1b949500bd41b4cb1cd0dbb3f1da5"
     },
     {
       "pattern": "missing-form-label",
@@ -21134,15 +21134,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 840,
+        "line": 852,
         "column": 17
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:840:ac2c8674021a2710c80ffba08f23d576a7fa18fa6d4c3ea2618b85aba6ea834c",
-      "stable_id": "aegis-4df8b1a6cb139ae6371ddf26c51a184f45994721cbb52995d7b324ff392ba428"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:852:ac2c8674021a2710c80ffba08f23d576a7fa18fa6d4c3ea2618b85aba6ea834c",
+      "stable_id": "aegis-1e3a884115ec4e9693769901ffbe5cd4f6b0e87fc296f38bdd9d98e22436ce51"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -21151,14 +21151,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 849,
+        "line": 861,
         "column": 30
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:849:2e90453b601137e5983d1074c892ef3545582d77bb7121251ef0bb52e4af5806",
-      "stable_id": "aegis-485ea0b52382c9d7f6fd6fdf5b369fe05ad1a8e8b1d447c289d804dbf0606095"
+      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:861:2e90453b601137e5983d1074c892ef3545582d77bb7121251ef0bb52e4af5806",
+      "stable_id": "aegis-7e038123b2aef443b392af5ef001e7db103168c181fea67c3a35726b4ac2a6f9"
     },
     {
       "pattern": "autocomplete-missing",
@@ -21167,15 +21167,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 861,
+        "line": 873,
         "column": 19
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:861:30a781003ef10630bc51658a6614fd88670296885403c2f37b06e3451c0db50b",
-      "stable_id": "aegis-949b2e02b0f3cb054221d71c3a50bdf28a66c8f87af903e46563c1ff69229e60"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:873:30a781003ef10630bc51658a6614fd88670296885403c2f37b06e3451c0db50b",
+      "stable_id": "aegis-dac5867ede96d6fe6f1f46f894b4441d81d5bbbc86468f8176d1604a9e2af42e"
     },
     {
       "pattern": "missing-form-label",
@@ -21184,15 +21184,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 861,
+        "line": 873,
         "column": 19
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:861:30a781003ef10630bc51658a6614fd88670296885403c2f37b06e3451c0db50b",
-      "stable_id": "aegis-1f11b85d87612a3ce7bb72c0b45df46422d2b05a038c8d3d38ae0cb5904f29ee"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:873:30a781003ef10630bc51658a6614fd88670296885403c2f37b06e3451c0db50b",
+      "stable_id": "aegis-726c1d735ab9cbd88e2a2f15dbe5c78be39bfec304a775b9ecc37902835991c1"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -21201,14 +21201,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 872,
+        "line": 884,
         "column": 38
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:872:51189cc734aa19e2c5b21f9c390307ec2b31faad7bf9e985414d15a969e099fa",
-      "stable_id": "aegis-4dd2a30bb195067d1005b5cca1355310a7b0174e9afec88758c716e3ac4e4898"
+      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:884:51189cc734aa19e2c5b21f9c390307ec2b31faad7bf9e985414d15a969e099fa",
+      "stable_id": "aegis-75fa3e1c1960138b61d9ee11f53ef0d6715f732046659cc148a0e3584881ea81"
     },
     {
       "pattern": "autocomplete-missing",
@@ -21217,15 +21217,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 874,
+        "line": 886,
         "column": 23
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:874:21c1b67e712bf6d4a5df917d11678b87f5ee5edd2a4e16661b15f65db2d57ceb",
-      "stable_id": "aegis-5d13338c6a3c89ab1b4754fca935c26067e7cb93bfb319812267bf826118eb51"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:886:21c1b67e712bf6d4a5df917d11678b87f5ee5edd2a4e16661b15f65db2d57ceb",
+      "stable_id": "aegis-b408ef10c0f77f3884466b766137d919d796ea3fbbe65bf78eaab4aecf7dd81a"
     },
     {
       "pattern": "missing-form-label",
@@ -21234,15 +21234,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 874,
+        "line": 886,
         "column": 23
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:874:21c1b67e712bf6d4a5df917d11678b87f5ee5edd2a4e16661b15f65db2d57ceb",
-      "stable_id": "aegis-8c72e47d1ffcca6a2afc19ba335bccdcf81da4a269faeb24d676b7868794c350"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:886:21c1b67e712bf6d4a5df917d11678b87f5ee5edd2a4e16661b15f65db2d57ceb",
+      "stable_id": "aegis-19c5fd418cdb5f64913105b91752211a7bdf7f0b747f026ae5811c63629e4c62"
     },
     {
       "pattern": "autocomplete-missing",
@@ -21251,15 +21251,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 879,
+        "line": 891,
         "column": 23
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:879:73b45f6aae2bdca818cd398f71721219c986d0bd24204473532b0483b3218895",
-      "stable_id": "aegis-9dcb84e7fb5122cf7d7f514693aaf5fb914b7d0a3839a7fe6eca49fc5e43e277"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:891:73b45f6aae2bdca818cd398f71721219c986d0bd24204473532b0483b3218895",
+      "stable_id": "aegis-44cfee3b11eca60611f135256565fae52b60cd8b0a19c00b9b0bf64600fd4928"
     },
     {
       "pattern": "missing-form-label",
@@ -21268,15 +21268,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 879,
+        "line": 891,
         "column": 23
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:879:73b45f6aae2bdca818cd398f71721219c986d0bd24204473532b0483b3218895",
-      "stable_id": "aegis-1940e3f6a3f476af60e76086b341da225218c9791e8079ac02f9a538bc54fa38"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:891:73b45f6aae2bdca818cd398f71721219c986d0bd24204473532b0483b3218895",
+      "stable_id": "aegis-b7b53b0f62e8ce5c79fb5f867c8a9bf0f4c93f7f166685e55085f188ad1939cd"
     },
     {
       "pattern": "autocomplete-missing",
@@ -21285,15 +21285,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 901,
+        "line": 913,
         "column": 21
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:901:c7e125b3043e09a9846815917b2fe1811434b8b788524428121431f7c0e81261",
-      "stable_id": "aegis-ce196fcabc9ec46d899552500fd2f1f335205c197b38c1ea13b6d33108a025db"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:913:c7e125b3043e09a9846815917b2fe1811434b8b788524428121431f7c0e81261",
+      "stable_id": "aegis-ca6625c8bfb65ba45e7706baff8d5bd1c31491ac2bd5b0f0402fdee788371dcc"
     },
     {
       "pattern": "missing-form-label",
@@ -21302,15 +21302,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 901,
+        "line": 913,
         "column": 21
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:901:c7e125b3043e09a9846815917b2fe1811434b8b788524428121431f7c0e81261",
-      "stable_id": "aegis-c9c66a3893a8461458bc908c0bb239258c5e7e3b0d2d789b0b219dc85985dc1d"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:913:c7e125b3043e09a9846815917b2fe1811434b8b788524428121431f7c0e81261",
+      "stable_id": "aegis-d524fdc2d8e763770d59f076856c04c4eed9045003ffd237b5f281cd83bb4d9e"
     },
     {
       "pattern": "missing-form-label",
@@ -21319,15 +21319,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 912,
+        "line": 924,
         "column": 19
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:912:96e5c9b9c6c4d9753741dc7edcae294bbf20b4a2d9c3313374fede75dadff2d5",
-      "stable_id": "aegis-78097e86ff0005e2888d849f82d1fca9d92626e6266792b11f5035829c1e6c3d"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:924:96e5c9b9c6c4d9753741dc7edcae294bbf20b4a2d9c3313374fede75dadff2d5",
+      "stable_id": "aegis-9c7d10ccbb4f19fb13d0663af69eae7b84b94135abfc782ebe1582e1ca48c50f"
     },
     {
       "pattern": "unit-test-marker",
@@ -21336,14 +21336,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 914,
+        "line": 926,
         "column": 43
       },
       "description": "Unit test marker detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "unit-test-marker:src/shell/settings/Appearance.jsx:914:882404d181adac7e2b127e556368a1ad4962196fac4dadf977e395ce035ff258",
-      "stable_id": "aegis-0c031068c28d54b1ebe5872599f648df24f67bbf7d13272af2e890430040a6af"
+      "fingerprint": "unit-test-marker:src/shell/settings/Appearance.jsx:926:882404d181adac7e2b127e556368a1ad4962196fac4dadf977e395ce035ff258",
+      "stable_id": "aegis-d28b3f21c8c84d16316ffcced36859e6ef0b8fd87c0305d355ca45611b2e351b"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -21352,14 +21352,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 918,
+        "line": 930,
         "column": 106
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/shell/settings/Appearance.jsx:918:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-faf41f0decf51227988cd42dd89f7e3f21cca096f6f6597152b9ab6c38afa007"
+      "fingerprint": "slop-ellipsis-character:src/shell/settings/Appearance.jsx:930:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-e0d09b02b2ebece518045c3d2c80c3f590570778b2008a2788ece94ad8aae8ec"
     },
     {
       "pattern": "missing-form-label",
@@ -21368,15 +21368,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 919,
+        "line": 931,
         "column": 19
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:919:10c129240df002b651357d4a6f35c7c2c50fb87d7a15ea7e5fd4c807106ed744",
-      "stable_id": "aegis-be2dce17b8e573333d89d76c569f1ec47fff65f43d010748b636eeeb0c89c636"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:931:10c129240df002b651357d4a6f35c7c2c50fb87d7a15ea7e5fd4c807106ed744",
+      "stable_id": "aegis-373e2f9834e597db2b56e505f94a3a56cb0c85b3463cabc8a6c74a7aa989e567"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -21385,14 +21385,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 932,
+        "line": 944,
         "column": 33
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:932:2e90453b601137e5983d1074c892ef3545582d77bb7121251ef0bb52e4af5806",
-      "stable_id": "aegis-f24b29ab8698f4f076715e2eb5169e4a4f2a4fb34789991dc2cfe1bb738c4b19"
+      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:944:2e90453b601137e5983d1074c892ef3545582d77bb7121251ef0bb52e4af5806",
+      "stable_id": "aegis-aba803f77f486fccbfbd7b1efc626389dd7620ea53b985d02073ba59b91e366a"
     },
     {
       "pattern": "autocomplete-missing",
@@ -21401,15 +21401,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 945,
+        "line": 957,
         "column": 21
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:945:808eacdb1bafbfcd3b350a7568eaedae9876a325cb0d4dbeb625a39aa8600432",
-      "stable_id": "aegis-b46ae907964e8f1569253ad0fa17ae8b22ad316eb80cdfd8c912e55124a6aba8"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:957:808eacdb1bafbfcd3b350a7568eaedae9876a325cb0d4dbeb625a39aa8600432",
+      "stable_id": "aegis-4cdde31b13b94b26bb4746627d31796a4f1204b2ed500ba41e4bee4c8ea6cec6"
     },
     {
       "pattern": "missing-form-label",
@@ -21418,15 +21418,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 945,
+        "line": 957,
         "column": 21
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:945:808eacdb1bafbfcd3b350a7568eaedae9876a325cb0d4dbeb625a39aa8600432",
-      "stable_id": "aegis-ee62e2f178d2a9469906dfcb3926efa039f31718c692882ade652390377a0f71"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:957:808eacdb1bafbfcd3b350a7568eaedae9876a325cb0d4dbeb625a39aa8600432",
+      "stable_id": "aegis-74a3fd3a74e999d9345e7967d1cf4d1ccec848acdd6a1bbc8879412b8f90a8bb"
     },
     {
       "pattern": "autocomplete-missing",
@@ -21435,15 +21435,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 954,
+        "line": 966,
         "column": 21
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:954:9ee604d3a68d4093854ef411d1bcfd897a53cec87abf2f783f7c7b138410c7f1",
-      "stable_id": "aegis-193eb304e8e9293e885d6fd418a0f9b0b3a48b1420327c501de2907aaf937189"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:966:9ee604d3a68d4093854ef411d1bcfd897a53cec87abf2f783f7c7b138410c7f1",
+      "stable_id": "aegis-8e0d5d261b2e2f7e228cce9709341fc7f81b42b4cf84568a3d5237f7aaa94aca"
     },
     {
       "pattern": "missing-form-label",
@@ -21452,15 +21452,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 954,
+        "line": 966,
         "column": 21
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:954:9ee604d3a68d4093854ef411d1bcfd897a53cec87abf2f783f7c7b138410c7f1",
-      "stable_id": "aegis-22f5bd46362d24e9b403b4ffe3cfbc8c906970a53e3aa1b89e3d88344ae8ff97"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:966:9ee604d3a68d4093854ef411d1bcfd897a53cec87abf2f783f7c7b138410c7f1",
+      "stable_id": "aegis-ef6e084728229b12f77c22e126479058c38d468bdae77672383084dd6618357c"
     },
     {
       "pattern": "autocomplete-missing",
@@ -21469,15 +21469,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 960,
+        "line": 972,
         "column": 21
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:960:47afbc044611c219421fc9f453b87bb3f94a2a82efe85041d24c4170afe3ff1a",
-      "stable_id": "aegis-9831163113b370260eb5e21aa20f7f55a440974857d17ecf8e330e3eb53a4423"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:972:47afbc044611c219421fc9f453b87bb3f94a2a82efe85041d24c4170afe3ff1a",
+      "stable_id": "aegis-22d023ce0b0725bd07f228bd099abcfe889eb6886acf1eab8fda1b111aec2f1f"
     },
     {
       "pattern": "missing-form-label",
@@ -21486,15 +21486,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 960,
+        "line": 972,
         "column": 21
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:960:47afbc044611c219421fc9f453b87bb3f94a2a82efe85041d24c4170afe3ff1a",
-      "stable_id": "aegis-09af6370d6ed9b37850d16c4fadcd57a7cda68ddf22a6a313e4a65b44bb0c4e2"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:972:47afbc044611c219421fc9f453b87bb3f94a2a82efe85041d24c4170afe3ff1a",
+      "stable_id": "aegis-b579ea7264ab7b15ea3c7295999c2b6f238e32a1f1a240b9a710984dcf854895"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -21503,14 +21503,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 971,
+        "line": 983,
         "column": 32
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:971:2e90453b601137e5983d1074c892ef3545582d77bb7121251ef0bb52e4af5806",
-      "stable_id": "aegis-a686f68559acc99b5daa25f3f3e115933ca5b765db5708af86bc1cb45f8150a8"
+      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:983:2e90453b601137e5983d1074c892ef3545582d77bb7121251ef0bb52e4af5806",
+      "stable_id": "aegis-2196da8f11069c21fa3ccfd95eb2e21ac4161d7e32e7ad8fbc8b0851bcf4bcaa"
     },
     {
       "pattern": "autocomplete-missing",
@@ -21519,15 +21519,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 983,
+        "line": 995,
         "column": 19
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:983:b2955bfd67866440f6ddebb04b579ad6e0ceb39aa173b4da5259425e827e8da5",
-      "stable_id": "aegis-0f43393411041436f0c244e061b861858d87039c9d87efa142b5f654d10fea0a"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:995:b2955bfd67866440f6ddebb04b579ad6e0ceb39aa173b4da5259425e827e8da5",
+      "stable_id": "aegis-a8db98db363fb2dc2e8afbc020b7e733d4b804536c422b77223819097a09970b"
     },
     {
       "pattern": "missing-form-label",
@@ -21536,15 +21536,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 983,
+        "line": 995,
         "column": 19
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:983:b2955bfd67866440f6ddebb04b579ad6e0ceb39aa173b4da5259425e827e8da5",
-      "stable_id": "aegis-2a4a595d13ccbc67109b9af1eb91c4d9dfa277f6b5f48fa9b4b130038714e375"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:995:b2955bfd67866440f6ddebb04b579ad6e0ceb39aa173b4da5259425e827e8da5",
+      "stable_id": "aegis-7fd79714d443ad8d87eda8996557fb24e89d56007fa388466c142f967c054c7b"
     },
     {
       "pattern": "autocomplete-missing",
@@ -21553,15 +21553,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 992,
+        "line": 1004,
         "column": 23
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:992:7c91c33c7ff68cf841e325029ad2c80bbc0366e8f701931e32f1b43d9bf161f3",
-      "stable_id": "aegis-fddec25096e253dc7f589909647e3f32ea770f26ed752d08e4ebbde452236430"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:1004:7c91c33c7ff68cf841e325029ad2c80bbc0366e8f701931e32f1b43d9bf161f3",
+      "stable_id": "aegis-d2e1f3f83bbdf56c985c47db6bb069edd4cfa59b34baddfe721a494427d7037d"
     },
     {
       "pattern": "missing-form-label",
@@ -21570,15 +21570,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 992,
+        "line": 1004,
         "column": 23
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:992:7c91c33c7ff68cf841e325029ad2c80bbc0366e8f701931e32f1b43d9bf161f3",
-      "stable_id": "aegis-453f81358e8cfd5bcdc8d8beb5be3d6c544780bcaf0ea2ce61e01815e690b70e"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:1004:7c91c33c7ff68cf841e325029ad2c80bbc0366e8f701931e32f1b43d9bf161f3",
+      "stable_id": "aegis-e15c995ef100a2794495e8d45876f0af9c1632b83a907e1a7a897056ac28b5bd"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -21587,14 +21587,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 1029,
+        "line": 1041,
         "column": 50
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/shell/settings/Appearance.jsx:1029:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-45a8ae3fdc71b5312f9a441a09f7163df86e8310199d0bda2c4dfe8b31d3eb5a"
+      "fingerprint": "slop-ellipsis-character:src/shell/settings/Appearance.jsx:1041:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-98d8da57c293edc013f2db66fc291f4e759b3e9582908e82d886343dec787635"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -21603,14 +21603,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 1033,
+        "line": 1045,
         "column": 110
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/shell/settings/Appearance.jsx:1033:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-bcaff40a7d19c0edebed1b5c67d9672b6bbff4986fe630abaf542b4d64febcee"
+      "fingerprint": "slop-ellipsis-character:src/shell/settings/Appearance.jsx:1045:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-f0d3023b71e146f1189c0f880062574a72efd0bfdd8283dbb89dee881eade89d"
     },
     {
       "pattern": "missing-form-label",
@@ -21619,15 +21619,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 1034,
+        "line": 1046,
         "column": 15
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:1034:2ac327bd49da4f2db72a6a3fdc13c063b0ae5abc2bb9846bb34ec9785fb5cf99",
-      "stable_id": "aegis-3e26b0c66e1918a23823e9d4a979b5082eda512ad0057e82829b967a284cd202"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:1046:2ac327bd49da4f2db72a6a3fdc13c063b0ae5abc2bb9846bb34ec9785fb5cf99",
+      "stable_id": "aegis-8de932d14d98003a472f1be8b9ed256766b4d6fd2f07f86905b5d63624110458"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -21636,14 +21636,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 1043,
+        "line": 1055,
         "column": 28
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:1043:31cb76be44e3806a7f56c6ef755d1fa8099ba7c1e6567ab4a081e1b7da15309f",
-      "stable_id": "aegis-e1f2b8f31f85fa9a32e1a3e5717cb17a53f68deb8260d164d31978a933b17403"
+      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:1055:31cb76be44e3806a7f56c6ef755d1fa8099ba7c1e6567ab4a081e1b7da15309f",
+      "stable_id": "aegis-16a11b19d3c514f5d6168aed096859fe1bb9ab019b3ecaf5054daa28d382d178"
     },
     {
       "pattern": "unsized-image",
@@ -21652,82 +21652,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 1045,
+        "line": 1057,
         "column": 17
       },
       "description": "Image without explicit dimensions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "unsized-image:src/shell/settings/Appearance.jsx:1045:86217c0cbcf256fed5e2d97bc7053cc96694e3fef00c6d563b8aab35390a04dd",
-      "stable_id": "aegis-faa6164f93c54b8c081b4620a7ce12766eaf527f2b04e2da3aa012b3eb648b2d"
-    },
-    {
-      "pattern": "autocomplete-missing",
-      "category": "accessibility",
-      "severity": "low",
-      "confidence": "medium",
-      "location": {
-        "file": "src/shell/settings/Appearance.jsx",
-        "line": 1048,
-        "column": 19
-      },
-      "description": "Text input missing autocomplete attribute",
-      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:1048:c5c7fb32b9f49160f16de4f0132b8dd6ac7414972f368b77df5edd4c233024ee",
-      "stable_id": "aegis-3e423ba60453ba69926364a58a1a7524edc8c5789eb8beb41dc6a78e8babc8bd"
-    },
-    {
-      "pattern": "missing-form-label",
-      "category": "accessibility",
-      "severity": "medium",
-      "confidence": "medium",
-      "location": {
-        "file": "src/shell/settings/Appearance.jsx",
-        "line": 1048,
-        "column": 19
-      },
-      "description": "Form input missing an associated label",
-      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:1048:c5c7fb32b9f49160f16de4f0132b8dd6ac7414972f368b77df5edd4c233024ee",
-      "stable_id": "aegis-92131b93dfa034933380ad1fa17c685acf74e7ea121566b5feea73d528bcde97"
-    },
-    {
-      "pattern": "autocomplete-missing",
-      "category": "accessibility",
-      "severity": "low",
-      "confidence": "medium",
-      "location": {
-        "file": "src/shell/settings/Appearance.jsx",
-        "line": 1054,
-        "column": 19
-      },
-      "description": "Text input missing autocomplete attribute",
-      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:1054:2edacf1f7132a6cd4391dbb7176814866c47b2493404ccc95f0bc52be585a0ae",
-      "stable_id": "aegis-3b85efd9cb11283a59af7992d97e5481641cc33707b523ed0408259e558b10a2"
-    },
-    {
-      "pattern": "missing-form-label",
-      "category": "accessibility",
-      "severity": "medium",
-      "confidence": "medium",
-      "location": {
-        "file": "src/shell/settings/Appearance.jsx",
-        "line": 1054,
-        "column": 19
-      },
-      "description": "Form input missing an associated label",
-      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:1054:2edacf1f7132a6cd4391dbb7176814866c47b2493404ccc95f0bc52be585a0ae",
-      "stable_id": "aegis-0c9823314050a4e39476f435ba1d1b3d311660a98dac64303ab95bed7095b292"
+      "fingerprint": "unsized-image:src/shell/settings/Appearance.jsx:1057:86217c0cbcf256fed5e2d97bc7053cc96694e3fef00c6d563b8aab35390a04dd",
+      "stable_id": "aegis-de2f065e2c9137e3ec3295156e07fe44659501d83079d3153c6a58956f7f4483"
     },
     {
       "pattern": "autocomplete-missing",
@@ -21743,7 +21675,7 @@
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:1060:d719a8144e646252f9488b30967a56c879d5417af3442394de1d0a4a48d8e6bb",
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:1060:c5c7fb32b9f49160f16de4f0132b8dd6ac7414972f368b77df5edd4c233024ee",
       "stable_id": "aegis-a02354aeffe9a463d6628e6926a2664a7fe1729459d308ceaa81d87fc8fdeef5"
     },
     {
@@ -21760,7 +21692,7 @@
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:1060:d719a8144e646252f9488b30967a56c879d5417af3442394de1d0a4a48d8e6bb",
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:1060:c5c7fb32b9f49160f16de4f0132b8dd6ac7414972f368b77df5edd4c233024ee",
       "stable_id": "aegis-33c9d129d3663094ec0ad7978f26137587dd442c89cf9fe613854b2b7019064c"
     },
     {
@@ -21777,7 +21709,7 @@
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:1066:e0b1b20649c9ec4935fc30ec2b60ba2a55135f4581314663766602f5167e7aec",
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:1066:2edacf1f7132a6cd4391dbb7176814866c47b2493404ccc95f0bc52be585a0ae",
       "stable_id": "aegis-bc02d4767cd3980e729cb29f2c11b75439b13eec8bf932d5948b65c46ec229dc"
     },
     {
@@ -21794,24 +21726,8 @@
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:1066:e0b1b20649c9ec4935fc30ec2b60ba2a55135f4581314663766602f5167e7aec",
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:1066:2edacf1f7132a6cd4391dbb7176814866c47b2493404ccc95f0bc52be585a0ae",
       "stable_id": "aegis-dde6f68ad138870af3ddd81edd2595042eff0e4cdb7df1a43cad98c6e246d39c"
-    },
-    {
-      "pattern": "react-missing-key-prop",
-      "category": "frameworks",
-      "severity": "low",
-      "confidence": "high",
-      "location": {
-        "file": "src/shell/settings/Appearance.jsx",
-        "line": 1072,
-        "column": 33
-      },
-      "description": "React map without key prop detected.",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:1072:87d189e26979c633b476dbbff85d19106a07d6686bcdaa51d45262e5a281db5c",
-      "stable_id": "aegis-7f07416bf0d918a049049a2d0c65bd0feecfa21ba8f4a54dcde3bbf7a4461adb"
     },
     {
       "pattern": "autocomplete-missing",
@@ -21820,15 +21736,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 1081,
+        "line": 1072,
         "column": 19
       },
       "description": "Text input missing autocomplete attribute",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:1081:e5c6a1fe471bd0433d3f2145c9f39809bbe321bf01013472c94fbfa1f014d94e",
-      "stable_id": "aegis-c96c4f9a0c7f5dcd0b81d97c188b58088b3187fdafa4b908fad49b2728fb77eb"
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:1072:d719a8144e646252f9488b30967a56c879d5417af3442394de1d0a4a48d8e6bb",
+      "stable_id": "aegis-15328efbc575c33df11d7b3a476730f2cf9fbbf20ec3adbba3f3e5bedf0d2f21"
     },
     {
       "pattern": "missing-form-label",
@@ -21837,15 +21753,99 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 1081,
+        "line": 1072,
         "column": 19
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:1081:e5c6a1fe471bd0433d3f2145c9f39809bbe321bf01013472c94fbfa1f014d94e",
-      "stable_id": "aegis-4f8cb32ae80b3e2450a2a91f28e2ff0b59abaddf570252d38e234bcaa42b3570"
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:1072:d719a8144e646252f9488b30967a56c879d5417af3442394de1d0a4a48d8e6bb",
+      "stable_id": "aegis-79528a5d13de4e0a967a8d3ec61285df252cec7cfea091dc8b6f47b1230f535a"
+    },
+    {
+      "pattern": "autocomplete-missing",
+      "category": "accessibility",
+      "severity": "low",
+      "confidence": "medium",
+      "location": {
+        "file": "src/shell/settings/Appearance.jsx",
+        "line": 1078,
+        "column": 19
+      },
+      "description": "Text input missing autocomplete attribute",
+      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:1078:e0b1b20649c9ec4935fc30ec2b60ba2a55135f4581314663766602f5167e7aec",
+      "stable_id": "aegis-956fc98d7ec3c7a40008056f770e5e17e2e838ea7036a5274b3bf8956fcecdcf"
+    },
+    {
+      "pattern": "missing-form-label",
+      "category": "accessibility",
+      "severity": "medium",
+      "confidence": "medium",
+      "location": {
+        "file": "src/shell/settings/Appearance.jsx",
+        "line": 1078,
+        "column": 19
+      },
+      "description": "Form input missing an associated label",
+      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:1078:e0b1b20649c9ec4935fc30ec2b60ba2a55135f4581314663766602f5167e7aec",
+      "stable_id": "aegis-86dfea678d2bb070153ed0b987a6e4f0555f18fb2592993ba7fe9efc97226d92"
+    },
+    {
+      "pattern": "react-missing-key-prop",
+      "category": "frameworks",
+      "severity": "low",
+      "confidence": "high",
+      "location": {
+        "file": "src/shell/settings/Appearance.jsx",
+        "line": 1084,
+        "column": 33
+      },
+      "description": "React map without key prop detected.",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "react-missing-key-prop:src/shell/settings/Appearance.jsx:1084:87d189e26979c633b476dbbff85d19106a07d6686bcdaa51d45262e5a281db5c",
+      "stable_id": "aegis-a64ce4199d33063dcd3cfd1e11743ca8eb7fd0ad94061a99d219fbcf0971a26e"
+    },
+    {
+      "pattern": "autocomplete-missing",
+      "category": "accessibility",
+      "severity": "low",
+      "confidence": "medium",
+      "location": {
+        "file": "src/shell/settings/Appearance.jsx",
+        "line": 1093,
+        "column": 19
+      },
+      "description": "Text input missing autocomplete attribute",
+      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "autocomplete-missing:src/shell/settings/Appearance.jsx:1093:e5c6a1fe471bd0433d3f2145c9f39809bbe321bf01013472c94fbfa1f014d94e",
+      "stable_id": "aegis-b121f78053bca3f317bd7fa70fa705e661dafc6fb675f4d288f80eaed4e0d596"
+    },
+    {
+      "pattern": "missing-form-label",
+      "category": "accessibility",
+      "severity": "medium",
+      "confidence": "medium",
+      "location": {
+        "file": "src/shell/settings/Appearance.jsx",
+        "line": 1093,
+        "column": 19
+      },
+      "description": "Form input missing an associated label",
+      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "missing-form-label:src/shell/settings/Appearance.jsx:1093:e5c6a1fe471bd0433d3f2145c9f39809bbe321bf01013472c94fbfa1f014d94e",
+      "stable_id": "aegis-2f67e100a3b5a806becd96aab9474d3724227e51d7fc58e55e395c3df4a90ab5"
     },
     {
       "pattern": "slop-em-dash",
@@ -21854,14 +21854,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/settings/Appearance.jsx",
-        "line": 1095,
+        "line": 1107,
         "column": 57
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/settings/Appearance.jsx:1095:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-9b5dacdbfdaa2c2ba38e571c52aa73617f9465cec61f877512183b1da8971b3c"
+      "fingerprint": "slop-em-dash:src/shell/settings/Appearance.jsx:1107:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-256a3d360855305ea55429c3330262909ee605fa9f93b1785ee5170ac0b3919c"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -23966,7 +23966,7 @@
     "files_scanned": 147,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 926543,
+    "bytes_scanned": 930267,
     "finding_count": 1477,
     "suppressed_count": 0,
     "baseline_suppressed_count": 0,

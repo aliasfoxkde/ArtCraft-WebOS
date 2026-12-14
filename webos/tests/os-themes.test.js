@@ -7,8 +7,18 @@ import {
   luminance, contrast, flatten, normHex, rgba, mix, isLight,
   compositeBg, deriveTheme, draftFromTheme,
   normalizeUserTheme, upsertTheme, removeTheme, newThemeId, resolveTheme,
-  THEME_PRESETS, ACCENTS, THEME_PACKS, PACK_INDEX, searchPacks, packToUserTheme,
+  THEME_PRESETS, presetForColorScheme, ACCENTS, THEME_PACKS, PACK_INDEX, searchPacks, packToUserTheme,
 } from '../src/os/themes.js';
+
+describe('OS color scheme pairs', () => {
+  it('selects paired light and dark palettes without changing unrelated themes', () => {
+    expect(presetForColorScheme('windows-11', true)).toBe('windows-11-dark');
+    expect(presetForColorScheme('windows-11-dark', false)).toBe('windows-11');
+    expect(presetForColorScheme('omarchy', false)).toBe('omarchy-light');
+    expect(presetForColorScheme('omarchy-light', true)).toBe('omarchy');
+    expect(presetForColorScheme('midnight', false)).toBe('midnight');
+  });
+});
 
 describe('color math', () => {
   it('computes known WCAG values', () => {
@@ -142,7 +152,7 @@ describe('presets stay intact through the move', () => {
       .toEqual([
         'adwaita', 'adwaita-dark', 'breeze', 'breeze-dark', 'chromeos', 'chromeos-dark', 'cobalt',
         'forest', 'light', 'macos-tahoe', 'macos-tahoe-dark', 'material-you', 'material-you-dark',
-        'midnight', 'ocean', 'omarchy', 'sunset', 'windows-11', 'windows-11-dark',
+        'midnight', 'ocean', 'omarchy', 'omarchy-light', 'sunset', 'windows-11', 'windows-11-dark',
       ]);
     expect(THEME_PRESETS.midnight.label).toBe('Midnight');
     expect(ACCENTS).toHaveLength(12);

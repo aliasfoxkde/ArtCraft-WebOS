@@ -34,6 +34,20 @@ beforeEach(() => {
 });
 
 describe('persona + interface', () => {
+  it('exposes accessible System, Light, and Dark appearance preferences', () => {
+    const c = mount();
+    expect(radio(c, 'Color appearance', 'System').getAttribute('aria-checked')).toBe('true');
+    click(radio(c, 'Color appearance', 'Dark'));
+    expect(cur.theme.mode).toBe('dark');
+    expect(radio(c, 'Color appearance', 'Dark').getAttribute('aria-checked')).toBe('true');
+    click(radio(c, 'OS persona', 'Omarchy'));
+    expect(document.documentElement.style.getPropertyValue('--paper')).toBe('#16161e');
+    click(radio(c, 'Color appearance', 'Light'));
+    expect(document.documentElement.style.getPropertyValue('--paper')).toBe('#f2f1f7');
+    click(radio(c, 'Color appearance', 'System'));
+    expect(cur.theme.mode).toBe('system');
+  });
+
   it('persona chips switch the OS skin and persist', () => {
     const c = mount();
     click(radio(c, 'OS persona', 'GNOME'));

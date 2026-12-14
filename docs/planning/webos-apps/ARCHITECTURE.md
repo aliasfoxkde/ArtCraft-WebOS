@@ -117,7 +117,7 @@ webos/src/
 `installed` (store app ids; defaults ship, store apps do NOT preinstall — a
 one-time migration drops the old preinstalled list) · `userapps` (custom apps
 created via right-click → Add app…: name, link, icon URL/dataURL, description,
-accent, embed preference) · `theme` (preset, accent, wallpaper CSS/URL/dataURL,
+accent, embed preference) · `theme` (preset, `mode` system|light|dark, accent, wallpaper CSS/URL/dataURL,
 dim, image fit/pos/blur/brightness/saturation — images render in the
 `#wallpaper` fixed layer so filters can apply) · `desktop.order` + `desktop`
 (iconSize, sort) · `groups` (desktop icon groups: `{ id: 'grp-…', name,
@@ -179,6 +179,14 @@ behavioral block (mac traffic-light order/colors, GNOME centered titles,
 KDE Breeze surfaces and shadows, TUI monospace flat chrome).
 `setPersona` applies the persona's one-shot defaults; user tweaks afterwards
 win until re-applied.
+
+`theme.mode` is `system`, `light`, or `dark`. New profiles follow
+`prefers-color-scheme`; existing profiles without this field infer a fixed
+mode from their saved palette to preserve the first-load appearance. Paired
+persona presets keep their light palette family as the stored selection and
+resolve the matching light/dark preset at render time. Persona changes keep the
+chosen mode; selecting a palette directly records its polarity. Custom themes
+without a curated pair retain their authored colors. Reset restores System.
 
 `shell/Welcome.jsx` is the first-run overlay: brand + capabilities + seven
 persona cards (picking one restyles the live shell behind it) + docs links.

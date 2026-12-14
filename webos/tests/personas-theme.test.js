@@ -45,7 +45,7 @@ describe('persona registry', () => {
   it('has a tested dark counterpart for each OS-inspired light palette', () => {
     const pairs = {
       win: 'windows-11-dark', mac: 'macos-tahoe-dark', linux: 'adwaita-dark',
-      kde: 'breeze-dark', android: 'material-you-dark', chromeos: 'chromeos-dark',
+      kde: 'breeze-dark', android: 'material-you-dark', chromeos: 'chromeos-dark', tui: 'omarchy',
     };
     for (const [persona, preset] of Object.entries(pairs)) {
       const dark = THEME_PRESETS[preset];
@@ -53,6 +53,9 @@ describe('persona registry', () => {
       expect(contrast(dark.text, dark.paper), `${preset} text`).toBeGreaterThanOrEqual(7);
       expect(contrast(dark.dim, dark.paper), `${preset} dim`).toBeGreaterThanOrEqual(7);
     }
+    const omarchyLight = THEME_PRESETS['omarchy-light'];
+    expect(contrast(omarchyLight.text, omarchyLight.paper)).toBeGreaterThanOrEqual(7);
+    expect(contrast(omarchyLight.dim, omarchyLight.paper)).toBeGreaterThanOrEqual(7);
   });
 
   it('every persona record carries the fields setPersona applies', () => {

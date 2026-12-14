@@ -285,6 +285,18 @@ export default function Appearance() {
 
       <section>
         <h3>Theme</h3>
+        <div className="seg-row" role="radiogroup" aria-label="Color appearance">
+          <button type="button" role="radio" aria-checked={t.mode === 'system'}
+            className={`chip ${t.mode === 'system' ? 'on' : ''}`}
+            onClick={() => os.setThemeMode('system')}>System</button>
+          <button type="button" role="radio" aria-checked={t.mode === 'light'}
+            className={`chip ${t.mode === 'light' ? 'on' : ''}`}
+            onClick={() => os.setThemeMode('light')}>Light</button>
+          <button type="button" role="radio" aria-checked={t.mode === 'dark'}
+            className={`chip ${t.mode === 'dark' ? 'on' : ''}`}
+            onClick={() => os.setThemeMode('dark')}>Dark</button>
+        </div>
+        <p className="hint">System follows your device preference for paired OS themes.</p>
         <div className="preset-row">
           {Object.entries(THEME_PRESETS).map(([id, p]) => (
             <button

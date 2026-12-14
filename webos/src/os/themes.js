@@ -275,6 +275,10 @@ export const THEME_PRESETS = {
     danger: '#fca5a5', focus: 'rgba(192,202,245,0.5)',
     bg: 'radial-gradient(1100px 700px at 80% 12%, rgba(122,162,247,0.12), transparent 60%), radial-gradient(900px 640px at 10% 85%, rgba(187,154,247,0.10), transparent 60%), linear-gradient(160deg, #1a1b26, #101017 75%)',
   },
+  'omarchy-light': osPalette({
+    label: 'Omarchy Light', paper: '#f2f1f7', text: '#252433', dim: '#3d3b51', accent: '#5b63b7',
+    glowA: '#a9b8f5', glowB: '#c7b7e8',
+  }),
   cobalt: {
     paper: '#0c1120',
     label: 'Cobalt', text: '#d6e2ff', dim: '#93a8ce', chrome: 'rgba(10,14,28,0.90)', line: 'rgba(167,139,250,0.16)',
@@ -282,6 +286,23 @@ export const THEME_PRESETS = {
     bg: 'radial-gradient(1000px 700px at 75% 20%, rgba(167,139,250,0.14), transparent 60%), radial-gradient(900px 650px at 15% 80%, rgba(96,165,250,0.10), transparent 60%), linear-gradient(160deg, #0e1428, #070a14 75%)',
   },
 };
+
+const COLOR_SCHEME_PAIRS = [
+  ['windows-11', 'windows-11-dark'],
+  ['macos-tahoe', 'macos-tahoe-dark'],
+  ['adwaita', 'adwaita-dark'],
+  ['breeze', 'breeze-dark'],
+  ['material-you', 'material-you-dark'],
+  ['chromeos', 'chromeos-dark'],
+  ['omarchy-light', 'omarchy'],
+];
+
+/* Keep a persona's selected palette family stable while selecting its
+   appearance variant from an explicit or system color-scheme preference. */
+export function presetForColorScheme(preset, dark) {
+  const pair = COLOR_SCHEME_PAIRS.find(([light, night]) => light === preset || night === preset);
+  return pair ? pair[Number(Boolean(dark))] : preset;
+}
 
 /* ---------- theme-pack library ----------
    Curated, original palettes. Each entry is an editable DRAFT (the same

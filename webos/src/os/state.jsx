@@ -3,7 +3,7 @@ import { allApps, findApp, DEFAULT_APPS, APP_INDEX, STORE_APPS, VIRTUAL_APPS } f
 import { zoneRect } from './snap.js';
 import { personaOf } from './personas.js';
 import {
-  resolveTheme, normalizeUserTheme, upsertTheme, removeTheme, luminance,
+  resolveTheme, normalizeUserTheme, upsertTheme, removeTheme, luminance, presetForColorScheme,
 } from './themes.js';
 import {
   normalizeComposite, upsertComposite, removeComposite,
@@ -23,6 +23,14 @@ function load(key, fallback) {
 function save(key, value) {
   try { localStorage.setItem(`webos.${key}`, JSON.stringify(value)); } catch { /* private mode */ }
 }
+
+const subscribe = (target, event, listener) => {
+  if (!target || typeof target.addEventListener !== 'function') return () => {};
+  target.addEventListener(event, listener);
+  return () => {
+    if (typeof target.removeEventListener === 'function') target.removeEventListener(event, listener);
+  };
+};
 
 /* Factory reset: drop every webos.* key and reload (Settings → Storage and
    Settings → About share this one implementation). */
@@ -58,7 +66,7 @@ function loadInstalled() {
 export { ACCENTS, THEME_PRESETS } from './themes.js';
 
 const DEFAULT_THEME = {
-  preset: 'windows-11', accent: '#0067c0', wallpaper: '', dim: 1,
+  preset: 'windows-11', accent: '#0067c0', wallpaper: '', dim: 1, mode: 'system',
   // custom-image placement + adjustments (see os/wallpapers.js)
   fit: 'fill', pos: 'center center', blur: 0, bright: 1, sat: 1,
   // FX wallpaper animation multiplier (fx:* kinds, incl. the water sim)
@@ -149,6 +157,15 @@ const withOrder = (state, order) => {
 
 const initial = () => {
   const { screens, activeScreenId } = loadScreens();
+  const userThemes = load('userthemes', []).map(normalizeUserTheme).filter(Boolean);
+  const savedTheme = load('theme', null);
+  const theme = { ...DEFAULT_THEME, ...(savedTheme || {}) };
+  // Preserve the exact appearance of existing profiles on their first load.
+  // New profiles default to system; legacy profiles infer a fixed light/dark
+  // preference from their saved preset until the user chooses System.
+  if (savedTheme && !['system', 'light', 'dark'].includes(savedTheme.mode)) {
+    theme.mode = luminance(resolveTheme(theme.preset, userThemes).paper) > 0.35 ? 'light' : 'dark';
+  }
   const savedGroups = load('groups', null);
   const groups = Array.isArray(savedGroups) ? savedGroups : DEFAULT_GROUPS.map((group) => ({
     ...group,
@@ -157,10 +174,11 @@ const initial = () => {
   return {
   installed: loadInstalled(),
   userApps: load('userapps', []), // custom apps added via right-click → Add app…
-  userThemes: load('userthemes', []).map(normalizeUserTheme).filter(Boolean),
+  userThemes,
   composites: load('composites', []).map(normalizeComposite).filter(Boolean),
   persona: personaOf(load('persona', 'win')).id, // OS skin (see os/personas.js)
-  theme: { ...DEFAULT_THEME, ...load('theme', {}) },
+  theme,
+  systemDark: false,
   ui: { ...DEFAULT_UI, ...load('ui', {}) },
   events: load('events', {}),
   groups, // desktop icon groups: [{ id, name, appIds }]
@@ -406,9 +424,20 @@ function reducer(state, action) {
     }
     case 'setTheme': {
       const theme = { ...state.theme, ...action.patch };
+      if (Object.hasOwn(action.patch, 'preset') && !Object.hasOwn(action.patch, 'mode')) {
+        theme.mode = luminance(resolveTheme(theme.preset, state.userThemes).paper) > 0.35 ? 'light' : 'dark';
+      }
       save('theme', theme);
       return { ...state, theme };
     }
+    case 'setThemeMode': {
+      if (!['system', 'light', 'dark'].includes(action.mode)) return state;
+      const theme = { ...state.theme, mode: action.mode };
+      save('theme', theme);
+      return { ...state, theme };
+    }
+    case 'systemColorScheme':
+      return state.systemDark === action.dark ? state : { ...state, systemDark: action.dark };
     /* User themes (Settings → Appearance): a bad record never enters the
        list; saving one also activates it. Deleting the active theme falls
        back to the active persona's preset. */
@@ -417,7 +446,7 @@ function reducer(state, action) {
       if (!rec) return state;
       const userThemes = upsertTheme(state.userThemes, rec);
       save('userthemes', userThemes);
-      const theme = { ...state.theme, preset: rec.id };
+      const theme = { ...state.theme, preset: rec.id, mode: luminance(rec.paper) > 0.35 ? 'light' : 'dark' };
       save('theme', theme);
       return { ...state, userThemes, theme };
     }
@@ -616,6 +645,7 @@ export function OSProvider({ children }) {
     install: (appId) => dispatch({ type: 'install', appId }),
     uninstall: (appId) => dispatch({ type: 'uninstall', appId }),
     setTheme: (patch) => dispatch({ type: 'setTheme', patch }),
+    setThemeMode: (mode) => dispatch({ type: 'setThemeMode', mode }),
     themeSave: (theme) => dispatch({ type: 'themeSave', theme }),
     themeDelete: (id) => dispatch({ type: 'themeDelete', id }),
     wpSave: (spec) => dispatch({ type: 'wpSave', spec }),
@@ -654,20 +684,32 @@ export function OSProvider({ children }) {
   /* -- mobile detection (auto mode follows device; explicit mode wins) -- */
   useEffect(() => {
     const apply = () => dispatch({ type: 'setMobile', mobile: state.uiMode === 'mobile' || (state.uiMode === 'auto' && autoMobile()) });
+    const pointerMedia = window.matchMedia?.('(pointer: coarse)');
     apply();
-    window.addEventListener('resize', apply);
-    window.matchMedia('(pointer: coarse)')?.addEventListener?.('change', apply);
+    const removeResize = subscribe(window, 'resize', apply);
+    const removePointer = subscribe(pointerMedia, 'change', apply);
     return () => {
-      window.removeEventListener('resize', apply);
-      window.matchMedia('(pointer: coarse)')?.removeEventListener?.('change', apply);
+      removeResize();
+      removePointer();
     };
   }, [state.uiMode]);
+
+  /* System appearance is runtime input. The saved theme keeps its palette
+     family and preference; only the rendered paired preset follows the OS. */
+  useEffect(() => {
+    const media = window.matchMedia?.('(prefers-color-scheme: dark)');
+    if (!media) return undefined;
+    const apply = () => dispatch({ type: 'systemColorScheme', dark: media.matches });
+    apply();
+    return subscribe(media, 'change', apply);
+  }, []);
 
   /* -- theme + wallpaper to CSS -- */
   useEffect(() => {
     // user themes resolve from their draft fields; presets pass through;
     // unknown ids fall back to Midnight (never render from a missing theme)
-    const p = resolveTheme(state.theme.preset, state.userThemes);
+    const dark = state.theme.mode === 'system' ? state.systemDark : state.theme.mode === 'dark';
+    const p = resolveTheme(presetForColorScheme(state.theme.preset, dark), state.userThemes);
     const root = document.documentElement.style;
     root.setProperty('--text', p.text);
     root.setProperty('--text-dim', p.dim);
@@ -685,7 +727,7 @@ export function OSProvider({ children }) {
     document.querySelector('meta[name="theme-color"]')?.setAttribute(
       'content', luminance(p.paper) > 0.35 ? '#eef2f8' : '#0b0e14',
     );
-  }, [state.theme, state.ui.transparency, state.userThemes]);
+  }, [state.theme, state.systemDark, state.ui.transparency, state.userThemes]);
 
   /* -- granular interface: scale, animations, radius/blur overrides -- */
   useEffect(() => {

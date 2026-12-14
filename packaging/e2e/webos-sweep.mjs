@@ -856,6 +856,27 @@ await phase('settings-sections', async () => {
 await phase('settings-appearance-live', async () => {
   await evalJs(`[...document.querySelectorAll('.set-rail button')].find(b => b.textContent.includes('Appearance'))?.click()`);
   await wait(500);
+  const setAppearance = async (mode) => {
+    const selected = await evalJs(`(() => {
+      const group = document.querySelector('[role="radiogroup"][aria-label="Color appearance"]');
+      const button = [...(group?.querySelectorAll('[role="radio"]') || [])].find(b => b.textContent.trim() === ${JSON.stringify(mode)});
+      button?.click();
+      return Boolean(button);
+    })()`);
+    if (!selected) throw new Error(`color appearance control is missing ${mode}`);
+    await wait(120);
+    return evalJs(`getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()`);
+  };
+  const darkPaper = await setAppearance('Dark');
+  if (darkPaper !== '#202020') throw new Error(`Dark appearance resolved to ${darkPaper}`);
+  await shot('theme-mode-dark');
+  const lightPaper = await setAppearance('Light');
+  if (lightPaper !== '#f3f3f3') throw new Error(`Light appearance resolved to ${lightPaper}`);
+  await shot('theme-mode-light');
+  const systemPaper = await setAppearance('System');
+  const systemExpected = await evalJs(`matchMedia('(prefers-color-scheme: dark)').matches ? '#202020' : '#f3f3f3'`);
+  if (systemPaper !== systemExpected) throw new Error(`System appearance resolved to ${systemPaper}, expected ${systemExpected}`);
+  await shot('theme-mode-system');
   const before = await evalJs(`document.body.style.background`);
   const clicked = await evalJs(`(() => {
     const h3 = [...document.querySelectorAll('h3')].find(x => x.textContent.trim() === 'Theme');
