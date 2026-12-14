@@ -6646,40 +6646,6 @@
       "stable_id": "aegis-7f9c49b0fe5c5830dfa4582841408aa91994983f6b86ef36138f235256e414fc"
     },
     {
-      "pattern": "missing-focus-indicator",
-      "category": "accessibility",
-      "severity": "medium",
-      "confidence": "medium",
-      "location": {
-        "file": "src/apps/notepad/notepad.css",
-        "line": 149,
-        "column": 10
-      },
-      "description": "Focus outline removed without a visible replacement",
-      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "missing-focus-indicator:src/apps/notepad/notepad.css:149:5de4d3f7d40fc7eaa69e7a64c5d210fae0703b35a85a3f87d8b9734dc0574f22",
-      "stable_id": "aegis-4676d8f5e7e81b1c21a7443cd3f006593280502a21c604abaec3ce5f9c0051dd"
-    },
-    {
-      "pattern": "missing-focus-indicator",
-      "category": "accessibility",
-      "severity": "medium",
-      "confidence": "medium",
-      "location": {
-        "file": "src/apps/notepad/notepad.css",
-        "line": 181,
-        "column": 9
-      },
-      "description": "Focus outline removed without a visible replacement",
-      "reference": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "missing-focus-indicator:src/apps/notepad/notepad.css:181:5de4d3f7d40fc7eaa69e7a64c5d210fae0703b35a85a3f87d8b9734dc0574f22",
-      "stable_id": "aegis-cfbac0550e4432eb98117cba2148440ed4e4d1a42afe27cc6588b9ba6df5ce7d"
-    },
-    {
       "pattern": "azure-functions",
       "category": "cloud-native",
       "severity": "low",
@@ -23966,20 +23932,20 @@
     "files_scanned": 147,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 931148,
-    "finding_count": 1477,
+    "bytes_scanned": 931068,
+    "finding_count": 1475,
     "suppressed_count": 0,
     "baseline_suppressed_count": 0,
-    "patterns_matched": 548,
+    "patterns_matched": 547,
     "files_by_extension": {},
     "findings_by_severity": {
       "high": 27,
       "info": 542,
       "low": 616,
-      "medium": 292
+      "medium": 290
     },
     "findings_by_category": {
-      "accessibility": 167,
+      "accessibility": 165,
       "ai-detection": 40,
       "ai-safety": 40,
       "ai-slop": 540,
