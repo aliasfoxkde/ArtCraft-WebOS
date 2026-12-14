@@ -411,7 +411,7 @@ function reducer(state, action) {
     }
     /* User themes (Settings → Appearance): a bad record never enters the
        list; saving one also activates it. Deleting the active theme falls
-       back to Midnight so the desktop never renders from a missing id. */
+       back to the active persona's preset. */
     case 'themeSave': {
       const rec = normalizeUserTheme(action.theme);
       if (!rec) return state;

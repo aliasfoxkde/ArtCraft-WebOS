@@ -97,13 +97,25 @@ afterEach(() => {
 });
 
 describe('LensFilters uncovered branches', () => {
+  it('skips filters for surfaces with zero dimensions', async () => {
+    vi.stubGlobal('CSS', { supports: () => true });
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      left: 0, top: 0, right: 0, bottom: 40, width: 0, height: 40,
+    });
+    localStorage.setItem('webos.persona', JSON.stringify('mac'));
+    render(<OSProvider><LensFiltersUnderTest /></OSProvider>);
+    await act(async () => {});
+    expect(document.querySelector('svg defs filter')).toBeNull();
+    expect(document.body.dataset.lens).toBeUndefined();
+  });
+
   it('if(surfaceEl(LENS_MENU_ID)) guard is false when the start menu is absent', async () => {
     // #start-menu is not in the DOM, so surfaceEl(LENS_MENU_ID) returns null.
     // The guard at line 74 evaluates to false, so menuRo = attach(LENS_MENU_ID)
     // is NOT executed — the true branch is the uncovered branch.
     // We verify the component only builds the taskbar filter (not the menu one).
     vi.stubGlobal('CSS', { supports: () => true });
-    localStorage.setItem('webos.persona', JSON.stringify('win'));
+    localStorage.setItem('webos.persona', JSON.stringify('mac'));
     render(<OSProvider><LensFiltersUnderTest /></OSProvider>);
     await act(async () => {});
 
@@ -113,5 +125,23 @@ describe('LensFilters uncovered branches', () => {
     expect(filters[0].id).toBe('lens-tb');
 
     vi.unstubAllGlobals();
+  });
+
+  it('attaches the menu filter when the start menu mounts later', async () => {
+    vi.stubGlobal('CSS', { supports: () => true });
+    localStorage.setItem('webos.persona', JSON.stringify('mac'));
+    render(<OSProvider><LensFiltersUnderTest /></OSProvider>);
+    await act(async () => {});
+    expect(document.querySelectorAll('svg defs filter')).toHaveLength(1);
+
+    await act(async () => {
+      const menu = document.createElement('div');
+      menu.id = 'start-menu';
+      document.body.appendChild(menu);
+      await Promise.resolve();
+    });
+
+    expect(document.querySelectorAll('svg defs filter')).toHaveLength(2);
+    expect(document.querySelector('#lens-menu')).toBeTruthy();
   });
 });

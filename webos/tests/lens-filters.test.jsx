@@ -63,7 +63,7 @@ const mount = (persona) => {
 
 describe('LensFilters', () => {
   it('builds a map, engages body[data-lens], and debounces resize rebuilds', async () => {
-    mount('win');
+    mount('mac');
     await act(async () => {}); // initial attach + build ran
     expect(document.body.dataset.lens).toBe('on'); // a filter carries a map
     expect(document.querySelector('svg defs filter')).toBeTruthy();
@@ -78,6 +78,13 @@ describe('LensFilters', () => {
 
   it('non-glass personas never engage the filters', () => {
     mount('linux');
+    expect(document.body.dataset.lens).toBeUndefined();
+    expect(document.querySelector('svg defs filter')).toBeNull();
+  });
+
+  it('Windows keeps its Fluent surfaces free of Liquid Glass refraction', async () => {
+    mount('win');
+    await act(async () => {});
     expect(document.body.dataset.lens).toBeUndefined();
     expect(document.querySelector('svg defs filter')).toBeNull();
   });

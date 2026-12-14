@@ -170,16 +170,17 @@ keeps them at the end.
 ### OS personas + welcome screen
 
 `os/personas.js` holds one record per reference desktop (`win`, `mac`,
-`linux`, `bsd`, `android`, `tui`) with its default theme preset, accent and
-taskbar side. `webos.persona` lands on `<body data-persona>` (set in
+`linux`, `kde`, `android`, `chromeos`, `tui`) with its default theme preset,
+accent and taskbar side. The old persisted `bsd` id maps to `kde` on load.
+`webos.persona` lands on `<body data-persona>` (set in
 `state.jsx`) and drives chrome through CSS only — per-persona
 custom-property overrides (`--radius`, `--chrome-blur`, fonts) plus a small
 behavioral block (mac traffic-light order/colors, GNOME centered titles,
-tiling-WM borders instead of shadows, TUI monospace flat chrome).
+KDE Breeze surfaces and shadows, TUI monospace flat chrome).
 `setPersona` applies the persona's one-shot defaults; user tweaks afterwards
 win until re-applied.
 
-`shell/Welcome.jsx` is the first-run overlay: brand + capabilities + the six
+`shell/Welcome.jsx` is the first-run overlay: brand + capabilities + seven
 persona cards (picking one restyles the live shell behind it) + docs links.
 Guarded by `webos.welcomed`, skipped for `?open=` deep links, reopened from
 Settings → About via the `webos:welcome` window event. Shell version lives in
@@ -576,8 +577,8 @@ overlay in App.jsx — honest about being a browser page, "Power on" reloads).
   `initial` keys; Settings reads `args.initial` to deep-link a section —
   `SECTIONS` is exported for the search index.
 - **Persona styling stays CSS-only**: `body[data-persona]` rules — win =
-  centered 580px panel, linux/bsd = left-anchored, mac = raised over the
-  dock, tui = full-width monospace column.
+  centered 580px panel, linux/kde = left-anchored, mac = raised over the
+  dock, ChromeOS = shelf layout, tui = full-width monospace column.
 
 ## Terminal 3.0 — wosh on xterm.js (2.9.0)
 
@@ -691,9 +692,10 @@ tokens (`--radius`, `--chrome-blur`, `--ctl-radius`, `--menu-radius`) and a
 them into per-persona control shaping. On top sit persona-specific chrome
 skins: mac (traffic-light dot buttons, absolutely centred title, floating
 centred dock), linux (GNOME headerbar: centred title, pill buttons, calm
-focus ring), bsd (hairline borders, zero radii, mono titles, no shadows),
-android (inset pill dock, round buttons, 999 px search/user pills), tui (flat
-mono panels, accent borders, CRT scanline overlay). Floating docks carry
+focus ring), kde (Breeze palette and clear focus treatment), ChromeOS
+(browser-first shell and centered shelf), android (inset pill dock, round
+buttons, 999 px search/user pills), tui (flat mono panels, accent borders,
+CRT scanline overlay). Floating docks carry
 their own autohide transforms — the combined
 `translate(-50%, …)`/inset-pill variants must exist per persona because the
 generic `body[data-tb-autohide] #taskbar` rules would otherwise win or
@@ -727,7 +729,7 @@ to their `DEFAULT_*` consts — installed apps, pins, groups, files kept) and
 shared with the Storage panel via the exported `factoryReset()` in
 `state.jsx` — one implementation, two entries.
 
-Validation: `tests/personas-theme.test.js` asserts the six personas' dataset,
+Validation: `tests/personas-theme.test.js` asserts the seven personas' dataset,
 `--radius` and computed font, the four knobs on a live window (flex-direction,
 title position, box-shadow, font), and that About → "Reset look & layout"
 lands the state slices back on defaults. The deprecated
@@ -827,7 +829,7 @@ block (attribute OUTSIDE `:where()` — these rules must outrank the base
   ("Editor's pick").
 - **android → Play**: pill search (999 px, wider), 20 px cards, 26 px hero,
   pill Install buttons.
-- **bsd/tui → dense list**: hero hidden, grid becomes a single-column
+- **tui → dense list**: hero hidden, grid becomes a single-column
   bordered list, tag chips hidden, buttons become accent-outlined bracket
   verbs.
 

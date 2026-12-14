@@ -27,14 +27,14 @@ const surfaceEl = (id) => document.getElementById(id === LENS_TB_ID ? 'taskbar' 
 
 export default function LensFilters() {
   const os = useOS();
-  const glass = os.persona === 'win' || os.persona === 'mac';
+  const usesLiquidGlass = os.persona === 'mac';
   const [maps, setMaps] = useState({}); // { [filterId]: { url, scale } }
   const timers = useRef(Object.create(null));
 
   const supported = lensSupported();
 
   useEffect(() => {
-    if (!glass || !supported) return undefined;
+    if (!usesLiquidGlass || !supported) return undefined;
 
     const pending = timers.current; // stable for the effect's lifetime
     const observers = new Set();
@@ -81,7 +81,7 @@ export default function LensFilters() {
       if (menuRo) menuRo.disconnect();
       delete document.body.dataset.lens;
     };
-  }, [glass, supported]);
+  }, [usesLiquidGlass, supported]);
 
   // Engage the CSS only once at least one filter carries a map, so the
   // url(#…) reference never dangles.
@@ -89,7 +89,7 @@ export default function LensFilters() {
     if (Object.keys(maps).length) document.body.dataset.lens = 'on';
   }, [maps]);
 
-  if (!glass || !supported || !Object.keys(maps).length) return null;
+  if (!usesLiquidGlass || !supported || !Object.keys(maps).length) return null;
   return (
     <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
       <defs>
