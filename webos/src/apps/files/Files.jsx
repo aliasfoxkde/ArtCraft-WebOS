@@ -403,18 +403,21 @@ export default function FilesApp() {
                     />
                   </form>
                 ) : (
-                  <button key={`d:${name}`} className="f-tile" data-cm={`fdir:${rec.path}`} onClick={() => setCwd(rec.path)} title={`${name} — folder`}>
-                    <Glyph kind="dir" />
-                    <span className="f-name">{name}</span>
-                    <span className="f-meta">folder</span>
+                  <div key={`d:${name}`} className="f-tile" data-cm={`fdir:${rec.path}`}>
+                    <button type="button" className="f-tile-main" onClick={() => setCwd(rec.path)} title={`${name} — folder`}>
+                      <Glyph kind="dir" />
+                      <span className="f-name">{name}</span>
+                      <span className="f-meta">folder</span>
+                    </button>
                     <span className="f-actions">
                       <button
                         className={confirmDel === rec.path ? 'armed' : ''}
-                        onClick={(e) => { e.stopPropagation(); remove(rec); }}
+                        onClick={() => remove(rec)}
+                        aria-label={`Delete folder ${name}`}
                         title="Delete folder (and contents)"
                       >{confirmDel === rec.path ? 'sure?' : '✕'}</button>
                     </span>
-                  </button>
+                  </div>
                 );
               })}
               {visibleFiles.map((rec) => (
@@ -432,15 +435,17 @@ export default function FilesApp() {
                     />
                   </form>
                 ) : (
-                  <button key={rec.path} className="f-tile" data-cm={`ffile:${rec.path}`} onClick={() => openFile(rec)} title={`${base(rec.path)} — ${fmtBytes(rec.size)}`}>
-                    <Glyph kind={kindOf(rec)} />
-                    <span className="f-name">{base(rec.path)}</span>
-                    <span className="f-meta">{fmtBytes(rec.size)}</span>
+                  <div key={rec.path} className="f-tile" data-cm={`ffile:${rec.path}`}>
+                    <button type="button" className="f-tile-main" onClick={() => openFile(rec)} title={`${base(rec.path)} — ${fmtBytes(rec.size)}`}>
+                      <Glyph kind={kindOf(rec)} />
+                      <span className="f-name">{base(rec.path)}</span>
+                      <span className="f-meta">{fmtBytes(rec.size)}</span>
+                    </button>
                     <span className="f-actions">
-                      <button onClick={(e) => { e.stopPropagation(); download(rec); }} title="Download">↓</button>
-                      <button onClick={(e) => { e.stopPropagation(); remove(rec); }} title="Delete">✕</button>
+                      <button onClick={() => download(rec)} aria-label={`Download ${base(rec.path)}`} title="Download">↓</button>
+                      <button onClick={() => remove(rec)} aria-label={`Delete ${base(rec.path)}`} title="Delete">✕</button>
                     </span>
-                  </button>
+                  </div>
                 )
               ))}
               {!kids.dirs.length && !visibleFiles.length && creating === null && (
@@ -479,16 +484,18 @@ export default function FilesApp() {
               </nav>
               <div className="f-grid" data-cm="fbg">
                 {device.entries.map((entry) => (
-                  <button key={entry.name} className="f-tile" onClick={() => devOpen(entry)} title={entry.kind === 'file' ? `${entry.name} — ${fmtBytes(entry.size)} (on your disk)` : entry.name}>
-                    <Glyph kind={entry.kind === 'directory' ? 'dir' : kindOf({ name: entry.name, type: entry.type })} />
-                    <span className="f-name">{entry.name}</span>
-                    <span className="f-meta">{entry.kind === 'directory' ? 'folder' : fmtBytes(entry.size)}</span>
+                  <div key={entry.name} className="f-tile">
+                    <button type="button" className="f-tile-main" onClick={() => devOpen(entry)} title={entry.kind === 'file' ? `${entry.name} — ${fmtBytes(entry.size)} (on your disk)` : entry.name}>
+                      <Glyph kind={entry.kind === 'directory' ? 'dir' : kindOf({ name: entry.name, type: entry.type })} />
+                      <span className="f-name">{entry.name}</span>
+                      <span className="f-meta">{entry.kind === 'directory' ? 'folder' : fmtBytes(entry.size)}</span>
+                    </button>
                     <span className="f-actions">
                       {entry.kind === 'file' && (
-                        <button onClick={(e) => { e.stopPropagation(); devImport(entry); }} title={`Import into ${cwd}`}>↓</button>
+                        <button onClick={() => devImport(entry)} aria-label={`Import ${entry.name} into ${cwd}`} title={`Import into ${cwd}`}>↓</button>
                       )}
                     </span>
-                  </button>
+                  </div>
                 ))}
                 {!device.entries.length && <div className="f-empty">This folder is empty.</div>}
               </div>

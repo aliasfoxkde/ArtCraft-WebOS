@@ -318,6 +318,14 @@ describe('mobile shell surfaces', () => {
     expect(os.notifications).toEqual([]);
   });
 
+  it('does not render an empty image source for a missing recent app icon', () => {
+    const close = vi.fn();
+    mount(<RecentApps onClose={close} />);
+    act(() => { os.launch('missing-app'); });
+    const tile = screen.getByRole('button', { name: /missing-app/ });
+    expect(tile.querySelector('img')).toBeNull();
+  });
+
   it('opens a recent note from the Notes and AI drawer', () => {
     localStorage.setItem('webos.notepad.v1', JSON.stringify({
       notes: [{ id: 'research', title: 'Research notes', text: 'Keep this', created: 1, mtime: 1 }],

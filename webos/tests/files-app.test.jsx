@@ -324,6 +324,26 @@ describe('Files — disk tab', () => {
     expect(h.files).toHaveLength(0); // recursive
   });
 
+  it('keeps file and folder action buttons outside their primary tile buttons', async () => {
+    seed({ path: '/Home/Docs', dir: true }, fileRec('/Home/notes.txt', 'hi'));
+    mountFiles();
+    await screen.findByTitle('Docs — folder');
+    const actionButtons = document.querySelectorAll('.f-actions button');
+    expect(actionButtons.length).toBeGreaterThan(0);
+    for (const action of actionButtons) {
+      expect(action.parentElement?.closest('button')).toBeNull();
+    }
+  });
+
+  it('gives icon-only tile actions explicit accessible names', async () => {
+    seed({ path: '/Home/Docs', dir: true }, fileRec('/Home/notes.txt', 'hi'));
+    mountFiles();
+    await screen.findByTitle('Docs — folder');
+    expect(screen.getByRole('button', { name: 'Delete folder Docs' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Download notes.txt' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Delete notes.txt' })).toBeTruthy();
+  });
+
   it('uploads picked files into the current folder', async () => {
     mountFiles();
     const input = document.querySelector('input[type="file"][multiple]');
