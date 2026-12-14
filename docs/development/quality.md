@@ -48,7 +48,7 @@ Latest verified main receipts (`2272a1415f60b3037b2f12f12abbc9f5c8eed126`; check
   99.03% functions, and 99.86% lines. The configured floors pass; the user's
   99% statements and branches targets remain open. Current metric and doc
   coverage criteria are tracked in the
-  [system improvement plan](../planning/SYSTEM-IMPROVEMENT-PLAN.md#2026-12-14-continuation--current-main-quality-target-and-release-gate).
+  [system improvement plan](../planning/SYSTEM-IMPROVEMENT-PLAN.md#2026-12-14-continuation--post-pr-106-and-scanner-adoption).
 - Authenticated GitHub alert APIs returned 0 open CodeQL, Dependabot, and
   secret-scanning alerts at this refresh. The published release and production
   still serve v3.25.0; current-main deployment is unverified.
