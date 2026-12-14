@@ -1277,6 +1277,12 @@ the old pin; registry, fetch-app list and PWA injection were then aligned.
 Focused version tests and full `npm run ci` passed locally on the resulting
 source tree (106 files / 1,708 tests; 98.79% statements, 94.86% branches,
 99.07% functions, 99.86% lines); Aegis v0.6.6, ShellCheck and npm audit also
-passed. The pin correction is commit `a10f350c1be76bd5cdbed700d52537e6cb296f82`.
-Push it with the updated audit records and rerun exact-head CI/E2E/CodeQL;
-the new run is the merge gate. GitForge authentication remains unavailable.
+passed. The pin correction is commit `a10f350c1be76bd5cdbed700d52537e6cb296f82`
+and is included in the pushed PR #103 head `5cf0177ce98a20acc1bb38322f3617a1fa1e696c`.
+Exact-head CI/E2E run `49249754032` and CodeQL run `49249754247` passed; CodeQL
+check `151517068843` passed and the FireCraft v0.3.22 screenshot was visually
+reviewed. CodeRabbit was skipped. GitHub still reports the PR blocked because
+the ruleset requires the unsuffixed CodeQL context while the single-item matrix
+publishes a suffixed check name. The follow-up removes that unnecessary matrix
+and must prove both required contexts green before merge. GitForge
+authentication remains unavailable.

@@ -63,7 +63,18 @@ PR #103 first exact-head run `49246651082` passed 35/37 phases but exposed
 live FireCraft drift (v0.3.20 versus registry v0.3.19); CodeQL
 `49246650939` passed. Upstream then published stable v0.3.22. Its archive SHA,
 manifest source commit, and live build metadata were verified before updating
-pins; rerun remote E2E on the corrected head. npm warns that ESLint 9.39.5 is end-of-life;
+pins. Corrected head `5cf0177ce98a20acc1bb38322f3617a1fa1e696c` passed full
+CI/E2E run
+[`49249754032`](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49249754032)
+and CodeQL run
+[`49249754247`](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49249754247);
+the CodeQL check `151517068843` passed and the FireCraft v0.3.22 E2E screenshot
+was reviewed. CodeRabbit was skipped. The PR is still blocked: the active
+Safeguards ruleset requires `Analyze JavaScript and TypeScript`, while the
+single-item matrix produced `Analyze JavaScript and TypeScript
+(javascript-typescript)`. This branch removes that unnecessary matrix so the
+required check can publish its configured exact name; verify both required
+contexts and the merge state again on the new head. npm warns that ESLint 9.39.5 is end-of-life;
 the current React and JSX-a11y ESLint plugins still declare peer support only
 through ESLint 9, so ESLint 10 cannot yet be installed as a supported stack.
 GitForge's `check --full` assumes a Cargo workspace and cannot validate this
@@ -87,9 +98,10 @@ risk-based manual review; counts identify test targets, not defects.
 Safeguards ruleset `26216868` now enforces pull requests, linear history,
 deletion/non-fast-forward protection, and exact CI and CodeQL checks with a
 strict up-to-date policy. It has no review count or required review-thread
-resolution. Candidate PR enforcement is pending; do not claim the new policy
-is validated until GitHub reports both checks required and successful on its
-exact head.
+resolution. Candidate PR #103 currently reports `BLOCKED`: CI and CodeQL jobs
+passed, but the matrix-suffixed CodeQL check does not satisfy the configured
+exact required context. Verify the corrected stable check name on the next
+head before claiming policy enforcement is validated.
 Production/release evidence remains at v3.25.0 and a
 prior Cloudflare credential probe returned HTTP 401; validate current deploy
 access without exposing credentials before attempting a release.
@@ -102,7 +114,7 @@ record. Dependencies are ordered; each task remains independently reviewable.
 
 | Phase | Actionable sequence | Exit evidence | Current gap |
 |---|---|---|---|
-| 0 Baseline | 0.1 Clean install and run `npm run ci`, pinned Aegis + semantic baseline check, `npm audit`, Shellcheck, docs gates, workflow lint and GitForge full check. 0.2 Record statements/branches/functions/lines and map uncovered critical behavior. 0.3 Tie every result to one SHA. 0.4 If local or remote browser sweep stalls, record its last active phase and add a bounded run-level timeout/progress receipt before treating the gate as diagnosable. | Reproducible receipts; no lowered floors or hand-edited baseline. | Local CI, Aegis, audit, ShellCheck and actionlint pass. First PR E2E run found FireCraft release drift; corrected v0.3.22 pins are committed and exact-head E2E is pending. GitForge auth is absent and generic Cargo check is incompatible. Local E2E stalled. |
+| 0 Baseline | 0.1 Clean install and run `npm run ci`, pinned Aegis + semantic baseline check, `npm audit`, Shellcheck, docs gates, workflow lint and GitForge full check. 0.2 Record statements/branches/functions/lines and map uncovered critical behavior. 0.3 Tie every result to one SHA. 0.4 If local or remote browser sweep stalls, record its last active phase and add a bounded run-level timeout/progress receipt before treating the gate as diagnosable. | Reproducible receipts; no lowered floors or hand-edited baseline. | Local CI, Aegis, audit, ShellCheck and actionlint pass; corrected PR head passes exact CI/E2E and CodeQL. Ruleset merge enforcement is blocked by the CodeQL matrix check-name mismatch; remove the one-item matrix and reverify. GitForge auth is absent and generic Cargo check is incompatible. Local E2E stalled. |
 | 1 Controls | 1.1 Audit workflow permissions, action SHA pins, untrusted inputs, concurrency, artifact provenance and secrets. 1.2 Validate required CI/CodeQL checks on this PR and prove a failing-check PR cannot merge. 1.3 Verify dependency-review startup. 1.4 Upgrade ESLint 9 EOL stack when React and JSX-a11y plugins publish compatible peers; do not force peer overrides or remove rules to pass. | Least privilege and protected contexts proven on a test PR; supported lint stack without weakened rules. | CI and CodeQL required with strict up-to-date checks; candidate enforcement pending. ESLint 9 is EOL; two plugins cap peers at 9. |
 | 2 Release | 2.1 Re-read release runbook and tag workflow. 2.2 Validate credential scopes without disclosing secrets. 2.3 If denied, request an authorized administrator rotation. 2.4 Verify rollback, deploy, then compare served assets/SW/cache and release metadata to the exact build. | Tagged build from verified main is live byte-for-byte with rollback recorded. | v3.25.0 is last known release; write access unproven. |
 | 3 MVP | 3.1 Refresh #37 matrix. 3.2 Verify each supported app handoff one at a time. 3.3 Run populated disposable-profile restore and tamper/quota/interruption/rollback on release build. 3.4 Complete keyboard, zoom, screen-reader and manual AT acceptance. 3.5 Close #37 only after all P0 proof. | Issue-linked workflow/browser/AT evidence with limits. | Release, full handoff and manual AT gaps. |
