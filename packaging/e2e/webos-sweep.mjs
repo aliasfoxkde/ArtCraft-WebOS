@@ -606,6 +606,7 @@ const PLUGIN_CHECKS = {
     const n0 = await evalJs(`document.querySelectorAll('.f-grid .f-tile').length`);
     await evalJs(`[...document.querySelectorAll('.f-btn')].find(b => b.textContent === 'New folder')?.click()`);
     await wait(300);
+    await shot('files-new-folder-form');
     await evalJs(`(() => {
       const i = document.querySelector('[aria-label="New folder name"]');
       if (!i) throw new Error('create-folder input missing');
