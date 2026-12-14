@@ -59,7 +59,7 @@ const NAMED = {
   blue: '#60a5fa', indigo: '#818cf8', violet: '#a78bfa', purple: '#c084fc', magenta: '#e879f9', pink: '#f472b6',
 };
 
-const PERSONA_IDS = ['win', 'mac', 'linux', 'bsd', 'android', 'tui'];
+const PERSONA_IDS = ['win', 'mac', 'linux', 'kde', 'android', 'chromeos', 'tui'];
 /* Built-in preset ids + the user's own themes (Settings → Appearance). */
 const PRESET_IDS = Object.keys(THEME_PRESETS);
 const themeIds = (o) => [...PRESET_IDS, ...(o.userThemes || []).map((x) => x.id)];

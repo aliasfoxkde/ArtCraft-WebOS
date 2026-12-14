@@ -1,9 +1,9 @@
 # Liquid Glass for ArtCraft WebOS — research + phased plan
 
-Status: planned · owner: webos-deploy · created 2026-10-09
+Status: partially implemented; macOS-only scope · owner: webos-deploy · created 2026-10-09 · reviewed 2026-12-14
 
 Brings Apple's **Liquid Glass** design language (WWDC 2025; iOS 26, iPadOS 26,
-macOS Tahoe 26, watchOS 26, tvOS 26, visionOS 26) to the `mac` and `win`
+macOS Tahoe 26, watchOS 26, tvOS 26, visionOS 26) to the `mac`
 personas, as a persona-scoped skin in the existing architecture
 (`body[data-persona]` + CSS custom properties — no component forks). This doc
 is the systematic plan: research findings → design system → surface inventory
@@ -99,11 +99,11 @@ New persona-scoped token layer (set inside the existing persona blocks, so
   curve); menus scale-fade from their anchor; all gated by
   `prefers-reduced-motion` and the existing `data-anim-off` kill switch.
 
-## 3. Surface inventory (mac + win personas)
+## 3. Surface inventory (mac persona)
 
 | Surface | Variant | Treatment |
 |---|---|---|
-| `#taskbar` | regular | floating slab: blur+saturate, specular top rim, hairline; win = full-width, mac = detached dock slab (already floating) |
+| `#taskbar` | regular | floating slab: blur+saturate, specular top rim and hairline |
 | `#start-menu` / `.gp` | regular | thicker glass panel, concentric item radii, scale-fade from taskbar anchor |
 | `.ctx-menu` | regular | same recipe as start menu (shared tokens, one rule) |
 | `.tb-pop` (tray popovers) | regular | same recipe |
@@ -112,6 +112,11 @@ New persona-scoped token layer (set inside the existing persona blocks, so
 | widgets sidebar | clear | wallpaper shows through; widget text gets a local scrim so contrast holds |
 | `#snap-preview` | clear | already translucent; gains saturate + rim |
 | Settings/App Store bodies | none | document-like content: opaque (per 1.1 hierarchy rule) |
+
+Windows uses a separate Fluent-inspired material model: persistent shell
+surfaces use a calm, mostly opaque Mica-like tint; transient launcher, context,
+group and tray flyouts use Acrylic-like blur. Do not add macOS specular rims or
+Liquid Glass refraction to the Windows persona.
 
 ## 4. Accessibility guardrails (hard rules, verified by tests)
 
@@ -135,7 +140,7 @@ New persona-scoped token layer (set inside the existing persona blocks, so
 ## 5. Phases
 
 - **LG1 — token layer + baseline frost (CSS only).** `--glass-*` tokens in
-  the `win`/`mac` persona blocks; rework taskbar/menus/titlebars to the
+  the `mac` persona block; rework taskbar/menus/titlebars to the
   regular-glass recipe; specular rim via layered box-shadows; concentric
   radius composition; reduced-transparency fallbacks. *Tests:* token
   presence + alpha floors asserted in a new `tests/glass-tokens.test.js`

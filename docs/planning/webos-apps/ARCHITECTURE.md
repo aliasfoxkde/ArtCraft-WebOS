@@ -363,10 +363,11 @@ sections above and below; this index is the complete file-level map.
 - `src/shell/settings/Appearance.jsx` — Appearance panel: persona/theme pickers, chrome knobs, the wallpaper studio (composite builder)
 - `src/shell/settings/Panels.jsx` — remaining Settings sections (desktop/taskbar/widgets/sound/network/apps/storage/about) + shared section controls
 
-## Liquid Glass design language (win/mac)
+## macOS Liquid Glass and Windows materials
 
-The win and mac personas layer a four-phase glass treatment (plan:
-`LIQUID-GLASS.md`), all of it CSS/attribute-driven so the `:where()`
+The mac persona layers a four-phase Liquid Glass treatment (plan:
+`LIQUID-GLASS.md`); Windows uses persistent Mica-like surfaces and
+transient Acrylic-like flyouts. These treatments are CSS/attribute-driven so the `:where()`
 specificity contract above still holds:
 
 - **Frost + rims (LG1/LG2).** Shared custom properties (`--chrome`,
@@ -882,7 +883,7 @@ JS-eval fallback.
 
 ### Liquid Glass design language (3.6.0)
 
-The win/mac personas gained the four-phase glass treatment described in
+The mac persona gained the four-phase glass treatment described in
 "OS personas" above (frost tokens, focused-window specular rim, `--paper`
 document fill fixing the Daylight dark-on-dark defect, anchored
 rise/drop/unfold motion with reduced-motion gates, and the Chromium-only

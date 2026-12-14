@@ -226,8 +226,8 @@ export default function Appearance() {
       <section>
         <h3>Window chrome</h3>
         <p className="dim" style={{ marginTop: -6 }}>
-          “Persona default” follows the current OS persona (macOS puts buttons on
-          the left, GNOME centers the title, tiling WMs drop the shadow…).
+          “Persona default” follows the selected desktop style (macOS puts
+          traffic lights on the left, GNOME centers the title, Omarchy emphasizes keyboard focus).
         </p>
         <div className="row">
           <span className="dim">Window buttons</span>

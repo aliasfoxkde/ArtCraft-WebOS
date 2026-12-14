@@ -33,10 +33,10 @@ beforeEach(() => {
 });
 
 describe('initial state + persistence load', () => {
-  it('boots with defaults: no windows, midnight theme, bottom/left taskbar', () => {
+  it('boots with defaults: no windows, Windows 11 look, bottom/left taskbar', () => {
     mount();
     expect(cur.windows).toEqual([]);
-    expect(cur.theme.preset).toBe('midnight');
+    expect(cur.theme.preset).toBe('windows-11');
     expect(cur.persona).toBe('win');
     expect(cur.taskbar.position).toBe('bottom');
     expect(cur.taskbar.align).toBe('left');
@@ -432,7 +432,7 @@ describe('theme + persona', () => {
     mount();
     act6((o) => o.setTheme({ accent: '#f87171' }));
     expect(cur.theme.accent).toBe('#f87171');
-    expect(cur.theme.preset).toBe('midnight'); // untouched keys stay
+    expect(cur.theme.preset).toBe('windows-11'); // untouched keys stay
     expect(stored('theme').accent).toBe('#f87171');
   });
 
@@ -446,10 +446,28 @@ describe('theme + persona', () => {
     expect(stored('taskbar')).toMatchObject({ position: 'bottom', align: 'center' });
   });
 
+  it('loads a legacy BSD profile as KDE without discarding the saved theme', () => {
+    localStorage.setItem('webos.persona', JSON.stringify('bsd'));
+    localStorage.setItem('webos.theme', JSON.stringify({ preset: 'cobalt', accent: '#a78bfa' }));
+    mount();
+    expect(cur.persona).toBe('kde');
+    expect(document.body.dataset.persona).toBe('kde');
+    expect(cur.theme).toMatchObject({ preset: 'cobalt', accent: '#a78bfa' });
+  });
+
+  it('applying KDE stores its canonical persona and Breeze preset', () => {
+    mount();
+    act6((o) => o.setPersona('kde'));
+    expect(cur.persona).toBe('kde');
+    expect(stored('persona')).toBe('kde');
+    expect(cur.theme.preset).toBe('breeze');
+    expect(stored('taskbar')).toMatchObject({ position: 'bottom', align: 'left' });
+  });
+
   it('unknown persona ids fall back through personaOf (win)', () => {
     mount();
     act6((o) => o.setPersona('nope'));
-    expect(['win', 'mac', 'linux', 'bsd', 'android', 'tui']).toContain(cur.persona);
+    expect(['win', 'mac', 'linux', 'kde', 'android', 'chromeos', 'tui']).toContain(cur.persona);
   });
 
   it('resetLook restores every styling slice, keeps pinned apps, reloads persona', () => {
@@ -458,7 +476,7 @@ describe('theme + persona', () => {
     act6((o) => o.setTheme({ preset: 'sunset' }));
     act6((o) => o.setUi({ scale: 1.2, radius: '2px' }));
     act6((o) => o.resetLook());
-    expect(cur.theme.preset).toBe('midnight');
+    expect(cur.theme.preset).toBe('windows-11');
     expect(cur.ui.scale).toBe(1);
     expect(cur.ui.radius).toBe('');
     expect(cur.persona).toBe('win');
@@ -511,12 +529,12 @@ describe('body/CSS effect groups', () => {
     document.head.insertAdjacentHTML('beforeend', '<meta name="theme-color" content="">');
     mount();
     const root = document.documentElement.style;
-    expect(root.getPropertyValue('--text')).toBe(THEME_PRESETS.midnight.text);
-    expect(root.getPropertyValue('--paper')).toBe(THEME_PRESETS.midnight.paper);
-    expect(root.getPropertyValue('--accent')).toBe('#38bdf8');
+    expect(root.getPropertyValue('--text')).toBe(THEME_PRESETS['windows-11'].text);
+    expect(root.getPropertyValue('--paper')).toBe(THEME_PRESETS['windows-11'].paper);
+    expect(root.getPropertyValue('--accent')).toBe('#0067c0');
     // happy-dom's cssText keeps only the last background layer — assert the
     // linear base survives the roundtrip into the style property
-    expect(document.body.style.background).toContain('linear-gradient(160deg, #0d1220');
+    expect(document.body.style.background).toContain('linear-gradient(160deg, #f3f3f3');
     act6((o) => o.setTheme({ preset: 'light' }));
     expect(document.querySelector('meta[name="theme-color"]').content).toBe('#eef2f8');
     expect(root.getPropertyValue('--paper')).toBe('#f7f9fc');
@@ -526,11 +544,11 @@ describe('body/CSS effect groups', () => {
     mount();
     const root = document.documentElement.style;
     act6((o) => o.setUi({ transparency: 0.5 }));
-    expect(root.getPropertyValue('--chrome')).toBe('rgba(16, 20, 30, 0.410)');
+    expect(root.getPropertyValue('--chrome')).toBe('rgba(243, 243, 243, 0.465)');
     act6((o) => o.setUi({ transparency: 0.01 }));
-    expect(root.getPropertyValue('--chrome')).toBe('rgba(16, 20, 30, 0.350)');
+    expect(root.getPropertyValue('--chrome')).toBe('rgba(243, 243, 243, 0.350)');
     act6((o) => o.setUi({ transparency: 9 }));
-    expect(root.getPropertyValue('--chrome')).toBe('rgba(16, 20, 30, 0.980)');
+    expect(root.getPropertyValue('--chrome')).toBe('rgba(243, 243, 243, 0.980)');
   });
 
   it('ui effect: scale font-size, anim toggle, radius/blur overrides, chrome knobs', () => {

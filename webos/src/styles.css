@@ -491,24 +491,30 @@ body[data-persona="android"] .store-card { border-radius: 20px; }
 body[data-persona="android"] .store-actions .btn, body[data-persona="android"] .store-hero .btn { border-radius: 999px; padding: 7px 20px; }
 body[data-persona="android"] .store-hero { border-radius: 26px; }
 
-/* Tiling WM + Omarchy → dense list: no banner, single column, bracket verbs */
-body[data-persona="bsd"] .store-hero, body[data-persona="tui"] .store-hero { display: none; }
-body[data-persona="bsd"] .store-grid, body[data-persona="tui"] .store-grid {
+/* ChromeOS → Play-style app catalog: clean white-space, blue actions, shelf-like controls. */
+body[data-persona="chromeos"] .store-card { border-radius: 14px; }
+body[data-persona="chromeos"] .store-actions .btn, body[data-persona="chromeos"] .store-hero .btn {
+  border-radius: 999px; font-weight: 600; padding-inline: 18px;
+}
+body[data-persona="chromeos"] .store-hero { border-radius: 18px; }
+
+/* Omarchy's keyboard-first catalog uses a compact list; KDE keeps the normal grid. */
+body[data-persona="tui"] .store-hero { display: none; }
+body[data-persona="tui"] .store-grid {
   display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--chrome-line);
 }
-body[data-persona="bsd"] .store-card, body[data-persona="tui"] .store-card {
+body[data-persona="tui"] .store-card {
   border: none; border-bottom: 1px solid var(--chrome-line); border-radius: 0;
   background: transparent; padding: 9px 4px; box-shadow: none;
 }
-body[data-persona="bsd"] .store-card:hover, body[data-persona="tui"] .store-card:hover { background: rgba(255, 255, 255, 0.04); }
-body[data-persona="bsd"] .store-card > img, body[data-persona="tui"] .store-card > img { width: 34px; height: 34px; }
-body[data-persona="bsd"] .store-tags, body[data-persona="tui"] .store-tags { display: none; }
-body[data-persona="bsd"] .store-actions .btn, body[data-persona="tui"] .store-actions .btn,
-body[data-persona="bsd"] .store-actions .btn.accent, body[data-persona="tui"] .store-actions .btn.accent {
+body[data-persona="tui"] .store-card:hover { background: rgba(255, 255, 255, 0.04); }
+body[data-persona="tui"] .store-card > img { width: 34px; height: 34px; }
+body[data-persona="tui"] .store-tags { display: none; }
+body[data-persona="tui"] .store-actions .btn, body[data-persona="tui"] .store-actions .btn.accent {
   background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 0;
   padding: 3px 10px; min-width: 0;
 }
-body[data-persona="bsd"] .store-actions .btn.danger, body[data-persona="tui"] .store-actions .btn.danger { color: var(--danger); border-color: var(--danger); }
+body[data-persona="tui"] .store-actions .btn.danger { color: var(--danger); border-color: var(--danger); }
 
 /* ---- settings ---- */
 .settings { position: absolute; inset: 0; overflow-y: auto; padding: 22px 26px; }
@@ -858,21 +864,23 @@ body[data-mode="mobile"] #drawer {
    ("" = persona default) never matches a [data-*="value"] selector. */
 
 /* -- persona design tokens -- */
-/* win/mac carry the Liquid Glass material (see docs/planning/webos-apps/
-   LIQUID-GLASS.md): saturate() warms the frost, rim tokens draw the
-   specular top-light edge. Fill alpha stays theme-owned (--chrome, floored
-   at 0.55 — Apple raised glass opacity for legibility, so do we). */
+/* Windows keeps long-lived chrome calm and opaque (Mica-inspired); Acrylic
+   blur is limited to transient flyouts below. Liquid Glass belongs to macOS. */
 :where(body[data-persona="win"]) {
-  --radius: 12px; --chrome-blur: 16px; --ctl-radius: 9px; --menu-radius: 12px;
-  --glass-sat: 1.5; --glass-rim-hi: rgba(255, 255, 255, 0.20); --glass-rim-lo: rgba(0, 0, 0, 0.25);
+  --radius: 12px; --chrome-blur: 0px; --ctl-radius: 9px; --menu-radius: 12px;
 }
 :where(body[data-persona="mac"]) {
   --radius: 10px; --chrome-blur: 26px; --ctl-radius: 9px; --menu-radius: 14px;
   --glass-sat: 1.8; --glass-rim-hi: rgba(255, 255, 255, 0.28); --glass-rim-lo: rgba(0, 0, 0, 0.22);
 }
+body[data-persona="win"] #start-menu, body[data-persona="win"] .ctx-menu,
+body[data-persona="win"] .gp, body[data-persona="win"] .tb-pop {
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
 :where(body[data-persona="linux"]) { --radius: 8px; --chrome-blur: 10px; --ctl-radius: 999px; --menu-radius: 12px; }
-:where(body[data-persona="bsd"]) { --radius: 3px; --chrome-blur: 0px; --ctl-radius: 3px; --menu-radius: 3px; }
+:where(body[data-persona="kde"]) { --radius: 10px; --chrome-blur: 12px; --ctl-radius: 6px; --menu-radius: 8px; }
 :where(body[data-persona="android"]) { --radius: 18px; --chrome-blur: 18px; --ctl-radius: 999px; --menu-radius: 22px; }
+:where(body[data-persona="chromeos"]) { --radius: 14px; --chrome-blur: 14px; --ctl-radius: 999px; --menu-radius: 16px; }
 :where(body[data-persona="tui"]) { --radius: 10px; --chrome-blur: 0px; --ctl-radius: 7px; --menu-radius: 10px; }
 /* the mono UI font must OUTRANK the base `body` rule — everything inside
    :where() is specificity 0, so the attribute goes on the outside here
@@ -926,15 +934,14 @@ body[data-persona="mac"][data-tb-autohide] #taskbar:focus-within { transform: tr
 :where(body[data-persona="linux"]) .win.focused { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 :where(body[data-persona="linux"]) .win.focused .titlebar { background: rgba(255, 255, 255, 0.06); }
 
-/* -- bsd (tiling WM) — hairline borders, zero radii, mono, no shadows -- */
-:where(body[data-persona="bsd"]) .win { box-shadow: none; border-color: rgba(255, 255, 255, 0.16); }
-:where(body[data-persona="bsd"]) .win.focused { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-:where(body[data-persona="bsd"]) .titlebar { background: transparent; }
-:where(body[data-persona="bsd"]) .titlebar .t { font-family: ui-monospace, Menlo, Consolas, monospace; }
-:where(body[data-persona="bsd"]) .tb-btn { border-radius: 0; }
-:where(body[data-persona="bsd"]) .desk-icon, :where(body[data-persona="bsd"]) .sm-search,
-:where(body[data-persona="bsd"]) #start-btn, :where(body[data-persona="bsd"]) .task-app,
-:where(body[data-persona="bsd"]) .tray-btn, :where(body[data-persona="bsd"]) input { border-radius: 3px; }
+/* -- kde (Plasma) — configurable panel language, Breeze focus and balanced surfaces -- */
+:where(body[data-persona="kde"]) .win { box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24); border-color: var(--chrome-line); }
+:where(body[data-persona="kde"]) .win.focused { border-color: var(--accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent), 0 8px 28px rgba(0, 0, 0, 0.24); }
+:where(body[data-persona="kde"]) .titlebar { background: color-mix(in srgb, var(--panel) 72%, transparent); }
+:where(body[data-persona="kde"]) .tb-btn { border-radius: 6px; }
+:where(body[data-persona="kde"]) .desk-icon, :where(body[data-persona="kde"]) .sm-search,
+:where(body[data-persona="kde"]) #start-btn, :where(body[data-persona="kde"]) .task-app,
+:where(body[data-persona="kde"]) .tray-btn, :where(body[data-persona="kde"]) input { border-radius: 6px; }
 
 /* -- android — floating pill dock, round everything, Material You edges -- */
 body[data-persona="android"] #taskbar {
@@ -951,6 +958,22 @@ body[data-persona="android"][data-tb-autohide] #taskbar:focus-within { transform
 :where(body[data-persona="android"]) .desk-icon { border-radius: 16px; }
 :where(body[data-persona="android"]) .sm-search, :where(body[data-persona="android"]) .sm-user { border-radius: 999px; }
 :where(body[data-persona="android"]) #start-menu { bottom: 84px; border-radius: 24px; }
+
+/* -- ChromeOS — centered floating shelf, launcher surface, Chromebook focus -- */
+body[data-persona="chromeos"] #taskbar {
+  left: 50%; right: auto; bottom: 8px; width: max-content; max-width: calc(100vw - 24px);
+  height: 52px; padding: 0 12px; transform: translateX(-50%);
+  border: 1px solid var(--chrome-line); border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(32, 33, 36, 0.28);
+}
+body[data-persona="chromeos"][data-tb="top"] #taskbar { top: 8px; bottom: auto; }
+body[data-persona="chromeos"][data-tb-autohide] #taskbar { transform: translate(-50%, calc(100% + 8px - 5px)); }
+body[data-persona="chromeos"][data-tb-autohide][data-tb="top"] #taskbar { transform: translate(-50%, calc(-100% - 8px + 5px)); }
+body[data-persona="chromeos"][data-tb-autohide] #taskbar:hover,
+body[data-persona="chromeos"][data-tb-autohide] #taskbar:focus-within { transform: translateX(-50%); }
+:where(body[data-persona="chromeos"]) .win.focused { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent), 0 8px 26px rgba(0, 0, 0, 0.24); }
+:where(body[data-persona="chromeos"]) .desk-icon { border-radius: 14px; }
+:where(body[data-persona="chromeos"]) #start-menu { border-radius: 20px; }
 
 /* -- tui (Omarchy) — Hyprland-style: rounded dark windows with hairline
       borders, accent ring on the focused window, flat waybar up top, mono
@@ -980,24 +1003,21 @@ body[data-persona="android"][data-tb-autohide] #taskbar:focus-within { transform
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 
-/* -- Liquid Glass specular rims (win/mac; LIQUID-GLASS.md §2) --
+/* -- Liquid Glass specular rims (macOS; LIQUID-GLASS.md §2) --
    A glass pane reads as glass because light catches its top edge and falls
    away at the bottom. These layered inset shadows draw that rim on the
    chrome slabs; the trailing outer shadow keeps the existing drop depth.
    Selectors are spelled out (no :where) so they out-rank the base #taskbar
    rule and the mac dock's own shadow via file order. */
-body[data-persona="win"] #taskbar, body[data-persona="mac"] #taskbar,
-body[data-persona="win"] #start-menu, body[data-persona="mac"] #start-menu,
-body[data-persona="win"] .ctx-menu, body[data-persona="mac"] .ctx-menu,
-body[data-persona="win"] .gp, body[data-persona="mac"] .gp,
-body[data-persona="win"] .tb-pop, body[data-persona="mac"] .tb-pop {
+body[data-persona="mac"] #taskbar, body[data-persona="mac"] #start-menu,
+body[data-persona="mac"] .ctx-menu, body[data-persona="mac"] .gp,
+body[data-persona="mac"] .tb-pop {
   box-shadow:
     inset 0 1px 0 var(--glass-rim-hi),
     inset 1px 0 0 color-mix(in srgb, var(--glass-rim-hi) 45%, transparent),
     inset 0 -1px 0 var(--glass-rim-lo),
     0 12px 36px rgba(0, 0, 0, 0.38);
 }
-body[data-persona="win"] .win.focused .titlebar,
 body[data-persona="mac"] .win.focused .titlebar {
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glass-rim-hi) 65%, transparent);
 }
@@ -1007,7 +1027,6 @@ body[data-persona="mac"] .win.focused .titlebar {
    slab. The rim lives on a ::after ring so it never fights the
    Settings → shadow knobs (box-shadow stays theirs) and never intercepts
    pointers. Content stays opaque — glass is for chrome, not documents. */
-body[data-persona="win"] .win.focused::after,
 body[data-persona="mac"] .win.focused::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit;
   pointer-events: none;
@@ -1016,13 +1035,11 @@ body[data-persona="mac"] .win.focused::after {
     inset 1px 0 0 color-mix(in srgb, var(--glass-rim-hi) 30%, transparent),
     inset -1px 0 0 color-mix(in srgb, var(--glass-rim-lo) 55%, transparent);
 }
-body[data-persona="win"] .win.maximized.focused::after,
 body[data-persona="mac"] .win.maximized.focused::after { content: none; }
 
 /* snap preview joins the material: the accent tint stays (it's the signal),
    but the pane lifts saturation and catches the same top rim. Needs the ID
    in the selector — the base rule is (1,0,0). */
-body[data-persona="win"] #snap-preview,
 body[data-persona="mac"] #snap-preview {
   backdrop-filter: saturate(var(--glass-sat, 1)); -webkit-backdrop-filter: saturate(var(--glass-sat, 1));
   box-shadow:
@@ -1034,7 +1051,6 @@ body[data-persona="mac"] #snap-preview {
 /* widgets sidebar — the clear variant (§3/§4): the wallpaper shows through
    the rail, and each widget card carries its own scrim so text contrast
    holds over whatever is behind it (double-stacked chrome ≈ 0.99 alpha). */
-body[data-persona="win"] #sidebar,
 body[data-persona="mac"] #sidebar {
   background: color-mix(in srgb, var(--chrome) 45%, transparent);
 }
@@ -1189,16 +1205,15 @@ body[data-shadow="deep"] .win { box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75); }
 .wl-mini .wl-m-body { left: 14%; top: 52%; width: 42%; height: 34%; border-radius: 3px; background: rgba(255,255,255,0.10); }
 .wl-mini .wl-m-bar { left: 8%; right: 8%; bottom: 6%; height: 12%; border-radius: 4px; background: rgba(255,255,255,0.28); }
 .wl-mini[data-persona="linux"] .wl-m-bar,
-.wl-mini[data-persona="bsd"] .wl-m-bar,
 .wl-mini[data-persona="tui"] .wl-m-bar { top: 6%; bottom: auto; }
 .wl-mini[data-persona="linux"] .wl-m-title { left: 30%; }
-.wl-mini[data-persona="bsd"] .wl-m-title { left: 8%; top: 30%; border-radius: 0; outline: 1px solid rgba(255,255,255,0.35); outline-offset: -1px; background: rgba(255,255,255,0.14); }
 .wl-mini[data-persona="tui"] .wl-m-title,
 .wl-mini[data-persona="tui"] .wl-m-body { left: 8%; width: 60%; border-radius: 0; background: rgba(74, 222, 128, 0.30); }
 .wl-mini[data-persona="tui"] .wl-m-body { top: 34%; height: 20%; background: rgba(74, 222, 128, 0.16); }
 .wl-mini[data-persona="tui"] .wl-m-bar { left: 8%; right: auto; width: 40%; border-radius: 0; background: rgba(74, 222, 128, 0.40); }
 .wl-mini[data-persona="mac"] .wl-m-bar { height: 20%; bottom: 5%; border-radius: 6px; }
 .wl-mini[data-persona="android"] .wl-m-bar { height: 8%; border-radius: 3px; }
+.wl-mini[data-persona="chromeos"] .wl-m-bar { left: 18%; right: 18%; bottom: 5%; height: 18%; border-radius: 7px; }
 
 .wl-foot { display: flex; align-items: center; gap: 10px; margin-top: 20px; }
 .wl-links { display: flex; gap: 14px; font-size: 0.78rem; }
@@ -1288,9 +1303,9 @@ body[data-tb-ico="lg"] .task-app img { width: 22px; height: 22px; }
 }
 .sm-pwr:hover { background: rgba(255, 255, 255, 0.1); color: var(--text); }
 .sm-pwr.danger:hover { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
-/* tui: full-width ASCII column; linux/bsd: left-anchored under the top bar */
+/* tui: full-width keyboard column; GNOME/KDE launchers anchor to the panel edge */
 body[data-persona="tui"] #start-menu { left: 0; right: 0; width: auto; transform: none; border-radius: 0; border-left: 0; border-right: 0; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
-body[data-persona="linux"] #start-menu, body[data-persona="bsd"] #start-menu { left: 10px; transform: none; }
+body[data-persona="linux"] #start-menu, body[data-persona="kde"] #start-menu { left: 10px; transform: none; }
 body[data-persona="mac"] #start-menu { bottom: 74px; }
 
 /* ---- halt overlay (shut down) ---- */
