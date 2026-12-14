@@ -1410,3 +1410,7 @@ Aegis issue #304's CSS-hex false positive was fixed in upstream PR #308, merged 
 ### 2026-12-14 — PR #102 last old-head blocker receipt
 
 On the then-current old PR #102 head `4dc37be2f45fa78af150f94752c9b9e371412cb2`, CodeQL run `49247855655` passed and CI run `49247855718` stopped at pinned Aegis v0.6.6. That head still had 10 semantic CSS-hex magic-number findings; no baseline changes were made. The PR is being reconstructed on current main and will be scanned with released Aegis v0.6.7.
+
+### 2026-12-14 — PR #102 final original-head receipt
+
+The original PR #102 head `e0b16d968ebbf2f9bc8a48445c8aca0352a3e25f` passed CodeQL run `49248370483`; CI run `49248370361` stopped at pinned Aegis v0.6.6 because of the same CSS-hex findings. This original shared head is not being force-pushed; its unique work is being migrated to a fresh current-main branch after the upstream scanner release.
