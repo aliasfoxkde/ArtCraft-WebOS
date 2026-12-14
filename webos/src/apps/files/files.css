@@ -114,6 +114,7 @@
   .f-tabs { flex: 1 1 180px; }
   .f-search { flex: 1 1 150px; width: auto; }
   .f-filter { flex: 1 1 110px; }
+  .f-bar > .f-btn.primary { margin-left: auto; }
 }
 
 /* preview overlay */

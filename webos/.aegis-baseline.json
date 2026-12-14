@@ -6086,15 +6086,15 @@
       "confidence": "high",
       "location": {
         "file": "src/apps/files/files.css",
-        "line": 134,
+        "line": 135,
         "column": 40
       },
       "description": "Mobile optimization issue detected - charts may not render properly on mobile devices",
       "reference": "https://www.chartjs.org/docs/latest/configuration/responsive.html",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "mobile-optimization:src/apps/files/files.css:134:d8427037003807366a8d607382bbad160bffb951180cd2108387fa05eda280ef",
-      "stable_id": "aegis-3f1299dfe24577950a29dde2c26231d14e676e091e50630b2158e76a2823ac16"
+      "fingerprint": "mobile-optimization:src/apps/files/files.css:135:d8427037003807366a8d607382bbad160bffb951180cd2108387fa05eda280ef",
+      "stable_id": "aegis-7dbddec0428dbbc60b7e8d21d3de4b1fa1d681f091b2c78243f68adf286a8482"
     },
     {
       "pattern": "slop-em-dash",
@@ -23932,7 +23932,7 @@
     "files_scanned": 147,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 932090,
+    "bytes_scanned": 932139,
     "finding_count": 1475,
     "suppressed_count": 0,
     "baseline_suppressed_count": 0,
