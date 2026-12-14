@@ -1,7 +1,7 @@
 # Quality index
 
 Status: active index<br>
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-14
 
 ## Required engineering quality
 
@@ -10,6 +10,7 @@ Last reviewed: 2026-12-13
 - [Security and Quality runbook](planning/SECURITY-QUALITY-RUNBOOK.md) — CodeQL, Aegis, Dependabot, secret scanning, dependency review, branch protection and alert triage.
 - [Release procedure](development/release.md) — versioning, deployment and release verification.
 - [Repository agent contract](../AGENTS.md) — no weakened quality gates or baseline manipulation.
+- [Expanded quality and system improvement phases](planning/SYSTEM-IMPROVEMENT-PLAN.md#expanded-executable-phases) — evidence-based 99% goal, WCAG scope, CI controls, release recovery and GitForge validation.
 
 ## Evidence standard
 

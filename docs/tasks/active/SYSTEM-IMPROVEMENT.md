@@ -3,6 +3,7 @@
 Status: active<br>
 Owner: repository maintainers<br>
 Started: 2026-12-01<br>
+Last reviewed: 2026-12-14<br>
 Source: user's request to complete the 2026-12-01 system improvement recommendations; product acceptance source is [issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37).<br>
 Plan: [SYSTEM-IMPROVEMENT-PLAN.md](../../planning/SYSTEM-IMPROVEMENT-PLAN.md)
 
@@ -56,6 +57,28 @@ Issue #37 does not authorize claiming native OS parity, a complete browser engin
 ## Current evidence
 
 The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the canonical home for the current baseline, PR receipts, and issue dispositions. Current main's CI-built bundle passes the full core browser workflow sweep, and Files visibly reports quota failure plus successful rollback. Remaining #37 gates are complete app handoff coverage, screen-reader acceptance under Phase C, and deployment plus acceptance of the tagged release candidate. Issue #37 remains open until its P0 workflow and release criteria pass.
+
+### Expanded audit task — 2026-12-14
+
+**Status:** active; phase 0 baseline started. **Source:** user request and
+GitHub issue #37 plus active roadmap issues. **Owner:** repository
+maintainers. **Dependencies:** current `main` baseline and issue/PR/alert
+refresh. **Canonical sequence:** [System improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md),
+phases 0–8.
+
+**Behavior seams:** use the complete built browser workflow, persisted bytes
+and recovery outcomes for product acceptance; use required ruleset contexts and
+a test PR for merge-control acceptance; use clean pinned commands and exact-SHA
+receipts for quality acceptance. Each seam's limits are stated in the plan.
+
+**Acceptance:** run phase 0 on one exact SHA; fix verified regressions without
+lowering coverage floors or editing Aegis baselines; keep unfinished work
+visible with dependencies and stop reasons; update task/index/history records
+at each milestone. Do not claim deployment, 99% conformance, zero alerts, or
+GitForge validation without current evidence. Audit SHA is
+`35c6625f09f98220351b4bceecc98b53b83f4940`; CI and CodeQL passed; six product
+issues and draft #96 remain open; Safeguards has no named required checks; a
+prior production credential probe returned HTTP 401.
 
 2026-12-02 — Browser-download-to-Files candidate started on isolated branch `feat/browser-download-files-20261202`, based on main `a501e1625b229529d595e772a10d0758e814766a`. The Browser now has a user-activated Files action; focused coverage confirms it opens Files. A targeted E2E phase is drafted to download an attachment from a cross-origin fixture, explicitly select it through Files Upload, compare exact bytes, and assert the parent cannot inspect the page DOM. Files now also announces storage failure through an accessible status message; a quota-rejection test confirms the failed file is not imported, and existing tests cover picker cancellation. Phase selection, CI registration, and quality docs are updated. Local `npm run ci` passes after correcting the docs-reference test's scope (README/CLAUDE/docs only; scratch `tmp/` is not a Craft sibling): lint, 103 files / 1,594 tests, 98.82% statements / 94.87% branches / 98.97% functions / 99.90% lines, and Vite build. The targeted E2E has not passed: browser-level CDP responds, but page-target navigation/evaluation stalls in local Chrome; Playwright also timed out navigating the same production bundle. No screenshot or browser acceptance claim is made. Independent Standards review found and removed a duplicate hover declaration; Spec review marks acceptance partial pending exact E2E/screenshot evidence. Next: get exact-head CI/E2E and screenshot review in GitHub, then resolve any failure before merge. No PR/issue merge, release or deployment occurred; `origin/main` still matches base SHA `a501e1625b229529d595e772a10d0758e814766a`.
 

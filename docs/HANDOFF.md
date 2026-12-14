@@ -5,15 +5,10 @@ Last reviewed: 2026-12-13
 
 ## Start or resume work
 
-Main is `3bde45630a0d4401b417e38d583d06e7a3324a2b`. PRs #95, #97, #99 and
-#98 merged individually. Their exact-head CI/E2E and CodeQL checks passed;
-#98's dependency-review check also passed after the workflow moved to the
-read-only `pull_request` trigger. Latest main CI/E2E `49148616838` and CodeQL
-`49148616821` passed. PR #95 aligns the FireCraft v0.3.19 registry, fetch and
-PWA cache pins; #97 pairs CodeQL v4.39.6; #99 changes the dependency-review
-trigger, and #98 passes that check on the new trigger; #98 also updates
-fake-indexeddb and Vite. Receipts are in the
-[latest session log](planning/SESSIONS.md).
+Main is `35c6625f09f98220351b4bceecc98b53b83f4940` (refreshed 2026-12-14).
+PRs #100 and #101 are merged; main CI/E2E `49152549508` and CodeQL
+`49152549462` passed. PR #96 is the only open PR. Exact prior merge receipts
+are in the [session log](planning/SESSIONS.md).
 
 Authenticated GitHub APIs currently report 0 open CodeQL, Dependabot and
 secret-scanning alerts. `npm audit` on main reports 0 vulnerabilities. Open

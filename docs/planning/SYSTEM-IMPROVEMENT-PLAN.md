@@ -1,7 +1,7 @@
 # System improvement plan
 
 Status: active; execution started 2026-12-01<br>
-Last reviewed: 2026-12-08; current PR, ruleset, release and production were refreshed<br>
+Last reviewed: 2026-12-14; live GitHub state refreshed on current main<br>
 Owner: repository maintainers<br>
 Index: [Planning index](README.md)<br>
 Initial plan baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
@@ -34,6 +34,65 @@ temporary object write/delete, but do not prove a production deployment.
 ## Current evidence
 
 The dated GitHub, branch, workflow and deployment snapshot is maintained in the [2026-12-02 state audit](../research/GITHUB-STATE-AUDIT-2026-12-02.md). Refresh its sources before taking action; GitHub and production remain authoritative. This plan owns phase status, acceptance criteria and execution order.
+
+### 2026-12-14 quality and system audit
+
+This is the current baseline for the expanded improvement work. Branch
+`plan/quality-improvement-program-2026-12` starts at `35c6625f09f98220351b4bceecc98b53b83f4940`,
+equal to `origin/main`. Current-main CI
+[49152549508](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49152549508)
+and CodeQL
+[49152549462](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49152549462)
+passed. Draft #96 is the only open PR; issues #13, #16, #18, #19, #21 and #37
+remain open. Authenticated APIs report zero open CodeQL, Dependabot and
+secret-scanning alerts. These counts are a dated snapshot.
+
+Safeguards ruleset `26216868` enforces pull requests, linear history and
+deletion/non-fast-forward protection, but has no named required checks, review
+count or required review-thread resolution. Before relying on merge protection,
+propose exact current CI and CodeQL contexts, obtain owner approval, then prove
+the rule with a test PR. Production/release evidence remains at v3.25.0 and a
+prior Cloudflare credential probe returned HTTP 401; validate current deploy
+access without exposing credentials before attempting a release.
+
+#### Expanded executable phases
+
+Close each task only with an exact commit, focused regression evidence,
+applicable full gates, Standards and Spec review, and an updated task/session
+record. Dependencies are ordered; each task remains independently reviewable.
+
+| Phase | Actionable sequence | Exit evidence | Current gap |
+|---|---|---|---|
+| 0 Baseline | 0.1 Clean install and run `npm run ci`, pinned Aegis + semantic baseline check, `npm audit`, Shellcheck, docs gates, workflow lint and GitForge full check. 0.2 Record statements/branches/functions/lines and map uncovered critical behavior. 0.3 Tie every result to one SHA. | Reproducible receipts; no lowered floors or hand-edited baseline. | Remote CI/CodeQL pass; local baseline pending. |
+| 1 Controls | 1.1 Audit workflow permissions, action SHA pins, untrusted inputs, concurrency, artifact provenance and secrets. 1.2 Propose named CI/CodeQL required checks. 1.3 Validate approved ruleset and a failing-check PR. 1.4 Verify dependency-review startup. | Least privilege and protected contexts proven on a test PR. | Ruleset has no required contexts; workflow audit pending. |
+| 2 Release | 2.1 Re-read release runbook and tag workflow. 2.2 Validate credential scopes without disclosing secrets. 2.3 If denied, request an authorized administrator rotation. 2.4 Verify rollback, deploy, then compare served assets/SW/cache and release metadata to the exact build. | Tagged build from verified main is live byte-for-byte with rollback recorded. | v3.25.0 is last known release; write access unproven. |
+| 3 MVP | 3.1 Refresh #37 matrix. 3.2 Verify each supported app handoff one at a time. 3.3 Run populated disposable-profile restore and tamper/quota/interruption/rollback on release build. 3.4 Complete keyboard, zoom, screen-reader and manual AT acceptance. 3.5 Close #37 only after all P0 proof. | Issue-linked workflow/browser/AT evidence with limits. | Release, full handoff and manual AT gaps. |
+| 4 Frontend/accessibility | 4.1 Define browser/device/zoom/input matrix. 4.2 Audit complete critical pages/processes against WCAG 2.1 AA. 4.3 Fix one verified defect per TDD slice. 4.4 Inspect responsive screenshots, reduced motion, contrast and focus. | No critical A/AA failures in declared complete flows; AAA enhancements tracked separately. | Token contrast checks are scoped; full process/device audit pending. |
+| 5 Test quality | 5.1 Recompute clean-main coverage. 5.2 Prioritize gaps in data loss, authorization, bridge trust and recovery. 5.3 Add public-seam tests one failing case at a time. 5.4 Raise floors monotonically only with meaningful behavior. 5.5 Consider bounded mutation testing after cost/target review. | Reproducible per-metric results and useful critical-path assertions. | Historical lines/statements near 99%, branches below 99%; remeasure. |
+| 6 Architecture/security | 6.1 Review broker, iframe RPC, persistence, terminal fallback and third-party boundaries. 6.2 Record evidence-based smells. 6.3 Refactor only for a verified defect or locality benefit. 6.4 Keep Aegis v0.6.6 pinned; compare findings semantically. | No high-impact unresolved finding; residuals have owners and boundaries. | No current alerts; source review pending. |
+| 7 Docs/Wiki | 7.1 Refresh stale receipts/indexes. 7.2 Keep task lifecycle, links and module index verified. 7.3 Compare publish-ready Wiki with canonical docs and publish actual drift. 7.4 Document decisions that alter implementation. | Current indexes, complete active task evidence and matching Wiki commit. | Quality/handoff entries lag #100/#101; Wiki comparison pending. |
+| 8 Backlog/branches | 8.1 Review #96 against current scope. 8.2 Compare each branch's unique commits and tree semantics. 8.3 Recover only non-superseded work via reviewed PR. 8.4 Close PRs with rationale; delete branches only after proving no unique/dependent work. | Every issue/PR/ref has a current, evidence-backed disposition. | Seven remote non-main branches contain unique work; preserve. |
+
+#### Research basis and limits
+
+The 99% target is an aspiration, not proof of defect absence: executed-line
+coverage cannot show assertion quality. WCAG applies to complete pages and
+processes; W3C cautions against requiring AAA for an entire site. Use WCAG 2.1
+AA for declared conformance and pursue AAA enhancements where appropriate.
+GitHub recommends least-privilege token permissions and full-length SHA pins
+for actions. Vite's CI is a comparison for empty workflow permissions,
+disabled checkout credential persistence, cancellation of stale runs and an
+explicit platform/runtime matrix; adopt selectively for this PWA.
+
+Sources: [WCAG 2.1 conformance](https://www.w3.org/TR/WCAG21/#conformance),
+[Google coverage guidance](https://testing.googleblog.com/2020/08/code-coverage-best-practices.html),
+[GitHub Actions secure use](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions),
+[Vite CI workflow](https://github.com/vitejs/vite/blob/main/.github/workflows/ci.yml),
+[Diátaxis](https://diataxis.fr/).
+
+GitForge authenticated API validation is separate from GitHub Actions. If
+GitForge rejects this repo, lacks service availability or lacks credentials,
+record the exact limitation; never substitute simulated pipeline data.
 
 ### 2026-12-07 system audit and execution order
 
