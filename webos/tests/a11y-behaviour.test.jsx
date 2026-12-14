@@ -237,6 +237,16 @@ describe('reduced motion and visually-hidden', () => {
     }
   });
 
+  it('uses system colors and visible focus outlines in forced-colors mode', () => {
+    const css = require('node:fs').readFileSync('src/styles.css', 'utf8');
+    expect(css).toMatch(/@media \(forced-colors: active\)/);
+    for (const role of ['Canvas', 'CanvasText', 'ButtonFace', 'ButtonText', 'Highlight']) {
+      expect(css).toContain(role);
+    }
+    expect(css).toMatch(/:focus-visible\s*\{[^}]*outline:[^}]*Highlight/);
+    expect(css).toMatch(/#wallpaper, #fx-wallpaper\s*\{\s*display:\s*none/);
+  });
+
   it('the visually-hidden utility exists for screen-reader-only text', () => {
     const css = require('node:fs').readFileSync('src/styles.css', 'utf8');
     expect(css).toMatch(/\.visually-hidden\s*\{/);

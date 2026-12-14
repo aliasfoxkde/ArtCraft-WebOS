@@ -1465,3 +1465,25 @@ phases; the preset-switch assertion used a stale adjacent-heading selector
 after the mode row was inserted. It now targets `.preset-row` directly. The
 failed run uploaded 64 screenshots; exact-head rerun and screenshot review
 remain pending. Run fresh parallel Standards/Spec reviews before merge.
+
+### 2026-12-14 — theme accessibility follow-up
+
+The exact `c31ddf3` hosted run `49352819260` passed all required CI stages,
+including 1,727 unit tests, coverage, Aegis, contrast audit, build, all 37 E2E
+phases and screenshots; CodeQL run `49352819284` passed on the same SHA. Review
+of the appearance screenshots confirmed the three palette states changed, but
+the controls sat below the captured viewport. The local E2E attempt on this
+machine failed before setup completed (boot screenshot timeout); a preview on
+the default port belonged to another checkout, so that attempt is not a pass.
+
+Added a forced-colors fallback for shell surfaces, controls, focus and wallpaper,
+plus CSS assertions and a Chrome emulation assertion/screenshot. The appearance
+E2E now scrolls the radio group into view before capturing each mode. Focused
+accessibility tests pass (20); packaging tests pass (10); lint, coverage and
+build pass with 106 files / 1,727 tests and 98.79% statements, 94.90% branches,
+99.03% functions and 99.86% lines. Aegis 0.6.7 still finds exactly 1,477
+triaged findings and zero semantic changes; its generated baseline was updated
+only for the scanner's byte-count metadata after the CSS change. Exact-head
+hosted verification for these latest changes and fresh Standards/Spec reviews
+remain pending. Manual keyboard, zoom, non-text contrast and assistive
+technology review remain open under TH-106.

@@ -860,6 +860,7 @@ await phase('settings-appearance-live', async () => {
     const selected = await evalJs(`(() => {
       const group = document.querySelector('[role="radiogroup"][aria-label="Color appearance"]');
       const button = [...(group?.querySelectorAll('[role="radio"]') || [])].find(b => b.textContent.trim() === ${JSON.stringify(mode)});
+      group?.scrollIntoView({ block: 'center' });
       button?.click();
       return Boolean(button);
     })()`);
@@ -877,6 +878,13 @@ await phase('settings-appearance-live', async () => {
   const systemExpected = await evalJs(`matchMedia('(prefers-color-scheme: dark)').matches ? '#202020' : '#f3f3f3'`);
   if (systemPaper !== systemExpected) throw new Error(`System appearance resolved to ${systemPaper}, expected ${systemExpected}`);
   await shot('theme-mode-system');
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'active' }] });
+  const forcedColors = await evalJs(`({ active: matchMedia('(forced-colors: active)').matches, backdrop: getComputedStyle(document.querySelector('#taskbar')).backdropFilter })`);
+  if (!forcedColors.active || forcedColors.backdrop !== 'none') {
+    throw new Error(`forced-colors shell fallback mismatch: ${JSON.stringify(forcedColors)}`);
+  }
+  await shot('forced-colors-shell');
+  await send('Emulation.setEmulatedMedia', { features: [] });
   const before = await evalJs(`document.body.style.background`);
   const clicked = await evalJs(`(() => {
     const btn = document.querySelector('.preset-row button.preset:not(.on)');
