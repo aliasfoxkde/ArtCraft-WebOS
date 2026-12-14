@@ -308,8 +308,9 @@ const downloadFromFiles = async (filename) => {
   const downloadDir = join(profile, 'downloads');
   mkdirSync(downloadDir, { recursive: true });
   await send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir });
-  await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^=${JSON.stringify(filename)}]')`, `Files did not show ${filename}`);
-  await evalJs(`document.querySelector('.f-grid .f-tile[title^=${JSON.stringify(filename)}] [title="Download"]')?.click()`);
+  const fileTile = `.f-grid .f-tile-main[title^=${JSON.stringify(filename)}]`;
+  await assertPoll(`!!document.querySelector(${JSON.stringify(fileTile)})`, `Files did not show ${filename}`);
+  await evalJs(`document.querySelector(${JSON.stringify(fileTile)})?.closest('.f-tile')?.querySelector('[title="Download"]')?.click()`);
   const downloadedPath = join(downloadDir, filename);
   for (let attempt = 0; attempt < 80 && (!existsSync(downloadedPath) || existsSync(`${downloadedPath}.crdownload`)); attempt++) await wait(100);
   if (!existsSync(downloadedPath) || existsSync(`${downloadedPath}.crdownload`)) throw new Error(`Files download did not complete ${filename}`);
@@ -442,7 +443,7 @@ await phase('keyboard-files', async () => {
   await assertPoll(`!!document.querySelector('[aria-label="New folder name"]')`, 'New folder did not open from the keyboard');
   await send('Input.insertText', { text: 'keyboard-work' });
   await pressEnter();
-  await assertPoll(`!!document.querySelector('.f-grid .f-tile[title="keyboard-work — folder"]')`, 'keyboard folder creation did not finish');
+  await assertPoll(`!!document.querySelector('.f-grid .f-tile-main[title="keyboard-work — folder"]')`, 'keyboard folder creation did not finish');
 
   await tabUntil(`document.activeElement?.getAttribute('title') === 'keyboard-work — folder'`);
   await pressEnter();
@@ -452,7 +453,7 @@ await phase('keyboard-files', async () => {
   await assertPoll(`!!document.querySelector('[aria-label="New file name"]')`, 'New file did not open from the keyboard');
   await send('Input.insertText', { text: 'keyboard-note.txt' });
   await pressEnter();
-  await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^="keyboard-note.txt"]')`, 'keyboard file creation did not finish');
+  await assertPoll(`!!document.querySelector('.f-grid .f-tile-main[title^="keyboard-note.txt"]')`, 'keyboard file creation did not finish');
 
   await tabUntil(`document.activeElement?.getAttribute('title')?.startsWith('keyboard-note.txt')`);
   await pressEnter();
@@ -619,7 +620,7 @@ const PLUGIN_CHECKS = {
     })()`);
     await wait(500);
     await assertPoll(`document.querySelectorAll('.f-grid .f-tile').length > ${n0}`, `folder count did not grow (${n0} -> …)`);
-    await evalJs(`document.querySelector('.f-grid .f-tile[title="sweep-dir — folder"]')?.click()`);
+    await evalJs(`document.querySelector('.f-grid .f-tile-main[title="sweep-dir — folder"]')?.click()`);
     await assertPoll(`document.querySelector('.f-crumbs')?.textContent.includes('sweep-dir')`, 'Files did not enter the new folder');
     const importText = 'ArtCraft WebOS Files import/export bytes 12345\nsecond line\n';
     const sourcePath = join(profile, 'sweep-import.txt');
@@ -635,7 +636,7 @@ const PLUGIN_CHECKS = {
     } finally {
       await send('Page.setInterceptFileChooserDialog', { enabled: false });
     }
-    await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^="sweep-import.txt"]')`, 'Files did not import the selected text file');
+    await assertPoll(`!!document.querySelector('.f-grid .f-tile-main[title^="sweep-import.txt"]')`, 'Files did not import the selected text file');
     await shot('files-imported-organized');
     const downloaded = await downloadFromFiles('sweep-import.txt');
     if (!downloaded.equals(Buffer.from(importText))) throw new Error('Files downloaded bytes differ from the imported file');
@@ -707,9 +708,9 @@ await phase('editor-byte-roundtrip', async () => {
     input.blur();
     return true;
   })()`);
-  await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^=${JSON.stringify(filename)}]')`, 'Files did not create the Editor round-trip file');
+  await assertPoll(`!!document.querySelector('.f-grid .f-tile-main[title^=${JSON.stringify(filename)}]')`, 'Files did not create the Editor round-trip file');
 
-  const fileTile = `.f-grid .f-tile[title^=${JSON.stringify(filename)}]`;
+  const fileTile = `.f-grid .f-tile-main[title^=${JSON.stringify(filename)}]`;
   await clickAt(...(await centerOf(fileTile)), 'right');
   await assertPoll(`!![...document.querySelectorAll('.ctx-item')].find((button) => button.textContent.trim() === 'Open in Editor')`, 'Files did not offer Open in Editor');
   await evalJs(`[...document.querySelectorAll('.ctx-item')].find((button) => button.textContent.trim() === 'Open in Editor')?.click()`);
@@ -729,7 +730,7 @@ await phase('editor-byte-roundtrip', async () => {
   }
   await evalJs(`__os.launch('files')`);
   await assertPoll(`!!document.querySelector('.f-grid')`, 'Files did not reopen after the Editor workflow reload');
-  await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^=${JSON.stringify(filename)}]')`, 'Editor round-trip file did not persist in Files');
+  await assertPoll(`!!document.querySelector('.f-grid .f-tile-main[title^=${JSON.stringify(filename)}]')`, 'Editor round-trip file did not persist in Files');
   await clickAt(...(await centerOf(fileTile)), 'right');
   await assertPoll(`!![...document.querySelectorAll('.ctx-item')].find((button) => button.textContent.trim() === 'Open in Editor')`, 'Files did not offer Open in Editor after reload');
   await evalJs(`[...document.querySelectorAll('.ctx-item')].find((button) => button.textContent.trim() === 'Open in Editor')?.click()`);
@@ -762,7 +763,7 @@ await phase('files-photos-roundtrip', async () => {
   })()`);
 
   await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach((win) => __os.close(win.dataset.id)); __os.launch('files'); return true; })()`);
-  const fileSelector = `.f-grid .f-tile[title^=${JSON.stringify(filename)}]`;
+  const fileSelector = `.f-grid .f-tile-main[title^=${JSON.stringify(filename)}]`;
   await assertPoll(`!!document.querySelector(${JSON.stringify(fileSelector)})`, 'Files did not show the Photos round-trip image');
   await evalJs(`document.querySelector(${JSON.stringify(fileSelector)})?.click()`);
   await assertPoll(`!!document.querySelector('.ph-canvas[aria-label=${JSON.stringify(filename)}]')`, 'Photos did not load the image opened from Files');
@@ -831,7 +832,7 @@ await phase('browser-download-to-files', async () => {
     } finally {
       await send('Page.setInterceptFileChooserDialog', { enabled: false });
     }
-    await assertPoll(`!!document.querySelector('.f-grid .f-tile[title^=${JSON.stringify(filename)}]')`, 'Files did not import the browser download');
+    await assertPoll(`!!document.querySelector('.f-grid .f-tile-main[title^=${JSON.stringify(filename)}]')`, 'Files did not import the browser download');
     await shot('browser-download-files-imported');
     rmSync(downloadDir, { recursive: true, force: true });
     const savedBytes = await downloadFromFiles(filename);
