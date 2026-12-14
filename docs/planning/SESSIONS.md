@@ -1281,8 +1281,11 @@ passed. The pin correction is commit `a10f350c1be76bd5cdbed700d52537e6cb296f82`
 and is included in the pushed PR #103 head `5cf0177ce98a20acc1bb38322f3617a1fa1e696c`.
 Exact-head CI/E2E run `49249754032` and CodeQL run `49249754247` passed; CodeQL
 check `151517068843` passed and the FireCraft v0.3.22 screenshot was visually
-reviewed. CodeRabbit was skipped. GitHub still reports the PR blocked because
-the ruleset requires the unsuffixed CodeQL context while the single-item matrix
-publishes a suffixed check name. The follow-up removes that unnecessary matrix
-and must prove both required contexts green before merge. GitForge
-authentication remains unavailable.
+reviewed. CodeRabbit was skipped. GitHub initially blocked the PR because the
+ruleset requires the unsuffixed CodeQL context while the single-item matrix
+published a suffixed check name. Commit `dffb3979cc8a7bbd14facc2b2a6d6f0351cc5e4e`
+removes that unnecessary matrix; exact CI/E2E `49251305525`, CodeQL
+`49251305419`, required CI check `151521794959`, and CodeQL check `151522371228`
+passed. GitHub reported the corrected candidate `CLEAN`. The current docs-only
+follow-up needs its exact-head run before merge. GitForge authentication
+remains unavailable.

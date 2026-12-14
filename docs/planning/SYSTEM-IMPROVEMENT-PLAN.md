@@ -69,12 +69,18 @@ CI/E2E run
 and CodeQL run
 [`49249754247`](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49249754247);
 the CodeQL check `151517068843` passed and the FireCraft v0.3.22 E2E screenshot
-was reviewed. CodeRabbit was skipped. The PR is still blocked: the active
-Safeguards ruleset requires `Analyze JavaScript and TypeScript`, while the
-single-item matrix produced `Analyze JavaScript and TypeScript
-(javascript-typescript)`. This branch removes that unnecessary matrix so the
-required check can publish its configured exact name; verify both required
-contexts and the merge state again on the new head. npm warns that ESLint 9.39.5 is end-of-life;
+was reviewed. CodeRabbit was skipped. The active Safeguards ruleset requires
+`Analyze JavaScript and TypeScript`, while the single-item matrix produced
+`Analyze JavaScript and TypeScript (javascript-typescript)`. Commit
+`dffb3979cc8a7bbd14facc2b2a6d6f0351cc5e4e` removes that unnecessary matrix.
+The exact CI/E2E run
+[`49251305525`](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49251305525)
+and CodeQL run
+[`49251305419`](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49251305419)
+passed; required CI check `151521794959` and CodeQL check `151522371228` both
+passed, and GitHub reports PR #103 `CLEAN`. The plan and task receipt update
+is a docs-only follow-up and must pass exact-head checks before merge. npm
+warns that ESLint 9.39.5 is end-of-life;
 the current React and JSX-a11y ESLint plugins still declare peer support only
 through ESLint 9, so ESLint 10 cannot yet be installed as a supported stack.
 GitForge's `check --full` assumes a Cargo workspace and cannot validate this
@@ -98,10 +104,11 @@ risk-based manual review; counts identify test targets, not defects.
 Safeguards ruleset `26216868` now enforces pull requests, linear history,
 deletion/non-fast-forward protection, and exact CI and CodeQL checks with a
 strict up-to-date policy. It has no review count or required review-thread
-resolution. Candidate PR #103 currently reports `BLOCKED`: CI and CodeQL jobs
-passed, but the matrix-suffixed CodeQL check does not satisfy the configured
-exact required context. Verify the corrected stable check name on the next
-head before claiming policy enforcement is validated.
+resolution. Candidate PR #103 proved both exact contexts successful on commit
+`dffb3979cc8a7bbd14facc2b2a6d6f0351cc5e4e` and GitHub reported `CLEAN`; the
+CodeQL one-item matrix had caused the original mismatch and is removed. The
+docs-only follow-up must retain both successful required contexts on its own
+head before merge.
 Production/release evidence remains at v3.25.0 and a
 prior Cloudflare credential probe returned HTTP 401; validate current deploy
 access without exposing credentials before attempting a release.
@@ -114,8 +121,8 @@ record. Dependencies are ordered; each task remains independently reviewable.
 
 | Phase | Actionable sequence | Exit evidence | Current gap |
 |---|---|---|---|
-| 0 Baseline | 0.1 Clean install and run `npm run ci`, pinned Aegis + semantic baseline check, `npm audit`, Shellcheck, docs gates, workflow lint and GitForge full check. 0.2 Record statements/branches/functions/lines and map uncovered critical behavior. 0.3 Tie every result to one SHA. 0.4 If local or remote browser sweep stalls, record its last active phase and add a bounded run-level timeout/progress receipt before treating the gate as diagnosable. | Reproducible receipts; no lowered floors or hand-edited baseline. | Local CI, Aegis, audit, ShellCheck and actionlint pass; corrected PR head passes exact CI/E2E and CodeQL. Ruleset merge enforcement is blocked by the CodeQL matrix check-name mismatch; remove the one-item matrix and reverify. GitForge auth is absent and generic Cargo check is incompatible. Local E2E stalled. |
-| 1 Controls | 1.1 Audit workflow permissions, action SHA pins, untrusted inputs, concurrency, artifact provenance and secrets. 1.2 Validate required CI/CodeQL checks on this PR and prove a failing-check PR cannot merge. 1.3 Verify dependency-review startup. 1.4 Upgrade ESLint 9 EOL stack when React and JSX-a11y plugins publish compatible peers; do not force peer overrides or remove rules to pass. | Least privilege and protected contexts proven on a test PR; supported lint stack without weakened rules. | CI and CodeQL required with strict up-to-date checks; candidate enforcement pending. ESLint 9 is EOL; two plugins cap peers at 9. |
+| 0 Baseline | 0.1 Clean install and run `npm run ci`, pinned Aegis + semantic baseline check, `npm audit`, Shellcheck, docs gates, workflow lint and GitForge full check. 0.2 Record statements/branches/functions/lines and map uncovered critical behavior. 0.3 Tie every result to one SHA. 0.4 If local or remote browser sweep stalls, record its last active phase and add a bounded run-level timeout/progress receipt before treating the gate as diagnosable. | Reproducible receipts; no lowered floors or hand-edited baseline. | Local CI, Aegis, audit, ShellCheck and actionlint pass; corrected PR head passes exact CI/E2E and CodeQL. Exact required-check enforcement passed on `dffb397`; docs-only follow-up must retain checks on its own head. GitForge auth is absent and generic Cargo check is incompatible. Local E2E stalled. |
+| 1 Controls | 1.1 Audit workflow permissions, action SHA pins, untrusted inputs, concurrency, artifact provenance and secrets. 1.2 Validate required CI/CodeQL checks on this PR and prove a failing-check PR cannot merge. 1.3 Verify dependency-review startup. 1.4 Upgrade ESLint 9 EOL stack when React and JSX-a11y plugins publish compatible peers; do not force peer overrides or remove rules to pass. | Least privilege and protected contexts proven on a test PR; supported lint stack without weakened rules. | Candidate required contexts passed on `dffb397`, with PR `CLEAN`; docs-only follow-up must retain required checks. Negative/failing-check prevention was not deliberately tested. ESLint 9 is EOL; two plugins cap peers at 9. |
 | 2 Release | 2.1 Re-read release runbook and tag workflow. 2.2 Validate credential scopes without disclosing secrets. 2.3 If denied, request an authorized administrator rotation. 2.4 Verify rollback, deploy, then compare served assets/SW/cache and release metadata to the exact build. | Tagged build from verified main is live byte-for-byte with rollback recorded. | v3.25.0 is last known release; write access unproven. |
 | 3 MVP | 3.1 Refresh #37 matrix. 3.2 Verify each supported app handoff one at a time. 3.3 Run populated disposable-profile restore and tamper/quota/interruption/rollback on release build. 3.4 Complete keyboard, zoom, screen-reader and manual AT acceptance. 3.5 Close #37 only after all P0 proof. | Issue-linked workflow/browser/AT evidence with limits. | Release, full handoff and manual AT gaps. |
 | 4 Frontend/accessibility | 4.1 Define browser/device/zoom/input matrix. 4.2 Audit complete critical pages/processes against WCAG 2.1 AA. 4.3 Fix one verified defect per TDD slice. 4.4 Inspect responsive screenshots, reduced motion, contrast and focus. | No critical A/AA failures in declared complete flows; AAA enhancements tracked separately. | Token contrast checks are scoped; full process/device audit pending. |

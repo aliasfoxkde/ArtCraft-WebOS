@@ -62,7 +62,7 @@ The [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md) is the 
 
 **Status:** active; phase 0 automation is partially complete. Local E2E
 stalled, GitForge validation is blocked, and corrected required-check name
-verification is in progress. **Source:** user request and
+verification passed on the code-bearing candidate head. **Source:** user request and
 GitHub issue #37 plus active roadmap issues. **Owner:** repository
 maintainers. **Dependencies:** current `main` baseline and issue/PR/alert
 refresh. **Canonical sequence:** [System improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md),
@@ -84,12 +84,16 @@ is the enforcement probe. Its first head passed CodeQL but E2E exposed the
 FireCraft pin drift; the verified v0.3.22 correction is committed. Corrected
 head `5cf0177ce98a20acc1bb38322f3617a1fa1e696c` passed CI/E2E run
 `49249754032`, CodeQL run `49249754247`, and CodeQL check `151517068843`; the
-FireCraft v0.3.22 screenshot was reviewed. Merge remains blocked because the
+FireCraft v0.3.22 screenshot was reviewed. The check-name fix in
+`dffb3979cc8a7bbd14facc2b2a6d6f0351cc5e4e` passed CI/E2E run `49251305525`,
+CodeQL run `49251305419`, required CI check `151521794959`, and CodeQL check
+`151522371228`; GitHub reports PR #103 `CLEAN`. CodeRabbit was skipped. The
+docs-only follow-up must retain both required checks before merge. The original
+merge was blocked because the
 ruleset requires `Analyze JavaScript and TypeScript`, while the one-item
 workflow matrix published the suffixed context
-`Analyze JavaScript and TypeScript (javascript-typescript)`. The follow-up
-removes that unnecessary matrix and must verify the exact required context on
-its resulting head. Implementation commit `100de92c4ad6918f35556d526646eed0cf353891`
+`Analyze JavaScript and TypeScript (javascript-typescript)`; the workflow now
+uses a stable non-matrix check name. Implementation commit `100de92c4ad6918f35556d526646eed0cf353891`
 passed CI at 98.78% statements, 94.86% branches, 99.03% functions, and 99.86%
 lines. The following FireCraft pin commit `a10f350c1be76bd5cdbed700d52537e6cb296f82`
 passed local CI (106 files / 1,708 tests, 98.79% / 94.86% / 99.07% / 99.86%),
