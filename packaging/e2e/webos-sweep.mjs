@@ -879,8 +879,27 @@ await phase('settings-appearance-live', async () => {
   if (systemPaper !== systemExpected) throw new Error(`System appearance resolved to ${systemPaper}, expected ${systemExpected}`);
   await shot('theme-mode-system');
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'active' }] });
-  const forcedColors = await evalJs(`({ active: matchMedia('(forced-colors: active)').matches, backdrop: getComputedStyle(document.querySelector('#taskbar')).backdropFilter })`);
-  if (!forcedColors.active || forcedColors.backdrop !== 'none') {
+  await evalJs(`document.querySelector('[role="radiogroup"][aria-label="Color appearance"] [role="radio"]')?.focus()`);
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab' });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab' });
+  const forcedColors = await evalJs(`(() => {
+    const taskbar = getComputedStyle(document.querySelector('#taskbar'));
+    const control = document.activeElement;
+    const controlStyle = getComputedStyle(control);
+    const wallpaper = document.querySelector('#wallpaper, #fx-wallpaper');
+    return {
+      active: matchMedia('(forced-colors: active)').matches,
+      backdrop: taskbar.backdropFilter,
+      surface: taskbar.backgroundColor,
+      focusVisible: control.matches(':focus-visible'),
+      focusStyle: controlStyle.outlineStyle,
+      focusWidth: parseFloat(controlStyle.outlineWidth),
+      wallpaper: wallpaper ? getComputedStyle(wallpaper).display : 'none',
+    };
+  })()`);
+  if (!forcedColors.active || forcedColors.backdrop !== 'none' || forcedColors.surface === 'rgba(0, 0, 0, 0)'
+      || !forcedColors.focusVisible || forcedColors.focusStyle === 'none' || forcedColors.focusWidth < 2
+      || forcedColors.wallpaper !== 'none') {
     throw new Error(`forced-colors shell fallback mismatch: ${JSON.stringify(forcedColors)}`);
   }
   await shot('forced-colors-shell');

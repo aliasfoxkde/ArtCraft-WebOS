@@ -1477,10 +1477,11 @@ machine failed before setup completed (boot screenshot timeout); a preview on
 the default port belonged to another checkout, so that attempt is not a pass.
 
 Added a forced-colors fallback for shell surfaces, controls, focus and wallpaper,
-plus CSS assertions and a Chrome emulation assertion/screenshot. The appearance
-E2E now scrolls the radio group into view before capturing each mode. Focused
-accessibility tests pass (20); packaging tests pass (10); lint, coverage and
-build pass with 106 files / 1,727 tests and 98.79% statements, 94.90% branches,
+plus CSS assertions and a Chrome emulation assertion/screenshot that checks
+the computed taskbar surface, visible focus outline, and hidden wallpaper. The
+appearance E2E scrolls the radio group into view before capturing each mode.
+Focused accessibility tests pass (20); packaging tests pass (10); lint,
+coverage and build pass with 106 files / 1,727 tests and 98.79% statements, 94.90% branches,
 99.03% functions and 99.86% lines. Aegis 0.6.7 still finds exactly 1,477
 triaged findings and zero semantic changes; its generated baseline was updated
 only for the scanner's byte-count metadata after the CSS change. Exact-head
