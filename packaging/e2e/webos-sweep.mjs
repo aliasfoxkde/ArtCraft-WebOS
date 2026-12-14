@@ -1617,11 +1617,12 @@ await phase('offline-reconnect', async () => {
     await shot('offline-external-app');
 
     await evalJs(`__os.launch('notepad')`);
-    await assertPoll(`!!document.querySelector('.notepad textarea')`, 'Notepad did not open offline');
+    await assertPoll(`!!document.querySelector('.win[aria-label="Notepad"].focused .notepad textarea')`, 'Notepad did not become the focused window offline');
     await evalJs(`document.querySelector('.notepad .np-new')?.click()`);
     await assertPoll(`document.querySelector('.notepad textarea')?.value === ''`, 'new offline note was not ready');
     const note = 'Offline work stays on this device.';
     await clickAt(...(await centerOf('.notepad textarea')));
+    await assertPoll(`document.activeElement === document.querySelector('.win[aria-label="Notepad"].focused .notepad textarea')`, 'new offline note editor did not receive focus');
     await typeText(note);
     await assertPoll(`document.querySelector('.notepad textarea')?.value === ${JSON.stringify(note)}`, 'Notepad could not edit while offline');
     // Notepad autosaves after a 400 ms debounce; let that user-visible edit settle before unmounting.
