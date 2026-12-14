@@ -1,7 +1,7 @@
 # Planning workspace
 
 Status: active index<br>
-Last reviewed: 2026-12-14 (main, PR, issue, alert, ruleset and release snapshot refreshed)
+Last reviewed: 2026-12-14 (main, PR, issue, alert, ruleset, release, and OS feature/theme research refreshed)
 
 ## Current plan and evidence
 
@@ -16,6 +16,7 @@ Last reviewed: 2026-12-14 (main, PR, issue, alert, ruleset and release snapshot 
 
 ## Product and platform plans
 
+- [OS features and theme modernization](OS-FEATURES-AND-THEMES.md) — active phased workflow, persona and theme plan.
 - [Product vision](product-vision.md) — scope and product principles.
 - [Integration, mobile and Page Agent plan](INTEGRATION-MOBILE-AGENT-PLAN.md) — architecture and phased product work.
 - [MVP execution plan](MVP-EXECUTION-PLAN.md) and [issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37) — local-first productivity acceptance; issue remains open for broader workflows and deployed-build validation.

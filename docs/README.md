@@ -20,6 +20,7 @@ This is the documentation entrypoint. The documentation is organized as a contex
 | architecture/overview.md | Shell architecture |
 | architecture/bridge.md | App-to-shell bridge |
 | planning/webos-apps/ARCHITECTURE.md | Enforced source-module index |
+| planning/OS-FEATURES-AND-THEMES.md | Phased OS workflow, persona and theme modernization plan |
 | reference/upstream-app-candidates.md | Upstream-first app queue, Web/WASM evidence and recurring audit |
 
 ## Root indexes: select one, then follow its links
@@ -47,7 +48,7 @@ This is the documentation entrypoint. The documentation is organized as a contex
 
 ## Current work
 
-The repository-remediation closeout is recorded in research/GITHUB-STATE-AUDIT-2026-12-01.md. The active system/product improvement work is tracked in planning/SYSTEM-IMPROVEMENT-PLAN.md and tasks/active/WEBOS-APP-EXPERIENCE.md; production is behind the current main build and issue #37 remains open until exact-release workflows are verified. The [Craft release hosting audit](research/CRAFT-RELEASE-HOSTING-2026-12-05.md) records direct GitHub asset limitations and a safe Pages-project consolidation path. GitHub remains authoritative for live status.
+The current OS feature and theme work is tracked in [planning/OS-FEATURES-AND-THEMES.md](planning/OS-FEATURES-AND-THEMES.md) and [tasks/active/OS-FEATURES-THEMES.md](tasks/active/OS-FEATURES-THEMES.md). The broader system/product improvement work remains in planning/SYSTEM-IMPROVEMENT-PLAN.md; issue #37 remains open until exact-release workflows are verified. GitHub remains authoritative for live status.
 
 Agent skills: read the local workflow skills in [../.agents/skills/README.md](../.agents/skills/README.md).
 

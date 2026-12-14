@@ -1,10 +1,11 @@
 # Task workspace
 
 Status: active index<br>
-Last reviewed: 2026-12-14 (live GitHub, alert, ruleset and release state refreshed)
+Last reviewed: 2026-12-14 (live GitHub state and OS feature/theme task refreshed)
 
 ## Active tasks
 
+- [OS features and themes](active/OS-FEATURES-THEMES.md) — OS workflows, persona/theme audit, implementation and preview review ledger.
 - active/REPOSITORY-REMEDIATION.md — issue/PR/security/branch/docs cleanup execution checklist.
 - active/SYSTEM-IMPROVEMENT.md — active product, quality, frontend, Wiki and release acceptance ledger.
 - active/UPSTREAM-APP-ADOPTION.md — upstream-only app discovery, Web/WASM support requests and Store review.

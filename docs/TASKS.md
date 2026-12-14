@@ -21,6 +21,8 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 
 ## Existing product work
 
+- [OS features and themes](tasks/active/OS-FEATURES-THEMES.md) — evidence-backed desktop feature plan, persona/theme improvements, accessibility, coverage and preview deployment.
+
 - [WebOS app experience](tasks/active/WEBOS-APP-EXPERIENCE.md) — app grouping, local capture, Files filtering, desktop typeahead, browser/mobile validation, and release hosting audit.
 
 | Workstream | GitHub source | Plan/reference |

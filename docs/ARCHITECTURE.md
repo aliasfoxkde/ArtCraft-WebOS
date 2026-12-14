@@ -1,9 +1,11 @@
 # Architecture index
 
 Status: active index<br>
-Last reviewed: 2026-12-07
+Last reviewed: 2026-12-14
 
 ## Product architecture
+
+- [OS features and themes plan](planning/OS-FEATURES-AND-THEMES.md) — persona/theme ownership, staged shell features and quality constraints.
 
 - [Architecture overview](architecture/overview.md) — browser/PWA shell, app registry, OS state and host responsibilities.
 - [Browser contract](architecture/browser.md) — official embeds, cross-origin frames and external handoff; no same-origin HTML proxy.

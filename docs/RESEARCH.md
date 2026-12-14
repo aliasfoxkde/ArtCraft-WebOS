@@ -1,11 +1,13 @@
 # Research index
 
 Status: active index<br>
-Last reviewed: 2026-12-07
+Last reviewed: 2026-12-14
 
 Research stores dated evidence and analysis before a decision is accepted into a plan. Clearly separate observed facts, interpretation, unknowns and recommendations.
 
 ## Current investigations
+
+- [OS features and theme fidelity research — 2026-12-14](research/OS-FEATURES-AND-THEMES-2026-12-14.md) — current persona/theme code audit and official platform design references.
 
 - [Upstream app candidates and Web/WASM support](reference/upstream-app-candidates.md) — living catalog, fork provenance, release evidence and maintainer-first adoption policy.
 

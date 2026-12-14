@@ -5,12 +5,16 @@ Last reviewed: 2026-12-14
 
 ## Start or resume work
 
-Main is `ca104014f42fd4c1493ca1db542a20544dc13146` (refreshed 2026-12-14).
-PR #104 merged through protection; exact-head CI/E2E `49260636518`, CodeQL
-`49260636426`, and separate CodeQL check `151553947790` passed. Post-merge
-main checks `49261688220`/`49261688171` passed. Draft PRs #96 and #102 remain
-open; PR #102 awaits Aegis v0.6.7 with the merged scanner false-positive fix.
-Exact merge receipts are in the
+The current feature/theme task is [OS-FEATURES-THEMES.md](tasks/active/OS-FEATURES-THEMES.md),
+with its [phased plan](planning/OS-FEATURES-AND-THEMES.md) and dated
+[research receipt](research/OS-FEATURES-AND-THEMES-2026-12-14.md).
+
+Main is `6db86093ca7c42c880f9438b051f6bb6a90d5f4d` (refreshed 2026-12-14).
+PR #105 merged through protection; exact-head CI/E2E `49264669754` and CodeQL
+`49264669581` passed. Post-merge main CI/E2E `49314015128` and CodeQL
+`49314014759` passed. Draft PRs #96 and #102 remain open; PR #102 awaits
+Aegis v0.6.7 publication before rebase and exact-head checks. See the
+[current system improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md) and
 [session log](planning/SESSIONS.md).
 
 Authenticated GitHub APIs on 2026-12-14 report 0 open CodeQL, Dependabot and
