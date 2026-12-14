@@ -244,6 +244,26 @@ describe('Files — disk tab', () => {
     expect(screen.queryByRole('dialog')).toBeNull(); // download is not a preview
   });
 
+  it('keeps the download URL alive briefly, then revokes it', async () => {
+    seed(fileRec('/Home/notes.txt', 'hi'));
+    mountFiles();
+    const download = await screen.findByTitle('Download');
+    vi.useFakeTimers();
+    try {
+      fireEvent.click(download);
+      await act(async () => { await Promise.resolve(); });
+      expect(URL.revokeObjectURL).not.toHaveBeenCalled();
+
+      await act(async () => { await vi.advanceTimersByTimeAsync(4_999); });
+      expect(URL.revokeObjectURL).not.toHaveBeenCalled();
+
+      await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+      expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:test');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('creates folders and files through the inline form', async () => {
     mountFiles();
     fireEvent.click(screen.getByText('New folder'));
