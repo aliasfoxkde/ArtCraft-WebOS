@@ -29,7 +29,28 @@ runs for PRs that change WebOS manifests. Current exact-main receipts and
 candidate enforcement status are tracked in the
 [system improvement audit](../planning/SYSTEM-IMPROVEMENT-PLAN.md#2026-12-14-quality-and-system-audit).
 
-Latest verified main receipts (`4aa749bb766f49e7b1bc8db929abfb6dca0a6195`; checked 2026-12-14):
+Latest verified main receipts (`6db86093ca7c42c880f9438b051f6bb6a90d5f4d`; checked 2026-12-14):
+
+- Post-merge full CI/Aegis/coverage/build/E2E:
+  [run 49314015128](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49314015128)
+  — passed.
+- Post-merge CodeQL:
+  [run 49314014759](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49314014759)
+  — passed.
+- PR #105 exact head `237adba1c94421b87dd702b3408c21717354b679` passed
+  CI/E2E [run 49264669754](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49264669754)
+  and CodeQL [run 49264669581](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49264669581).
+- Clean local `npm ci` and `npm run ci` passed. Two coverage measurements
+  agreed at 106 test files / 1,708 tests: 98.78% statements, 94.86% branches,
+  99.03% functions, and 99.86% lines. The configured floors pass; the user's
+  99% statements and branches targets remain open. Current metric and doc
+  coverage criteria are tracked in the
+  [system improvement plan](../planning/SYSTEM-IMPROVEMENT-PLAN.md#2026-12-14-continuation--current-main-quality-target-and-release-gate).
+- Authenticated GitHub alert APIs returned 0 open CodeQL, Dependabot, and
+  secret-scanning alerts at this refresh. The published release and production
+  still serve v3.25.0; current-main deployment is unverified.
+
+### Earlier PR and main receipts
 
 - Post-merge full CI/Aegis/coverage/build/E2E:
   [run 49253851983](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49253851983)

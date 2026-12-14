@@ -35,8 +35,13 @@ files / 1,708 tests: 98.78% statements, 94.86% branches, 99.03% functions,
 open for statements and branches. Clean `npm ci` found zero vulnerabilities.
 Open PRs are #96 and #102; open issues are #13, #16, #18, #19, #21 and #37.
 Authenticated GitHub alert APIs report zero open CodeQL, Dependabot and
-secret-scanning alerts. Aegis #313 is the active v0.6.7 release gate; its
-exact-head macOS test retry is waiting in GitHub Actions. See the current
+secret-scanning alerts. Documentation coverage is measured as the share of
+unique in-scope acceptance-requirement rows with source, owner/status,
+canonical docs, acceptance criteria and implementation/test evidence when
+implemented; the target is at least 99% overall and 100% of P0 rows. The
+initial matrix and validator are not yet built. Aegis #313 is the active
+v0.6.7 release gate; its exact-head macOS test retry is waiting in GitHub
+Actions. See the current
 [session receipt](../../planning/SESSIONS.md#2026-12-14--current-main-revalidation-and-release-gate).
 
 ## Non-goals

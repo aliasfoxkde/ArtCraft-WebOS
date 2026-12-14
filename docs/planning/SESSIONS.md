@@ -1359,9 +1359,10 @@ agreed at 106 test files / 1,708 tests: 98.78% statements (9,132/9,244),
 lines (7,191/7,201). The second full `npm run ci` exited 0 on this SHA;
 `npm ci` installed 354 packages and reported zero vulnerabilities. This
 validates the configured coverage floors, not the user's 99% statement and
-branch targets. The plan now assigns risk-ranked public-seam test work and
-defines a checkable documentation-coverage denominator before any percentage
-claim. It also scopes the WCAG 2.1 AAA objective to criterion-level evidence
+branch targets. The plan assigns risk-ranked public-seam test work and defines
+documentation coverage as complete, linked acceptance-requirement rows, with
+a 99% overall target and 100% of P0 rows. The initial row inventory and
+automated validator remain open. It also scopes the WCAG 2.1 AAA objective to criterion-level evidence
 without claiming whole-site conformance.
 
 Authenticated GitHub refresh returned open PRs #96/#102, issues
