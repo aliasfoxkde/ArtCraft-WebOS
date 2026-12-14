@@ -26,7 +26,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
 WEBOS_DIR="$ROOT/webos"
 BASELINE="$WEBOS_DIR/.aegis-baseline.json"
-AEGIS_VERSION="${AEGIS_VERSION:-v0.6.6}"
+AEGIS_VERSION="${AEGIS_VERSION:-v0.6.7}"
 WORK_DIR="${AEGIS_WORK_DIR:-${TMPDIR:-/var/tmp}/aegis-$AEGIS_VERSION}"
 
 CHECK_ONLY=0
@@ -55,7 +55,7 @@ need sha256sum
 # --- the scanner ------------------------------------------------------------
 # shellcheck source=../packaging/aegis-install.sh
 source "$HERE/aegis-install.sh"
-AEGIS_SHA256="${AEGIS_SHA256:-407baf725069f7075f3ed6e05538a8b17f6033286d6bce90302136669929d65d}"
+AEGIS_SHA256="${AEGIS_SHA256:-3e271786bdabadf909655c33ecf1b56baa8c6c4ab4cf965d955f1c1a3e238deb}"
 AEGIS_BIN="$(aegis_install_pinned "$AEGIS_VERSION" "$AEGIS_SHA256" "$WORK_DIR")"
 
 echo "aegis-baseline: scanning webos/src with $("$AEGIS_BIN" --version)"
