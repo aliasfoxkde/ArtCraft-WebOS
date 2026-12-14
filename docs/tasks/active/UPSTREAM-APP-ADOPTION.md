@@ -1,6 +1,6 @@
 # Upstream app adoption and Web/WASM support
 
-**Status:** FireCraft v0.3.19 registry/fetch/cache alignment merged at `32651402`; post-merge CI/E2E and CodeQL pass. Release/deployment access remains open<br>
+**Status:** FireCraft v0.3.22 registry/fetch/cache alignment in progress; v0.3.22 published 2026-12-14 and release archive checksum verified. Exact-head checks pending<br>
 **Owner:** WebOS maintainers<br>
 **Source:** user request to audit OpenPlayground and `artcraft-candidates`, use upstream repositories, add Paint.RS, and track apps without Web/WASM releases.<br>
 **Canonical list and policy:** [Upstream app candidates](../../reference/upstream-app-candidates.md)
@@ -111,3 +111,18 @@ cache stamp to v0.3.19, and pin that expected release in the version
 consistency test. The upstream release is still a draft; this change does not
 publish it. Rerun full exact-head CI/E2E before merge. Production release and
 deployment remain blocked on CI plus credential and host-access verification.
+
+### FireCraft v0.3.22 alignment — 2026-12-14
+
+The exact-head sweep for PR #103 (`aa1f1df0c958865538bdf06b73503a0a70f9803c`)
+found 35/37 phases passing; both FireCraft phases failed because the live
+site reported v0.3.20 while WebOS still pinned v0.3.19. During investigation,
+upstream published stable release [v0.3.22](https://github.com/aliasfoxkde/FireCraft/releases/tag/v0.3.22).
+The release archive `firecraft-web-0.3.22.zip` SHA-256 was verified as
+`8b795df93474f95635e390cefcc1bbc10b249c9693016ece89eaf7a3e6a6381d`; the
+release manifest identifies source `298fd2c2397841e08363fb39b726217d7cc854d6`,
+matching the live `BUILD-INFO.txt` at verification time. Registry, fetch,
+PWA-cache and version-test pins now move together to v0.3.22. The exact-head
+full browser sweep must pass before this alignment is accepted; if upstream
+publishes another release during the run, refresh the metadata and archive
+evidence before changing the pin again.
