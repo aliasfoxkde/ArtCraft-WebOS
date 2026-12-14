@@ -879,9 +879,7 @@ await phase('settings-appearance-live', async () => {
   await shot('theme-mode-system');
   const before = await evalJs(`document.body.style.background`);
   const clicked = await evalJs(`(() => {
-    const h3 = [...document.querySelectorAll('h3')].find(x => x.textContent.trim() === 'Theme');
-    const row = h3?.nextElementSibling;
-    const btn = row?.querySelector('button.preset:not(.on)');
+    const btn = document.querySelector('.preset-row button.preset:not(.on)');
     if (!btn) return false;
     btn.click();
     return btn.textContent.trim();

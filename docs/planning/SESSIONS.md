@@ -1459,5 +1459,9 @@ the user's 99% goal. Aegis 0.6.7 scan passes at 1,477 findings; the generated
 baseline is semantically unchanged with zero moved fingerprints on its final
 check. The baseline was refreshed by the repository generator after source
 line shifts, not edited manually. Added E2E assertions/screenshots for Dark,
-Light and System modes; exact-head hosted CI/E2E and screenshot review are
-pending. Run fresh parallel Standards/Spec reviews before merge.
+Light and System modes. First exact-head run `49351842348` passed 36/37
+phases, including the three new mode assertions and both FireCraft bridge
+phases; the preset-switch assertion used a stale adjacent-heading selector
+after the mode row was inserted. It now targets `.preset-row` directly. The
+failed run uploaded 64 screenshots; exact-head rerun and screenshot review
+remain pending. Run fresh parallel Standards/Spec reviews before merge.
