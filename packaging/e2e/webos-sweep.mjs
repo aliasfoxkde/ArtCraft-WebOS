@@ -605,7 +605,7 @@ const PLUGIN_CHECKS = {
   files: async () => {
     await poll(`!!document.querySelector('.f-grid')`, 8000);
     await assertPoll(`(() => {
-      const controls = [...document.querySelectorAll('.f-bar .f-tabs, .f-bar [data-backup-controls], .f-bar .f-search, .f-bar .f-filter, .f-bar > .f-btn')];
+      const controls = [...document.querySelectorAll('.f-bar .f-tabs button, .f-bar [data-backup-controls] button, .f-bar .f-search, .f-bar .f-filter, .f-bar > .f-btn')];
       const rects = controls.map((control) => control.getBoundingClientRect());
       return rects.every((a, index) => rects.slice(index + 1).every((b) => (
         a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top
