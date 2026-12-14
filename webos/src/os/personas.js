@@ -6,12 +6,15 @@
    (dock magnification physics, GNOME workspaces) are out of scope — visual
    and behavioral essence only. */
 export const PERSONAS = [
-  { id: 'win', label: 'Windows', tagline: 'Centered taskbar, acrylic, snap hints', preset: 'midnight', accent: '#38bdf8', taskbar: 'bottom', align: 'center' },
-  { id: 'mac', label: 'macOS', tagline: 'Traffic lights, vibrancy, tight radii', preset: 'ocean', accent: '#60a5fa', taskbar: 'bottom', align: 'center' },
-  { id: 'linux', label: 'GNOME / Linux', tagline: 'Top bar, centered titles, Adwaita calm', preset: 'forest', accent: '#34d399', taskbar: 'top', align: 'left' },
-  { id: 'bsd', label: 'Tiling WM', tagline: 'Borders + gaps, mono, no shadows', preset: 'cobalt', accent: '#a78bfa', taskbar: 'top', align: 'left' },
-  { id: 'android', label: 'Android', tagline: 'Material You, large radii, color', preset: 'sunset', accent: '#f472b6', taskbar: 'bottom', align: 'center' },
-  { id: 'tui', label: 'Omarchy', tagline: 'Tokyo Night dark, waybar, keybind tiling', preset: 'omarchy', accent: '#7aa2f7', taskbar: 'top', align: 'left' },
+  { id: 'win', label: 'Windows 11', tagline: 'Fluent surfaces, centered taskbar, snap layouts', preset: 'windows-11', accent: '#0067c0', taskbar: 'bottom', align: 'center' },
+  { id: 'mac', label: 'macOS', tagline: 'Menu bar, traffic lights, floating Dock', preset: 'macos-tahoe', accent: '#0066cc', taskbar: 'bottom', align: 'center' },
+  { id: 'linux', label: 'GNOME', tagline: 'Adwaita palette, calm header bars, top panel', preset: 'adwaita', accent: '#3584e4', taskbar: 'top', align: 'left' },
+  { id: 'kde', label: 'KDE Plasma', tagline: 'Breeze palette, configurable panel, clear focus', preset: 'breeze', accent: '#3daee9', taskbar: 'bottom', align: 'left' },
+  { id: 'android', label: 'Android', tagline: 'Material 3 colors and adaptive navigation', preset: 'material-you', accent: '#6750a4', taskbar: 'bottom', align: 'center' },
+  { id: 'chromeos', label: 'ChromeOS', tagline: 'Shelf, app launcher, browser-first workspace', preset: 'chromeos', accent: '#0b57d0', taskbar: 'bottom', align: 'center' },
+  { id: 'tui', label: 'Omarchy', tagline: 'Hyprland workflow, Tokyo Night palette, keyboard focus', preset: 'omarchy', accent: '#7aa2f7', taskbar: 'top', align: 'left' },
 ];
 
-export const personaOf = (id) => PERSONAS.find((p) => p.id === id) || PERSONAS[0];
+const LEGACY_PERSONA_IDS = { bsd: 'kde' };
+
+export const personaOf = (id) => PERSONAS.find((p) => p.id === (LEGACY_PERSONA_IDS[id] || id)) || PERSONAS[0];

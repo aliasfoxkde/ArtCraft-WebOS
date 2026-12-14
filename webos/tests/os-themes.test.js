@@ -137,9 +137,13 @@ describe('user theme store', () => {
 });
 
 describe('presets stay intact through the move', () => {
-  it('all seven presets and the accent ramp survive the extraction', () => {
+  it('all curated and classic presets and the accent ramp stay registered', () => {
     expect(Object.keys(THEME_PRESETS).sort())
-      .toEqual(['cobalt', 'forest', 'light', 'midnight', 'ocean', 'omarchy', 'sunset']);
+      .toEqual([
+        'adwaita', 'adwaita-dark', 'breeze', 'breeze-dark', 'chromeos', 'chromeos-dark', 'cobalt',
+        'forest', 'light', 'macos-tahoe', 'macos-tahoe-dark', 'material-you', 'material-you-dark',
+        'midnight', 'ocean', 'omarchy', 'sunset', 'windows-11', 'windows-11-dark',
+      ]);
     expect(THEME_PRESETS.midnight.label).toBe('Midnight');
     expect(ACCENTS).toHaveLength(12);
   });

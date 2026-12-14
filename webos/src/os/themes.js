@@ -183,7 +183,60 @@ export function resolveTheme(presetId, userThemes = [], presets) {
 
 export const ACCENTS = ['#38bdf8', '#22d3ee', '#34d399', '#a3e635', '#fbbf24', '#fb923c', '#f87171', '#f472b6', '#e879f9', '#a78bfa', '#818cf8', '#60a5fa'];
 
+const osPalette = ({ label, paper, text, dim, accent, glowA, glowB }) => ({
+  ...deriveTheme({ paper, text, dim, accent, glowA, glowB, glow: 0.11, chromeA: 0.93, lineA: 0.18 }),
+  label,
+});
+
 export const THEME_PRESETS = {
+  'windows-11': osPalette({
+    label: 'Windows 11 Light', paper: '#f3f3f3', text: '#1a1a1a', dim: '#424242', accent: '#0067c0',
+    glowA: '#60a5fa', glowB: '#8bc5ff',
+  }),
+  'windows-11-dark': osPalette({
+    label: 'Windows 11 Dark', paper: '#202020', text: '#f5f5f5', dim: '#c6c6c6', accent: '#60cdff',
+    glowA: '#0067c0', glowB: '#4daaf5',
+  }),
+  'macos-tahoe': osPalette({
+    label: 'macOS Light', paper: '#f5f5f7', text: '#1d1d1f', dim: '#424245', accent: '#0066cc',
+    glowA: '#6e9ff8', glowB: '#b19bf5',
+  }),
+  'macos-tahoe-dark': osPalette({
+    label: 'macOS Dark', paper: '#1c1c1e', text: '#f5f5f7', dim: '#c4c4c7', accent: '#0a84ff',
+    glowA: '#4d7fe8', glowB: '#8764ca',
+  }),
+  adwaita: osPalette({
+    label: 'GNOME Adwaita', paper: '#f6f5f4', text: '#241f31', dim: '#45414d', accent: '#3584e4',
+    glowA: '#99c1f1', glowB: '#c1d8f5',
+  }),
+  'adwaita-dark': osPalette({
+    label: 'GNOME Adwaita Dark', paper: '#242424', text: '#f6f5f4', dim: '#c8c7c5', accent: '#62a0ea',
+    glowA: '#3584e4', glowB: '#613583',
+  }),
+  breeze: osPalette({
+    label: 'KDE Breeze', paper: '#eff0f1', text: '#232629', dim: '#414447', accent: '#3daee9',
+    glowA: '#7ec9eb', glowB: '#a5d9ef',
+  }),
+  'breeze-dark': osPalette({
+    label: 'KDE Breeze Dark', paper: '#232629', text: '#eff0f1', dim: '#c7c9cb', accent: '#3daee9',
+    glowA: '#1d99d1', glowB: '#3daee9',
+  }),
+  'material-you': osPalette({
+    label: 'Material 3 Light', paper: '#f7f2fa', text: '#1d1b20', dim: '#49454f', accent: '#6750a4',
+    glowA: '#d0bcff', glowB: '#b7c9e8',
+  }),
+  'material-you-dark': osPalette({
+    label: 'Material 3 Dark', paper: '#1c1b1f', text: '#e6e1e5', dim: '#cac4d0', accent: '#d0bcff',
+    glowA: '#6750a4', glowB: '#4f378b',
+  }),
+  chromeos: osPalette({
+    label: 'ChromeOS Light', paper: '#f8fafd', text: '#202124', dim: '#41464d', accent: '#0b57d0',
+    glowA: '#a8c7fa', glowB: '#c2e7ff',
+  }),
+  'chromeos-dark': osPalette({
+    label: 'ChromeOS Dark', paper: '#202124', text: '#f8fafd', dim: '#c7c9cc', accent: '#a8c7fa',
+    glowA: '#0b57d0', glowB: '#4285f4',
+  }),
   midnight: {
     paper: '#10141c',
     label: 'Midnight', text: '#e8ecf4', dim: '#9fa9ba', chrome: 'rgba(16,20,30,0.82)', line: 'rgba(255,255,255,0.09)',

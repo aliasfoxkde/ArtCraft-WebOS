@@ -58,7 +58,7 @@ function loadInstalled() {
 export { ACCENTS, THEME_PRESETS } from './themes.js';
 
 const DEFAULT_THEME = {
-  preset: 'midnight', accent: '#38bdf8', wallpaper: '', dim: 1,
+  preset: 'windows-11', accent: '#0067c0', wallpaper: '', dim: 1,
   // custom-image placement + adjustments (see os/wallpapers.js)
   fit: 'fill', pos: 'center center', blur: 0, bright: 1, sat: 1,
   // FX wallpaper animation multiplier (fx:* kinds, incl. the water sim)
@@ -425,7 +425,7 @@ function reducer(state, action) {
       const userThemes = removeTheme(state.userThemes, action.id);
       save('userthemes', userThemes);
       const theme = state.theme.preset === action.id
-        ? { ...state.theme, preset: 'midnight' }
+        ? { ...state.theme, preset: personaOf(state.persona).preset }
         : state.theme;
       if (theme !== state.theme) save('theme', theme);
       return { ...state, userThemes, theme };

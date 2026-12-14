@@ -8,6 +8,15 @@ import { THEME_PRESETS } from '../src/os/state.jsx';
 import { contrast, flatten, luminance } from './theme-math.js';
 
 describe('persona registry', () => {
+  it('uses desktop-environment names and keeps the legacy BSD selection mapped to KDE', () => {
+    expect(PERSONAS.map(({ id }) => id)).toEqual([
+      'win', 'mac', 'linux', 'kde', 'android', 'chromeos', 'tui',
+    ]);
+    expect(PERSONAS.find(({ id }) => id === 'kde').label).toBe('KDE Plasma');
+    expect(PERSONAS.find(({ id }) => id === 'chromeos').label).toBe('ChromeOS');
+    expect(personaOf('bsd').id).toBe('kde');
+  });
+
   it('has unique ids and a working fallback lookup', () => {
     const ids = PERSONAS.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -18,6 +27,31 @@ describe('persona registry', () => {
   it('every persona names a theme preset that exists', () => {
     for (const p of PERSONAS) {
       expect(THEME_PRESETS[p.preset], `${p.id} → preset "${p.preset}"`).toBeDefined();
+    }
+  });
+
+  it('maps each desktop persona to its own curated visual preset', () => {
+    expect(Object.fromEntries(PERSONAS.map(({ id, preset }) => [id, preset]))).toEqual({
+      win: 'windows-11',
+      mac: 'macos-tahoe',
+      linux: 'adwaita',
+      kde: 'breeze',
+      android: 'material-you',
+      chromeos: 'chromeos',
+      tui: 'omarchy',
+    });
+  });
+
+  it('has a tested dark counterpart for each OS-inspired light palette', () => {
+    const pairs = {
+      win: 'windows-11-dark', mac: 'macos-tahoe-dark', linux: 'adwaita-dark',
+      kde: 'breeze-dark', android: 'material-you-dark', chromeos: 'chromeos-dark',
+    };
+    for (const [persona, preset] of Object.entries(pairs)) {
+      const dark = THEME_PRESETS[preset];
+      expect(dark, `${persona} → ${preset}`).toBeDefined();
+      expect(contrast(dark.text, dark.paper), `${preset} text`).toBeGreaterThanOrEqual(7);
+      expect(contrast(dark.dim, dark.paper), `${preset} dim`).toBeGreaterThanOrEqual(7);
     }
   });
 

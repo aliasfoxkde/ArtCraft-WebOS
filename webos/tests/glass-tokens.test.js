@@ -1,5 +1,5 @@
 // Liquid Glass LG1 contract (docs/planning/webos-apps/LIQUID-GLASS.md §4):
-// the win/mac personas opt into the glass material via tokens, the shared
+// the mac persona opts into the glass material via tokens, the shared
 // backdrop chains consume them, Reduce Transparency flattens the surfaces,
 // and every theme's chrome fill keeps the ≥0.55 legibility floor.
 import { describe, it, expect } from 'vitest';
@@ -12,17 +12,16 @@ const css = readFileSync(resolve(process.cwd(), 'src/styles.css'), 'utf8');
 
 const personaBlock = (id) => css.match(new RegExp(`\\[data-persona="${id}"\\]\\)\\s*\\{([^}]*)\\}`))?.[1] ?? '';
 
-describe('glass tokens (win/mac personas)', () => {
-  it('win and mac declare saturate + rim tokens', () => {
-    for (const id of ['win', 'mac']) {
-      expect(personaBlock(id), id).toContain('--glass-sat');
-      expect(personaBlock(id), id).toContain('--glass-rim-hi');
-      expect(personaBlock(id), id).toContain('--glass-rim-lo');
+describe('macOS Liquid Glass tokens', () => {
+  it('declares saturation and rim tokens for macOS only', () => {
+    for (const token of ['--glass-sat', '--glass-rim-hi', '--glass-rim-lo']) {
+      expect(personaBlock('mac')).toContain(token);
+      expect(personaBlock('win')).not.toContain(token);
     }
   });
 
   it('other personas stay untouched by the material', () => {
-    for (const id of ['linux', 'bsd', 'android', 'tui']) {
+    for (const id of ['linux', 'kde', 'android', 'chromeos', 'tui']) {
       expect(personaBlock(id), id).not.toContain('--glass-sat');
     }
   });
@@ -41,9 +40,27 @@ describe('glass tokens (win/mac personas)', () => {
     expect(chains.some((c) => c.includes('blur(4px)'))).toBe(true);
   });
 
-  it('specular rims target the chrome slabs only under win/mac', () => {
-    expect(css).toMatch(/body\[data-persona="win"\] #taskbar, body\[data-persona="mac"\] #taskbar/);
+  it('specular rims target macOS chrome only', () => {
+    expect(css).toMatch(/body\[data-persona="mac"\] #taskbar, body\[data-persona="mac"\] #start-menu/);
     expect(css).not.toMatch(/body\[data-persona="tui"\][^{]*--glass-rim/);
+  });
+
+  it('keeps Windows long-lived surfaces solid and Acrylic on flyouts', () => {
+    expect(personaBlock('win')).toContain('--chrome-blur: 0px');
+    expect(css).toMatch(/body\[data-persona="win"\] #start-menu, body\[data-persona="win"\] \.ctx-menu/);
+  });
+});
+
+describe('desktop-specific theme signatures', () => {
+  it('keeps KDE Plasma distinct from the keyboard-first Omarchy skin', () => {
+    expect(css).toMatch(/:where\(body\[data-persona="kde"\]\) \.win\.focused/);
+    expect(css).not.toMatch(/body\[data-persona="kde"\][^{]*font-family:\s*ui-monospace/);
+    expect(css).toMatch(/body\[data-persona="tui"\]\s*\{\s*font-family:\s*ui-monospace/);
+  });
+
+  it('defines ChromeOS shelf and launcher styling', () => {
+    expect(css).toMatch(/body\[data-persona="chromeos"\] #taskbar/);
+    expect(css).toMatch(/:where\(body\[data-persona="chromeos"\]\) \.win\.focused/);
   });
 });
 

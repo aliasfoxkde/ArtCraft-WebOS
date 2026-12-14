@@ -33,8 +33,9 @@ const LABELS = {
   win: { install: 'Get', open: 'Open', remove: 'Uninstall', kicker: 'Featured' },
   mac: { install: 'GET', open: 'OPEN', remove: 'DELETE', kicker: 'Featured' },
   linux: { install: 'Install', open: 'Open', remove: 'Uninstall', kicker: 'Editor’s pick' },
+  kde: { install: 'Install', open: 'Open', remove: 'Uninstall', kicker: 'Discover' },
   android: { install: 'Install', open: 'Open', remove: 'Uninstall', kicker: 'Featured today' },
-  bsd: { install: '[install]', open: '[open]', remove: '[remove]', kicker: 'featured' },
+  chromeos: { install: 'Install', open: 'Open', remove: 'Uninstall', kicker: 'Explore apps' },
   tui: { install: '[ install ]', open: '[ open ]', remove: '[ remove ]', kicker: 'featured' },
 };
 

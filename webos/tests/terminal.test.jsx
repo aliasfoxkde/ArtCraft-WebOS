@@ -201,11 +201,11 @@ describe('wosh builtins', () => {
     await run('persona');
     expect(screen()).toContain('persona: win');
     await run('persona tux');
-    expect(screen()).toContain('personas: win mac linux bsd android tui');
+    expect(screen()).toContain('personas: win mac linux kde android chromeos tui');
     await run('persona linux');
     expect(cur.persona).toBe('linux');
     await run('personas');
-    expect(screen()).toContain('win mac linux bsd android tui');
+    expect(screen()).toContain('win mac linux kde android chromeos tui');
     await run('theme ocean');
     expect(cur.theme.preset).toBe('ocean');
     await run('theme nope');

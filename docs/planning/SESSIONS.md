@@ -1389,3 +1389,12 @@ found no remaining findings. Do not merge or tag v0.6.7 until the current
 macOS check passes and GitHub reports the exact PR head clean. After release,
 migrate PR #102 on fresh main, run its semantic Aegis check and exact-head
 CI/E2E, then refresh issues, alerts, branches, Wiki and deployment state.
+
+### 2026-12-14 — OS feature research and theme fidelity first slice
+
+- Created a source-backed research report and phased execution plan for daily-driver shell workflows, personas/themes, Files and app handoff, utilities, accessibility/responsiveness, quality, and review/release. The active ledger decomposes work into OS/TH IDs and records GitForge authentication as blocked; no local runner admission was bypassed.
+- Started isolated branch `feat/os-themes-polish-2026-12-14` from `origin/main` `35c6625`. Added canonical KDE Plasma persona with legacy `bsd` compatibility; ChromeOS palette and centered shelf; curated Windows 11, macOS Tahoe, GNOME Adwaita, KDE Breeze, Material 3 and ChromeOS light/dark pairs; default Windows 11 theme; and persona-specific store/welcome/shell styling.
+- Corrected the known Windows/macOS material mismatch: persistent Windows shell chrome is opaque/tinted and transient flyouts retain Acrylic-like blur; macOS alone uses the Liquid Glass rims/refraction treatment. Updated the relevant design and architecture records.
+- Focused tests passed: 87 tests across persona/theme/state/CSS suites. Changed-file ESLint and `git diff --check` passed using the root checkout's shared dependency link. `tests/terminal.test.jsx` could not transform the linked `sql.js` WASM asset because Vite resolves it outside the isolated worktree; no clean `npm ci`, full CI, browser screenshot review or E2E result was claimed on that original branch.
+- Verified `CLOUDFLARE_BUILD_TOKEN` could read the `artcraft-webos` Pages project. Preview write and URL reviewability were not proven by that check. No production deploy/release occurred.
+- The unique theme implementation is now being migrated onto current main in isolated branch `feat/os-themes-polish-v0-6-7-2026-12-14`; this continuation records the new-head validation separately.
