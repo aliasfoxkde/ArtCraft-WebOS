@@ -1347,3 +1347,44 @@ dependency policy, links and remaining CI gates. Security run `49260925572`
 passed Aegis Security Scan, PR Security Check, Secrets Detection and Supply
 Chain Scan. Aegis issue #304 remains open until the version bump and release;
 latest published tag is v0.6.6. No release tag was created.
+
+### 2026-12-14 — current main revalidation and release gate
+
+Refreshed ArtCraft main at `6db86093ca7c42c880f9438b051f6bb6a90d5f4d`.
+PR #105 had merged through protection; exact-head CI/E2E `49264669754` and
+CodeQL `49264669581` passed, followed by post-merge main CI/E2E
+`49314015128` and CodeQL `49314014759`. Two clean local coverage reports
+agreed at 106 test files / 1,708 tests: 98.78% statements (9,132/9,244),
+94.86% branches (5,895/6,214), 99.03% functions (2,359/2,382), and 99.86%
+lines (7,191/7,201). The second full `npm run ci` exited 0 on this SHA;
+`npm ci` installed 354 packages and reported zero vulnerabilities. This
+validates the configured coverage floors, not the user's 99% statement and
+branch targets. The plan now assigns risk-ranked public-seam test work and
+defines a checkable documentation-coverage denominator before any percentage
+claim. It also scopes the WCAG 2.1 AAA objective to criterion-level evidence
+without claiming whole-site conformance.
+
+Authenticated GitHub refresh returned open PRs #96/#102, issues
+#13/#16/#18/#19/#21/#37, and zero open CodeQL, Dependabot, and secret-scanning
+alerts. Eight legacy non-main branches remain preserved; none was deleted.
+Production remains on v3.25.0; HTTP 200 from the root/service worker is not
+current-main deployment evidence, and the earlier Cloudflare credential probe
+returned 401. No release/deployment was attempted.
+
+GitForge CLI local validation was attempted on current main. `gitforge
+auth --status` reported no token; `gitforge check --fast` failed because this
+Node/Vite repository has no Cargo manifest and the CLI fell back to Cargo
+metadata/fmt/workspace checks. GitForge validation is unproven and remains
+blocked until an authenticated pipeline supports this project.
+
+Aegis PR #313 head `070424f4bfcd54c23b68bcfe7051f56c35ee8031` is based on
+current Aegis main `cd7de34c552c00e661e4d834a15829ed0a12ccf0`. Its security
+workflow `49317804042` passed. CI `49317804126` passed 22 required checks,
+including Linux and Windows tests, coverage, CodeQL, format, build, dependency
+and policy checks. The macOS job timed out/cancelled after 15 minutes with no
+hosted runner assigned; the failed-job retry is queued, with 22 checks passed
+and one pending at this receipt. Both independent Standards and Spec reviews
+found no remaining findings. Do not merge or tag v0.6.7 until the current
+macOS check passes and GitHub reports the exact PR head clean. After release,
+migrate PR #102 on fresh main, run its semantic Aegis check and exact-head
+CI/E2E, then refresh issues, alerts, branches, Wiki and deployment state.

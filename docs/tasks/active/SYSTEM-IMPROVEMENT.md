@@ -4,7 +4,7 @@ Status: active<br>
 Owner: repository maintainers<br>
 Started: 2026-12-01<br>
 Last reviewed: 2026-12-14<br>
-Source: user's request to complete the 2026-12-01 system improvement recommendations; product acceptance source is [issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37).<br>
+Source: user's request to complete the 2026-12-01 system improvement recommendations and reach 99% code/test/documentation coverage; product acceptance source is [issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37).<br>
 Plan: [SYSTEM-IMPROVEMENT-PLAN.md](../../planning/SYSTEM-IMPROVEMENT-PLAN.md)
 
 ## Objective
@@ -23,7 +23,21 @@ Bring the current product acceptance, quality evidence, architecture boundaries,
 
 ## Latest verified state (GitHub state refreshed 2026-12-14)
 
-Acceptance criteria and phase status are tracked in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). The dated GitHub, branch and deployment evidence is in the [2026-12-02 state audit](../../research/GITHUB-STATE-AUDIT-2026-12-02.md); refresh GitHub and production before acting. This task record owns the remaining product acceptance work and its historical session notes.
+Acceptance criteria and phase status are tracked in the [system-improvement plan](../../planning/SYSTEM-IMPROVEMENT-PLAN.md). The dated GitHub, branch and deployment evidence is in the [2026-12-02 state audit](../../research/GITHUB-STATE-AUDIT-2026-12-02.md); refresh GitHub and production before acting. This task record owns the remaining product acceptance work and its historical session notes. The user's 2026-12-14 instruction makes 99% coverage an active metric goal; it does not authorize lowering existing floors or treating coverage as proof of correctness.
+
+### Current checkpoint — 2026-12-14
+
+Current main `6db86093ca7c42c880f9438b051f6bb6a90d5f4d` passes the local
+`npm run ci` gate and the post-merge GitHub CI/E2E run `49314015128` and
+CodeQL run `49314014759`. Two clean coverage measurements agree at 106 test
+files / 1,708 tests: 98.78% statements, 94.86% branches, 99.03% functions,
+99.86% lines. The configured floors pass; the requested 99% target remains
+open for statements and branches. Clean `npm ci` found zero vulnerabilities.
+Open PRs are #96 and #102; open issues are #13, #16, #18, #19, #21 and #37.
+Authenticated GitHub alert APIs report zero open CodeQL, Dependabot and
+secret-scanning alerts. Aegis #313 is the active v0.6.7 release gate; its
+exact-head macOS test retry is waiting in GitHub Actions. See the current
+[session receipt](../../planning/SESSIONS.md#2026-12-14--current-main-revalidation-and-release-gate).
 
 ## Non-goals
 

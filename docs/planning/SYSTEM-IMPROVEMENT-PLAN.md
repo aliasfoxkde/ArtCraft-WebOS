@@ -121,6 +121,58 @@ Production/release evidence remains at v3.25.0 and a
 prior Cloudflare credential probe returned HTTP 401; validate current deploy
 access without exposing credentials before attempting a release.
 
+### 2026-12-14 continuation — current main, quality target, and release gate
+
+Current ArtCraft `main` is `6db86093ca7c42c880f9438b051f6bb6a90d5f4d`.
+PR #105's exact-head and post-merge CI/E2E and CodeQL runs passed. A fresh
+`npm ci` at this SHA installed 354 packages and found zero vulnerabilities.
+Two local coverage runs agreed: 106 test files / 1,708 tests, 98.78%
+statements (9,132/9,244), 94.86% branches (5,895/6,214), 99.03% functions
+(2,359/2,382), and 99.86% lines (7,191/7,201). `npm run ci` passed lint,
+coverage, and the production build on this SHA. The local browser sweep and
+GitForge CI are not thereby proven. Authenticated GitHub refresh found open
+PRs #96/#102, issues #13/#16/#18/#19/#21/#37, and zero open CodeQL,
+Dependabot, or secret-scanning alerts.
+
+The user's 2026-12-14 request supersedes this plan's earlier description of
+99% coverage as merely aspirational: the execution target is now at least 99%
+for statements, branches, functions, and lines. Current functions and lines
+already meet that target; statements are 0.22 points short and branches are
+4.14 points short. Do not lower existing floors or game totals with dead-code
+removal, empty assertions, or broad ignores. Add behavior tests at public
+seams, prioritizing recovery, capability authorization, bridge validation,
+and the current branch-gap ranking (WASI, Task Manager, Editor, Photos image
+operations, EmbedFrame); update the floors only after two matching full runs.
+For documentation, define a checkable denominator from public modules,
+requirements, active tasks, and navigable references before claiming a
+percentage. Maintain complete module/task linkage and verified references;
+content accuracy and usefulness still require review, not a fabricated score.
+
+The accessibility goal is a criterion-by-criterion WCAG 2.1 audit of declared
+critical workflows: resolve A/AA failures before claiming AA conformance, and
+track AAA criteria as explicit targets with evidence and documented
+exceptions. A token-contrast script alone is not a WCAG conformance claim.
+The current exact production release is still v3.25.0; root and service-worker
+HTTP 200 responses do not prove current-main deployment. No Cloudflare deploy
+credential or matching served build has been verified.
+
+Aegis PR #313 proposes v0.6.7 from head
+`070424f4bfcd54c23b68bcfe7051f56c35ee8031`, based on Aegis main
+`cd7de34c552c00e661e4d834a15829ed0a12ccf0`. Its security workflow
+`49317804042` passed. CI `49317804126` passed Linux and Windows tests,
+coverage, CodeQL, format, build, policy, dependency and link checks; the
+macOS test job timed out/cancelled after 15 minutes with no hosted runner
+assigned and was requeued. Do not merge until that exact-head macOS check
+completes successfully and GitHub reports the PR clean. Only then publish the
+versioned release and migrate ArtCraft PR #102 onto fresh main.
+
+GitForge was checked locally on ArtCraft main: `gitforge auth --status`
+reports no token, and `gitforge check --fast` fails because this Node/Vite
+repository has no `Cargo.toml` and the CLI falls back to `cargo fmt` and
+workspace Cargo checks. Treat GitForge validation as blocked until an
+authenticated GitForge pipeline that supports this project is configured;
+GitHub Actions remains the verified CI evidence.
+
 #### Expanded executable phases
 
 Close each task only with an exact commit, focused regression evidence,
@@ -141,17 +193,19 @@ record. Dependencies are ordered; each task remains independently reviewable.
 
 #### Research basis and limits
 
-The 99% target is an aspiration, not proof of defect absence: executed-line
-coverage cannot show assertion quality. Current branch coverage is 94.86%,
-4.14 percentage points below the aspirational target; the configured ratchet
-remains 94.85%. Prioritize uncovered branches in backup/restore, capability
+The 99% metric target does not prove defect absence: executed-line coverage
+cannot show assertion quality. Current branch coverage is 94.86%, 4.14
+percentage points below the requested target; the configured ratchet remains
+94.85%. Prioritize uncovered branches in backup/restore, capability
 authorization, iframe message validation and the highest-gap modules in the
 coverage report. Docs gates currently measure resolvable references and
-source-module index completeness; they do not provide a meaningful 99%
-content-quality score. Add document-type coverage only where requirements can
-be tested mechanically, and review factual completeness manually. WCAG applies to complete pages and
-processes; W3C cautions against requiring AAA for an entire site. Use WCAG 2.1
-AA for declared conformance and pursue AAA enhancements where appropriate.
+source-module index completeness; they do not provide a meaningful
+content-quality score. Define a traceable denominator for documentation
+coverage, mechanically verify references and module/task linkage, and review
+factual completeness manually. WCAG applies to complete pages and processes;
+W3C cautions against claiming AAA conformance for an entire site without
+evidence. Audit each declared workflow against applicable AAA criteria and
+record unmet criteria rather than implying blanket conformance.
 GitHub recommends least-privilege token permissions and full-length SHA pins
 for actions. Vite's CI is a comparison for empty workflow permissions,
 disabled checkout credential persistence, cancellation of stale runs and an
