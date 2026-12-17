@@ -39,7 +39,7 @@ The dated GitHub, branch, workflow and deployment snapshot is maintained in the 
 
 - Refreshed `main` is `2a9a53864492303a312af35342ec115994705251`. Main CI/E2E
   `49392346403` and CodeQL `49393907158` passed on that exact SHA. Safeguards
-  ruleset `26216868` remains active. Only draft PR #96 is open; issues #13,
+  ruleset `26216868` remains active. Draft PRs #96 and #114 are open; issues #13,
   #16, #18, #19, #21 and #37 remain open. Authenticated CodeQL, Dependabot and
   secret-scanning APIs each report zero open alerts.
 - Current production remains v3.25.0 with served assets
@@ -62,10 +62,20 @@ The dated GitHub, branch, workflow and deployment snapshot is maintained in the 
   baseline was installed through the repository generator; the exact source
   scan passes and a fresh baseline check reports 1,468 before/after and zero
   moved fingerprints. No baseline entries were hand-edited.
-- This checkpoint does not claim local E2E, GitForge workflow, current PR-head
-  GitHub checks, production deployment, release, full AAA conformance, or 99%
-  statement/branch coverage. The feature/options audit is now explicit as
-  OS-007 in the [OS feature task ledger](../tasks/active/OS-FEATURES-THEMES.md).
+- Draft PR #114 head `e4eeac7a32cc459c5b8dc2cd471184e05543bbc8` passed
+  dependency review `49991854375` and CodeQL `49991854295`. CI/E2E
+  `49991854303` passed 35/37 phases and failed the two FireCraft live-release
+  phases: production reports v0.4.5 from an untagged/development source commit
+  while WebOS remains pinned to published, checksum-verified v0.4.0. The v0.4.5
+  Git tag is three commits behind the deployed source; no v0.4.5 published
+  release archive is available, and the deployed source commit's upstream CI
+  and coverage workflows failed. Do not weaken the pin/test or merge around
+  required CI. Sixty-five hosted screenshots were uploaded; the App Store view
+  was inspected and showed the editorial Featured label with no rating data.
+- Local E2E is inconclusive (11-minute run, no local screenshot/phase receipt).
+  GitForge workflow, production deployment, release, full AAA conformance and
+  99% statement/branch coverage remain unverified/incomplete. OS-007 is active
+  in the [OS feature task ledger](../tasks/active/OS-FEATURES-THEMES.md).
 
 #### Next work, in dependency order
 
@@ -73,10 +83,11 @@ The dated GitHub, branch, workflow and deployment snapshot is maintained in the 
    first-party apps; map each to effect, persistence, permission, recovery,
    test, and documentation. Remove dead or misleading controls and turn
    evidenced gaps into individual vertical slices.
-2. Finish the current source slice: complete local E2E and screenshot review,
-   docs-reference/docs-coverage gates, targeted review, and exact PR checks.
-   Record any local browser limitation without converting it into a pass.
-3. Continue the existing phase order for branch recovery, MVP workflow
+2. Resolve FireCraft deployment provenance: align its live Pages site with a
+   published, checksum-verified release whose `BUILD-INFO.txt` and JS/WASM/SW
+   bytes match; then rerun PR #114 CI/E2E. Keep #114 draft until required CI is
+   green. Do not update WebOS pins to a failed/unreleased main build.
+3. Continue OS-007 and the existing phase order for branch recovery, MVP workflow
    acceptance, coverage, accessibility, app integrations, Wiki and release.
    Preserve all unreviewed branches. Keep deployment and issue closure gated by
    their existing acceptance criteria.

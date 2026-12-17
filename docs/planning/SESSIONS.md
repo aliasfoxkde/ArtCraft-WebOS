@@ -24,6 +24,16 @@
   screenshot review remain unverified. GitForge health endpoints 42780–42782
   return HTTP 200, but `gitforge auth --status` reports unauthenticated, so no
   pipeline/runner validation is claimed. The branch is not merged or deployed.
+- Pushed commit `e4eeac7a32cc459c5b8dc2cd471184e05543bbc8` and opened draft
+  PR #114. Exact-head dependency review `49991854375` and CodeQL `49991854295`
+  passed. CI/E2E `49991854303` passed 35/37 phases; only the FireCraft release
+  phases failed because its live Pages site serves v0.4.5 from source
+  `1849bcf`, while the verified WebOS pin is v0.4.0. Upstream's v0.4.5 tag
+  points to an older commit; there is no published v0.4.5 release archive and
+  the deployed source commit's upstream CI/coverage workflows failed. Kept
+  PR #114 draft and did not alter the pin or bypass required CI. Downloaded
+  and inspected hosted screenshots; the App Store image shows the Featured
+  editorial section and no ratings. This external release drift blocks merge.
 - The [system improvement plan](SYSTEM-IMPROVEMENT-PLAN.md) is refreshed and
   the [OS feature task](../tasks/active/OS-FEATURES-THEMES.md) adds OS-007 for
   a full visible-feature/option inventory and evidence-driven implementation.

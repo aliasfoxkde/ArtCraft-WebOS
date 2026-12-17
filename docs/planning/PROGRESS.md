@@ -5,7 +5,7 @@
 Main is `2a9a53864492303a312af35342ec115994705251`. Main CI/E2E
 `49392346403` and CodeQL `49393907158` pass on that exact SHA. Authenticated
 GitHub APIs report zero open CodeQL, Dependabot and secret-scanning alerts;
-draft PR #96 and issues #13/#16/#18/#19/#21/#37 remain open. Safeguards
+draft PRs #96/#114 and issues #13/#16/#18/#19/#21/#37 remain open. Safeguards
 ruleset `26216868` is active. Production still serves v3.25.0 assets
 `index-Dngo8Y6x.js` and `index-DFkpqkYJ.css`; the latest release is v3.25.0.
 Wiki HEAD is `a3ef3024ec734fc68036ac48fe3e891b242953de`.
@@ -19,8 +19,19 @@ Local `npm run ci` passes 106 files / 1,732 tests and build at 98.79%
 statements, 94.86% branches, 99.03% functions and 99.86% lines; the 99%
 statement/branch goal remains unmet. Aegis v0.6.7 scan and generated baseline
 check pass at 1,468 findings, with seven source-resolved findings removed,
-zero semantic additions and zero line movement after generation. The exact
-local browser sweep is still running; no E2E pass is claimed yet.
+zero semantic additions and zero line movement after generation.
+
+PR #114 head `e4eeac7a32cc459c5b8dc2cd471184e05543bbc8` passed dependency
+review `49991854375` and CodeQL `49991854295`. CI/E2E `49991854303` passed
+35/37 phases and failed only `firecraft-launch-ready` / `firecraft-open-with`:
+the live FireCraft page reports 0.4.5 while WebOS pins the verified 0.4.0
+release. The deployed 0.4.5 source commit (`1849bcf`) has failed upstream CI
+and coverage runs and no published release archive; do not repin to it or
+weaken the release gate. The run uploaded 65 screenshots; the App Store
+screen was inspected and shows explicit Featured/editorial ordering with no
+ratings. Local E2E remained inconclusive after an 11-minute run produced no
+screenshots. PR #114 stays draft and blocked by required CI; no merge or
+deployment occurred.
 
 GitForge health endpoints 42780–42782 return HTTP 200, but `gitforge auth
 --status` reports unauthenticated, so no local pipeline or runner run is
