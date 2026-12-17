@@ -343,7 +343,7 @@ describe('install / uninstall / user apps', () => {
 
   it('user apps add/update/remove, with the same uninstall cleanup', () => {
     mount();
-    const app = { id: 'myapp', name: 'My App', url: 'https://example.com', icon: 'icons/custom.svg', accent: '#38bdf8', category: 'Tools', tagline: 'x', version: '1.0', description: 'x', developer: 'me', rating: null, reviews: 0, embed: true };
+    const app = { id: 'myapp', name: 'My App', url: 'https://example.com', icon: 'icons/custom.svg', accent: '#38bdf8', category: 'Tools', tagline: 'x', version: '1.0', description: 'x', developer: 'me', embed: true };
     act6((o) => o.addUserApp(app));
     expect(cur.userApps).toEqual([app]);
     expect(stored('userapps')).toEqual([app]);

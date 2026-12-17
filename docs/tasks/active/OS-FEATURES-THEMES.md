@@ -26,6 +26,7 @@ Each ledger item below has a dependency, behavior seam and evidence target. Use 
 | OS-001 | none | docs baseline/research index | Recheck main SHA, GitHub issue/PR/check state; link dated receipts. |
 | OS-002 | OS-001 | GitForge supported auth/profile | Authenticated read-only inventory first; record a denied state as blocked, never start an unmanaged runner. |
 | OS-003 | OS-001 | user workflows in shell and apps | Build a status matrix with source/test/error-recovery evidence per workflow; do not count app launch as completion. |
+| OS-007 | OS-003 | every visible control, setting, menu, and app option | Inventory the option, observable effect, persistence, permission and failure path, plus its public test seam. Remove dead or misleading controls; implement evidenced gaps one red/green vertical slice at a time. |
 | TH-101 | OS-001 | `personaOf`, `setPersona`, Welcome, Appearance and Terminal | Red/green legacy `bsd` load, canonical KDE persistence, fallback, labels and command list. |
 | TH-102 | TH-101 | `setPersona('chromeos')`, shelf, launcher and tray | Verify saved persona, screen reader labels, shelf clipping and launcher placement at narrow/wide viewports. |
 | TH-103 | TH-101 | `THEME_PRESETS`, `resolveTheme`, theme picker | Test complete role fields, light/dark pairs, AAA paper/chrome contrast and accent/danger/focus behavior. |
@@ -69,6 +70,7 @@ Each ledger item below has a dependency, behavior seam and evidence target. Use 
 - [ ] Every platform persona has a correctly named, original, recognizable and separately tested shell treatment; old persisted ids migrate without losing preferences.
 - [ ] Theme families support complete light/dark palettes, semantic surface roles, valid contrast, reduced-transparency and forced-color behavior.
 - [ ] Every existing shell feature is classified as verified, limited, planned or unsupported against user workflows; launch-only proof is not accepted.
+- [ ] Every visible option has an observable effect or is removed; persisted values validate and recover safely; permission, limitation and failure states are discoverable and tested.
 - [ ] Prioritized feature plan is decomposed into tasks with owner, dependency, behavior seam, test/E2E and measurable exit criteria.
 - [ ] Current exact-head local CI, GitHub CI, Aegis, CodeQL, docs gates and browser E2E pass; lint has zero warnings.
 - [ ] Code coverage is measured and raised toward 99% statements, branches, functions and lines without weakening ratchets or adding low-value tests.
@@ -83,6 +85,7 @@ Each ledger item below has a dependency, behavior seam and evidence target. Use 
 - [x] **OS-001 — Refresh source, checks and product scope.** Capture current main SHA, passing workflow runs, open issue/PR inventory and current persona/app source. Evidence is in the research record.
 - [ ] **OS-002 — Validate GitForge-local CI state.** Obtain supported authenticated read access, inspect configured pipelines/runners/active leases, and run the same commit only when a runner is available under admission policy. If credentials are unavailable, keep the task blocked and use GitHub Actions as the authoritative check.
 - [ ] **OS-003 — Build a workflow/capability matrix.** For desktop, launcher/search, windows, workspaces, notifications/tray, Files, camera/recorder, calculator, browser, PWA/offline, permissions and backup: record public seam, verified behavior, failure path, test and boundary.
+- [ ] **OS-007 — Audit every feature and option.** Walk the real shell and built-in apps; map every visible action and setting to an observable effect, persistence rule, permission, error/recovery state, test and documentation. Mark limitations plainly; remove controls that do nothing or imply unsupported capability. Turn each verified gap into a separately reviewable slice with a user workflow and measurable exit condition. Do not add speculative options or placeholder data.
 
 ### Phase 1 — Personas, themes and visual system
 

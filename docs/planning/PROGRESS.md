@@ -1,6 +1,33 @@
 # Progress — ArtCraft WebOS
 
-## Current verified state (2026-12-14)
+## Current verified state (2026-12-17)
+
+Main is `2a9a53864492303a312af35342ec115994705251`. Main CI/E2E
+`49392346403` and CodeQL `49393907158` pass on that exact SHA. Authenticated
+GitHub APIs report zero open CodeQL, Dependabot and secret-scanning alerts;
+draft PR #96 and issues #13/#16/#18/#19/#21/#37 remain open. Safeguards
+ruleset `26216868` is active. Production still serves v3.25.0 assets
+`index-Dngo8Y6x.js` and `index-DFkpqkYJ.css`; the latest release is v3.25.0.
+Wiki HEAD is `a3ef3024ec734fc68036ac48fe3e891b242953de`.
+
+On isolated `plan/webos-feature-completion-2026-12`, a focused app-store slice
+removes unsourced catalog ratings and review counts and replaces rating-based
+ordering with an explicit featured list. Search/category/detail/install
+behavior remains. Focused tests pass 108/108; clean `npm ci` and `npm audit`
+report zero vulnerabilities after updating transitive `semver` to 6.3.2.
+Local `npm run ci` passes 106 files / 1,732 tests and build at 98.79%
+statements, 94.86% branches, 99.03% functions and 99.86% lines; the 99%
+statement/branch goal remains unmet. Aegis v0.6.7 scan and generated baseline
+check pass at 1,468 findings, with seven source-resolved findings removed,
+zero semantic additions and zero line movement after generation. The exact
+local browser sweep is still running; no E2E pass is claimed yet.
+
+GitForge health endpoints 42780–42782 return HTTP 200, but `gitforge auth
+--status` reports unauthenticated, so no local pipeline or runner run is
+claimed. See the [current system improvement plan](SYSTEM-IMPROVEMENT-PLAN.md)
+for the complete phase ledger, receipts and next actions.
+
+## Previous verified state (2026-12-14)
 
 Main is `815083e611a1d9ecce7aa76eba398424498b627b`, protected squash merge of
 PR #112. PRs #108–#112 passed exact-head CI/E2E and CodeQL. Post-merge CodeQL

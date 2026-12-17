@@ -1,3 +1,33 @@
+## 2026-12-17 — feature completion continuation and catalog metadata audit
+
+- Refreshed `main` at `2a9a53864492303a312af35342ec115994705251`; exact-main
+  CI/E2E `49392346403` and CodeQL `49393907158` pass. Authenticated alert
+  APIs report zero open CodeQL, Dependabot and secret-scanning alerts. Draft
+  PR #96 and issues #13/#16/#18/#19/#21/#37 remain open. Production and
+  release remain at v3.25.0; the Wiki HEAD is
+  `a3ef3024ec734fc68036ac48fe3e891b242953de`.
+- On isolated `plan/webos-feature-completion-2026-12`, TDD removed fabricated
+  external app ratings/review counts and replaced rating sort with explicit
+  editorial featured order. Focused coverage: 108 tests across registry,
+  store/properties and OS-state files. Clean install and npm audit report no
+  vulnerabilities after updating transitive `semver` to 6.3.2.
+- Full local `npm run ci`: 106 files / 1,732 tests; 98.79% statements,
+  94.86% branches, 99.03% functions, 99.86% lines; build passed. Docs gates
+  pass (4/4); `actionlint` passes all workflows. Aegis v0.6.7's generated
+  candidate showed seven source-resolved findings removed, zero semantic
+  additions and 120 line-shifted fingerprints. After installing only the
+  generated candidate, Aegis scan and baseline check pass (1,468 findings,
+  zero moved fingerprints); no baseline was hand-edited.
+- Local full Chromium sweep booted the app and progressed through app/store
+  flows but ran for 11 minutes without writing screenshots or returning a
+  phase report. Stopped the owned run and its preview server; local E2E and
+  screenshot review remain unverified. GitForge health endpoints 42780–42782
+  return HTTP 200, but `gitforge auth --status` reports unauthenticated, so no
+  pipeline/runner validation is claimed. The branch is not merged or deployed.
+- The [system improvement plan](SYSTEM-IMPROVEMENT-PLAN.md) is refreshed and
+  the [OS feature task](../tasks/active/OS-FEATURES-THEMES.md) adds OS-007 for
+  a full visible-feature/option inventory and evidence-driven implementation.
+
 ## 2026-12-08 — release and upstream app continuation
 
 - Exact PR #93 head `dd6a249ccc3240bc9bdab3606f05d588217f60a1`: CodeQL `48193267621` passed; CI `48193267636` failed only `firecraft-launch-ready` and `firecraft-open-with` (35/37 E2E phases passed). Screenshot review confirmed the FireCraft v0.3.18 UI/canvas renders. The deployed JS, WASM, and service-worker hashes match the official upstream Web ZIP. CDP saw `ping` arrive in the iframe but no reply reach the parent. Filed upstream [FireCraft issue #248](https://github.com/aliasfoxkde/FireCraft/issues/248) with the reproduction and exact-release request. PR #93 stays open, auto-merge disabled; no merge, WebOS release tag, or production deploy. Cloudflare project verification for `artcraft-webos` failed with the available shell credential.

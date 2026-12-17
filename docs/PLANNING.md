@@ -1,7 +1,7 @@
 # Planning index
 
 Status: active index<br>
-Last reviewed: 2026-12-14
+Last reviewed: 2026-12-17
 
 ## Plan of record
 

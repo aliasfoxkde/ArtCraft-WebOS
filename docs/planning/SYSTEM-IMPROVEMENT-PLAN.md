@@ -1,7 +1,7 @@
 # System improvement plan
 
 Status: active; execution started 2026-12-01<br>
-Last reviewed: 2026-12-14; live GitHub state refreshed on current main<br>
+Last reviewed: 2026-12-17; live GitHub state refreshed on current main<br>
 Owner: repository maintainers<br>
 Index: [Planning index](README.md)<br>
 Initial plan baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
@@ -34,6 +34,52 @@ temporary object write/delete, but do not prove a production deployment.
 ## Current evidence
 
 The dated GitHub, branch, workflow and deployment snapshot is maintained in the [2026-12-02 state audit](../research/GITHUB-STATE-AUDIT-2026-12-02.md). Refresh its sources before taking action; GitHub and production remain authoritative. This plan owns phase status, acceptance criteria and execution order.
+
+### Current checkpoint — 2026-12-17 feature completion continuation
+
+- Refreshed `main` is `2a9a53864492303a312af35342ec115994705251`. Main CI/E2E
+  `49392346403` and CodeQL `49393907158` passed on that exact SHA. Safeguards
+  ruleset `26216868` remains active. Only draft PR #96 is open; issues #13,
+  #16, #18, #19, #21 and #37 remain open. Authenticated CodeQL, Dependabot and
+  secret-scanning APIs each report zero open alerts.
+- Current production remains v3.25.0 with served assets
+  `index-Dngo8Y6x.js` and `index-DFkpqkYJ.css`; latest release is v3.25.0.
+  Wiki HEAD is `a3ef3024ec734fc68036ac48fe3e891b242953de`. GitForge health
+  endpoints 42780–42782 return HTTP 200, but `gitforge auth --status` reports
+  unauthenticated, so no pipeline or runner validation is claimed.
+- On isolated branch `plan/webos-feature-completion-2026-12`, a TDD app-store
+  slice removes unsupported static ratings/review counts and rating-based
+  ordering. Store discovery now uses a small explicit editorial list; the UI
+  labels it as featured and retains category/search/detail/install behavior.
+  Focused tests pass 108/108. Clean `npm ci` reports zero vulnerabilities
+  after the transitive `semver` 6.3.2 security update. Full `npm run ci`
+  passes 106 files / 1,732 tests and builds: 98.79% statements, 94.86%
+  branches, 99.03% functions, 99.86% lines. The statement and branch goals
+  remain unmet.
+- Aegis v0.6.7 initially flagged line-sensitive drift. Its generated candidate
+  semantic comparison showed seven findings removed by the source change,
+  zero semantic additions, and 120 line-shifted fingerprints. The candidate
+  baseline was installed through the repository generator; the exact source
+  scan passes and a fresh baseline check reports 1,468 before/after and zero
+  moved fingerprints. No baseline entries were hand-edited.
+- This checkpoint does not claim local E2E, GitForge workflow, current PR-head
+  GitHub checks, production deployment, release, full AAA conformance, or 99%
+  statement/branch coverage. The feature/options audit is now explicit as
+  OS-007 in the [OS feature task ledger](../tasks/active/OS-FEATURES-THEMES.md).
+
+#### Next work, in dependency order
+
+1. Complete OS-007: inventory visible actions/options across shell and
+   first-party apps; map each to effect, persistence, permission, recovery,
+   test, and documentation. Remove dead or misleading controls and turn
+   evidenced gaps into individual vertical slices.
+2. Finish the current source slice: complete local E2E and screenshot review,
+   docs-reference/docs-coverage gates, targeted review, and exact PR checks.
+   Record any local browser limitation without converting it into a pass.
+3. Continue the existing phase order for branch recovery, MVP workflow
+   acceptance, coverage, accessibility, app integrations, Wiki and release.
+   Preserve all unreviewed branches. Keep deployment and issue closure gated by
+   their existing acceptance criteria.
 
 ### Current checkpoint — 2026-12-14 after PR #112
 
