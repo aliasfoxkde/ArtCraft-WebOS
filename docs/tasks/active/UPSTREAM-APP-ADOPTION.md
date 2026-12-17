@@ -160,3 +160,9 @@ align the upstream deployment with a published, checksum-verified Web/WASM
 release and verify its `BUILD-INFO.txt`, JS/WASM and service-worker bytes,
 then rerun exact-head WebOS CI/E2E. WebOS PR #114 remains draft and blocked;
 no protected check was bypassed.
+
+The docs-only PR #114 follow-up head `80bd912e49ed03c55c7de79237ea689edd168fc5`
+passed dependency review `49993499487` and CodeQL `49993499438`; CI/E2E
+`49993499239` independently repeated the same 35/37 result and the same two
+release-mismatch failures. This confirms the blocker persists independently
+of the application diff.

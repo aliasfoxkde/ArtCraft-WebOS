@@ -62,16 +62,20 @@ The dated GitHub, branch, workflow and deployment snapshot is maintained in the 
   baseline was installed through the repository generator; the exact source
   scan passes and a fresh baseline check reports 1,468 before/after and zero
   moved fingerprints. No baseline entries were hand-edited.
-- Draft PR #114 head `e4eeac7a32cc459c5b8dc2cd471184e05543bbc8` passed
-  dependency review `49991854375` and CodeQL `49991854295`. CI/E2E
-  `49991854303` passed 35/37 phases and failed the two FireCraft live-release
-  phases: production reports v0.4.5 from an untagged/development source commit
-  while WebOS remains pinned to published, checksum-verified v0.4.0. The v0.4.5
-  Git tag is three commits behind the deployed source; no v0.4.5 published
-  release archive is available, and the deployed source commit's upstream CI
-  and coverage workflows failed. Do not weaken the pin/test or merge around
-  required CI. Sixty-five hosted screenshots were uploaded; the App Store view
-  was inspected and showed the editorial Featured label with no rating data.
+- Draft PR #114 source head `e4eeac7a32cc459c5b8dc2cd471184e05543bbc8` passed
+  dependency review `49991854375` and CodeQL `49991854295`; CI/E2E
+  `49991854303` passed 35/37 phases. Its documentation follow-up head
+  `80bd912e49ed03c55c7de79237ea689edd168fc5` passed dependency review
+  `49993499487` and CodeQL `49993499438`; CI/E2E `49993499239` repeated the
+  same 35/37 result. Both heads failed only the FireCraft live-release phases:
+  production reports v0.4.5 from a main-derived source commit while WebOS
+  remains pinned to published, checksum-verified v0.4.0. The v0.4.5 Git tag
+  is three commits behind the deployed source; no v0.4.5 published release
+  archive is available, and the deployed source commit's upstream CI and
+  coverage workflows failed. Do not weaken the pin/test or merge around
+  required CI. Sixty-five hosted screenshots were uploaded for the first
+  head; the App Store view was inspected and showed the editorial Featured
+  label with no rating data.
 - Local E2E is inconclusive (11-minute run, no local screenshot/phase receipt).
   GitForge workflow, production deployment, release, full AAA conformance and
   99% statement/branch coverage remain unverified/incomplete. OS-007 is active

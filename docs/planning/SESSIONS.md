@@ -34,6 +34,12 @@
   PR #114 draft and did not alter the pin or bypass required CI. Downloaded
   and inspected hosted screenshots; the App Store image shows the Featured
   editorial section and no ratings. This external release drift blocks merge.
+- Updated the canonical upstream-adoption, progress, system-improvement and
+  branch-reconciliation records with the FireCraft provenance blocker and the
+  new branch/PR state. Follow-up docs commit `80bd912e49ed03c55c7de79237ea689edd168fc5`
+  passed dependency review `49993499487` and CodeQL `49993499438`; CI/E2E
+  `49993499239` again passed 35/37 with the same two FireCraft release
+  failures. PR #114 remains draft and branch protection remains intact.
 - The [system improvement plan](SYSTEM-IMPROVEMENT-PLAN.md) is refreshed and
   the [OS feature task](../tasks/active/OS-FEATURES-THEMES.md) adds OS-007 for
   a full visible-feature/option inventory and evidence-driven implementation.

@@ -1,10 +1,45 @@
 # Pull request and branch reconciliation
 
 Status: audit snapshot, not live state<br>
-Last reviewed: 2026-12-14<br>
+Last reviewed: 2026-12-17<br>
 Repository: aliasfoxkde/ArtCraft-WebOS
 
 Refresh every row from GitHub before action. PR status, mergeability and checks can change between reads.
+
+## Latest live refresh — 2026-12-17 after PR #114
+
+- Main remains `2a9a53864492303a312af35342ec115994705251`; main CI/E2E
+  `49392346403` and CodeQL `49393907158` pass on that SHA. Open PRs are #96
+  (draft long-range platform plan) and #114 (draft catalog honesty/security
+  fix). Issues #13/#16/#18/#19/#21/#37 remain open. Authenticated alert APIs
+  return zero open CodeQL, Dependabot and secret-scanning alerts.
+- Safeguards `26216868` is active with strict required status checks
+  `webos — lint, test, coverage gate, contrast audit, build, e2e` and
+  `Analyze JavaScript and TypeScript`; no bypass actors. PR #114 head
+  `80bd912e49ed03c55c7de79237ea689edd168fc5` passes dependency review
+  `49993499487` and CodeQL `49993499438`; CI/E2E `49993499239` fails only two
+  FireCraft phases (35/37 pass). It remains draft and blocked; no protected
+  check was bypassed.
+- The FireCraft site reports v0.4.5 from source `1849bcffdd2dfb89d0b1c3c4ead411c587f735c7`;
+  the verified WebOS pin is v0.4.0. The v0.4.5 tag points three commits behind
+  the live source and has no published release archive; upstream CI and
+  coverage on the live source commit failed. Keep v0.4.0 pinned until the live
+  deployment is aligned with a published, checksum-verified release and its
+  JS/WASM/service-worker bytes are verified. See the
+  [upstream adoption task](../tasks/active/UPSTREAM-APP-ADOPTION.md).
+- The first PR #114 head `e4eeac7a32cc459c5b8dc2cd471184e05543bbc8` produced
+  65 hosted screenshots in artifact `webos-e2e-screenshots`; the App Store
+  view was inspected and showed the explicitly labeled Featured order without
+  ratings. Local E2E remains inconclusive (11-minute run, no screenshots).
+- Nine non-main branches now exist: the eight pre-existing branches listed
+  in the 2026-12-14 refresh plus `plan/webos-feature-completion-2026-12`.
+  Preserve all nine; the new branch has open PR #114 and is not merge-ready.
+  No branch was deleted.
+- Production and latest release remain v3.25.0 (`index-Dngo8Y6x.js`,
+  `index-DFkpqkYJ.css`). Wiki HEAD is
+  `a3ef3024ec734fc68036ac48fe3e891b242953de`. GitForge health endpoints return
+  HTTP 200, but the CLI is unauthenticated; no local pipeline validation is
+  claimed.
 
 Execution outcome and current exceptions are recorded in [the 2026-12-01 closeout audit](../research/GITHUB-STATE-AUDIT-2026-12-01.md). The tables below are the historical starting inventory, not current state.
 
