@@ -35,12 +35,15 @@ temporary object write/delete, but do not prove a production deployment.
 
 ### Current checkpoint — 2026-12-18 App Store options slice
 
-PR #114's last pushed head `f404a96` passed CodeQL `49994612549` and
-dependency review `49994612573`; CI/E2E `49994612534` passed 35/37 phases,
-with only the known live FireCraft 0.4.5 versus verified WebOS 0.4.0 mismatch
-remaining. FireCraft now has a published checksummed 0.4.4 release, but its
-live site still reports 0.4.5. The existing PR remains draft; no version pin
-or release check was weakened.
+PR #114 head `3a293e715b7d2faa990bb385fd6473ef408df6fc` passed CodeQL
+`50323403844` and dependency review `50323404008`; CI/E2E `50323404348` passed
+35/37 phases, with only the known live FireCraft 0.4.5 versus verified WebOS
+0.4.0 mismatch remaining. The new `store-install` phase passed. Screenshot
+artifact `17237019798` includes 66 images; `48-store-installed-filter.png`
+was inspected. FireCraft now has a published checksummed 0.4.4 release, but
+its live site still reports 0.4.5. PR #114 remains draft; no version pin or
+release check was weakened. Active ruleset `26216868` strictly requires the
+exact CI and CodeQL contexts and has no bypass actors.
 
 The App Store Installed filter slice adds accessible toggle state, empty
 results, install/uninstall updates and dedicated browser assertions. The
@@ -48,8 +51,8 @@ focused tests and full `npm run ci` pass (1,733 tests); statements/branches
 remain below the user's 99% target at 98.79%/94.87%. Aegis v0.6.7 generated
 baseline comparison shows only 11 line-fingerprint moves and zero semantic
 changes; scan and baseline pass. Local E2E cannot get past its boot screenshot
-because CDP `Page.captureScreenshot` times out; hosted exact-head evidence is
-pending. See the [2026-12-18 session receipt](SESSIONS.md#2026-12-18--installed-app-store-filter-slice).
+because CDP `Page.captureScreenshot` times out; the hosted feature phase and
+screenshot passed. See the [2026-12-18 session receipt](SESSIONS.md#2026-12-18--installed-app-store-filter-slice).
 
 The dated GitHub, branch, workflow and deployment snapshot is maintained in the [2026-12-02 state audit](../research/GITHUB-STATE-AUDIT-2026-12-02.md). Refresh its sources before taking action; GitHub and production remain authoritative. This plan owns phase status, acceptance criteria and execution order.
 

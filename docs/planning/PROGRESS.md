@@ -21,13 +21,17 @@ statement/branch goal remains unmet. Aegis v0.6.7 scan and generated baseline
 check pass at 1,468 findings, with seven source-resolved findings removed,
 zero semantic additions and zero line movement after generation.
 
-PR #114 head `f404a96bfb06a7a3d392b84fcd621438e5ecb530` passed CodeQL
-`49994612549` and dependency review `49994612573`; CI/E2E `49994612534`
-passed 35/37 phases and failed only `firecraft-launch-ready` /
-`firecraft-open-with`. Live FireCraft serves 0.4.5 while WebOS pins the
-checksum-verified 0.4.0 release. A published, checksum-bearing 0.4.4 release
-now exists, but it does not match live 0.4.5; do not change the pin or relax
-the release assertion. PR #114 stays draft and blocked by required CI.
+PR #114 is draft at `3a293e715b7d2faa990bb385fd6473ef408df6fc`.
+CodeQL `50323403844` and dependency review `50323404008` passed. CI/E2E
+`50323404348` passed 35/37 phases; only `firecraft-launch-ready` and
+`firecraft-open-with` failed because live FireCraft serves 0.4.5 while WebOS
+pins the checksum-verified 0.4.0 release. The new `store-install` phase passed.
+Screenshot artifact `17237019798` contains 66 sweep images; the new
+`48-store-installed-filter.png` was downloaded and inspected. A published,
+checksum-bearing FireCraft 0.4.4 release does not match the live 0.4.5 site;
+do not change the pin or relax the release assertion. PR #114 stays draft and
+blocked by required CI. Safeguards ruleset `26216868` is active, strict and
+requires the exact CI and CodeQL contexts; no bypass actor exists.
 
 The App Store now has an Installed filter with an accessible pressed state,
 live install/uninstall filtering, an empty state and focused regression tests.
@@ -38,9 +42,11 @@ statements, 94.87% branches, 99.03% functions and 99.86% lines. Workflow
 `actionlint` and 12 packaging helper tests pass. Aegis 0.6.7's generated
 candidate preserves 1,468 semantic findings, with 11 line fingerprints moved;
 the generated baseline and scan pass with no new semantic findings. Local
-targeted E2E fails before application assertions because Chromium's
+Local targeted E2E fails before application assertions because Chromium's
 `Page.captureScreenshot` times out in `boot-welcome`; it produced no images.
-Hosted exact-head CI/E2E is pending. No merge, release or deployment occurred.
+The exact-head hosted run passed the feature phase and its screenshot review.
+The full gate remains blocked only by the known FireCraft version mismatch.
+No merge, release or deployment occurred.
 
 GitForge health endpoints 42780–42782 return HTTP 200, but `gitforge auth
 --status` reports unauthenticated, so no local pipeline or runner run is

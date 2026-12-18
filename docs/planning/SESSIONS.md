@@ -23,12 +23,23 @@
 - Standards and behavior/spec review subagents independently approved the
   implementation; no actionable findings. The review scope was the new
   Installed filter, not a full product acceptance review.
-- Updated the OS feature task, progress checkpoint and system plan. Next:
-  run exact-head hosted CI/E2E, inspect the new screenshot, then refresh PR #114
-  status. Existing FireCraft release mismatch (live 0.4.5 versus WebOS 0.4.0)
-  still blocks its required CI; a published checksum-bearing 0.4.4 release
-  does not resolve that drift. Coverage targets, GitForge authentication,
-  full AAA/manual accessibility, deployment and release remain open.
+- Pushed `3a293e715b7d2faa990bb385fd6473ef408df6fc` to PR #114. Exact-head
+  CodeQL `50323403844` and dependency review `50323404008` passed. CI/E2E
+  `50323404348` passed 35/37 phases; the Installed filter phase passed and
+  only `firecraft-launch-ready` / `firecraft-open-with` failed because live
+  FireCraft reports 0.4.5 while the verified WebOS pin is 0.4.0. Downloaded
+  screenshot artifact `17237019798` (66 sweep images) and inspected
+  `48-store-installed-filter.png`; the expected single installed listing is
+  visible. PR #114 remains draft because the required CI context is red.
+- Live GitHub refresh: two open PRs (#96, #114), six open issues
+  (#13/#16/#18/#19/#21/#37), zero open CodeQL/Dependabot/secret-scanning
+  alerts, nine non-main remote branches preserved, and Safeguards ruleset
+  `26216868` active with strict CI/CodeQL contexts and no bypass actors.
+  Production/release remain v3.25.0; no release or deployment occurred.
+- Updated the OS feature task, progress checkpoint and system plan. Remaining
+  program work includes coverage targets, GitForge authentication, full
+  accessibility/AAA review, phase-ledger execution, FireCraft release
+  provenance, deployment and release verification.
 
 ## 2026-12-17 — feature completion continuation and catalog metadata audit
 
