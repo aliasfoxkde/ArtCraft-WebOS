@@ -1,3 +1,35 @@
+## 2026-12-18 — Installed App Store filter slice
+
+- Continued on isolated `plan/webos-feature-completion-2026-12`. Added an
+  Installed filter to the App Store, exposed its toggle state through
+  `aria-pressed`, hid editorial sections while active, and added an explicit
+  empty state. The filter follows installed-state changes. Red/green coverage
+  passed in `shell-dialogs.test.jsx` (42/42).
+- Extended `store-install` browser coverage to assert the installed listing,
+  capture `store-installed-filter`, and confirm the list empties after
+  uninstall. Local Chromium connected to CDP but `Page.captureScreenshot`
+  timed out in `boot-welcome`; 0 screenshots were produced. This is a local
+  E2E failure, not a pass. Full hosted exact-head CI/E2E must provide the
+  feature screenshot and acceptance evidence.
+- Full local `npm run ci` passed: 106 files / 1,733 tests, 98.79% statements,
+  94.87% branches, 99.03% functions, 99.86% lines, and production build.
+  `actionlint`, `node --check` for the edited sweep, `git diff --check`, and
+  12 packaging helper tests passed.
+- Aegis v0.6.7 initially reported 11 existing AppStore fingerprints moved by
+  source line shifts. The generated candidate retained 1,468 findings with
+  zero semantic additions/removals; installed it through
+  `packaging/aegis-baseline.sh` and verified both baseline and scan pass.
+  No baseline was hand-edited.
+- Standards and behavior/spec review subagents independently approved the
+  implementation; no actionable findings. The review scope was the new
+  Installed filter, not a full product acceptance review.
+- Updated the OS feature task, progress checkpoint and system plan. Next:
+  run exact-head hosted CI/E2E, inspect the new screenshot, then refresh PR #114
+  status. Existing FireCraft release mismatch (live 0.4.5 versus WebOS 0.4.0)
+  still blocks its required CI; a published checksum-bearing 0.4.4 release
+  does not resolve that drift. Coverage targets, GitForge authentication,
+  full AAA/manual accessibility, deployment and release remain open.
+
 ## 2026-12-17 — feature completion continuation and catalog metadata audit
 
 - Refreshed `main` at `2a9a53864492303a312af35342ec115994705251`; exact-main

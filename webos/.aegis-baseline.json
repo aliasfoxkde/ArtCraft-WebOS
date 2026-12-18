@@ -15024,15 +15024,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 105,
+        "line": 107,
         "column": 9
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/AppStore.jsx:105:bf99e8e3c2ea1aeb19c1ee093b9132a57d2798ebdb8bc2e93bd4779945451611",
-      "stable_id": "aegis-69a44517ff68ccff7ecf68a5d194ffc5348ad0ed94704dcb10a40e9771fd567e"
+      "fingerprint": "missing-form-label:src/shell/AppStore.jsx:107:bf99e8e3c2ea1aeb19c1ee093b9132a57d2798ebdb8bc2e93bd4779945451611",
+      "stable_id": "aegis-03a791a8142d0a2299edf19706777c88fb4ddf5a4989dc4871fa1f8e09296407"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -15041,14 +15041,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 108,
+        "line": 110,
         "column": 40
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/shell/AppStore.jsx:108:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-7b5e25ed51d8caabee9c94fff6a3a331a909f5d08d4f2aa943c9ab61e4f96f66"
+      "fingerprint": "slop-ellipsis-character:src/shell/AppStore.jsx:110:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-b44931dbaa0ee2c24bcd0b106ee33722fbe65320010b0480d1399ed3ec30b116"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -15057,14 +15057,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 114,
+        "line": 121,
         "column": 16
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/AppStore.jsx:114:4a63226eaf714d1bd23c608b9356ada5ea0ef6e65c567107dcac58a70f230bda",
-      "stable_id": "aegis-20a4109e6e16302324d8bba230b9eafcb1f815653c907481d2a9771b06ce56a5"
+      "fingerprint": "react-missing-key-prop:src/shell/AppStore.jsx:121:4a63226eaf714d1bd23c608b9356ada5ea0ef6e65c567107dcac58a70f230bda",
+      "stable_id": "aegis-57546db203f72864b18f00f3a04557afdc0a1cd50617cc8425d50aea7ba0a857"
     },
     {
       "pattern": "unsized-image",
@@ -15073,14 +15073,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 122,
+        "line": 129,
         "column": 13
       },
       "description": "Image without explicit dimensions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "unsized-image:src/shell/AppStore.jsx:122:cc24bc688562d0ce93258c15eedc2a0622f570c817d5133b13da773706c09c35",
-      "stable_id": "aegis-be30554286bdff259a15aee373abb3418ac001392286ff1b0eb13a4c25938945"
+      "fingerprint": "unsized-image:src/shell/AppStore.jsx:129:cc24bc688562d0ce93258c15eedc2a0622f570c817d5133b13da773706c09c35",
+      "stable_id": "aegis-b41342d025945fa98c1df69caae3b0f7653b772dbc53a5196cc02f2e74392b59"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -15089,14 +15089,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 139,
+        "line": 146,
         "column": 19
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/AppStore.jsx:139:84ff2add5d7faf2568452f75e309037a80e16421d84827542a4e5807973eb91e",
-      "stable_id": "aegis-ad9c2ec7e585417b5f248f911905dcb2cf2d6f6147b0b0a173fa39288b21fdf1"
+      "fingerprint": "react-missing-key-prop:src/shell/AppStore.jsx:146:84ff2add5d7faf2568452f75e309037a80e16421d84827542a4e5807973eb91e",
+      "stable_id": "aegis-76361b80e35f371fec21193e7dd27f5b6bab6d555eb5cc1ddf934a1a3ef91c2e"
     },
     {
       "pattern": "unsized-image",
@@ -15105,14 +15105,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 147,
+        "line": 154,
         "column": 15
       },
       "description": "Image without explicit dimensions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "unsized-image:src/shell/AppStore.jsx:147:0d3f2c40e9ddebdcf11539380aeba66e28bf3dd4ac8560f430736f604fce37af",
-      "stable_id": "aegis-3e881f00af803319d036571d2e79315c3343b2f80c5fc49744f46a8d601e009c"
+      "fingerprint": "unsized-image:src/shell/AppStore.jsx:154:0d3f2c40e9ddebdcf11539380aeba66e28bf3dd4ac8560f430736f604fce37af",
+      "stable_id": "aegis-357ebe6b4ca8d7cfa6d64035b7e3a06f1d1ad8a9ba7027bbd0a0e95d1001a3bc"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -15121,14 +15121,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 155,
+        "line": 162,
         "column": 14
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/AppStore.jsx:155:84ff2add5d7faf2568452f75e309037a80e16421d84827542a4e5807973eb91e",
-      "stable_id": "aegis-ba868a4a3eb71ab1cc6c458bb0e3d66be5050263136501716d9ffb5e29c445c3"
+      "fingerprint": "react-missing-key-prop:src/shell/AppStore.jsx:162:84ff2add5d7faf2568452f75e309037a80e16421d84827542a4e5807973eb91e",
+      "stable_id": "aegis-378f69cfa065481da4b2842018e5e71c4130a7b5a97e212b9960695d31aa26d5"
     },
     {
       "pattern": "unsized-image",
@@ -15137,14 +15137,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 158,
+        "line": 165,
         "column": 15
       },
       "description": "Image without explicit dimensions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "unsized-image:src/shell/AppStore.jsx:158:0d3f2c40e9ddebdcf11539380aeba66e28bf3dd4ac8560f430736f604fce37af",
-      "stable_id": "aegis-eb9ae0a4479b2c9080a6e90b073acd121f7a26f6f5ea5cbd893623907075256e"
+      "fingerprint": "unsized-image:src/shell/AppStore.jsx:165:0d3f2c40e9ddebdcf11539380aeba66e28bf3dd4ac8560f430736f604fce37af",
+      "stable_id": "aegis-7c8fcfeac1626f7385066ff9f14b5d6dba9fc3be2f40fad208effa4eb1975acb"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -15153,14 +15153,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 172,
-        "column": 59
+        "line": 181,
+        "column": 46
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/AppStore.jsx:172:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
-      "stable_id": "aegis-e3cd39c53f94b27b3462bf563d39263d35cc376eb069e78593a6c2dfa96554e4"
+      "fingerprint": "slop-typographic-quote:src/shell/AppStore.jsx:181:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
+      "stable_id": "aegis-268ee63e2038789d99425af3347841051fecacc10d060944ee962cfd2951170e"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -15169,14 +15169,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 172,
-        "column": 65
+        "line": 181,
+        "column": 52
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/AppStore.jsx:172:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
-      "stable_id": "aegis-903fad25ee64ef890fd889456bcf49eacdf00660175ef8d74c89a3f911235888"
+      "fingerprint": "slop-typographic-quote:src/shell/AppStore.jsx:181:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
+      "stable_id": "aegis-5cd07aff988f277cbca120d36dcbdf9566d4fbed8abe6eeffc97f44f7343f8cd"
     },
     {
       "pattern": "slop-em-dash",
@@ -15185,14 +15185,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 174,
+        "line": 183,
         "column": 132
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/AppStore.jsx:174:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-38fae2882a78bc3c84f6900677660f480bfa7939d88cedb32714eee96668aa03"
+      "fingerprint": "slop-em-dash:src/shell/AppStore.jsx:183:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-6be497f05aa4ef21097e666ce119203871313d7e636b445a8a99a7b3276a0c0a"
     },
     {
       "pattern": "react-optimization",
@@ -23816,7 +23816,7 @@
     "files_scanned": 147,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 929079,
+    "bytes_scanned": 929571,
     "finding_count": 1468,
     "suppressed_count": 0,
     "baseline_suppressed_count": 0,

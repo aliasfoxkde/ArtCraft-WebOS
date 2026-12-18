@@ -86,12 +86,14 @@ export default function AppStore() {
   const os = useOS();
   const [cat, setCat] = useState('All');
   const [q, setQ] = useState('');
+  const [installedOnly, setInstalledOnly] = useState(false);
   const [detail, setDetail] = useState(null);
 
   if (detail) return <StoreDetail app={detail} onBack={() => setDetail(null)} />;
 
   const needle = q.trim().toLowerCase();
   const list = STORE_APPS.filter((a) => {
+    if (installedOnly && !os.installed.includes(a.id)) return false;
     if (cat !== 'All' && a.category !== cat) return false;
     if (!needle) return true;
     return [a.name, a.tagline, a.description, a.developer, a.category].join(' ').toLowerCase().includes(needle);
@@ -111,12 +113,17 @@ export default function AppStore() {
           aria-label="Search the App Store"
         />
         <div className="store-cats">
+          <button
+            className={`chip ${installedOnly ? 'on' : ''}`}
+            aria-pressed={installedOnly}
+            onClick={() => setInstalledOnly((active) => !active)}
+          >Installed</button>
           {CATS.map((c) => (
-            <button key={c} className={`chip ${cat === c ? 'on' : ''}`} onClick={() => setCat(c)}>{c}</button>
+            <button key={c} className={`chip ${cat === c ? 'on' : ''}`} aria-pressed={cat === c} onClick={() => setCat(c)}>{c}</button>
           ))}
         </div>
       </header>
-      {cat === 'All' && !needle && (
+      {!installedOnly && cat === 'All' && !needle && (
         <section className="store-hero" style={{ '--win-accent': FEATURED.accent }}>
           <button className="hero-icon" onClick={() => setDetail(FEATURED)} title={`${FEATURED.name} details`}>
             <img src={FEATURED.icon} alt="" />
@@ -134,7 +141,7 @@ export default function AppStore() {
           </div>
         </section>
       )}
-      {cat === 'All' && !needle && (
+      {!installedOnly && cat === 'All' && !needle && (
         <section className="store-banners" aria-label="Featured apps">
           {BANNERS.map((app) => (
             <button
@@ -169,7 +176,9 @@ export default function AppStore() {
             <InstallActions app={app} />
           </article>
         ))}
-        {!list.length && <p className="dim">No apps match “{q}” in {cat}.</p>}
+        {!list.length && (installedOnly
+          ? <p className="dim">No apps installed yet.</p>
+          : <p className="dim">No apps match “{q}” in {cat}.</p>)}
       </div>
       <p className="dim store-note">Installed apps appear on the desktop and in the Start menu. Selection persists in this browser — nothing is uploaded anywhere.</p>
     </div>

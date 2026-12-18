@@ -1,7 +1,7 @@
 # System improvement plan
 
 Status: active; execution started 2026-12-01<br>
-Last reviewed: 2026-12-17; live GitHub state refreshed on current main<br>
+Last reviewed: 2026-12-18; live GitHub state refreshed on current main<br>
 Owner: repository maintainers<br>
 Index: [Planning index](README.md)<br>
 Initial plan baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
@@ -32,6 +32,24 @@ permission was unverified; the checks above prove project visibility and a
 temporary object write/delete, but do not prove a production deployment.
 
 ## Current evidence
+
+### Current checkpoint — 2026-12-18 App Store options slice
+
+PR #114's last pushed head `f404a96` passed CodeQL `49994612549` and
+dependency review `49994612573`; CI/E2E `49994612534` passed 35/37 phases,
+with only the known live FireCraft 0.4.5 versus verified WebOS 0.4.0 mismatch
+remaining. FireCraft now has a published checksummed 0.4.4 release, but its
+live site still reports 0.4.5. The existing PR remains draft; no version pin
+or release check was weakened.
+
+The App Store Installed filter slice adds accessible toggle state, empty
+results, install/uninstall updates and dedicated browser assertions. The
+focused tests and full `npm run ci` pass (1,733 tests); statements/branches
+remain below the user's 99% target at 98.79%/94.87%. Aegis v0.6.7 generated
+baseline comparison shows only 11 line-fingerprint moves and zero semantic
+changes; scan and baseline pass. Local E2E cannot get past its boot screenshot
+because CDP `Page.captureScreenshot` times out; hosted exact-head evidence is
+pending. See the [2026-12-18 session receipt](SESSIONS.md#2026-12-18--installed-app-store-filter-slice).
 
 The dated GitHub, branch, workflow and deployment snapshot is maintained in the [2026-12-02 state audit](../research/GITHUB-STATE-AUDIT-2026-12-02.md). Refresh its sources before taking action; GitHub and production remain authoritative. This plan owns phase status, acceptance criteria and execution order.
 

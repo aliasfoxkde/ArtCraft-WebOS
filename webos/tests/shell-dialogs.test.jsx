@@ -468,6 +468,26 @@ describe('AppStore', () => {
     expect(c.container.querySelectorAll('.store-card')).toHaveLength(1);
   });
 
+  it('filters the catalog to installed apps and explains an empty installed list', () => {
+    const c = mount(<AppStore />);
+    const installedFilter = c.getByRole('button', { name: 'Installed' });
+    expect(installedFilter.getAttribute('aria-pressed')).toBe('false');
+
+    fireEvent.click(installedFilter);
+    expect(installedFilter.getAttribute('aria-pressed')).toBe('true');
+    expect(c.container.querySelectorAll('.store-card')).toHaveLength(0);
+    expect(c.container.textContent).toContain('No apps installed yet');
+
+    const target = STORE_APPS[0];
+    act(() => cur.install(target.id));
+    expect(c.container.querySelectorAll('.store-card')).toHaveLength(1);
+    expect(c.container.querySelector('.store-card strong').textContent).toBe(target.name);
+
+    fireEvent.click(installedFilter);
+    expect(installedFilter.getAttribute('aria-pressed')).toBe('false');
+    expect(c.container.querySelectorAll('.store-card')).toHaveLength(STORE_APPS.length);
+  });
+
   it('an installed listing opens from its card; the detail sheet opens and uninstalls', () => {
     const c = mount(<AppStore />);
     const target = STORE_APPS.find((a) => !cur.installed.includes(a.id));

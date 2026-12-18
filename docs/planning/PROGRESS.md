@@ -1,6 +1,6 @@
 # Progress — ArtCraft WebOS
 
-## Current verified state (2026-12-17)
+## Current verified state (2026-12-18)
 
 Main is `2a9a53864492303a312af35342ec115994705251`. Main CI/E2E
 `49392346403` and CodeQL `49393907158` pass on that exact SHA. Authenticated
@@ -21,20 +21,26 @@ statement/branch goal remains unmet. Aegis v0.6.7 scan and generated baseline
 check pass at 1,468 findings, with seven source-resolved findings removed,
 zero semantic additions and zero line movement after generation.
 
-PR #114 source head `e4eeac7a32cc459c5b8dc2cd471184e05543bbc8` passed
-dependency review `49991854375` and CodeQL `49991854295`; CI/E2E `49991854303`
-passed 35/37 phases. The documentation follow-up head
-`80bd912e49ed03c55c7de79237ea689edd168fc5` passed dependency review
-`49993499487` and CodeQL `49993499438`; CI/E2E `49993499239` repeated 35/37.
-Both failed only `firecraft-launch-ready` / `firecraft-open-with`: the live
-FireCraft page reports 0.4.5 while WebOS pins the verified 0.4.0 release. The
-deployed 0.4.5 source commit (`1849bcf`) has failed upstream CI and coverage
-runs and no published matching release archive; do not repin to it or weaken
-the release gate. Sixty-five screenshots from the first run were uploaded;
-the App Store screen was inspected and shows explicit Featured/editorial
-ordering with no ratings. Local E2E remained inconclusive after an 11-minute
-run produced no screenshots. PR #114 stays draft and blocked by required CI;
-no merge or deployment occurred.
+PR #114 head `f404a96bfb06a7a3d392b84fcd621438e5ecb530` passed CodeQL
+`49994612549` and dependency review `49994612573`; CI/E2E `49994612534`
+passed 35/37 phases and failed only `firecraft-launch-ready` /
+`firecraft-open-with`. Live FireCraft serves 0.4.5 while WebOS pins the
+checksum-verified 0.4.0 release. A published, checksum-bearing 0.4.4 release
+now exists, but it does not match live 0.4.5; do not change the pin or relax
+the release assertion. PR #114 stays draft and blocked by required CI.
+
+The App Store now has an Installed filter with an accessible pressed state,
+live install/uninstall filtering, an empty state and focused regression tests.
+Its E2E phase checks the filtered listing, captures a dedicated screenshot and
+checks the empty state after uninstall. Focused App Store tests pass (42/42);
+full `npm run ci` passes 106 files / 1,733 tests and build at 98.79%
+statements, 94.87% branches, 99.03% functions and 99.86% lines. Workflow
+`actionlint` and 12 packaging helper tests pass. Aegis 0.6.7's generated
+candidate preserves 1,468 semantic findings, with 11 line fingerprints moved;
+the generated baseline and scan pass with no new semantic findings. Local
+targeted E2E fails before application assertions because Chromium's
+`Page.captureScreenshot` times out in `boot-welcome`; it produced no images.
+Hosted exact-head CI/E2E is pending. No merge, release or deployment occurred.
 
 GitForge health endpoints 42780–42782 return HTTP 200, but `gitforge auth
 --status` reports unauthenticated, so no local pipeline or runner run is
