@@ -21,16 +21,18 @@ pin v0.4.0. The hosted screenshot artifact `17238797606` was inspected. PR
 #114 remains draft and blocked; no merge, release or deployment occurred.
 
 The current working diff adds a source-backed [OS workflow/capability
-matrix](OS-WORKFLOW-CAPABILITY-MATRIX.md) and corrects the mobile notification
-button's misleading “unread” label to “pending.” Its public UI regression
-test first reproduced the mismatch. Local `npm run ci` passes 106 files / 1,734
+matrix](OS-WORKFLOW-CAPABILITY-MATRIX.md), corrects the mobile notification
+button's misleading “unread” label to “pending,” and adds E2E coverage for
+notify/open/dismiss/count-clear. The public UI regression test first reproduced
+the mismatch. Local `npm run ci` passes 106 files / 1,734
 tests and build at 98.79% statements, 94.87% branches, 99.03% functions and
 99.86% lines; the 99% statement/branch goal remains unmet. The initial docs
 reference run caught two inaccurate source paths; the full rerun passed.
 Aegis v0.6.7 scan passes at 1,468 findings with no semantic changes; the
 generated baseline and fresh `--check` pass with zero moved fingerprints.
-Local browser E2E remains blocked before app assertions by Chromium's
-`Page.captureScreenshot` timeout. The detailed remaining phase ledger is in
+The selected local `notification-center` phase passed; its required
+`boot-welcome` setup failed on Chromium's `Page.captureScreenshot` timeout.
+Exact-head hosted E2E remains pending. The detailed remaining phase ledger is in
 the [system improvement plan](SYSTEM-IMPROVEMENT-PLAN.md), while this
 workstream's acceptance items are in the [OS feature task](../tasks/active/OS-FEATURES-THEMES.md).
 

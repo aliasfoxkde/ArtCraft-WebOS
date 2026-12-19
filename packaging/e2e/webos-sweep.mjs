@@ -36,7 +36,7 @@ const PHASE_NAMES = [
   'settings-sections', 'settings-appearance-live', 'store-install',
   ...EMBED_PHASES.map(([id]) => `embed-${id}`),
   'firecraft-launch-ready', 'firecraft-open-with', 'state-assertions', 'backup-restore-profile',
-  'mobile-layout', 'window-tiling', 'taskbar-groups', 'offline-reconnect', 'persistence',
+  'mobile-layout', 'notification-center', 'window-tiling', 'taskbar-groups', 'offline-reconnect', 'persistence',
 ];
 let selection;
 try {
@@ -1517,6 +1517,31 @@ await phase('mobile-layout', async () => {
   await send('Emulation.setDeviceMetricsOverride', {
     width: 1440, height: 900, deviceScaleFactor: 1, mobile: false,
   });
+});
+
+await phase('notification-center', async () => {
+  await evalJs(`(() => {
+    __os.clearNotifications();
+    __os.setUiMode('mobile');
+    __os.notify({ title: 'Sweep notification', body: 'Notification center acceptance' });
+    return true;
+  })()`);
+  await assertPoll(
+    `document.querySelector('.sb-bell')?.getAttribute('aria-label') === 'Notifications (1 pending)'`,
+    'notifications: pending count did not reflect the new item',
+  );
+  await evalJs(`document.querySelector('.sb-bell').click(); true`);
+  await assertPoll(`!!document.querySelector('.np[role="dialog"] .np-item')`, 'notifications: panel did not show the new item');
+  await evalJs(`document.querySelector('.np-item .np-x[aria-label="Dismiss"]').click(); true`);
+  await assertPoll(
+    `document.querySelector('.np-empty')?.textContent === 'No notifications.'`,
+    'notifications: dismiss did not leave the empty state',
+  );
+  await assertPoll(
+    `document.querySelector('.sb-bell')?.getAttribute('aria-label') === 'Notifications'`,
+    'notifications: pending count did not clear after dismissal',
+  );
+  await evalJs(`(() => { document.querySelector('.np-done').click(); __os.setUiMode('auto'); return true; })()`);
 });
 
 await phase('window-tiling', async () => {

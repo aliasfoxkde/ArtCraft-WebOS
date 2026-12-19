@@ -1772,3 +1772,17 @@ checks and independent diff reviews remain pending.
   continue OS-202/205 workspace recovery, OS-204 notification browser/accessibility
   coverage, and OS-405 service-worker lifecycle acceptance. Keep GitForge
   local validation blocked until authenticated supported access is available.
+
+## 2026-12-18 — Notification center E2E
+
+- Added the `notification-center` browser-sweep phase for the mobile shell:
+  clear prior test state, create an OS notification, assert the pending label,
+  open and inspect the panel, dismiss the item, and assert both the empty state
+  and cleared count. `node --check packaging/e2e/webos-sweep.mjs` passed.
+- The isolated local target phase passed all notification assertions. The
+  run's required `boot-welcome` setup failed at Chromium CDP screenshot capture
+  (`Page.captureScreenshot` timeout); 0 screenshots were produced. This is not
+  a full local E2E pass. CI must provide exact-head hosted evidence.
+- Updated the quality gate and OS capability/task records. Exact-head hosted
+  CI/E2E for this new phase remains pending. The preceding commit's CodeQL run
+  passed; its CI/E2E and dependency-review jobs were still queued when checked.
