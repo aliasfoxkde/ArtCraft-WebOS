@@ -10,48 +10,35 @@ ruleset `26216868` is active. Production still serves v3.25.0 assets
 `index-Dngo8Y6x.js` and `index-DFkpqkYJ.css`; the latest release is v3.25.0.
 Wiki HEAD is `a3ef3024ec734fc68036ac48fe3e891b242953de`.
 
-On isolated `plan/webos-feature-completion-2026-12`, a focused app-store slice
-removes unsourced catalog ratings and review counts and replaces rating-based
-ordering with an explicit featured list. Search/category/detail/install
-behavior remains. Focused tests pass 108/108; clean `npm ci` and `npm audit`
-report zero vulnerabilities after updating transitive `semver` to 6.3.2.
-Local `npm run ci` passes 106 files / 1,732 tests and build at 98.79%
-statements, 94.86% branches, 99.03% functions and 99.86% lines; the 99%
-statement/branch goal remains unmet. Aegis v0.6.7 scan and generated baseline
-check pass at 1,468 findings, with seven source-resolved findings removed,
-zero semantic additions and zero line movement after generation.
+On isolated `plan/webos-feature-completion-2026-12`, current branch head is
+`bad20c15ef9c249abe7d7e3d031edbe9a1f91547`. It removes unsourced App Store
+ratings/counts, replaces rating ordering with editorial featured order, and
+adds an Installed filter with install/uninstall and empty-state coverage.
+Latest hosted CI/E2E `50324867559` passed 35/37 phases, including the Store
+filter; CodeQL `50324867570` and dependency review `50324867431` passed. The
+only CI failures are the FireCraft phases: live v0.4.5 versus verified WebOS
+pin v0.4.0. The hosted screenshot artifact `17238797606` was inspected. PR
+#114 remains draft and blocked; no merge, release or deployment occurred.
 
-PR #114 is draft at `3a293e715b7d2faa990bb385fd6473ef408df6fc`.
-CodeQL `50323403844` and dependency review `50323404008` passed. CI/E2E
-`50323404348` passed 35/37 phases; only `firecraft-launch-ready` and
-`firecraft-open-with` failed because live FireCraft serves 0.4.5 while WebOS
-pins the checksum-verified 0.4.0 release. The new `store-install` phase passed.
-Screenshot artifact `17237019798` contains 66 sweep images; the new
-`48-store-installed-filter.png` was downloaded and inspected. A published,
-checksum-bearing FireCraft 0.4.4 release does not match the live 0.4.5 site;
-do not change the pin or relax the release assertion. PR #114 stays draft and
-blocked by required CI. Safeguards ruleset `26216868` is active, strict and
-requires the exact CI and CodeQL contexts; no bypass actor exists.
-
-The App Store now has an Installed filter with an accessible pressed state,
-live install/uninstall filtering, an empty state and focused regression tests.
-Its E2E phase checks the filtered listing, captures a dedicated screenshot and
-checks the empty state after uninstall. Focused App Store tests pass (42/42);
-full `npm run ci` passes 106 files / 1,733 tests and build at 98.79%
-statements, 94.87% branches, 99.03% functions and 99.86% lines. Workflow
-`actionlint` and 12 packaging helper tests pass. Aegis 0.6.7's generated
-candidate preserves 1,468 semantic findings, with 11 line fingerprints moved;
-the generated baseline and scan pass with no new semantic findings. Local
-Local targeted E2E fails before application assertions because Chromium's
-`Page.captureScreenshot` times out in `boot-welcome`; it produced no images.
-The exact-head hosted run passed the feature phase and its screenshot review.
-The full gate remains blocked only by the known FireCraft version mismatch.
-No merge, release or deployment occurred.
+The current working diff adds a source-backed [OS workflow/capability
+matrix](OS-WORKFLOW-CAPABILITY-MATRIX.md) and corrects the mobile notification
+button's misleading “unread” label to “pending.” Its public UI regression
+test first reproduced the mismatch. Local `npm run ci` passes 106 files / 1,734
+tests and build at 98.79% statements, 94.87% branches, 99.03% functions and
+99.86% lines; the 99% statement/branch goal remains unmet. The initial docs
+reference run caught two inaccurate source paths; the full rerun passed.
+Aegis v0.6.7 scan passes at 1,468 findings with no semantic changes; the
+generated baseline and fresh `--check` pass with zero moved fingerprints.
+Local browser E2E remains blocked before app assertions by Chromium's
+`Page.captureScreenshot` timeout. The detailed remaining phase ledger is in
+the [system improvement plan](SYSTEM-IMPROVEMENT-PLAN.md), while this
+workstream's acceptance items are in the [OS feature task](../tasks/active/OS-FEATURES-THEMES.md).
 
 GitForge health endpoints 42780–42782 return HTTP 200, but `gitforge auth
---status` reports unauthenticated, so no local pipeline or runner run is
-claimed. See the [current system improvement plan](SYSTEM-IMPROVEMENT-PLAN.md)
-for the complete phase ledger, receipts and next actions.
+--status` reports unauthenticated; no local pipeline or runner result is
+claimed. Safeguards ruleset `26216868` is active, strict and has no bypass
+actor. Refresh GitHub, security, release and deployment state before any
+merge or promotion.
 
 ## Previous verified state (2026-12-14)
 

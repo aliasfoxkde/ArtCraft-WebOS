@@ -21,6 +21,7 @@ This is the documentation entrypoint. The documentation is organized as a contex
 | architecture/bridge.md | App-to-shell bridge |
 | planning/webos-apps/ARCHITECTURE.md | Enforced source-module index |
 | planning/OS-FEATURES-AND-THEMES.md | Phased OS workflow, persona and theme modernization plan |
+| planning/OS-WORKFLOW-CAPABILITY-MATRIX.md | Source-backed current workflow status, limits, evidence and next acceptance |
 | reference/upstream-app-candidates.md | Upstream-first app queue, Web/WASM evidence and recurring audit |
 
 ## Root indexes: select one, then follow its links

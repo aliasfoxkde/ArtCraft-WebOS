@@ -1,7 +1,7 @@
 # Task index
 
 Status: active index<br>
-Last reviewed: 2026-12-17
+Last reviewed: 2026-12-18
 
 Use this page to route to actionable work. Detailed acceptance criteria live with each task; GitHub issues remain authoritative for issue state and discussion.
 

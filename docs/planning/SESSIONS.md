@@ -1739,3 +1739,36 @@ protection as `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`. Post-merge CodeQL
 coverage/reference tests passed 4/4 after
 syncing the documentation PR branch with current main; PR #108's new exact-head
 checks and independent diff reviews remain pending.
+## 2026-12-18 — OS capability matrix and notification semantics
+
+- Continued on isolated `plan/webos-feature-completion-2026-12` from
+  `bad20c15ef9c249abe7d7e3d031edbe9a1f91547`. Published and indexed the
+  source-backed workflow matrix for desktop, launcher/search, windows,
+  screens, notifications, Store, Files/backup, capture, Calculator, Browser,
+  permissions and offline PWA behavior. It records current test seams and
+  acceptance limitations; it does not claim all features or settings are
+  complete.
+- Found a user-facing semantic defect while auditing the notification tray:
+  the status button said “unread,” but the model has no read state. Added a
+  public UI regression test, observed it fail on the old label, and changed
+  the label to “pending.” Focused `app-shell2.test.jsx` passed 42/42.
+- Full `npm run ci` passed 106 files / 1,734 tests, lint and production build.
+  Coverage: 98.79% statements, 94.87% branches, 99.03% functions and 99.86%
+  lines; statement and branch goals remain below 99%. The first docs-reference
+  run found two inaccurate source paths in the new matrix; both were fixed,
+  and the full run passed. `git diff --check` passed.
+- Aegis v0.6.7 scan passed with 1,468 findings and no finding drift. Its
+  generated baseline initially differed only in `bytes_scanned` by one byte;
+  installed it through `packaging/aegis-baseline.sh` and verified a fresh
+  `--check` with 1,468 findings and zero moved fingerprints. No finding was
+  hand-edited or suppressed. Separate Standards and Spec reviews found no
+  actionable issues.
+- These edits are newer than current hosted checks on PR #114, so they have
+  no exact-head Actions receipt yet. PR #114 remains blocked by the existing
+  FireCraft v0.4.5 deployed / v0.4.0 verified-pin mismatch. Local E2E still
+  times out in Chromium screenshot capture before application assertions; no
+  local E2E pass is claimed. No merge, release or deployment occurred.
+- Next: push this reviewed slice, wait for exact-head required checks, then
+  continue OS-202/205 workspace recovery, OS-204 notification browser/accessibility
+  coverage, and OS-405 service-worker lifecycle acceptance. Keep GitForge
+  local validation blocked until authenticated supported access is available.

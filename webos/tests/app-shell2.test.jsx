@@ -99,6 +99,20 @@ describe('network state propagation', () => {
   });
 });
 
+describe('notification status label', () => {
+  it('reports pending notifications without claiming they are unread', () => {
+    const os = mountApp();
+    act(() => { os.setUiMode('mobile'); });
+    const bell = document.querySelector('.sb-bell');
+    expect(bell.getAttribute('aria-label')).toBe('Notifications');
+
+    act(() => {
+      document.dispatchEvent(new CustomEvent('webos:notify', { detail: { title: 'Saved' } }));
+    });
+    expect(bell.getAttribute('aria-label')).toBe('Notifications (1 pending)');
+  });
+});
+
 describe('icon menu variants', () => {
   it('a custom app offers Edit + Remove; Remove drops it', async () => {
     const os = mountApp();
