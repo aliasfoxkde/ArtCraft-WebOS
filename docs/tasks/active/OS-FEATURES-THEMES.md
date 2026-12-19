@@ -105,7 +105,7 @@ Each ledger item below has a dependency, behavior seam and evidence target. Use 
 - [ ] **OS-202 — Complete workspace switching.** Verify create/switch/rename/remove, window membership, indicators and reload restoration; only implement missing behavior.
 - [ ] **OS-203 — Audit system search.** Verify app/file/category/command discovery, keyboard navigation, empty/error states and safe command confirmation.
 - [ ] **OS-204 — Complete notifications and tray.** Test grouping, dismissal, actions, persistence, live announcements and focus; remove any status that does not reflect real capability.
-  - [x] **OS-204.1 — Cover the core notification flow in E2E.** Added `notification-center` notify/open/dismiss/count-clear assertions. The selected local phase passed; the prerequisite `boot-welcome` phase still fails on local screenshot capture. Exact-head hosted CI is required before marking the browser flow fully verified.
+  - [x] **OS-204.1 — Cover the core notification flow in E2E.** Added `notification-center` notify/open/dismiss/count-clear assertions. The selected local phase passed; exact-head hosted CI/E2E `50444678273` also passed this phase. The full sweep remains red only on the FireCraft deployed/pinned version mismatch.
 - [ ] **OS-205 — Add session recovery.** Restore safe window/workspace state after reload/crash without losing local files or silently reviving stale external sessions.
 
 ### Phase 3 — Files and connected apps

@@ -1786,3 +1786,15 @@ checks and independent diff reviews remain pending.
 - Updated the quality gate and OS capability/task records. Exact-head hosted
   CI/E2E for this new phase remains pending. The preceding commit's CodeQL run
   passed; its CI/E2E and dependency-review jobs were still queued when checked.
+
+## 2026-12-18 — Hosted notification E2E receipt
+
+- Refreshed exact-head PR #114 checks after CI completed at 2026-12-19 05:05
+  UTC. Candidate `6b6ae9227747edd4a7cb3c6d69b98e25a5291316` passed CodeQL
+  run `50444678269` and dependency review `50444678286`. CI/E2E run
+  `50444678273` passed 36/38 phases, including `notification-center`; the only
+  failures were `firecraft-launch-ready` and `firecraft-open-with` because
+  live FireCraft is v0.4.5 while the verified WebOS pin is v0.4.0.
+- Updated the matrix and OS-204.1 task receipt. PR #114 remains draft and
+  blocked by the required full CI check. No version pin was changed, and no
+  merge, release or deployment occurred.

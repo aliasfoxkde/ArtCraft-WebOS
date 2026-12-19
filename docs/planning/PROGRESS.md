@@ -10,15 +10,14 @@ ruleset `26216868` is active. Production still serves v3.25.0 assets
 `index-Dngo8Y6x.js` and `index-DFkpqkYJ.css`; the latest release is v3.25.0.
 Wiki HEAD is `a3ef3024ec734fc68036ac48fe3e891b242953de`.
 
-On isolated `plan/webos-feature-completion-2026-12`, current branch head is
-`bad20c15ef9c249abe7d7e3d031edbe9a1f91547`. It removes unsourced App Store
-ratings/counts, replaces rating ordering with editorial featured order, and
-adds an Installed filter with install/uninstall and empty-state coverage.
-Latest hosted CI/E2E `50324867559` passed 35/37 phases, including the Store
-filter; CodeQL `50324867570` and dependency review `50324867431` passed. The
-only CI failures are the FireCraft phases: live v0.4.5 versus verified WebOS
-pin v0.4.0. The hosted screenshot artifact `17238797606` was inspected. PR
-#114 remains draft and blocked; no merge, release or deployment occurred.
+On isolated `plan/webos-feature-completion-2026-12`, the latest runtime/E2E
+candidate is `6b6ae9227747edd4a7cb3c6d69b98e25a5291316`; this documentation
+follow-up records its receipts without changing runtime code. Exact-head hosted CI/E2E
+`50444678273` passed 36/38 phases, including Store install/filter and the new
+`notification-center` notify/open/dismiss/count-clear flow. The only failures
+are the FireCraft checks: live v0.4.5 versus verified WebOS pin v0.4.0. CodeQL
+`50444678269` and dependency review `50444678286` passed. PR #114 remains draft
+and blocked; no merge, release or deployment occurred.
 
 The current working diff adds a source-backed [OS workflow/capability
 matrix](OS-WORKFLOW-CAPABILITY-MATRIX.md), corrects the mobile notification
@@ -32,8 +31,8 @@ Aegis v0.6.7 scan passes at 1,468 findings with no semantic changes; the
 generated baseline and fresh `--check` pass with zero moved fingerprints.
 The selected local `notification-center` phase passed; its required
 `boot-welcome` setup failed on Chromium's `Page.captureScreenshot` timeout.
-Exact-head hosted E2E remains pending. The detailed remaining phase ledger is in
-the [system improvement plan](SYSTEM-IMPROVEMENT-PLAN.md), while this
+The current exact-head hosted run passed the notification phase. The detailed
+remaining phase ledger is in the [system improvement plan](SYSTEM-IMPROVEMENT-PLAN.md), while this
 workstream's acceptance items are in the [OS feature task](../tasks/active/OS-FEATURES-THEMES.md).
 
 GitForge health endpoints 42780–42782 return HTTP 200, but `gitforge auth
