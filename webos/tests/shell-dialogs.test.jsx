@@ -1,5 +1,5 @@
 // Shell dialogs: StartMenu (search + browse + power), Welcome, AddApp,
-// Properties, MobileDrawer, and the AppStore (grid, hero, install, detail).
+// Properties, MobileDrawer, and the AppStore (grid, install, detail).
 import React from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, act, cleanup, fireEvent } from '@testing-library/react';
@@ -13,11 +13,6 @@ import AddApp from '../src/shell/AddApp.jsx';
 import Properties, { Stars } from '../src/shell/Properties.jsx';
 import MobileDrawer from '../src/shell/MobileDrawer.jsx';
 import AppStore from '../src/shell/AppStore.jsx';
-
-/* The hero pick is deterministic: highest rating, name tiebreak. */
-const FEATURED_NAME = [...STORE_APPS]
-  .filter((a) => a.rating != null)
-  .sort((a, b) => (b.rating - a.rating) || a.name.localeCompare(b.name))[0].name;
 
 let cur;
 const Probe = () => {
@@ -301,6 +296,7 @@ describe('Properties', () => {
     const c = mount(<Properties appId="calc" onClose={onClose} />);
     expect(c.container.querySelector('h3').textContent).toBe('Calculator');
     expect(c.container.textContent).toContain('System plugin');
+    expect(c.container.textContent).toContain('Not yet rated');
     expect([...c.container.querySelectorAll('.props-actions .btn')].map((b) => b.textContent))
       .toEqual(['Open', 'Close']);
     fireEvent.click(c.container.querySelector('.props-actions .btn.accent'));
@@ -311,7 +307,7 @@ describe('Properties', () => {
   it('installed store apps show the installed kind with Open/Uninstall', () => {
     // Properties only ever opens for VISIBLE apps (desktop/taskbar/titlebar),
     // and uninstalled store apps are not on the desktop — install first.
-    const storeId = STORE_APPS.find((a) => a.rating != null && !cur.installed.includes(a.id)).id;
+    const storeId = STORE_APPS.find((a) => !cur.installed.includes(a.id)).id;
     // mount first, then install in the SAME tree (a fresh provider reads
     // localStorage, and the install only persists from a mounted tree)
     const c = mount(<Properties appId={storeId} onClose={noop} />);
@@ -338,6 +334,19 @@ describe('Properties', () => {
     fireEvent.click(c.container.querySelector('.props-actions .btn.danger'));
     expect(cur.userApps).toHaveLength(0);
     expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('shows explicit fallbacks for custom links without publisher metadata', () => {
+    const app = {
+      id: 'user-unlabeled', name: 'Unlabeled', url: 'https://unlabeled.example',
+      icon: 'icons/custom.svg', tagline: 'Web app', version: '1.0', accent: '#38bdf8',
+      embed: false, description: 'A user-added link.',
+    };
+    const c = mount(<Properties appId={app.id} onClose={noop} />);
+    act(() => cur.addUserApp(app));
+    expect(c.container.textContent).toContain('Unknown');
+    expect(c.container.textContent).toContain('Category—');
+    expect(c.container.textContent).toContain('Not yet rated');
   });
 
   it('a url app offers Open in new tab from the property sheet', () => {
@@ -414,11 +423,12 @@ describe('MobileDrawer', () => {
 });
 
 describe('AppStore', () => {
-  it('lists all store apps with ratings and the featured hero', () => {
+  it('lists all store apps without unsourced ratings or featured ranking', () => {
     const c = mount(<AppStore />);
     expect(c.container.querySelectorAll('.store-card')).toHaveLength(STORE_APPS.length);
-    expect(c.container.querySelector('.store-hero')).toBeTruthy();
-    expect(c.container.querySelector('.store-hero h3').textContent).toBeTruthy();
+    expect(c.container.querySelector('.store-hero')).toBeNull();
+    expect(c.container.querySelector('.store-banners')).toBeNull();
+    expect(c.container.querySelector('.store-rating')).toBeNull();
     expect(c.container.querySelectorAll('.store-cats .chip').length).toBeGreaterThan(2);
   });
 
@@ -436,28 +446,6 @@ describe('AppStore', () => {
     const c = mount(<AppStore />);
     fireEvent.click(c.container.querySelector('button[title="Globe details"]'));
     expect(c.container.querySelector('.store-detail').textContent).not.toContain('GitHub releases');
-  });
-
-  it('shows a curated banner strip of top-rated runners-up under the hero', () => {
-    const c = mount(<AppStore />);
-    const banners = [...c.container.querySelectorAll('.store-banner')];
-    expect(banners.length).toBe(4);
-    // Every banner is a rated listing, none duplicates the hero, and each
-    // names a real catalog entry.
-    const heroName = c.container.querySelector('.store-hero h3').textContent;
-    const rated = STORE_APPS.filter((a) => a.rating != null)
-      .sort((a, b) => (b.rating - a.rating) || a.name.localeCompare(b.name));
-    banners.forEach((b, i) => {
-      expect(rated[i + 1].name).toBe(b.querySelector('.banner-name').textContent);
-      expect(b.querySelector('.banner-name').textContent).not.toBe(heroName);
-    });
-    // A banner click opens its detail sheet.
-    fireEvent.click(banners[0]);
-    expect(c.container.querySelector('.store-detail')).toBeTruthy();
-    // Back to the grid, then the strip disappears once a category is active.
-    fireEvent.click([...c.container.querySelectorAll('.store-detail button')].find((x) => x.textContent.includes('All apps')));
-    fireEvent.click([...c.container.querySelectorAll('.store-cats .chip')].find((x) => x.textContent !== 'All'));
-    expect(c.container.querySelector('.store-banners')).toBeNull();
   });
 
   it('category chips and search narrow the grid; misses explain themselves', () => {
@@ -525,17 +513,16 @@ describe('AppStore', () => {
     expect(c.container.querySelector('.store-actions .btn.accent').textContent).toBe('Get');
     act(() => cur.setPersona('tui'));
     expect(c.container.querySelector('.store-actions .btn.accent').textContent).toBe('[ install ]');
-    expect(c.container.querySelector('.hero-kicker').textContent).toBe('featured');
   });
 
-  it('the hero button opens the detail page; back returns to the grid', () => {
+  it('app cards open their details; back returns to the grid', () => {
     const c = mount(<AppStore />);
-    fireEvent.click(c.container.querySelector('.hero-icon'));
+    fireEvent.click(c.container.querySelector('.store-icon'));
     const d = c.container.querySelector('.store-detail');
     expect(d).toBeTruthy();
-    expect(d.querySelector('h2').textContent).toBe(FEATURED_NAME);
+    expect(d.querySelector('h2').textContent).toBeTruthy();
     expect(d.querySelector('dl.props-grid')).toBeTruthy();
-    expect(d.textContent).toMatch(/reviews/i);
+    expect(d.textContent).not.toMatch(/reviews/i);
     fireEvent.click(d.querySelector('button.back'));
     expect(c.container.querySelector('.store-grid')).toBeTruthy();
   });

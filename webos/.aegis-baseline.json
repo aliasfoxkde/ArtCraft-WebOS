@@ -9911,7 +9911,7 @@
         "line": 1,
         "column": 0
       },
-      "description": "Comment lines make up 0% of this file's non-blank lines versus a mean of 0% across its 61 .js peers (z = 3.4). Unusually narrated for this codebase; worth a look when the comments explain what the code should do rather than what it does.",
+      "description": "Comment lines make up 0% of this file's non-blank lines versus a mean of 0% across its 62 .js peers (z = 3.1). Unusually narrated for this codebase; worth a look when the comments explain what the code should do rather than what it does.",
       "tags": [],
       "kind": "statistical",
       "fingerprint": "comment-ratio-outlier:src/apps/terminal/paths.js:1:d38d2c67b2a2a68c426bfc4df517055c738178e014bf9c01f3573f1d9048cb9a",
@@ -11622,14 +11622,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 79,
+        "line": 80,
         "column": 123
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:79:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-aaec70bc423de7aee473668f0ce922da6e989bf134d7793abfb96a152dad16de"
+      "fingerprint": "slop-em-dash:src/os/registry.js:80:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-c32085a7740b5084f4ca52a0c12c65b71e65c14659836aebef2427277ce51b18"
     },
     {
       "pattern": "excess-line-length",
@@ -11638,14 +11638,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/registry.js",
-        "line": 85,
+        "line": 86,
         "column": 1
       },
       "description": "Excessively long line detected (>200 characters)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "excess-line-length:src/os/registry.js:85:bdf97ad31abf5b7e0ff1ef5c91e47c169a7b0b53b2131cd2935124a1f1484405",
-      "stable_id": "aegis-785460ff7d75ad8e1fa965e862e13917908ffd4dd08795aebd2fc4d263f3d0d7"
+      "fingerprint": "excess-line-length:src/os/registry.js:86:bdf97ad31abf5b7e0ff1ef5c91e47c169a7b0b53b2131cd2935124a1f1484405",
+      "stable_id": "aegis-886110a124c8d15d8919cfdc0920c0841de32d7b476c35e24af72f86d793ab07"
     },
     {
       "pattern": "slop-em-dash",
@@ -11654,14 +11654,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 85,
+        "line": 86,
         "column": 145
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:85:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-3b3b92fa47e7778eedb2184ae84a91bcc13eee8f114661b1cdf7ce9e754ef0ec"
+      "fingerprint": "slop-em-dash:src/os/registry.js:86:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-50dc100425178f74a981f722ab208788fe82e3ff18884b8e412d09f70d8723d7"
     },
     {
       "pattern": "excess-line-length",
@@ -11670,14 +11670,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/registry.js",
-        "line": 91,
+        "line": 92,
         "column": 1
       },
       "description": "Excessively long line detected (>200 characters)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "excess-line-length:src/os/registry.js:91:5f33fa4de5ba1c206dfbe0ce07265e7a643faca8e93233eb1bc10bfa5e296929",
-      "stable_id": "aegis-691d808e4825202b734819d8a3b9a68ef1d5c921846efe10ef994c16aaf3e6bd"
+      "fingerprint": "excess-line-length:src/os/registry.js:92:5f33fa4de5ba1c206dfbe0ce07265e7a643faca8e93233eb1bc10bfa5e296929",
+      "stable_id": "aegis-96dcb82d858bf050ed1da2b20e73f7f49f75f0f39ea394a77a9e7a5d251f47df"
     },
     {
       "pattern": "chart-accessibility",
@@ -11686,15 +11686,15 @@
       "confidence": "high",
       "location": {
         "file": "src/os/registry.js",
-        "line": 91,
+        "line": 92,
         "column": 42
       },
       "description": "Chart accessibility issue detected - missing ARIA attributes or disabled accessibility features",
       "reference": "https://chartjs.org/docs/latest/general/accessibility.html",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "chart-accessibility:src/os/registry.js:91:b81c5bde4b83f929dcb9bd6e1e8ce632c7d8076a16870da501c3267ad55e6c60",
-      "stable_id": "aegis-934123126a87a9009efde18abd7b005737c7d8cec6f51f985b41fd1bdb6b49fd"
+      "fingerprint": "chart-accessibility:src/os/registry.js:92:57d5a015a500db49218d1b6ed297738b9ff4a88cc0441d77f7e848edcd9ff179",
+      "stable_id": "aegis-47ca60a55bd654821671d5e6d9a673ea5b4897348c705ad0e142e29161192359"
     },
     {
       "pattern": "slop-em-dash",
@@ -11703,30 +11703,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 91,
+        "line": 92,
         "column": 190
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:91:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-7242e11a792e3c4a96e10d5aaf55a0925563ac4fcbfefe33ab0d9d8946bfd7b3"
-    },
-    {
-      "pattern": "excess-line-length",
-      "category": "code-quality",
-      "severity": "low",
-      "confidence": "high",
-      "location": {
-        "file": "src/os/registry.js",
-        "line": 97,
-        "column": 1
-      },
-      "description": "Excessively long line detected (>200 characters)",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "excess-line-length:src/os/registry.js:97:0b0a709754c2f6be298e8ea339054562eeaec244a57276c701033ca778b07a23",
-      "stable_id": "aegis-67e317517ec381f8705e3878c894dba1f5bad0bbcc5f67b9d3d75083e770d553"
+      "fingerprint": "slop-em-dash:src/os/registry.js:92:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-a27328560491180c9f88038854bc12c89db89c50332cab540041bd8929ab284e"
     },
     {
       "pattern": "interpretability-tool",
@@ -11735,14 +11719,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/registry.js",
-        "line": 97,
+        "line": 98,
         "column": 69
       },
       "description": "Interpretability tool reference detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "interpretability-tool:src/os/registry.js:97:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
-      "stable_id": "aegis-4762d4c82ea77c23930e9189e6986910aca4df2b708198dd655fedfcc0081b6e"
+      "fingerprint": "interpretability-tool:src/os/registry.js:98:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
+      "stable_id": "aegis-7666cc37ad699e2b2688c07017974ad9f715f7e5c3f2a648e230d76e416598d6"
     },
     {
       "pattern": "slop-em-dash",
@@ -11751,14 +11735,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 97,
-        "column": 146
+        "line": 99,
+        "column": 10
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:97:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-a837cd8d7d6d81aaf23eb3cedd4795df76c90f5b4fb2ce1680fe2d988158abbc"
+      "fingerprint": "slop-em-dash:src/os/registry.js:99:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-72754abe9bcfdcbf66a99623bc44624f6b7a8761a0b5a84cb81cc7d95f91d3e5"
     },
     {
       "pattern": "slop-em-dash",
@@ -11767,14 +11751,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 107,
+        "line": 109,
         "column": 60
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:107:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-2bf41109e85ea9764814544d2e1c3816668b060b4973c1f58bbf8732177859d2"
+      "fingerprint": "slop-em-dash:src/os/registry.js:109:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-cb7ffe26bebbeb7bdaed9bb611d0e030bb282b5bcd3f2bfaac5c1cc3755e0090"
     },
     {
       "pattern": "slop-em-dash",
@@ -11783,14 +11767,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 110,
+        "line": 112,
         "column": 70
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:110:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-53ca1685e7898ddd95d1687cad6b63907900fa20eb2434c9bd86d0f0df5b3959"
+      "fingerprint": "slop-em-dash:src/os/registry.js:112:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-dafda00fbf4e3e768524e04c6708f0d6fd1f16d9d2848ce4bcdb3445dfc94e70"
     },
     {
       "pattern": "x-frame-options",
@@ -11799,15 +11783,15 @@
       "confidence": "high",
       "location": {
         "file": "src/os/registry.js",
-        "line": 115,
+        "line": 117,
         "column": 29
       },
       "description": "X-Frame-Options header detected",
       "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "x-frame-options:src/os/registry.js:115:8dc7783322ff9aac99d062f379b85ac37538ce182e849dbe869dba227b719d4d",
-      "stable_id": "aegis-ae2198359a18138ab18e50840293e12da7ce259e87204f8fd164059a3efa8a70"
+      "fingerprint": "x-frame-options:src/os/registry.js:117:8dc7783322ff9aac99d062f379b85ac37538ce182e849dbe869dba227b719d4d",
+      "stable_id": "aegis-2d9b3ae915714c793497a56c77dcffab25b5c6df3505518d11dea582a4f644d2"
     },
     {
       "pattern": "slop-em-dash",
@@ -11816,14 +11800,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 116,
+        "line": 118,
         "column": 19
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:116:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-59a9579b7d6110d4155a2cae79af72dbbf6c78c4f79ca886e618d7311502c7df"
+      "fingerprint": "slop-em-dash:src/os/registry.js:118:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-30960964d5309976eca7332c6b999871981246d99ef84bd5f97a584843b41fb2"
     },
     {
       "pattern": "slop-em-dash",
@@ -11832,14 +11816,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 128,
+        "line": 130,
         "column": 85
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:128:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-75abe9c98a71fd380f22b0a8b806e100f9a7f557e061f061dace81186f1906ad"
+      "fingerprint": "slop-em-dash:src/os/registry.js:130:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-813ba016f8e16e1230ca1db80d71c30153c20b32c8256444a32c398d161d433b"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -11848,14 +11832,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 134,
+        "line": 136,
         "column": 122
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/os/registry.js:134:fbe7a43247c3ae64bacf6cc936b1532082faf51869b27a26c198ec4480af9c4b",
-      "stable_id": "aegis-4ddc4d084e0954b7dfd02dbbf2dca7fd4143efec0165bd7126d4c96ee397262e"
+      "fingerprint": "slop-typographic-quote:src/os/registry.js:136:fbe7a43247c3ae64bacf6cc936b1532082faf51869b27a26c198ec4480af9c4b",
+      "stable_id": "aegis-af7974ec5c3899c36093fdfe02f06dbf9b4435fe0e83062f9cd5ceb564d494f8"
     },
     {
       "pattern": "slop-em-dash",
@@ -11864,14 +11848,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 140,
+        "line": 142,
         "column": 85
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:140:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-8b404ee6fed384ef5aad70ba64e7539e4253720250bc7163e9b78250a29f8211"
+      "fingerprint": "slop-em-dash:src/os/registry.js:142:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-e9ba77e80bf07352a7a6305e5c8a1bd6f3ffdfbd9c63cbdf1a34d7c272da9ff3"
     },
     {
       "pattern": "slop-em-dash",
@@ -11880,30 +11864,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 146,
+        "line": 148,
         "column": 72
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:146:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-1f53654f8a90283a7dc129c2192b2586c1fdd36629c54ccf555edbadc3ab1d6d"
-    },
-    {
-      "pattern": "magic-number",
-      "category": "code-quality",
-      "severity": "low",
-      "confidence": "medium",
-      "location": {
-        "file": "src/os/registry.js",
-        "line": 151,
-        "column": 67
-      },
-      "description": "Magic number detected",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "magic-number:src/os/registry.js:151:0af7d7158becc6d02dc41536107090e77195cf90c556cadb37866528cc94e8a9",
-      "stable_id": "aegis-d4be0b68c0a560d07831f871d633849653b405580c9c670a05d7720f27133d29"
+      "fingerprint": "slop-em-dash:src/os/registry.js:148:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-ed721089fb209787e995499952ccd6640da7855c964ce8d0bedbddc742a4196f"
     },
     {
       "pattern": "slop-em-dash",
@@ -11912,14 +11880,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 152,
+        "line": 154,
         "column": 103
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:152:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-d585fb7a9c8b9607a60584719c126dde84b77b71c9794f1e9d927d42de89da4b"
+      "fingerprint": "slop-em-dash:src/os/registry.js:154:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-1b6568c0fcf8e2bb7fb856e3e474144061d594b83ac294c54d38b59c4fc5e34f"
     },
     {
       "pattern": "excess-line-length",
@@ -11928,14 +11896,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/registry.js",
-        "line": 159,
+        "line": 162,
         "column": 1
       },
       "description": "Excessively long line detected (>200 characters)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "excess-line-length:src/os/registry.js:159:31948dba06d5621f67db582d2ad128812f6a9af664831ecfc255063697224936",
-      "stable_id": "aegis-045429ae863babff2c5fe2f5bac3629f46d82b40ab900e378fc5e6e03dfa60e1"
+      "fingerprint": "excess-line-length:src/os/registry.js:162:31948dba06d5621f67db582d2ad128812f6a9af664831ecfc255063697224936",
+      "stable_id": "aegis-3207fa4f9bbf0888a1072f091b94f8125e1fb726ac1aa18c3a49d472f18e646c"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -11944,14 +11912,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 159,
+        "line": 162,
         "column": 146
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/os/registry.js:159:fbe7a43247c3ae64bacf6cc936b1532082faf51869b27a26c198ec4480af9c4b",
-      "stable_id": "aegis-830e3f0f29a23debe93207c1bda5654e9d3f99794454ed7341198c74de634c24"
+      "fingerprint": "slop-typographic-quote:src/os/registry.js:162:fbe7a43247c3ae64bacf6cc936b1532082faf51869b27a26c198ec4480af9c4b",
+      "stable_id": "aegis-9f89c13c3747c779b688ad32939aa8834176794eb11596c42121303535a50606"
     },
     {
       "pattern": "interpretability-tool",
@@ -11960,14 +11928,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/registry.js",
-        "line": 195,
+        "line": 198,
         "column": 57
       },
       "description": "Interpretability tool reference detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "interpretability-tool:src/os/registry.js:195:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
-      "stable_id": "aegis-4b888f1e07ebaaf347fe2fa6d0c9c08275125ae2bbbe2c6174fea59c3af05f9c"
+      "fingerprint": "interpretability-tool:src/os/registry.js:198:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
+      "stable_id": "aegis-8da7cad34739f66d5b6b51683b91973520dd62335dfb5bf26b38aa9a6336896e"
     },
     {
       "pattern": "slop-em-dash",
@@ -11976,14 +11944,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 201,
+        "line": 204,
         "column": 110
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:201:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-4c989be0e435347e9147d9a15f4b8006ceb60dea0c688a5c34d5becff338004e"
+      "fingerprint": "slop-em-dash:src/os/registry.js:204:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-7a3883d9210bd0e782f0b13a93bbd11d0f07f38864c10c1cee601457a2f67405"
     },
     {
       "pattern": "slop-em-dash",
@@ -11992,14 +11960,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 207,
+        "line": 210,
         "column": 100
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:207:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-1d9300d8a8f977e9ddeb74e83311ee93a497629aaec101042ae8deaf5c3ab6c2"
+      "fingerprint": "slop-em-dash:src/os/registry.js:210:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-bf7b700a96910815717ad21e06141516c4c8cc305d9a50471525b503e730d9fc"
     },
     {
       "pattern": "slop-em-dash",
@@ -12008,14 +11976,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 213,
+        "line": 216,
         "column": 95
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:213:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-11e64a7033c2e33181a2aa218a711096c0c83d646320d3b214cb451bca017f73"
+      "fingerprint": "slop-em-dash:src/os/registry.js:216:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-315f646733ea1e73b91958e4d37d75331bebc82ba054f6ff0cd54ecd3c781c2a"
     },
     {
       "pattern": "slop-em-dash",
@@ -12024,14 +11992,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 225,
+        "line": 228,
         "column": 45
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:225:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-5f47be2503ab6a8a5b63321d36e502aad1e9a3cda46c597364c40db67462e0d6"
+      "fingerprint": "slop-em-dash:src/os/registry.js:228:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-475f89fd10cf5c79cf361d1cecb9c36cf741ab29049d81fd2009f98d42a02b22"
     },
     {
       "pattern": "x-frame-options",
@@ -12040,15 +12008,15 @@
       "confidence": "high",
       "location": {
         "file": "src/os/registry.js",
-        "line": 235,
+        "line": 238,
         "column": 13
       },
       "description": "X-Frame-Options header detected",
       "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "x-frame-options:src/os/registry.js:235:8dc7783322ff9aac99d062f379b85ac37538ce182e849dbe869dba227b719d4d",
-      "stable_id": "aegis-408f61b8d164d5cd4d1f67ce1de878381ea7eeae9ad64ec7831eb9f2f86ab70b"
+      "fingerprint": "x-frame-options:src/os/registry.js:238:8dc7783322ff9aac99d062f379b85ac37538ce182e849dbe869dba227b719d4d",
+      "stable_id": "aegis-86be28fb80deb137e12e81c89e412d93debac77f606085be5d4a66956e012bf2"
     },
     {
       "pattern": "slop-em-dash",
@@ -12057,14 +12025,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 249,
+        "line": 252,
         "column": 82
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:249:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-a878761f99aa9192de78cc00d20e50821bfe91ddb68971d7349f06c37faf684c"
+      "fingerprint": "slop-em-dash:src/os/registry.js:252:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-6d7dbd5865bd1fa5d2afbf1ef2c4d9e558363a20549f1f9418be0c8b3b81c533"
     },
     {
       "pattern": "slop-em-dash",
@@ -12073,14 +12041,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 261,
+        "line": 264,
         "column": 66
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:261:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-9e6646c88fb6c7ffae679b2fed23522b1ea10cb7b01d17077949b789fefac9a8"
+      "fingerprint": "slop-em-dash:src/os/registry.js:264:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-9ddf5a67d65aa6b36b896829905f59ddafdb6f43078ef75d8963b6adc432e900"
     },
     {
       "pattern": "interpretability-tool",
@@ -12089,14 +12057,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/registry.js",
-        "line": 273,
+        "line": 276,
         "column": 65
       },
       "description": "Interpretability tool reference detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "interpretability-tool:src/os/registry.js:273:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
-      "stable_id": "aegis-aa81d88ed8c6d0c5e36fdb3f7300a86f37caf15a66742a490801554c7f145d3b"
+      "fingerprint": "interpretability-tool:src/os/registry.js:276:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
+      "stable_id": "aegis-e7f6ffc2669ad4c9d8f5ac31bca3b4ed5ade9ed6616bca1a5a9ef350ac1c167c"
     },
     {
       "pattern": "slop-em-dash",
@@ -12105,14 +12073,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 279,
+        "line": 282,
         "column": 105
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:279:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-79acb9600b899eccdf999a294bfe4a1760d2c7dd41058a96173d9407df92c818"
+      "fingerprint": "slop-em-dash:src/os/registry.js:282:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-b8e8cc5fb67e1fe3600be720383ced6f03846c8e606e7d1ebfc36b3f21011539"
     },
     {
       "pattern": "slop-em-dash",
@@ -12121,14 +12089,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 285,
+        "line": 288,
         "column": 96
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:285:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-19f13c0ffae7c9d56bfabeb3b7b896207b445708b7b3d15548684ecbee56cdc8"
+      "fingerprint": "slop-em-dash:src/os/registry.js:288:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-db0d8fa8b31b533bd343cb3a099c1b66b6b5ca29f03c8e5c79d6927942f3047b"
     },
     {
       "pattern": "slop-em-dash",
@@ -12137,14 +12105,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 300,
+        "line": 303,
         "column": 81
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:300:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-c1c9c7995c0668253b514c325cbb814e6af7d85bdb6af79a0fcc708659dbfd88"
+      "fingerprint": "slop-em-dash:src/os/registry.js:303:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-ed08af21727cb9dab10d158eeeeffa293affff0b6b0421daaf1667edf02f47f8"
     },
     {
       "pattern": "interpretability-tool",
@@ -12153,14 +12121,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/registry.js",
-        "line": 300,
+        "line": 303,
         "column": 115
       },
       "description": "Interpretability tool reference detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "interpretability-tool:src/os/registry.js:300:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
-      "stable_id": "aegis-956ca5f2d4555678d7949b2fc7cc81da59717f4510fce9a2fc8de730b24551d8"
+      "fingerprint": "interpretability-tool:src/os/registry.js:303:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
+      "stable_id": "aegis-52643c1ce263e58c5f7eab5087809b2517ded718bcc1385b5fbc6f893b94fef7"
     },
     {
       "pattern": "slop-em-dash",
@@ -12169,14 +12137,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 306,
+        "line": 309,
         "column": 63
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:306:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-beaf1914a1f30d5c8e6551068934ef6581ec97982a491307c4414e55f3c0c3bf"
+      "fingerprint": "slop-em-dash:src/os/registry.js:309:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-159746394c7aad7222fd6a4727672f01bfb58d383bf322f50a8f1fc9d23860ee"
     },
     {
       "pattern": "slop-em-dash",
@@ -12185,14 +12153,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 312,
+        "line": 315,
         "column": 79
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:312:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-a70601b71a66ded0f2b9b363b260df199757fc07a64236a1f76bea7a6b0228fc"
+      "fingerprint": "slop-em-dash:src/os/registry.js:315:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-4c5a5656106112df3a616b3f476902a15bf5c9a2c492541dfb92bc085a2feba5"
     },
     {
       "pattern": "x-frame-options",
@@ -12201,15 +12169,15 @@
       "confidence": "high",
       "location": {
         "file": "src/os/registry.js",
-        "line": 315,
+        "line": 318,
         "column": 10
       },
       "description": "X-Frame-Options header detected",
       "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "x-frame-options:src/os/registry.js:315:8dc7783322ff9aac99d062f379b85ac37538ce182e849dbe869dba227b719d4d",
-      "stable_id": "aegis-bb918ce376420e6d18f8e2a3253aa1dbca6a57134da8b9803f4d8fcbffbca1da"
+      "fingerprint": "x-frame-options:src/os/registry.js:318:8dc7783322ff9aac99d062f379b85ac37538ce182e849dbe869dba227b719d4d",
+      "stable_id": "aegis-fe0078b7ca95349100c117258adb2ffdead1b5c70ad27a2723ac46dbc8842162"
     },
     {
       "pattern": "slop-em-dash",
@@ -12218,14 +12186,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 318,
+        "line": 321,
         "column": 69
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:318:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-267930b8bdc2fc5681b7fca505c3a7b13c4a020b61aac52eacc2f34e16f4bf5a"
+      "fingerprint": "slop-em-dash:src/os/registry.js:321:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-57f0da30d8787923fd79307f1a7f88c89beca9aa55670e4330c7b99bab12c5fa"
     },
     {
       "pattern": "excess-line-length",
@@ -12234,14 +12202,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/registry.js",
-        "line": 324,
+        "line": 327,
         "column": 1
       },
       "description": "Excessively long line detected (>200 characters)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "excess-line-length:src/os/registry.js:324:6e25d63c7fb211e09476182d40586bc1164341dddd38fc4268776c638aac2790",
-      "stable_id": "aegis-a7dcd6e1b7f83c64f59eab6870e0e78d7b7b229859c51f1db8a8d3191832503b"
+      "fingerprint": "excess-line-length:src/os/registry.js:327:6e25d63c7fb211e09476182d40586bc1164341dddd38fc4268776c638aac2790",
+      "stable_id": "aegis-9fe9eac7bb10ec98cca57961c1c170e0c348baa64263d03643de7efe26955a94"
     },
     {
       "pattern": "interpretability-tool",
@@ -12250,14 +12218,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/registry.js",
-        "line": 324,
+        "line": 327,
         "column": 45
       },
       "description": "Interpretability tool reference detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "interpretability-tool:src/os/registry.js:324:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
-      "stable_id": "aegis-60368c9099df1fe0359c7c6311b290ff8ec6d529bb3dadf6b8b9d9eb4342ddc1"
+      "fingerprint": "interpretability-tool:src/os/registry.js:327:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
+      "stable_id": "aegis-daf508992040648b87d9d2fbef5d07e366adde84c991a2b74b6d5a5869b03d05"
     },
     {
       "pattern": "slop-em-dash",
@@ -12266,14 +12234,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 324,
+        "line": 327,
         "column": 173
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:324:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-326c01397fd10661be4b784ed13d074635d602fa6f8b7b44d0ddcb82cafa21b2"
+      "fingerprint": "slop-em-dash:src/os/registry.js:327:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-b8a8511bf3d8a7d767d0a1160c8277cff25774e638879c8a3ca7945a8505dd9b"
     },
     {
       "pattern": "slop-em-dash",
@@ -12282,14 +12250,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 336,
+        "line": 339,
         "column": 124
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:336:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-d6679b8009f4bf765cf529efb591c106e7e48d0c35a2e12a689c6d061b79e0b5"
+      "fingerprint": "slop-em-dash:src/os/registry.js:339:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-778dd0a6a43057818b7ea32facb9b1df75b1e2fea470d474a21c796ded5e4ef9"
     },
     {
       "pattern": "slop-em-dash",
@@ -12298,14 +12266,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 354,
+        "line": 357,
         "column": 103
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:354:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-d2c04637047840743fad1a0e2b01902bb291af23339e2508c835b108a8d73f7d"
+      "fingerprint": "slop-em-dash:src/os/registry.js:357:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-a9c5d1e054cd41bc3f176d8621ffcfaa24493255d7a5eef370f13f739cc9e085"
     },
     {
       "pattern": "slop-em-dash",
@@ -12314,14 +12282,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 366,
+        "line": 369,
         "column": 146
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:366:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-7a9dc65e6c21b0478d31fbc4d3589185e7f0313e7e3e5563c2d11ec4aff723b6"
+      "fingerprint": "slop-em-dash:src/os/registry.js:369:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-f6499d707237a579c4e7758a49bda87dbe88ee01999b87cc842f47cd98134d53"
     },
     {
       "pattern": "excess-line-length",
@@ -12330,14 +12298,14 @@
       "confidence": "high",
       "location": {
         "file": "src/os/registry.js",
-        "line": 372,
+        "line": 375,
         "column": 1
       },
       "description": "Excessively long line detected (>200 characters)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "excess-line-length:src/os/registry.js:372:d2286fe43c735981da7132d47767eede56f8a2b1b9960427bb508b20df3ae64e",
-      "stable_id": "aegis-a2046b2202095636f9918d0d65ba1cc87b81ee5b271b008947889e6be22fcea7"
+      "fingerprint": "excess-line-length:src/os/registry.js:375:d2286fe43c735981da7132d47767eede56f8a2b1b9960427bb508b20df3ae64e",
+      "stable_id": "aegis-973cb472f2692f4abb5d626e1c9140d1863d282c4b60f50e05f57d1d29b30970"
     },
     {
       "pattern": "slop-em-dash",
@@ -12346,14 +12314,14 @@
       "confidence": "low",
       "location": {
         "file": "src/os/registry.js",
-        "line": 401,
+        "line": 413,
         "column": 29
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/os/registry.js:401:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-b0e3bbc345339179c7786c98eb2f2b54f89cda9d686a87c006d344e5aa9600b2"
+      "fingerprint": "slop-em-dash:src/os/registry.js:413:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-54af028b4757485a2838e1c626c02db0651c1532b4d101010b6d5bed601fc3ee"
     },
     {
       "pattern": "slop-em-dash",
@@ -14926,80 +14894,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 8,
-        "column": 25
-      },
-      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/AppStore.jsx:8:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-b0b8e01c1a76330e7031a9641c8fb697d2b009636cdeb971714f559d3376c065"
-    },
-    {
-      "pattern": "loose-equality",
-      "category": "code-quality",
-      "severity": "low",
-      "confidence": "high",
-      "location": {
-        "file": "src/shell/AppStore.jsx",
-        "line": 22,
-        "column": 34
-      },
-      "description": "Loose equality comparison ('=='); prefer strict equality ('===')",
-      "reference": "https://eslint.org/docs/latest/rules/eqeqeq",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "loose-equality:src/shell/AppStore.jsx:22:eab677ab822d5e4c02c5ba6d35bf22f417da4c0256042fb7bb3ac1c682bd5bef",
-      "stable_id": "aegis-26d6869f0371cfc4c7877be05f1fe0eddca40a6e45b3717b1dca91250529c0f2"
-    },
-    {
-      "pattern": "finance-tofixed-currency",
-      "category": "finance",
-      "severity": "medium",
-      "confidence": "high",
-      "location": {
-        "file": "src/shell/AppStore.jsx",
-        "line": 22,
-        "column": 63
-      },
-      "description": "toFixed used for currency rounding; binary rounding still applies beneath the formatting",
-      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "finance-tofixed-currency:src/shell/AppStore.jsx:22:afb190aa3c1e064746abc1fbddb111141da758f4be3acc72ca2ee4924222afaa",
-      "stable_id": "aegis-82ab5dcebf221b47a684cef9b5e206e9f7459b5e8ff5d35af2e41bc9b3661902"
-    },
-    {
-      "pattern": "slop-em-dash",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/shell/AppStore.jsx",
-        "line": 24,
+        "line": 9,
         "column": 58
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/AppStore.jsx:24:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-73684866acc94819e2a3936f2691632fcf4e868fd74506b15d6f0fb3d6afcd7e"
-    },
-    {
-      "pattern": "slop-typographic-quote",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/shell/AppStore.jsx",
-        "line": 35,
-        "column": 82
-      },
-      "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/AppStore.jsx:35:fbe7a43247c3ae64bacf6cc936b1532082faf51869b27a26c198ec4480af9c4b",
-      "stable_id": "aegis-8ada0a64e2a4c4c6317ce5dab4be9a14c9675951a4f7600eac3d1391f6e2a5b2"
+      "fingerprint": "slop-em-dash:src/shell/AppStore.jsx:9:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-5aeeb309a4fc2947eff2c31334e68e2a4fda4436baf0ccfdec307b0f3524d333"
     },
     {
       "pattern": "unsized-image",
@@ -15008,14 +14910,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 71,
+        "line": 56,
         "column": 9
       },
       "description": "Image without explicit dimensions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "unsized-image:src/shell/AppStore.jsx:71:0d3f2c40e9ddebdcf11539380aeba66e28bf3dd4ac8560f430736f604fce37af",
-      "stable_id": "aegis-b5780f15714cce1f9123a5d423ec8fe63db36900ba2cf04d38e8c8cff42f670a"
+      "fingerprint": "unsized-image:src/shell/AppStore.jsx:56:0d3f2c40e9ddebdcf11539380aeba66e28bf3dd4ac8560f430736f604fce37af",
+      "stable_id": "aegis-29d8fb224fe6801b9908ba23c3393bafa04ccf5562e0c9578bdb81f3c250d488"
     },
     {
       "pattern": "target-blank-unlabeled",
@@ -15024,15 +14926,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 92,
+        "line": 73,
         "column": 28
       },
       "description": "Link opens in a new window without an accessible warning",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "target-blank-unlabeled:src/shell/AppStore.jsx:92:b1aa69842fae2b0f5367f6e7a3185573d35d2be69a8515cb0865bd1c154c9b0f",
-      "stable_id": "aegis-5c0c013e720d8d4a555c780f3ba22e9ab6db747c136bd431f6a80e259540c042"
+      "fingerprint": "target-blank-unlabeled:src/shell/AppStore.jsx:73:b1aa69842fae2b0f5367f6e7a3185573d35d2be69a8515cb0865bd1c154c9b0f",
+      "stable_id": "aegis-cd74e98b0851ce591b9ea1bef0f393862b064e9f201fe57ce53f01ab9ddc89b1"
     },
     {
       "pattern": "excess-line-length",
@@ -15041,14 +14943,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 93,
+        "line": 74,
         "column": 1
       },
       "description": "Excessively long line detected (>200 characters)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "excess-line-length:src/shell/AppStore.jsx:93:df4f67fae1f47b4bc4215ad1e43b2898a0b42c0f53bba2cf54f00b6baebdbc24",
-      "stable_id": "aegis-148deb2092c521939511c2778606c528c30b30b32e4efaace9e6e7daa2252ad5"
+      "fingerprint": "excess-line-length:src/shell/AppStore.jsx:74:df4f67fae1f47b4bc4215ad1e43b2898a0b42c0f53bba2cf54f00b6baebdbc24",
+      "stable_id": "aegis-c537341a820770873fd5ec889d339d534ade870e321d7b44e83cc5a77e7c0171"
     },
     {
       "pattern": "target-blank-unlabeled",
@@ -15057,15 +14959,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 93,
+        "line": 74,
         "column": 52
       },
       "description": "Link opens in a new window without an accessible warning",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "target-blank-unlabeled:src/shell/AppStore.jsx:93:867bd3ffaef826065c5f64c8a390c6ab39e9c6b4055fbe2ae680eedeb760df35",
-      "stable_id": "aegis-bebb042ecf05ffc8530d4186080b27a6c15163dc777050eb7508113fd9ccaf75"
+      "fingerprint": "target-blank-unlabeled:src/shell/AppStore.jsx:74:867bd3ffaef826065c5f64c8a390c6ab39e9c6b4055fbe2ae680eedeb760df35",
+      "stable_id": "aegis-4564f50b53b637f98b8face64e7542549ad343154b34d096fdbec06ceb8ca1e3"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -15074,14 +14976,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 94,
+        "line": 75,
         "column": 60
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/AppStore.jsx:94:fbe7a43247c3ae64bacf6cc936b1532082faf51869b27a26c198ec4480af9c4b",
-      "stable_id": "aegis-ebbd968ff227ae50e03bf90dad697e02c11d3a48f7695d12122fae6221b1e208"
+      "fingerprint": "slop-typographic-quote:src/shell/AppStore.jsx:75:fbe7a43247c3ae64bacf6cc936b1532082faf51869b27a26c198ec4480af9c4b",
+      "stable_id": "aegis-cecf6181034c0a05410772d7ac766b58d45f740a967da35947b18798e61e3c0b"
     },
     {
       "pattern": "missing-form-label",
@@ -15090,15 +14992,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 123,
+        "line": 101,
         "column": 9
       },
       "description": "Form input missing an associated label",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-form-label:src/shell/AppStore.jsx:123:bf99e8e3c2ea1aeb19c1ee093b9132a57d2798ebdb8bc2e93bd4779945451611",
-      "stable_id": "aegis-0ce96615078058cd66ce99b9734899ab18f4c19d65b688c6bc4e6a14ba758c1e"
+      "fingerprint": "missing-form-label:src/shell/AppStore.jsx:101:bf99e8e3c2ea1aeb19c1ee093b9132a57d2798ebdb8bc2e93bd4779945451611",
+      "stable_id": "aegis-a1ab1ba49f0d32af495f5517aad58dc5182cd8bd43273d943b9b0f9db94a3b9a"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -15107,14 +15009,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 126,
+        "line": 104,
         "column": 40
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/shell/AppStore.jsx:126:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-75990e4d61eb9c8cc48893371c835ddcb49708c378d6f107c68c75b63791ccba"
+      "fingerprint": "slop-ellipsis-character:src/shell/AppStore.jsx:104:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-9be20db1abd93afbcb7cd5a9d04b26a75ac6220f19b2ca1a90f51dc019a4db57"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -15123,30 +15025,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 132,
+        "line": 110,
         "column": 16
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/AppStore.jsx:132:4a63226eaf714d1bd23c608b9356ada5ea0ef6e65c567107dcac58a70f230bda",
-      "stable_id": "aegis-94c4eb5a499c05962db536d52aa2513dcb56e11a1a021cd6d3d9576792db422e"
-    },
-    {
-      "pattern": "unsized-image",
-      "category": "performance",
-      "severity": "low",
-      "confidence": "high",
-      "location": {
-        "file": "src/shell/AppStore.jsx",
-        "line": 140,
-        "column": 13
-      },
-      "description": "Image without explicit dimensions",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "unsized-image:src/shell/AppStore.jsx:140:cc24bc688562d0ce93258c15eedc2a0622f570c817d5133b13da773706c09c35",
-      "stable_id": "aegis-5f669184d239933c8e5899bc06407453df59cbc07b9183c2bd0d7b9fcf19b358"
+      "fingerprint": "react-missing-key-prop:src/shell/AppStore.jsx:110:4a63226eaf714d1bd23c608b9356ada5ea0ef6e65c567107dcac58a70f230bda",
+      "stable_id": "aegis-615dcfa512fd48c8e4852302812892b419feb6b579720e8e70a6c465945aff39"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -15155,46 +15041,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 158,
-        "column": 19
-      },
-      "description": "React map without key prop detected.",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/AppStore.jsx:158:84ff2add5d7faf2568452f75e309037a80e16421d84827542a4e5807973eb91e",
-      "stable_id": "aegis-303ab2507e8d4da395cd4e0d77d1272ff9d123c4e1895cf2dd2e14f494aaedc6"
-    },
-    {
-      "pattern": "unsized-image",
-      "category": "performance",
-      "severity": "low",
-      "confidence": "high",
-      "location": {
-        "file": "src/shell/AppStore.jsx",
-        "line": 166,
-        "column": 15
-      },
-      "description": "Image without explicit dimensions",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "unsized-image:src/shell/AppStore.jsx:166:0d3f2c40e9ddebdcf11539380aeba66e28bf3dd4ac8560f430736f604fce37af",
-      "stable_id": "aegis-91f46aeece9a5e44d9450a26cfd27e798ac7880140b25f6b0d587fd5000ec12a"
-    },
-    {
-      "pattern": "react-missing-key-prop",
-      "category": "frameworks",
-      "severity": "low",
-      "confidence": "high",
-      "location": {
-        "file": "src/shell/AppStore.jsx",
-        "line": 174,
+        "line": 116,
         "column": 14
       },
       "description": "React map without key prop detected.",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "react-missing-key-prop:src/shell/AppStore.jsx:174:84ff2add5d7faf2568452f75e309037a80e16421d84827542a4e5807973eb91e",
-      "stable_id": "aegis-bc3c3cc7a2d9664803e9751a29b889f76e4bb0ddb3b0ee08cc819099c94e21c4"
+      "fingerprint": "react-missing-key-prop:src/shell/AppStore.jsx:116:84ff2add5d7faf2568452f75e309037a80e16421d84827542a4e5807973eb91e",
+      "stable_id": "aegis-d9418baf2e8473fa08947deec8922e2ed835f0a9eebee62ebe46cb6c38acd182"
     },
     {
       "pattern": "unsized-image",
@@ -15203,14 +15057,14 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 177,
+        "line": 119,
         "column": 15
       },
       "description": "Image without explicit dimensions",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "unsized-image:src/shell/AppStore.jsx:177:0d3f2c40e9ddebdcf11539380aeba66e28bf3dd4ac8560f430736f604fce37af",
-      "stable_id": "aegis-63a0d3367645d525d230685d60e79aff07e96e770ef7fb595facf3d723e912b0"
+      "fingerprint": "unsized-image:src/shell/AppStore.jsx:119:0d3f2c40e9ddebdcf11539380aeba66e28bf3dd4ac8560f430736f604fce37af",
+      "stable_id": "aegis-0d23bb2601aaa33d07fc3af4218f0d14d96100586a9799de542462e39db26990"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -15219,14 +15073,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 194,
+        "line": 133,
         "column": 59
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/AppStore.jsx:194:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
-      "stable_id": "aegis-8ad003b4dfc79688ffc6026d315cee044a8e697f251abdc10053aa33f9590117"
+      "fingerprint": "slop-typographic-quote:src/shell/AppStore.jsx:133:45ca84540972d0c19cd6d5eac039033507694fc50152fa1cb83938155fae9903",
+      "stable_id": "aegis-9a5165a9166b630bb2cd84fb9d4a02ed1980b68eac50e136d9eaef8c067962bb"
     },
     {
       "pattern": "slop-typographic-quote",
@@ -15235,14 +15089,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 194,
+        "line": 133,
         "column": 65
       },
       "description": "Curly single/double quote in a plain-text source file — pasted prose (word processor or LLM), since keyboards and editors emit ASCII quotes",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-typographic-quote:src/shell/AppStore.jsx:194:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
-      "stable_id": "aegis-ccea030f30ebe479c599b9913d94817a2d0913db230b364ec67af47530b62c5e"
+      "fingerprint": "slop-typographic-quote:src/shell/AppStore.jsx:133:4b6b1bf3818d4e6c9c4358f2232f37dda97af9f651937ebc08864b2739fe29d9",
+      "stable_id": "aegis-cafea3e18cd5bdb81c3f5e0f2da4cbff35917a16843beaaed5317b1715cabde5"
     },
     {
       "pattern": "slop-em-dash",
@@ -15251,14 +15105,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/AppStore.jsx",
-        "line": 196,
+        "line": 135,
         "column": 132
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/AppStore.jsx:196:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-73d2e1387643f8e16005b0fc4b02b5cb6c3eaf8c67a8c6a3feb54103b9988929"
+      "fingerprint": "slop-em-dash:src/shell/AppStore.jsx:135:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-7479b8a356c157c638a17b7b17cd68cb3271978f35e35743bbd07c96ed3fe208"
     },
     {
       "pattern": "react-optimization",
@@ -15961,14 +15815,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 31,
+        "line": 32,
         "column": 6
       },
       "description": "Magic number detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "magic-number:src/shell/EmbedFrame.jsx:31:15197cf7214b58e67cae565e573ffd9aa44bcb81f8ee5d7185dfe8da0a16ef43",
-      "stable_id": "aegis-25f3cc0cf3049773a110d83bc011574f60d0685ccdf5f91182d7a3c2160039e8"
+      "fingerprint": "magic-number:src/shell/EmbedFrame.jsx:32:15197cf7214b58e67cae565e573ffd9aa44bcb81f8ee5d7185dfe8da0a16ef43",
+      "stable_id": "aegis-b79d4b33862a02428aff4c719668614c66c9db43cb2319d5c92ac12d4c88500f"
     },
     {
       "pattern": "x-frame-options",
@@ -15977,15 +15831,15 @@
       "confidence": "high",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 46,
+        "line": 47,
         "column": 23
       },
       "description": "X-Frame-Options header detected",
       "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "x-frame-options:src/shell/EmbedFrame.jsx:46:8dc7783322ff9aac99d062f379b85ac37538ce182e849dbe869dba227b719d4d",
-      "stable_id": "aegis-d06cc2ae9ee6f8c2d74d4806190160722610494f1680ab51ad8632b5f3778cd8"
+      "fingerprint": "x-frame-options:src/shell/EmbedFrame.jsx:47:8dc7783322ff9aac99d062f379b85ac37538ce182e849dbe869dba227b719d4d",
+      "stable_id": "aegis-2e3cdc0c898de66c48a346a8099af9836c8a1824ad3ae4778cdd6fe57953a8bb"
     },
     {
       "pattern": "slop-em-dash",
@@ -15994,14 +15848,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 53,
+        "line": 54,
         "column": 42
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/EmbedFrame.jsx:53:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-2bad475a832b4ee546b0237422ae5e2fe0a08ea2f05ff242f8279302eecf5160"
+      "fingerprint": "slop-em-dash:src/shell/EmbedFrame.jsx:54:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-39ec6c2a84e620440d8df1a3875322aabde79d7240469802dddbc0d197380a3b"
     },
     {
       "pattern": "generic-variable-names",
@@ -16010,14 +15864,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 134,
+        "line": 138,
         "column": 13
       },
       "description": "Generic variable names detected (common in AI code)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "generic-variable-names:src/shell/EmbedFrame.jsx:134:55000df3ebbcd80ff8358ca1710b81c1ba35a9188c697175f2f466720eae66be",
-      "stable_id": "aegis-62001a781f8bd2b91b1a76cee68b8538d686beb1562a7bc7e34b21e8df4e5258"
+      "fingerprint": "generic-variable-names:src/shell/EmbedFrame.jsx:138:55000df3ebbcd80ff8358ca1710b81c1ba35a9188c697175f2f466720eae66be",
+      "stable_id": "aegis-6850197b531da32aaa50a3ab45142c6ae0669255962e060d76a269a19e36ac93"
     },
     {
       "pattern": "slop-em-dash",
@@ -16026,14 +15880,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 144,
+        "line": 148,
         "column": 34
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/EmbedFrame.jsx:144:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-5ed7a28753b2a53bb36279681e955d4ca5810254447f43df7511faad9b6eb604"
+      "fingerprint": "slop-em-dash:src/shell/EmbedFrame.jsx:148:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-03ad5402923eaa7561ddea682f79e0ff464e043133071121a40ab500fad6fd42"
     },
     {
       "pattern": "event-listener-leak",
@@ -16042,14 +15896,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/shell/EmbedFrame.jsx",
-        "line": 159,
+        "line": 163,
         "column": 12
       },
       "description": "Event listener added without removeEventListener",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "event-listener-leak:src/shell/EmbedFrame.jsx:159:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
-      "stable_id": "aegis-043d6cbb52e9ced633192ed1759d3bf8873f2453160569cc6d1ad6f158100edd"
+      "fingerprint": "event-listener-leak:src/shell/EmbedFrame.jsx:163:8a631c98e7096ed066da28933b1ef26084c9bcf62c83dbbfe9c65c7e829cad87",
+      "stable_id": "aegis-eddac58bc9735b02ae02cd903c91478438a8cfdc5a14deedf1329ab16d11ac13"
     },
     {
       "pattern": "slop-em-dash",
@@ -17002,55 +16856,21 @@
       "stable_id": "aegis-3e30cd19ab9cd0f418c1246e7ba6ccffd8095407eefc1901e928e59d9bd8938a"
     },
     {
-      "pattern": "loose-equality",
-      "category": "code-quality",
-      "severity": "low",
-      "confidence": "high",
-      "location": {
-        "file": "src/shell/Properties.jsx",
-        "line": 77,
-        "column": 47
-      },
-      "description": "Loose equality comparison ('=='); prefer strict equality ('===')",
-      "reference": "https://eslint.org/docs/latest/rules/eqeqeq",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "loose-equality:src/shell/Properties.jsx:77:eab677ab822d5e4c02c5ba6d35bf22f417da4c0256042fb7bb3ac1c682bd5bef",
-      "stable_id": "aegis-7ac8ad67e19d7d33abb94ccb845ce121375527e48b5342d0acfac25ce350c964"
-    },
-    {
-      "pattern": "finance-tofixed-currency",
-      "category": "finance",
-      "severity": "medium",
-      "confidence": "high",
-      "location": {
-        "file": "src/shell/Properties.jsx",
-        "line": 77,
-        "column": 76
-      },
-      "description": "toFixed used for currency rounding; binary rounding still applies beneath the formatting",
-      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "finance-tofixed-currency:src/shell/Properties.jsx:77:afb190aa3c1e064746abc1fbddb111141da758f4be3acc72ca2ee4924222afaa",
-      "stable_id": "aegis-0cf1b36010bc23ff50c11633665e967c50d19b73dbc880aaa68759cb171989d9"
-    },
-    {
       "pattern": "target-blank-unlabeled",
       "category": "accessibility",
       "severity": "low",
       "confidence": "medium",
       "location": {
         "file": "src/shell/Properties.jsx",
-        "line": 79,
+        "line": 75,
         "column": 44
       },
       "description": "Link opens in a new window without an accessible warning",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "target-blank-unlabeled:src/shell/Properties.jsx:79:b1aa69842fae2b0f5367f6e7a3185573d35d2be69a8515cb0865bd1c154c9b0f",
-      "stable_id": "aegis-d8b35f2b2ff93856fe910d2e8c7593126e6f4f3fb298f59dc6103f06ab61f7c1"
+      "fingerprint": "target-blank-unlabeled:src/shell/Properties.jsx:75:b1aa69842fae2b0f5367f6e7a3185573d35d2be69a8515cb0865bd1c154c9b0f",
+      "stable_id": "aegis-6a16d19d3cd2d9939d3ec0f2c2c8849e189d2548ba44719e2a938bdeb27c8101"
     },
     {
       "pattern": "slop-em-dash",
@@ -17059,14 +16879,14 @@
       "confidence": "low",
       "location": {
         "file": "src/shell/Properties.jsx",
-        "line": 86,
+        "line": 82,
         "column": 72
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/shell/Properties.jsx:86:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-03546383118f616119f8b90e24f8d7cc2e245cf279bb900df127260420c737c0"
+      "fingerprint": "slop-em-dash:src/shell/Properties.jsx:82:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-a04461f717bc7f39afba20210a85f5926af2b16cf455c2ffb76ef44a9942414b"
     },
     {
       "pattern": "react-missing-key-prop",
@@ -19175,7 +18995,7 @@
         "line": 1,
         "column": 0
       },
-      "description": "At 1114 lines this file is 4.5 standard deviations above the 68 .jsx mean of 177. Size outliers are where generated dumps and unsplit modules accumulate.",
+      "description": "At 1114 lines this file is 4.5 standard deviations above the 68 .jsx mean of 176. Size outliers are where generated dumps and unsplit modules accumulate.",
       "tags": [],
       "kind": "statistical",
       "fingerprint": "file-size-outlier:src/shell/settings/Appearance.jsx:1:21954e156091b4257aa23692941a0ac3fd0c257b9247fbde12c225c917b46c57",
@@ -23332,14 +23152,14 @@
       "confidence": "low",
       "location": {
         "file": "src/styles.css",
-        "line": 459,
+        "line": 420,
         "column": 58
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:459:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-42f7b351c1003b51255345dc24f12bada1e6582de7f9fd2ea9e6799b1e6c67c6"
+      "fingerprint": "slop-em-dash:src/styles.css:420:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-b1911e1d561ea5d638e8f3389a2b693db81fbbe8d11f1a192b6556f0419928f0"
     },
     {
       "pattern": "mobile-optimization",
@@ -23348,15 +23168,15 @@
       "confidence": "high",
       "location": {
         "file": "src/styles.css",
-        "line": 811,
+        "line": 759,
         "column": 12
       },
       "description": "Mobile optimization issue detected - charts may not render properly on mobile devices",
       "reference": "https://www.chartjs.org/docs/latest/configuration/responsive.html",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "mobile-optimization:src/styles.css:811:f1dfa7d529221c52d1edad71b88702995ac2cd3d0966973ffbd6b051f8c46ff9",
-      "stable_id": "aegis-02c032ba8b1e9713823bf106fbe09175ad00980e5036ead100aeeaa512565990"
+      "fingerprint": "mobile-optimization:src/styles.css:759:f1dfa7d529221c52d1edad71b88702995ac2cd3d0966973ffbd6b051f8c46ff9",
+      "stable_id": "aegis-88f99c44df0d1b9b2e0cd5934c136eaffe6a10a9066a359f2c49c6928dcca6df"
     },
     {
       "pattern": "slop-ellipsis-character",
@@ -23365,14 +23185,14 @@
       "confidence": "low",
       "location": {
         "file": "src/styles.css",
-        "line": 860,
+        "line": 808,
         "column": 29
       },
       "description": "Single-character ellipsis in a plain-text file — prose typed as '...' by humans; the typographic form arrives by paste",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-ellipsis-character:src/styles.css:860:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
-      "stable_id": "aegis-e3d1f136c8fc1f5f0c7536a18018a9a4aba30914edf15523f58ce4b50c683998"
+      "fingerprint": "slop-ellipsis-character:src/styles.css:808:b4935894c8ce16bde67bbffc672428b1533c4f1e1e8b1ce21a2933183db6bfa5",
+      "stable_id": "aegis-ed19430d18d4af6de0943aa52108f549ea731075fb4ad25736b595ba113927cf"
     },
     {
       "pattern": "slop-em-dash",
@@ -23381,14 +23201,94 @@
       "confidence": "low",
       "location": {
         "file": "src/styles.css",
-        "line": 861,
+        "line": 809,
         "column": 14
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:861:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-df8ed63b4238bc26a79bfb76f5bcda3a9e6a86104e6feb2d0f972eb67a86ba40"
+      "fingerprint": "slop-em-dash:src/styles.css:809:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-7466bf072b597ec04f1f7ccdc95b44d742294da2201e18a16b65b4bcdba48048"
+    },
+    {
+      "pattern": "slop-em-dash",
+      "category": "ai-slop",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/styles.css",
+        "line": 833,
+        "column": 55
+      },
+      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "slop-em-dash:src/styles.css:833:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-f1ed0c8b8d8cc0b7faad4160c89695709a6c9cacecf4fd739e084eca1204ab0b"
+    },
+    {
+      "pattern": "interpretability-tool",
+      "category": "ai-safety",
+      "severity": "low",
+      "confidence": "high",
+      "location": {
+        "file": "src/styles.css",
+        "line": 839,
+        "column": 49
+      },
+      "description": "Interpretability tool reference detected",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "interpretability-tool:src/styles.css:839:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
+      "stable_id": "aegis-fdbfce0e20272f5ab0af929d69f44fa5141febca6fa09d4a45fb337d83f98a5c"
+    },
+    {
+      "pattern": "slop-em-dash",
+      "category": "ai-slop",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/styles.css",
+        "line": 843,
+        "column": 11
+      },
+      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "slop-em-dash:src/styles.css:843:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-3d0e2175de25481d23990c1a592ac669b25642ad46b08cfae05735a28b42eeca"
+    },
+    {
+      "pattern": "slop-em-dash",
+      "category": "ai-slop",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/styles.css",
+        "line": 860,
+        "column": 18
+      },
+      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "slop-em-dash:src/styles.css:860:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-9f65e770ee568775f8bdbca77c015cc95912b01191dd0166fb819c4d1b2345f2"
+    },
+    {
+      "pattern": "slop-em-dash",
+      "category": "ai-slop",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/styles.css",
+        "line": 875,
+        "column": 21
+      },
+      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "slop-em-dash:src/styles.css:875:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-a58926967e1b40fd942eff303a1edc5c58a40ae62a49029427467da9da96e9d3"
     },
     {
       "pattern": "slop-em-dash",
@@ -23398,29 +23298,13 @@
       "location": {
         "file": "src/styles.css",
         "line": 885,
-        "column": 55
+        "column": 20
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
       "fingerprint": "slop-em-dash:src/styles.css:885:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-ffa0e1f7ae6449c1e7fcfaaad03f59092b5bdc97cc56edb0a4224ed207677058"
-    },
-    {
-      "pattern": "interpretability-tool",
-      "category": "ai-safety",
-      "severity": "low",
-      "confidence": "high",
-      "location": {
-        "file": "src/styles.css",
-        "line": 891,
-        "column": 49
-      },
-      "description": "Interpretability tool reference detected",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "interpretability-tool:src/styles.css:891:ec098178cd829fd9686d5e9c33aebc65c1d1e1f1de92967c51603c84bd6510ac",
-      "stable_id": "aegis-f58c50c7acd586cb15a52122748eeec8d78246513551a55534d484da606c141c"
+      "stable_id": "aegis-e0209f1df68c69758546a0f7f8f5b74b3bb2f552dddbf6f96ab6692b58943fde"
     },
     {
       "pattern": "slop-em-dash",
@@ -23429,78 +23313,14 @@
       "confidence": "low",
       "location": {
         "file": "src/styles.css",
-        "line": 895,
-        "column": 11
-      },
-      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:895:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-3231dee3a76b8afa11598f428c4f06861df60de5dfc5494599c0949028285500"
-    },
-    {
-      "pattern": "slop-em-dash",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/styles.css",
-        "line": 912,
-        "column": 18
-      },
-      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:912:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-94c85b0649847a99ec2fcf96d9b92557c32f46ad6825f08257bb187c9e71b444"
-    },
-    {
-      "pattern": "slop-em-dash",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/styles.css",
-        "line": 927,
-        "column": 21
-      },
-      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:927:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-cbb9ec9451d5da92e96fb627e9932baa4ebb6d8b214d6a52700f8c4f6b8f7d40"
-    },
-    {
-      "pattern": "slop-em-dash",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/styles.css",
-        "line": 937,
-        "column": 20
-      },
-      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:937:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-2ee7e8e137bc58aca77a0521bdfec503d45dfc5a36d27c49c3b28a86f12d5415"
-    },
-    {
-      "pattern": "slop-em-dash",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/styles.css",
-        "line": 946,
+        "line": 894,
         "column": 15
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:946:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-612fc2fbeb39049097ad80c385d8eec9cd7a2c4d641e888b4881c99f9273f97d"
+      "fingerprint": "slop-em-dash:src/styles.css:894:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-f64922250fddcd6fbc67e09a511390f919003275f825550e0df73cc331ccaa6b"
     },
     {
       "pattern": "slop-em-dash",
@@ -23509,14 +23329,14 @@
       "confidence": "low",
       "location": {
         "file": "src/styles.css",
-        "line": 962,
+        "line": 910,
         "column": 16
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:962:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-b41a34f552a89f7116494ab55f27874671fe19f48cebfaa9442b38d38077facc"
+      "fingerprint": "slop-em-dash:src/styles.css:910:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-d460cfe03cc202556e33404538b8ba3c028f0cc62ef1cdb9a4bf0bd5e9bf83ee"
     },
     {
       "pattern": "slop-em-dash",
@@ -23525,14 +23345,14 @@
       "confidence": "low",
       "location": {
         "file": "src/styles.css",
-        "line": 978,
+        "line": 926,
         "column": 21
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:978:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-068d1ce91ab2928dc5097e571af47fe3f84aa0e3a1559bc017c030766268eaf4"
+      "fingerprint": "slop-em-dash:src/styles.css:926:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-2d7a5b72d270a52b8e342365ce568f5267b70de5205d0532bc4768c6d729c72b"
     },
     {
       "pattern": "slop-em-dash",
@@ -23541,14 +23361,14 @@
       "confidence": "low",
       "location": {
         "file": "src/styles.css",
-        "line": 981,
+        "line": 929,
         "column": 24
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:981:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-9da7aa51c4ed599eadff8c52de6ba82395c3320b760664c6837166475df44db6"
+      "fingerprint": "slop-em-dash:src/styles.css:929:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-b6911ce35874e6f05763d2c3accf7bd399d7fa648c1b65ea795a2074dfd0b638"
     },
     {
       "pattern": "slop-em-dash",
@@ -23557,14 +23377,14 @@
       "confidence": "low",
       "location": {
         "file": "src/styles.css",
-        "line": 1029,
+        "line": 977,
         "column": 35
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:1029:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-c93413e4f771d0a2c5f5c8ec5547c5245e7d434848e01f5233d60b6e74244404"
+      "fingerprint": "slop-em-dash:src/styles.css:977:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-d25a05cdf1fcd74481bfcf499a3acf2409f6ed24a8ed6efbdfbb47767fb2d7ff"
     },
     {
       "pattern": "slop-em-dash",
@@ -23573,14 +23393,63 @@
       "confidence": "low",
       "location": {
         "file": "src/styles.css",
-        "line": 1042,
+        "line": 990,
         "column": 20
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:1042:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-13771a1d6164c6059d8792453f12f73c1026f729b9ec3577591590ed068096c0"
+      "fingerprint": "slop-em-dash:src/styles.css:990:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-1530daaf37f22eaa8c1f7d2d66567d9cdba6c057206902844c64c49198f09d23"
+    },
+    {
+      "pattern": "slop-em-dash",
+      "category": "ai-slop",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/styles.css",
+        "line": 999,
+        "column": 20
+      },
+      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "slop-em-dash:src/styles.css:999:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-2a22c7ee1931f07854001041e4c3d12ad87896e888ab67e4ceb0b46d56b41acc"
+    },
+    {
+      "pattern": "trivy-config",
+      "category": "shift-left",
+      "severity": "low",
+      "confidence": "high",
+      "location": {
+        "file": "src/styles.css",
+        "line": 1014,
+        "column": 66
+      },
+      "description": "Container vulnerability scanning tool detected",
+      "reference": "https://aquasecurity.github.io/trivy/",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "trivy-config:src/styles.css:1014:97d2fff1525b4a5d83e9fd80cb61f2edf3a3541a63303b7cb1f251f278d3fd2e",
+      "stable_id": "aegis-ab9e24eb55f4315077e836b4a0109b4e0435b96b3e0fda20f177b64cef2535b2"
+    },
+    {
+      "pattern": "slop-em-dash",
+      "category": "ai-slop",
+      "severity": "info",
+      "confidence": "low",
+      "location": {
+        "file": "src/styles.css",
+        "line": 1030,
+        "column": 44
+      },
+      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
+      "tags": [],
+      "kind": "pattern",
+      "fingerprint": "slop-em-dash:src/styles.css:1030:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-d8be19056e4c4b2cc161791becd5b7b3f206b0161ad3eb0407d36a0529d785c5"
     },
     {
       "pattern": "slop-em-dash",
@@ -23599,23 +23468,6 @@
       "stable_id": "aegis-9201f3d063b8f9b00c98a76a3bafb441deb8710f174eb670ab358c899843ba65"
     },
     {
-      "pattern": "trivy-config",
-      "category": "shift-left",
-      "severity": "low",
-      "confidence": "high",
-      "location": {
-        "file": "src/styles.css",
-        "line": 1066,
-        "column": 66
-      },
-      "description": "Container vulnerability scanning tool detected",
-      "reference": "https://aquasecurity.github.io/trivy/",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "trivy-config:src/styles.css:1066:97d2fff1525b4a5d83e9fd80cb61f2edf3a3541a63303b7cb1f251f278d3fd2e",
-      "stable_id": "aegis-570f53a609a873b03ae9f192af4687121c0b268dca8d0d278020f75fc4457de3"
-    },
-    {
       "pattern": "slop-em-dash",
       "category": "ai-slop",
       "severity": "info",
@@ -23623,45 +23475,13 @@
       "location": {
         "file": "src/styles.css",
         "line": 1082,
-        "column": 44
-      },
-      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:1082:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-0b3b5d0d4db8cf767ace7ef658a0a5e1a721dfb281532d21bcf3178ec7f5c8f6"
-    },
-    {
-      "pattern": "slop-em-dash",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/styles.css",
-        "line": 1103,
-        "column": 20
-      },
-      "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
-      "tags": [],
-      "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:1103:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-36829bd18c230325e65fc456e94b4ec0b681bca38a979cd257d0ceb9e5d82901"
-    },
-    {
-      "pattern": "slop-em-dash",
-      "category": "ai-slop",
-      "severity": "info",
-      "confidence": "low",
-      "location": {
-        "file": "src/styles.css",
-        "line": 1134,
         "column": 51
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:1134:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-53f026f01b63246bf8bfde0a8a4c669ca2ca38d27a68b0fe40f2444e078650eb"
+      "fingerprint": "slop-em-dash:src/styles.css:1082:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-b8fc9e9bda39df35ff08c36388127a9f0ce9a20f614d7b25f5580fe6b0f9d1df"
     },
     {
       "pattern": "slop-em-dash",
@@ -23670,14 +23490,14 @@
       "confidence": "low",
       "location": {
         "file": "src/styles.css",
-        "line": 1143,
+        "line": 1091,
         "column": 41
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:1143:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-c5c466ca1316658c0a5e06706ff0ae45c8bae0e4a69bc49f1120e54c6c5d5f73"
+      "fingerprint": "slop-em-dash:src/styles.css:1091:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-24ce547853c58d4b43255d90d9ebff9e64ce62a8bfc2b5b997bff1633c6b22c9"
     },
     {
       "pattern": "slop-em-dash",
@@ -23686,14 +23506,14 @@
       "confidence": "low",
       "location": {
         "file": "src/styles.css",
-        "line": 1260,
+        "line": 1208,
         "column": 24
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:1260:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-fd2baa02dd96d04e29da913e43e5290177c01d86a6a7ee364ff83fd768d30a2f"
+      "fingerprint": "slop-em-dash:src/styles.css:1208:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-5db1a0f743c34c1b311e69b29f6c7a8c9a12f46cadcb3cb2058cdc7069dcb504"
     },
     {
       "pattern": "excess-line-length",
@@ -23702,14 +23522,14 @@
       "confidence": "high",
       "location": {
         "file": "src/styles.css",
-        "line": 1307,
+        "line": 1255,
         "column": 1
       },
       "description": "Excessively long line detected (>200 characters)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "excess-line-length:src/styles.css:1307:f554f089296ce207d014480c0b2bc2a03780f903ca7079cb353b1a56584ac2d9",
-      "stable_id": "aegis-165d1a189a84d862170605a814bd55de21c2476449144e78e2c7352f3a088901"
+      "fingerprint": "excess-line-length:src/styles.css:1255:f554f089296ce207d014480c0b2bc2a03780f903ca7079cb353b1a56584ac2d9",
+      "stable_id": "aegis-56e6ec50dd88a8f9dabcbc3ccabbf7bcf6eb35ece18b3900ef95ebcebcefe8f7"
     },
     {
       "pattern": "chart-accessibility",
@@ -23718,15 +23538,15 @@
       "confidence": "high",
       "location": {
         "file": "src/styles.css",
-        "line": 1321,
+        "line": 1269,
         "column": 22
       },
       "description": "Chart accessibility issue detected - missing ARIA attributes or disabled accessibility features",
       "reference": "https://chartjs.org/docs/latest/general/accessibility.html",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "chart-accessibility:src/styles.css:1321:d5edf528a2f87def70868a7647b6560dbfed36e52a97e98b6826f9c789081d79",
-      "stable_id": "aegis-fd5cf63b586348e6e8edb66b31d8e8b3c9790974ec260ba2ba76f83ef3547d92"
+      "fingerprint": "chart-accessibility:src/styles.css:1269:d5edf528a2f87def70868a7647b6560dbfed36e52a97e98b6826f9c789081d79",
+      "stable_id": "aegis-7dc72997eed257b439881ade709aff7c4e1503061420c9e07e071ca6e9a69f27"
     },
     {
       "pattern": "mobile-optimization",
@@ -23735,15 +23555,15 @@
       "confidence": "high",
       "location": {
         "file": "src/styles.css",
-        "line": 1332,
+        "line": 1280,
         "column": 56
       },
       "description": "Mobile optimization issue detected - charts may not render properly on mobile devices",
       "reference": "https://www.chartjs.org/docs/latest/configuration/responsive.html",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "mobile-optimization:src/styles.css:1332:f1dfa7d529221c52d1edad71b88702995ac2cd3d0966973ffbd6b051f8c46ff9",
-      "stable_id": "aegis-5bd2663c45d4eed2af414c8ede59933234513ee923d2e326ca3302cfd1eafd5c"
+      "fingerprint": "mobile-optimization:src/styles.css:1280:f1dfa7d529221c52d1edad71b88702995ac2cd3d0966973ffbd6b051f8c46ff9",
+      "stable_id": "aegis-8dd3e54c1f02d4f5eb9874ba23f050273a226e2c099ee35ff8aa5c73500d6dbc"
     },
     {
       "pattern": "mobile-optimization",
@@ -23752,15 +23572,15 @@
       "confidence": "high",
       "location": {
         "file": "src/styles.css",
-        "line": 1356,
+        "line": 1304,
         "column": 55
       },
       "description": "Mobile optimization issue detected - charts may not render properly on mobile devices",
       "reference": "https://www.chartjs.org/docs/latest/configuration/responsive.html",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "mobile-optimization:src/styles.css:1356:f1dfa7d529221c52d1edad71b88702995ac2cd3d0966973ffbd6b051f8c46ff9",
-      "stable_id": "aegis-eaed93935db6a1d7901e5db3571eb505c5046fb0fc212bb20006110bdf8b5e72"
+      "fingerprint": "mobile-optimization:src/styles.css:1304:f1dfa7d529221c52d1edad71b88702995ac2cd3d0966973ffbd6b051f8c46ff9",
+      "stable_id": "aegis-6993f9edc1b50a98ba9e9f6b15cf792ad99e91638a704f7757e86312c27e1f55"
     },
     {
       "pattern": "missing-focus-indicator",
@@ -23769,15 +23589,15 @@
       "confidence": "medium",
       "location": {
         "file": "src/styles.css",
-        "line": 1427,
+        "line": 1375,
         "column": 18
       },
       "description": "Focus outline removed without a visible replacement",
       "reference": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "missing-focus-indicator:src/styles.css:1427:5de4d3f7d40fc7eaa69e7a64c5d210fae0703b35a85a3f87d8b9734dc0574f22",
-      "stable_id": "aegis-50a126b9bb28257638836c9677dd65a0c2a1a34be1f9e0938d135e1604698a87"
+      "fingerprint": "missing-focus-indicator:src/styles.css:1375:5de4d3f7d40fc7eaa69e7a64c5d210fae0703b35a85a3f87d8b9734dc0574f22",
+      "stable_id": "aegis-06b0b5d231323e8e666526cb76974db22ebd8f00afb49bced00225fb3980ed5a"
     },
     {
       "pattern": "mobile-optimization",
@@ -23786,15 +23606,15 @@
       "confidence": "high",
       "location": {
         "file": "src/styles.css",
-        "line": 1440,
+        "line": 1388,
         "column": 43
       },
       "description": "Mobile optimization issue detected - charts may not render properly on mobile devices",
       "reference": "https://www.chartjs.org/docs/latest/configuration/responsive.html",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "mobile-optimization:src/styles.css:1440:f1dfa7d529221c52d1edad71b88702995ac2cd3d0966973ffbd6b051f8c46ff9",
-      "stable_id": "aegis-ce42c3dfc1207963f57861297af67e8f3046c133c54a55fa419b64b7d9ac758b"
+      "fingerprint": "mobile-optimization:src/styles.css:1388:f1dfa7d529221c52d1edad71b88702995ac2cd3d0966973ffbd6b051f8c46ff9",
+      "stable_id": "aegis-238c23b283de246b1ac98e06438f9b3202e8e40f95c0155c75fbdb3199b1acf5"
     },
     {
       "pattern": "slop-em-dash",
@@ -23803,14 +23623,14 @@
       "confidence": "low",
       "location": {
         "file": "src/styles.css",
-        "line": 1508,
+        "line": 1456,
         "column": 21
       },
       "description": "Em dash / horizontal bar in a source or doc file — the punctuation LLM prose overuses and plain-text editing almost never produces",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "slop-em-dash:src/styles.css:1508:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
-      "stable_id": "aegis-468ff0348c5df38f2ec56cd1fb7fb6171df1d85a5b811f7fb85e6c9ea427bcd2"
+      "fingerprint": "slop-em-dash:src/styles.css:1456:bda050585a00f0f6cb502350559d75532ae3b244c9498b996e7c5df2d98dfc8d",
+      "stable_id": "aegis-efaa3623bbd05da17257d037edaff1a313f5329472ef25a0af3db82af9d1383b"
     },
     {
       "pattern": "mobile-optimization",
@@ -23819,15 +23639,15 @@
       "confidence": "high",
       "location": {
         "file": "src/styles.css",
-        "line": 1533,
+        "line": 1481,
         "column": 16
       },
       "description": "Mobile optimization issue detected - charts may not render properly on mobile devices",
       "reference": "https://www.chartjs.org/docs/latest/configuration/responsive.html",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "mobile-optimization:src/styles.css:1533:f1dfa7d529221c52d1edad71b88702995ac2cd3d0966973ffbd6b051f8c46ff9",
-      "stable_id": "aegis-61fc26f6f825e45eafc33cf5c7d1cb7c4fcc3ce08a7ec49fe9d6c985f607304f"
+      "fingerprint": "mobile-optimization:src/styles.css:1481:f1dfa7d529221c52d1edad71b88702995ac2cd3d0966973ffbd6b051f8c46ff9",
+      "stable_id": "aegis-2bb78c8a0ec831c1dce0d3a9a9ecb84eb5cfa4711056504c98f255b8ae23892c"
     },
     {
       "pattern": "mobile-optimization",
@@ -23836,15 +23656,15 @@
       "confidence": "high",
       "location": {
         "file": "src/styles.css",
-        "line": 1570,
+        "line": 1518,
         "column": 56
       },
       "description": "Mobile optimization issue detected - charts may not render properly on mobile devices",
       "reference": "https://www.chartjs.org/docs/latest/configuration/responsive.html",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "mobile-optimization:src/styles.css:1570:f1dfa7d529221c52d1edad71b88702995ac2cd3d0966973ffbd6b051f8c46ff9",
-      "stable_id": "aegis-30660922ef5eb4ee86a862f7f22ad2b0a0cdb049ad917006a7d0273b29fbcafd"
+      "fingerprint": "mobile-optimization:src/styles.css:1518:f1dfa7d529221c52d1edad71b88702995ac2cd3d0966973ffbd6b051f8c46ff9",
+      "stable_id": "aegis-4b2bf7e29d9edb39f6662a071da794a3ff525954c486343dee18a1cc6e9c1d4d"
     },
     {
       "pattern": "magic-number",
@@ -23853,14 +23673,14 @@
       "confidence": "medium",
       "location": {
         "file": "src/styles.css",
-        "line": 1652,
+        "line": 1600,
         "column": 29
       },
       "description": "Magic number detected",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "magic-number:src/styles.css:1652:15197cf7214b58e67cae565e573ffd9aa44bcb81f8ee5d7185dfe8da0a16ef43",
-      "stable_id": "aegis-7d487ce6c81a7c71f1c4a761cd9c9be8d7338cde53ab80423d6fa42c7bd0906a"
+      "fingerprint": "magic-number:src/styles.css:1600:15197cf7214b58e67cae565e573ffd9aa44bcb81f8ee5d7185dfe8da0a16ef43",
+      "stable_id": "aegis-26741402790f286e1e5a86562e6260c4dac681050d226712d478f0239dbf9fc9"
     },
     {
       "pattern": "excess-line-length",
@@ -23869,14 +23689,14 @@
       "confidence": "high",
       "location": {
         "file": "src/styles.css",
-        "line": 1718,
+        "line": 1666,
         "column": 1
       },
       "description": "Excessively long line detected (>200 characters)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "excess-line-length:src/styles.css:1718:36f9289409092aae154284281f86c89c1d2b9e0d1e4e6eb2f57f67e6d24e7e54",
-      "stable_id": "aegis-9abf53b85bd56e8a77e30c23c7b5cc023e8406a9fb2bf542d17b5e534d0463e6"
+      "fingerprint": "excess-line-length:src/styles.css:1666:36f9289409092aae154284281f86c89c1d2b9e0d1e4e6eb2f57f67e6d24e7e54",
+      "stable_id": "aegis-bd577443ff9202b93c3c3e3179faa50bd781ee848d25fdcd8e3727e9e6d6f031"
     },
     {
       "pattern": "excess-line-length",
@@ -23885,14 +23705,14 @@
       "confidence": "high",
       "location": {
         "file": "src/styles.css",
-        "line": 1732,
+        "line": 1680,
         "column": 1
       },
       "description": "Excessively long line detected (>200 characters)",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "excess-line-length:src/styles.css:1732:20ec76618b99a6bc1f34c8361d0643b6bb443c4f69a63efca55d21b3c07e8254",
-      "stable_id": "aegis-786055dcb9d93db809be754676f942a5c74997fd78171a81bc6458213f6d3e8b"
+      "fingerprint": "excess-line-length:src/styles.css:1680:20ec76618b99a6bc1f34c8361d0643b6bb443c4f69a63efca55d21b3c07e8254",
+      "stable_id": "aegis-41473e3feb736b762ac0e5ecf021b22404a0ea841bfc205504de4c254415d2c2"
     },
     {
       "pattern": "slop-em-dash",
@@ -23929,37 +23749,37 @@
     }
   ],
   "stats": {
-    "files_scanned": 147,
+    "files_scanned": 148,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 932139,
-    "finding_count": 1475,
+    "bytes_scanned": 928984,
+    "finding_count": 1464,
     "suppressed_count": 0,
     "baseline_suppressed_count": 0,
-    "patterns_matched": 547,
+    "patterns_matched": 542,
     "files_by_extension": {},
     "findings_by_severity": {
       "high": 27,
-      "info": 542,
-      "low": 616,
-      "medium": 290
+      "info": 540,
+      "low": 609,
+      "medium": 288
     },
     "findings_by_category": {
       "accessibility": 165,
       "ai-detection": 40,
       "ai-safety": 40,
-      "ai-slop": 540,
+      "ai-slop": 538,
       "cloud-native": 13,
-      "code-quality": 170,
+      "code-quality": 166,
       "compliance": 4,
       "data-visualization": 67,
       "devops": 4,
-      "finance": 26,
-      "frameworks": 138,
+      "finance": 24,
+      "frameworks": 137,
       "git-hygiene": 13,
       "infrastructure": 1,
       "llm-guardrails": 1,
-      "performance": 124,
+      "performance": 122,
       "pii": 32,
       "security-hardening": 4,
       "shift-left": 60,
@@ -24972,6 +24792,17 @@
           "status": "unsupported",
           "required": false,
           "reason": "unsupported_extension"
+        },
+        {
+          "unit_id": "src/os/app-launch-url.js",
+          "status": "analyzed",
+          "required": true
+        },
+        {
+          "unit_id": "src/os/app-launch-url.js#ast",
+          "status": "analyzed",
+          "required": false,
+          "reason": "tree_sitter_feature_disabled"
         },
         {
           "unit_id": "src/os/backup.js",

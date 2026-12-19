@@ -14,6 +14,7 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 - [System improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md) — current baseline and phased execution ledger for product, quality, architecture, frontend, docs and release work.
 - [System improvement task](tasks/active/SYSTEM-IMPROVEMENT.md) — acceptance criteria, proposed behavior seams and current evidence.
 - [Upstream app adoption](tasks/active/UPSTREAM-APP-ADOPTION.md) — maintain an upstream-only candidate queue, request Web/WASM support and add validated apps to the optional Store.
+- [Upstream app update pipeline](tasks/active/UPSTREAM-APP-UPDATE-PIPELINE.md) — classify rolling/pinned/service apps, automate integrity-checked update PRs, and consolidate hosting without merging app origins.
 
 ## Current integration candidate
 

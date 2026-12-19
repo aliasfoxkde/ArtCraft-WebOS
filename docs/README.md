@@ -22,6 +22,7 @@ This is the documentation entrypoint. The documentation is organized as a contex
 | planning/webos-apps/ARCHITECTURE.md | Enforced source-module index |
 | planning/OS-FEATURES-AND-THEMES.md | Phased OS workflow, persona and theme modernization plan |
 | reference/upstream-app-candidates.md | Upstream-first app queue, Web/WASM evidence and recurring audit |
+| tasks/active/UPSTREAM-APP-UPDATE-PIPELINE.md | Tarahi integration and phased low-maintenance update/hosting work |
 
 ## Root indexes: select one, then follow its links
 

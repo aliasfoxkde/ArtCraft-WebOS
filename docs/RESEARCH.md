@@ -12,6 +12,7 @@ Research stores dated evidence and analysis before a decision is accepted into a
 - [Upstream app candidates and Web/WASM support](reference/upstream-app-candidates.md) — living catalog, fork provenance, release evidence and maintainer-first adoption policy.
 
 - [Craft release hosting audit — 2026-12-05](research/CRAFT-RELEASE-HOSTING-2026-12-05.md) — upstream ZIP/CORS behavior, Pages-project limit and a safe single-Worker/R2 consolidation path.
+- [Upstream app update architecture audit — 2026-12-19](research/UPSTREAM-APP-UPDATE-ARCHITECTURE-2026-12-19.md) — current app classes, Tarahi evidence, repeated release pins and a phased verified update/hosting architecture.
 - [GitHub and release state audit — 2026-12-02](research/GITHUB-STATE-AUDIT-2026-12-02.md) — dated issue/PR, alert, branch, workflow and deployment evidence; not live status.
 - [GitHub state audit — 2026-11-30](research/GITHUB-STATE-AUDIT-2026-11-30.md) — current open issues/PRs, Actions outcomes, Aegis and branch inventory. This is a snapshot, not live status.
 - [Integration and mobile research](planning/INTEGRATION-MOBILE-AGENT-PLAN.md) — Unkernel and Page Agent design constraints and mobile UX recommendations.

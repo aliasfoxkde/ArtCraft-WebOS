@@ -137,7 +137,7 @@ export default function Window({ win, isOnline = navigator.onLine, reconnectEpoc
     >
       <header className="titlebar" onPointerDown={onTitlePointerDown} onDoubleClick={() => os.toggleMax(win.id)}>
         <img src={app.icon} alt="" />
-        <span className="t">{app.name}<small>v{app.version}</small></span>
+        <span className="t">{app.name}<small>{app.versionLabel || `v${app.version}`}</small></span>
         {app.url ? <button className="tb-btn ext" title="Open in new tab" onClick={() => window.open(app.url, '_blank', 'noopener')}>↗</button> : null}
         <button className="tb-btn min" title="Minimize" onClick={() => os.minimize(win.id)}>—</button>
         <button className="tb-btn max" title={win.max ? 'Restore' : 'Maximize'} onClick={() => os.toggleMax(win.id)}>{win.max ? '❐' : '□'}</button>

@@ -24,6 +24,7 @@ webos/src/
 │   ├── registry.js           app data: external defaults, store apps, plugin manifests,
 │   │                         VIRTUAL_APPS (store/settings singletons); every row carries
 │   │                         description/developer/category/rating
+│   ├── app-launch-url.js     per-launch URL policy for rolling upstream-hosted apps
 │   ├── state.jsx             reducer + persistence (webos.* keys), theme engine
 │   │                         (THEME_PRESETS carry text/dim/chrome/paper/line/danger/
 │   │                         focus, enforced by tests/contrast-audit.test.js),
@@ -329,6 +330,7 @@ sections above and below; this index is the complete file-level map.
 - `src/os/pointerInput.js` — PointerEvent samples, coalesced pen input, and radial direction selection
 - `src/os/personas.js` — persona registry (id → theme preset + accent + taskbar side), applied to <body data-persona>
 - `src/os/registry.js` — app data: external defaults, store rows, plugin manifests, VIRTUAL_APPS singletons; every row carries description/developer/category/rating
+- `src/os/app-launch-url.js` — resolves app navigation URLs and bypasses entry-document caching for rolling upstream apps
 - `src/os/snap.js` — snap zones (edge halves, corner quarters, top maximize) and Meta+arrow tiling rectangles
 - `src/os/state.jsx` — OS reducer + webos.* persistence, theme engine, taskbar/desktop/widgets/volume/uiMode state, mobile detect
 - `src/os/themes.js` — theme token presets (text/dim/chrome/paper/line/danger/focus) — every pair is WCAG-audited by tests/contrast-audit.test.js
@@ -336,7 +338,7 @@ sections above and below; this index is the complete file-level map.
 - `src/os/waterfx.js` — parameter model for the water wallpaper (wave-equation sim params, presets) shared by UI and GL engine
 - `src/os/wpcompose.js` — composite wallpaper model: layered base/pattern/effect/floats spec + pure layout math
 - `src/shell/AddApp.jsx` — Add-app dialog: custom URL/name/icon persisted as a user app
-- `src/shell/AppStore.jsx` — App Store window: catalog, ratings, detail view, install/uninstall
+- `src/shell/AppStore.jsx` — App Store window: catalog, details, install/uninstall and upstream update disclosure
 - `src/shell/Calendar.jsx` — tray calendar popup (month navigation, today highlight, day selection)
 - `src/shell/CompositeWallpaper.jsx` — renders the composited wallpaper layer from wpcompose specs (base, pattern, effect, floats)
 - `src/shell/ContextMenu.jsx` — global right-click system (data-cm="kind:arg" targets; the item builder is read at dispatch time via a ref mirror)
