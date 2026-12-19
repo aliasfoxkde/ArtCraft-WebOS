@@ -488,15 +488,21 @@ describe('EmbedFrame', () => {
     }
   });
 
-  it('grants WebGPU to Blender only and can disable its bridge', () => {
-    const blender = { ...embedApp, id: 'blender-web', bridge: false };
+  it('grants only app-declared browser features and can disable its bridge', () => {
+    const blender = {
+      ...embedApp,
+      id: 'blender-web',
+      bridge: false,
+      permissionsPolicy: 'fullscreen; clipboard-read; clipboard-write; camera; microphone; autoplay; webgpu',
+    };
     const addListener = vi.spyOn(window, 'addEventListener');
     const blenderFrame = mount(<EmbedFrame app={blender} />).container.querySelector('iframe');
+    expect(blenderFrame.getAttribute('allow')).toBe(blender.permissionsPolicy);
     expect(blenderFrame.getAttribute('allow')).toContain('webgpu');
     expect(addListener.mock.calls.some(([name]) => name === 'message')).toBe(false);
     addListener.mockRestore();
     const regularFrame = mount(<EmbedFrame app={embedApp} />).container.querySelector('iframe');
-    expect(regularFrame.getAttribute('allow')).not.toContain('webgpu');
+    expect(regularFrame.getAttribute('allow')).toBe('fullscreen');
   });
 
   it('an embed frame renders no dead error fallback (React never fires iframe error)', () => {

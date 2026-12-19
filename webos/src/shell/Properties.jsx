@@ -67,15 +67,11 @@ export default function Properties({ appId, onClose }) {
 
         <dl className="props-grid">
           <dt>Kind</dt><dd>{kind}</dd>
-          <dt>Version</dt><dd>{app.version}</dd>
+          <dt>Version</dt><dd>{app.versionLabel || app.version}</dd>
           <dt>Developer</dt><dd>{app.developer || 'Unknown'}</dd>
           <dt>Category</dt><dd>{app.category || '—'}</dd>
           <dt>Windows</dt><dd>{app.singleInstance ? 'Single instance' : 'Multiple'}</dd>
-          <dt>Rating</dt>
-          <dd>
-            <Stars rating={app.rating} />
-            <span className="dim"> {app.rating == null ? '–' : app.rating.toFixed(1)} · {app.reviews || 0} reviews</span>
-          </dd>
+          <dt>Rating</dt><dd>Not yet rated</dd>
           {app.url ? (<><dt>Source</dt><dd><a href={app.url} target="_blank" rel="noopener noreferrer">{sourceHost(app.url)} ↗</a></dd></>) : null}
         </dl>
 

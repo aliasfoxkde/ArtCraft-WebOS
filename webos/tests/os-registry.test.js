@@ -21,6 +21,20 @@ const SHEET_FIELDS = ['id', 'name', 'tagline', 'version', 'url', 'icon', 'accent
 const PLUGIN_FIELDS = ['id', 'name', 'tagline', 'version', 'icon', 'accent', 'category'];
 
 describe('registry data integrity', () => {
+  it('does not publish ratings or review counts without a verifiable source', () => {
+    for (const app of [...DEFAULT_APPS, ...STORE_APPS].filter((item) => !PLUGIN_IDS.has(item.id))) {
+      expect(app.rating, `${app.id} unsourced rating`).toBeNull();
+      expect(app.reviews, `${app.id} unsourced review count`).toBe(0);
+    }
+  });
+
+  it('does not invent release versions for hosted services', () => {
+    for (const app of [...DEFAULT_APPS, ...STORE_APPS].filter((item) => !PLUGIN_IDS.has(item.id))) {
+      expect(['1.0', '1.1'], `${app.id} placeholder version`).not.toContain(app.version);
+      if (app.version == null) expect(app.versionLabel, `${app.id} version label`).toBe('Version not verified');
+    }
+  });
+
   it('every external app carries the full property sheet', () => {
     for (const a of [...DEFAULT_APPS, ...STORE_APPS].filter((x) => !PLUGIN_IDS.has(x.id))) {
       for (const f of SHEET_FIELDS) {

@@ -417,45 +417,6 @@ body[data-tb="top"] .tb-pop { top: 60px; }
 .store-actions .btn { padding: 6px 14px; font-size: 0.78rem; }
 .store-note { margin-top: 16px; }
 
-/* featured banner (hidden on dense personas below) */
-.store-hero {
-  display: flex; align-items: center; gap: 20px; padding: 22px 26px; margin-bottom: 18px;
-  border: 1px solid var(--chrome-line); border-radius: 16px;
-  background:
-    linear-gradient(115deg, color-mix(in srgb, var(--win-accent, var(--accent)) 24%, transparent), transparent 65%),
-    var(--panel);
-}
-.store-hero .hero-icon { border: 0; padding: 0; background: transparent; cursor: pointer; flex: none; }
-.store-hero .hero-icon img { width: 92px; height: 92px; filter: drop-shadow(0 10px 24px rgba(0,0,0,0.5)); }
-.store-hero .hero-icon:hover { filter: brightness(1.15); }
-.store-hero .hero-copy { flex: 1; min-width: 0; }
-.store-hero .hero-kicker {
-  display: inline-block; margin-bottom: 6px;
-  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--win-accent, var(--accent)) 75%, white);
-}
-.store-hero h3 { margin: 0 0 6px; font-size: 1.45rem; }
-.store-hero p { margin: 0 0 10px; max-width: 560px; line-height: 1.5; color: var(--text-dim); font-size: 0.85rem; }
-.store-hero .hero-meta { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }
-.store-hero .hero-action { flex: none; }
-
-/* Curated banner strip under the hero: runners-up in the ratings order. */
-.store-banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
-.store-banner {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
-  padding: 14px 16px; text-align: left; cursor: pointer;
-  border: 1px solid var(--chrome-line); border-radius: 12px;
-  background:
-    linear-gradient(115deg, color-mix(in srgb, var(--win-accent, var(--accent)) 16%, transparent), transparent 70%),
-    var(--panel);
-  color: var(--text); font: inherit;
-}
-.store-banner img { width: 36px; height: 36px; }
-.store-banner .banner-name { font-weight: 600; font-size: 0.9rem; }
-.store-banner .banner-rating { font-size: 0.75rem; color: var(--text-dim); }
-.store-banner:hover { filter: brightness(1.12); border-color: color-mix(in srgb, var(--win-accent, var(--accent)) 45%, transparent); }
-.store-banner:focus-visible { outline: 2px solid var(--win-accent, var(--accent)); outline-offset: 2px; }
-
 /* ---- store: persona skins (attribute OUTSIDE :where() — these must
    outrank the base .store-* class rules above; see the persona block) ---- */
 
@@ -465,41 +426,31 @@ body[data-persona="win"] .store-card:hover {
   transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
   border-color: color-mix(in srgb, var(--win-accent, var(--accent)) 45%, transparent);
 }
-body[data-persona="win"] .store-actions .btn, body[data-persona="win"] .store-hero .btn { border-radius: 4px; font-weight: 600; min-width: 84px; }
-body[data-persona="win"] .store-hero { border-radius: 10px; }
+body[data-persona="win"] .store-actions .btn { border-radius: 4px; font-weight: 600; min-width: 84px; }
 
 /* macOS → Mac App Store: bigger title, soft 16px cards, pill GET */
 body[data-persona="mac"] .store-head h2 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.01em; }
 body[data-persona="mac"] .store-card { border-radius: 16px; background: color-mix(in srgb, var(--panel) 80%, transparent); }
-body[data-persona="mac"] .store-actions .btn, body[data-persona="mac"] .store-hero .btn {
+body[data-persona="mac"] .store-actions .btn {
   border-radius: 999px; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; padding: 6px 18px;
 }
-body[data-persona="mac"] .store-hero { border-radius: 20px; }
 
 /* GNOME → GNOME Software: flat tiles, calm radii, quiet shadows */
 body[data-persona="linux"] .store-card { border-radius: 12px; box-shadow: none; }
-body[data-persona="linux"] .store-actions .btn, body[data-persona="linux"] .store-hero .btn { border-radius: 8px; font-weight: 500; }
-body[data-persona="linux"] .store-hero {
-  border-radius: 14px;
-  background: var(--panel);
-  border: 1px solid color-mix(in srgb, var(--win-accent, var(--accent)) 45%, transparent);
-}
+body[data-persona="linux"] .store-actions .btn { border-radius: 8px; font-weight: 500; }
 
 /* Android → Play Store: pill search, chunky radii, pill buttons */
 body[data-persona="android"] .store-search { border-radius: 999px; padding: 10px 18px; width: 280px; background: rgba(255,255,255,0.09); }
 body[data-persona="android"] .store-card { border-radius: 20px; }
-body[data-persona="android"] .store-actions .btn, body[data-persona="android"] .store-hero .btn { border-radius: 999px; padding: 7px 20px; }
-body[data-persona="android"] .store-hero { border-radius: 26px; }
+body[data-persona="android"] .store-actions .btn { border-radius: 999px; padding: 7px 20px; }
 
 /* ChromeOS → Play-style app catalog: clean white-space, blue actions, shelf-like controls. */
 body[data-persona="chromeos"] .store-card { border-radius: 14px; }
-body[data-persona="chromeos"] .store-actions .btn, body[data-persona="chromeos"] .store-hero .btn {
+body[data-persona="chromeos"] .store-actions .btn {
   border-radius: 999px; font-weight: 600; padding-inline: 18px;
 }
-body[data-persona="chromeos"] .store-hero { border-radius: 18px; }
 
 /* Omarchy's keyboard-first catalog uses a compact list; KDE keeps the normal grid. */
-body[data-persona="tui"] .store-hero { display: none; }
 body[data-persona="tui"] .store-grid {
   display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--chrome-line);
 }
@@ -738,14 +689,12 @@ body[data-tb="top"] #sidebar { top: 52px; bottom: 0; }
 .store-search { width: 230px; }
 .store-icon { border: 0; background: transparent; padding: 0; cursor: pointer; }
 .store-icon:hover { filter: brightness(1.15); }
-.store-rating { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; }
 .store-actions.row { flex-direction: row; align-items: center; }
 .store-detail { position: absolute; inset: 0; overflow-y: auto; padding: 22px 26px; }
 .store-detail .back { margin-bottom: 16px; }
 .sd-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
 .sd-head img { width: 64px; height: 64px; }
 .sd-head h2 { margin: 0; }
-.sd-rating { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-size: 0.85rem; }
 .sd-desc { max-width: 660px; line-height: 1.6; font-size: 0.9rem; margin: 0 0 16px; }
 
 /* ---- mobile mode: Android-style drawer + floating home button ---- */
@@ -792,7 +741,6 @@ body[data-mode="mobile"] #drawer {
   #sidebar { width: min(320px, 88vw); }
   .store-head { gap: 10px; }
   .store-search { width: 100%; }
-  .store-hero { flex-direction: column; align-items: flex-start; padding: 18px; }
   body[data-persona="android"] .store-search { width: 100%; }
 }
 

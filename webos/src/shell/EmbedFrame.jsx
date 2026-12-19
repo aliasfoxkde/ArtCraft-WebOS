@@ -1,10 +1,11 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { fileGet, filePut, fileDel, fileList } from '../os/db.js';
 import {
   appOrigin, appSource, appBytePayload, isValidAppEvent, validateAppEnvelope,
   handleBridge, postToApp, resetPostToAppState,
 } from '../os/bridge.js';
 import { useOS } from '../os/state.jsx';
+import { appLaunchUrl } from '../os/app-launch-url.js';
 
 /* FireCraft autosave: after each 'applied' reply, debounce and save the
    document bytes to /Apps/firecraft/autosave.fw.png via the Files disk.
@@ -61,6 +62,9 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
   const firecraftPingGeneration = useRef(0);
   const os = useOS();
   const embed = Boolean(app.embed && app.url);
+  const appUrl = app.url;
+  const { updatePolicy } = app;
+  const launchUrl = useMemo(() => appLaunchUrl({ url: appUrl, updatePolicy }), [appUrl, updatePolicy]);
   const bridgeEnabled = app.bridge !== false;
   const expectedSource = appSource(app);
   const pingLoadedFireCraft = useCallback(() => {
@@ -186,11 +190,9 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
     <div className="frame-wrap">
       <iframe
         ref={frame}
-        src={app.url}
+        src={launchUrl}
         title={app.name}
-        allow={app.id === 'blender-web'
-          ? 'fullscreen; clipboard-read; clipboard-write; camera; microphone; autoplay; webgpu'
-          : 'fullscreen; clipboard-read; clipboard-write; camera; microphone; autoplay'}
+        allow={app.permissionsPolicy || 'fullscreen'}
         onLoad={handleLoad}
       />
     </div>

@@ -1650,3 +1650,27 @@ protection as `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`. Post-merge CodeQL
 coverage/reference tests passed 4/4 after
 syncing the documentation PR branch with current main; PR #108's new exact-head
 checks and independent diff reviews remain pending.
+
+### 2026-12-19 — upstream app freshness and catalog integrity audit
+
+Added Tarahi as an optional upstream-hosted Store app. Each new iframe mount
+gets a distinct entry-document URL while content-hashed JS/WASM assets retain
+normal cacheability; the app remains cross-origin, has no WebOS bridge, and
+receives only fullscreen permission. Removed unsupported catalog ratings and
+review totals, removed the derived top-rated merchandising, relabeled
+unverified service version strings, and narrowed iframe feature delegation.
+Recorded the broader manifest and scheduled update-PR architecture in the
+active task and research records. The all-app updater, hosting consolidation,
+and production deployment are still future phases, not shipped behavior.
+
+Local WebOS CI passed: 108 test files / 1,741 tests, with 98.79% statement,
+94.86% branch, 99.03% function and 99.86% line coverage; Vite production build
+completed. Aegis v0.6.7 passed with 1,464 findings in the reviewed baseline.
+The generated baseline removed two currency-format findings after the related
+rating UI was removed; candidate semantic review showed no added findings.
+`npm audit --audit-level=moderate` reports zero vulnerabilities after updating
+transitive semver. Full browser sweep and independent diff reviews remain in
+progress. Authenticated GitForge pipeline execution is blocked because the
+local CLI has no token; no hosted PR checks or deployment have run for this
+branch. Tarahi upstream release/demo evidence is recorded in the research
+report. Current baseline main is `2a9a53864492303a312af35342ec115994705251`.

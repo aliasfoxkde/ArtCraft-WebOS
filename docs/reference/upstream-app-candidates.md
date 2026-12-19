@@ -1,7 +1,7 @@
 # Upstream app candidates
 
 **Status:** living adoption queue and audit procedure<br>
-**Last audited:** 2026-12-07<br>
+**Last audited:** 2026-12-19<br>
 **Scope:** upstream browser apps surfaced by [OpenPlayground](https://playground.daijro.dev/) and the [artcraft-candidates GitHub organization](https://github.com/artcraft-candidates).
 
 This list helps us find apps and request browser builds. It does not authorize automatic inclusion in WebOS. The current source of truth for installed apps remains [the registry](../../webos/src/os/registry.js). Keep new third-party apps optional in the Store until a separate product decision promotes one to the base experience.
@@ -19,6 +19,7 @@ This list helps us find apps and request browser builds. It does not authorize a
 | App | Canonical upstream | Latest release evidence (2026-12-07) | WebOS status / next step |
 |---|---|---|---|
 | Paint.RS | [daijro/paint.rs](https://github.com/daijro/paint.rs) | [`v0.8.0`](https://github.com/daijro/paint.rs/releases/tag/v0.8.0), `paintrs-web-0.8.0.zip` (122,619,030 bytes). The upstream README links the maintainer-hosted [Paint.RS browser build](https://playground.daijro.dev/paint-rs/), which reports `v0.8.0`. | Added to the optional Store with external handoff until the shell iframe flow is verified. Playwright confirmed the app canvas and release label load; the response has no CSP or X-Frame-Options header. Keep it out of defaults and recheck the upstream tag and hosted route on future audit. |
+| Tarahi | [baradhili/Tarahi](https://github.com/baradhili/Tarahi) | [`v0.2.24`](https://github.com/baradhili/Tarahi/releases/tag/v0.2.24), official `tarahi-web-0.2.24.zip` (95,162,301 bytes; GitHub API SHA-256 `458ac8be049ffaf5b0cb30cdd1fd82cc2447d8eefca1cda4c3b2a972501854ba`). | Added to the optional Store using the upstream [GitHub Pages demo](https://baradhili.github.io/Tarahi/), which upstream documents as iframe-compatible. New WebOS launches bypass the cached entry document; hashed assets remain cacheable. Browser build has no persistent preferences/recent files or AutoRecover and saves by download. Keep third-party bridge disabled. |
 | FigCraft | [storytold/figcraft](https://github.com/storytold/figcraft) | [`v0.20.0`](https://github.com/storytold/figcraft/releases/tag/v0.20.0), `figcraft-web-0.20.0.zip` | Candidate only. Check whether the upstream offers an official stable hosted app; otherwise request one before integration. |
 | FilmCraft | [storytold/filmcraft](https://github.com/storytold/filmcraft) | [`v0.21.1`](https://github.com/storytold/filmcraft/releases/tag/v0.21.1), `filmcraft-web-0.21.1.zip` | Candidate only. Verify official launch URL, browser support and privacy before Store review. |
 | MaterialCraft | [storytold/materialcraft](https://github.com/storytold/materialcraft) | [`v0.5.0`](https://github.com/storytold/materialcraft/releases/tag/v0.5.0), `materialcraft-web-0.5.0.zip` | Candidate only. Verify official launch URL and distinguish it from the similarly named candidate-organized fork. |
@@ -97,4 +98,26 @@ The `web_wasm_named_assets` field is a search aid, not a verdict: it flags names
 - Confirm the app operates on its own origin, does not depend on an unsupported account/API, and clearly discloses network or data-transfer behavior.
 - Add it to `STORE_APPS` first with an honest version, no invented ratings, canonical source information in this page, a house-style icon, and `embed` set from a real browser check.
 - Use the upstream release workflow for bundled releases. Never commit ZIPs/WASM binaries. Re-evaluate base-default status separately after users have tried the Store app.
+
+## Rolling upstream apps and pinned releases
+
+Tarahi is a rolling upstream-hosted app: WebOS does not mirror its release
+bundle or promise a version-pinned runtime. A new app window fetches the current
+upstream entry document; immutable hashed assets can still use normal browser
+caching. This depends on the upstream Pages deployment and network being
+available, and the installed Store entry cannot provide offline version
+rollback. Tarahi remains optional, third-party-origin code in an isolated
+iframe with no WebOS file bridge.
+
+The Craft suite and locally packaged browser apps follow a different policy:
+the WebOS release uses reviewed, pinned artifacts. The current pipeline
+duplicates version values in the app registry, `packaging/fetch-apps.sh`, and
+`packaging/pwa-inject.sh`; release changes are manual and there is no scheduled
+upstream update PR workflow. Do not switch these apps to arbitrary `latest`
+downloads at runtime. Their maintainers' tags may change compatibility, bridge
+contracts, persistence behavior, or required assets. The safe target is a
+single machine-readable upstream manifest and a scheduled checker that opens
+reviewable update PRs after validating tags, release assets and checksums. See
+[the upstream update architecture audit](../research/UPSTREAM-APP-UPDATE-ARCHITECTURE-2026-12-19.md)
+and [the active pipeline task](../tasks/active/UPSTREAM-APP-UPDATE-PIPELINE.md).
 - Update this page, [the active task](../tasks/active/UPSTREAM-APP-ADOPTION.md), the task/research indexes and the session history. Link the evidence and next action.

@@ -11,6 +11,7 @@ Last reviewed: 2026-12-14
 - [Quality program history](planning/QUALITY-PROGRAM.md) — older baselines, scanner triage and decisions; check the actual workflow and pinned scanner version.
 - [Security and Quality runbook](planning/SECURITY-QUALITY-RUNBOOK.md) — CodeQL, Aegis, Dependabot, secret scanning, dependency review, branch protection and alert triage.
 - [Release procedure](development/release.md) — versioning, deployment and release verification.
+- [Upstream app update pipeline](tasks/active/UPSTREAM-APP-UPDATE-PIPELINE.md) — integrity checks, protected update PRs, app boundaries and hosting migration gates.
 - [Repository agent contract](../AGENTS.md) — no weakened quality gates or baseline manipulation.
 - [Expanded quality and system improvement phases](planning/SYSTEM-IMPROVEMENT-PLAN.md#expanded-executable-phases) — evidence-based 99% goal, WCAG scope, CI controls, release recovery and GitForge validation.
 
