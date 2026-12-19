@@ -26,6 +26,7 @@ Each ledger item below has a dependency, behavior seam and evidence target. Use 
 | OS-001 | none | docs baseline/research index | Recheck main SHA, GitHub issue/PR/check state; link dated receipts. |
 | OS-002 | OS-001 | GitForge supported auth/profile | Authenticated read-only inventory first; record a denied state as blocked, never start an unmanaged runner. |
 | OS-003 | OS-001 | user workflows in shell and apps | Build a status matrix with source/test/error-recovery evidence per workflow; do not count app launch as completion. |
+| OS-007 | OS-003 | every visible control, setting, menu, and app option | Inventory the option, observable effect, persistence, permission and failure path, plus its public test seam. Remove dead or misleading controls; implement evidenced gaps one red/green vertical slice at a time. |
 | TH-101 | OS-001 | `personaOf`, `setPersona`, Welcome, Appearance and Terminal | Red/green legacy `bsd` load, canonical KDE persistence, fallback, labels and command list. |
 | TH-102 | TH-101 | `setPersona('chromeos')`, shelf, launcher and tray | Verify saved persona, screen reader labels, shelf clipping and launcher placement at narrow/wide viewports. |
 | TH-103 | TH-101 | `THEME_PRESETS`, `resolveTheme`, theme picker | Test complete role fields, light/dark pairs, AAA paper/chrome contrast and accent/danger/focus behavior. |
@@ -69,6 +70,7 @@ Each ledger item below has a dependency, behavior seam and evidence target. Use 
 - [ ] Every platform persona has a correctly named, original, recognizable and separately tested shell treatment; old persisted ids migrate without losing preferences.
 - [ ] Theme families support complete light/dark palettes, semantic surface roles, valid contrast, reduced-transparency and forced-color behavior.
 - [ ] Every existing shell feature is classified as verified, limited, planned or unsupported against user workflows; launch-only proof is not accepted.
+- [ ] Every visible option has an observable effect or is removed; persisted values validate and recover safely; permission, limitation and failure states are discoverable and tested.
 - [ ] Prioritized feature plan is decomposed into tasks with owner, dependency, behavior seam, test/E2E and measurable exit criteria.
 - [ ] Current exact-head local CI, GitHub CI, Aegis, CodeQL, docs gates and browser E2E pass; lint has zero warnings.
 - [ ] Code coverage is measured and raised toward 99% statements, branches, functions and lines without weakening ratchets or adding low-value tests.
@@ -82,7 +84,10 @@ Each ledger item below has a dependency, behavior seam and evidence target. Use 
 
 - [x] **OS-001 — Refresh source, checks and product scope.** Capture current main SHA, passing workflow runs, open issue/PR inventory and current persona/app source. Evidence is in the research record.
 - [ ] **OS-002 — Validate GitForge-local CI state.** Obtain supported authenticated read access, inspect configured pipelines/runners/active leases, and run the same commit only when a runner is available under admission policy. If credentials are unavailable, keep the task blocked and use GitHub Actions as the authoritative check.
-- [ ] **OS-003 — Build a workflow/capability matrix.** For desktop, launcher/search, windows, workspaces, notifications/tray, Files, camera/recorder, calculator, browser, PWA/offline, permissions and backup: record public seam, verified behavior, failure path, test and boundary.
+- [x] **OS-003 — Build a workflow/capability matrix.** Initial source/test audit covers desktop, launcher/search, windows, workspaces, notifications/tray, Store, Files/backup, camera/recorder, calculator, browser, PWA/offline and permissions. Each row records actual seams, current evidence, limitations and next acceptance in the [OS workflow and capability matrix](../../planning/OS-WORKFLOW-CAPABILITY-MATRIX.md). This is not a claim that all workflows have passed final acceptance.
+  - [x] **OS-003.1 — Correct notification count wording.** The mobile status button said “unread” despite no read state. A public UI regression test reproduced the mismatch; label now reports the accurate pending count. Focused `app-shell2.test.jsx` passes 42/42.
+- [ ] **OS-007 — Audit every feature and option.** Walk the real shell and built-in apps; map every visible action and setting to an observable effect, persistence rule, permission, error/recovery state, test and documentation. Mark limitations plainly; remove controls that do nothing or imply unsupported capability. Turn each verified gap into a separately reviewable slice with a user workflow and measurable exit condition. Do not add speculative options or placeholder data.
+  - [x] **OS-007.1 — Filter the App Store to installed apps.** Added an accessible Installed toggle, empty state, live install/uninstall filtering, unit coverage and a dedicated browser-sweep assertion/screenshot. Unit tests pass; exact-head hosted `store-install` passed in CI run `50324867559`. Reviewed screenshot `48-store-installed-filter.png` from artifact `17238797606`; the installed listing and independent Installed/All filter state are visible. The unrelated FireCraft phases remain the only failures in the full sweep.
 
 ### Phase 1 — Personas, themes and visual system
 
@@ -100,6 +105,7 @@ Each ledger item below has a dependency, behavior seam and evidence target. Use 
 - [ ] **OS-202 — Complete workspace switching.** Verify create/switch/rename/remove, window membership, indicators and reload restoration; only implement missing behavior.
 - [ ] **OS-203 — Audit system search.** Verify app/file/category/command discovery, keyboard navigation, empty/error states and safe command confirmation.
 - [ ] **OS-204 — Complete notifications and tray.** Test grouping, dismissal, actions, persistence, live announcements and focus; remove any status that does not reflect real capability.
+  - [x] **OS-204.1 — Cover the core notification flow in E2E.** Added `notification-center` notify/open/dismiss/count-clear assertions. The selected local phase passed; exact-head hosted CI/E2E `50444678273` also passed this phase. The full sweep remains red only on the FireCraft deployed/pinned version mismatch.
 - [ ] **OS-205 — Add session recovery.** Restore safe window/workspace state after reload/crash without losing local files or silently reviving stale external sessions.
 
 ### Phase 3 — Files and connected apps

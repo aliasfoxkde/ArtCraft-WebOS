@@ -1,7 +1,7 @@
 # System improvement plan
 
 Status: active; execution started 2026-12-01<br>
-Last reviewed: 2026-12-14; live GitHub state refreshed on current main<br>
+Last reviewed: 2026-12-18; live GitHub state refreshed on current main<br>
 Owner: repository maintainers<br>
 Index: [Planning index](README.md)<br>
 Initial plan baseline: `origin/main` at `5bf0eb2356997257335913a856de6cf15032025f`<br>
@@ -33,7 +33,89 @@ temporary object write/delete, but do not prove a production deployment.
 
 ## Current evidence
 
+### Current checkpoint — 2026-12-18 App Store options slice
+
+PR #114 head `3a293e715b7d2faa990bb385fd6473ef408df6fc` passed CodeQL
+`50323403844` and dependency review `50323404008`; CI/E2E `50323404348` passed
+35/37 phases, with only the known live FireCraft 0.4.5 versus verified WebOS
+0.4.0 mismatch remaining. The new `store-install` phase passed. Screenshot
+artifact `17237019798` includes 66 images; `48-store-installed-filter.png`
+was inspected. FireCraft now has a published checksummed 0.4.4 release, but
+its live site still reports 0.4.5. PR #114 remains draft; no version pin or
+release check was weakened. Active ruleset `26216868` strictly requires the
+exact CI and CodeQL contexts and has no bypass actors.
+
+The App Store Installed filter slice adds accessible toggle state, empty
+results, install/uninstall updates and dedicated browser assertions. The
+focused tests and full `npm run ci` pass (1,733 tests); statements/branches
+remain below the user's 99% target at 98.79%/94.87%. Aegis v0.6.7 generated
+baseline comparison shows only 11 line-fingerprint moves and zero semantic
+changes; scan and baseline pass. Local E2E cannot get past its boot screenshot
+because CDP `Page.captureScreenshot` times out; the hosted feature phase and
+screenshot passed. See the [2026-12-18 session receipt](SESSIONS.md#2026-12-18--installed-app-store-filter-slice).
+
 The dated GitHub, branch, workflow and deployment snapshot is maintained in the [2026-12-02 state audit](../research/GITHUB-STATE-AUDIT-2026-12-02.md). Refresh its sources before taking action; GitHub and production remain authoritative. This plan owns phase status, acceptance criteria and execution order.
+
+### Current checkpoint — 2026-12-17 feature completion continuation
+
+- Refreshed `main` is `2a9a53864492303a312af35342ec115994705251`. Main CI/E2E
+  `49392346403` and CodeQL `49393907158` passed on that exact SHA. Safeguards
+  ruleset `26216868` remains active. Draft PRs #96 and #114 are open; issues #13,
+  #16, #18, #19, #21 and #37 remain open. Authenticated CodeQL, Dependabot and
+  secret-scanning APIs each report zero open alerts.
+- Current production remains v3.25.0 with served assets
+  `index-Dngo8Y6x.js` and `index-DFkpqkYJ.css`; latest release is v3.25.0.
+  Wiki HEAD is `a3ef3024ec734fc68036ac48fe3e891b242953de`. GitForge health
+  endpoints 42780–42782 return HTTP 200, but `gitforge auth --status` reports
+  unauthenticated, so no pipeline or runner validation is claimed.
+- On isolated branch `plan/webos-feature-completion-2026-12`, a TDD app-store
+  slice removes unsupported static ratings/review counts and rating-based
+  ordering. Store discovery now uses a small explicit editorial list; the UI
+  labels it as featured and retains category/search/detail/install behavior.
+  Focused tests pass 108/108. Clean `npm ci` reports zero vulnerabilities
+  after the transitive `semver` 6.3.2 security update. Full `npm run ci`
+  passes 106 files / 1,732 tests and builds: 98.79% statements, 94.86%
+  branches, 99.03% functions, 99.86% lines. The statement and branch goals
+  remain unmet.
+- Aegis v0.6.7 initially flagged line-sensitive drift. Its generated candidate
+  semantic comparison showed seven findings removed by the source change,
+  zero semantic additions, and 120 line-shifted fingerprints. The candidate
+  baseline was installed through the repository generator; the exact source
+  scan passes and a fresh baseline check reports 1,468 before/after and zero
+  moved fingerprints. No baseline entries were hand-edited.
+- Draft PR #114 source head `e4eeac7a32cc459c5b8dc2cd471184e05543bbc8` passed
+  dependency review `49991854375` and CodeQL `49991854295`; CI/E2E
+  `49991854303` passed 35/37 phases. Its documentation follow-up head
+  `80bd912e49ed03c55c7de79237ea689edd168fc5` passed dependency review
+  `49993499487` and CodeQL `49993499438`; CI/E2E `49993499239` repeated the
+  same 35/37 result. Both heads failed only the FireCraft live-release phases:
+  production reports v0.4.5 from a main-derived source commit while WebOS
+  remains pinned to published, checksum-verified v0.4.0. The v0.4.5 Git tag
+  is three commits behind the deployed source; no v0.4.5 published release
+  archive is available, and the deployed source commit's upstream CI and
+  coverage workflows failed. Do not weaken the pin/test or merge around
+  required CI. Sixty-five hosted screenshots were uploaded for the first
+  head; the App Store view was inspected and showed the editorial Featured
+  label with no rating data.
+- Local E2E is inconclusive (11-minute run, no local screenshot/phase receipt).
+  GitForge workflow, production deployment, release, full AAA conformance and
+  99% statement/branch coverage remain unverified/incomplete. OS-007 is active
+  in the [OS feature task ledger](../tasks/active/OS-FEATURES-THEMES.md).
+
+#### Next work, in dependency order
+
+1. Complete OS-007: inventory visible actions/options across shell and
+   first-party apps; map each to effect, persistence, permission, recovery,
+   test, and documentation. Remove dead or misleading controls and turn
+   evidenced gaps into individual vertical slices.
+2. Resolve FireCraft deployment provenance: align its live Pages site with a
+   published, checksum-verified release whose `BUILD-INFO.txt` and JS/WASM/SW
+   bytes match; then rerun PR #114 CI/E2E. Keep #114 draft until required CI is
+   green. Do not update WebOS pins to a failed/unreleased main build.
+3. Continue OS-007 and the existing phase order for branch recovery, MVP workflow
+   acceptance, coverage, accessibility, app integrations, Wiki and release.
+   Preserve all unreviewed branches. Keep deployment and issue closure gated by
+   their existing acceptance criteria.
 
 ### Current checkpoint — 2026-12-14 after PR #112
 

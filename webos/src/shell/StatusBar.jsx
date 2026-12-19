@@ -79,7 +79,7 @@ export default function StatusBar() {
         <BatteryGlyph level={battery?.level} charging={battery?.charging} />
         <button
           className={`sb-bell ${open ? 'on' : ''}`}
-          aria-label={`Notifications${pending ? ` (${pending} unread)` : ''}`}
+          aria-label={`Notifications${pending ? ` (${pending} pending)` : ''}`}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >

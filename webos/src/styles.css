@@ -439,7 +439,7 @@ body[data-tb="top"] .tb-pop { top: 60px; }
 .store-hero .hero-meta { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }
 .store-hero .hero-action { flex: none; }
 
-/* Curated banner strip under the hero: runners-up in the ratings order. */
+/* Curated banner strip under the hero: explicit editorial picks. */
 .store-banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
 .store-banner {
   display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
@@ -452,7 +452,7 @@ body[data-tb="top"] .tb-pop { top: 60px; }
 }
 .store-banner img { width: 36px; height: 36px; }
 .store-banner .banner-name { font-weight: 600; font-size: 0.9rem; }
-.store-banner .banner-rating { font-size: 0.75rem; color: var(--text-dim); }
+.store-banner .banner-category { font-size: 0.75rem; color: var(--text-dim); }
 .store-banner:hover { filter: brightness(1.12); border-color: color-mix(in srgb, var(--win-accent, var(--accent)) 45%, transparent); }
 .store-banner:focus-visible { outline: 2px solid var(--win-accent, var(--accent)); outline-offset: 2px; }
 
@@ -614,8 +614,6 @@ a { color: var(--accent); }
 .btn.slim { padding: 4px 10px; font-size: 0.74rem; }
 .btn.danger { border-color: color-mix(in srgb, var(--danger) 40%, transparent); color: var(--danger); }
 .btn.danger:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); }
-.stars { color: rgba(255, 255, 255, 0.22); letter-spacing: 1px; }
-.stars .on { color: #fbbf24; }
 
 /* ---- desktop icon sizes + drag ---- */
 body[data-icons="sm"] .desk-icon { width: 76px; }
@@ -738,14 +736,12 @@ body[data-tb="top"] #sidebar { top: 52px; bottom: 0; }
 .store-search { width: 230px; }
 .store-icon { border: 0; background: transparent; padding: 0; cursor: pointer; }
 .store-icon:hover { filter: brightness(1.15); }
-.store-rating { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; }
 .store-actions.row { flex-direction: row; align-items: center; }
 .store-detail { position: absolute; inset: 0; overflow-y: auto; padding: 22px 26px; }
 .store-detail .back { margin-bottom: 16px; }
 .sd-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
 .sd-head img { width: 64px; height: 64px; }
 .sd-head h2 { margin: 0; }
-.sd-rating { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-size: 0.85rem; }
 .sd-desc { max-width: 660px; line-height: 1.6; font-size: 0.9rem; margin: 0 0 16px; }
 
 /* ---- mobile mode: Android-style drawer + floating home button ---- */

@@ -1,25 +1,12 @@
 import React, { useState } from 'react';
 import { useOS } from '../os/state.jsx';
-import { STORE_APPS } from '../os/registry.js';
-import { Stars } from './Properties.jsx';
+import { FEATURED_STORE_APP_IDS, STORE_APPS } from '../os/registry.js';
 
 const CATS = ['All', ...new Set(STORE_APPS.map((a) => a.category))].sort((a, b) => (a === 'All' ? -1 : b === 'All' ? 1 : a.localeCompare(b)));
 
-/* Featured banner pick — the highest-rated listing, stable by name on ties.
-   Unrated rows (null rating, e.g. developer fixtures) never feature. */
-const FEATURED = [...STORE_APPS]
-  .filter((a) => a.rating != null)
-  .sort((a, b) => (b.rating - a.rating) || a.name.localeCompare(b.name))[0];
-
-/* Banner strip: the runners-up after the featured hero (top-rated, stable
-   order), so the storefront shows a curated row instead of one card. */
-const BANNERS = [...STORE_APPS]
-  .filter((a) => a.rating != null && a !== FEATURED)
-  .sort((a, b) => (b.rating - a.rating) || a.name.localeCompare(b.name))
-  .slice(0, 4);
-
-/* Ratings render as "–" when a listing has none (bridge-demo ships null). */
-const rate = (app) => (app.rating == null ? '–' : app.rating.toFixed(1));
+/* Discovery order is explicit editorial curation, not a user-rating sort. */
+const FEATURED_APPS = FEATURED_STORE_APP_IDS.map((id) => STORE_APPS.find((app) => app.id === id));
+const [FEATURED, ...BANNERS] = FEATURED_APPS;
 
 /* Store rows may carry relative URLs (bridge-demo.html) — resolve for display. */
 const sourceHost = (url) => {
@@ -34,7 +21,7 @@ const LABELS = {
   mac: { install: 'GET', open: 'OPEN', remove: 'DELETE', kicker: 'Featured' },
   linux: { install: 'Install', open: 'Open', remove: 'Uninstall', kicker: 'Editor’s pick' },
   kde: { install: 'Install', open: 'Open', remove: 'Uninstall', kicker: 'Discover' },
-  android: { install: 'Install', open: 'Open', remove: 'Uninstall', kicker: 'Featured today' },
+  android: { install: 'Install', open: 'Open', remove: 'Uninstall', kicker: 'Featured' },
   chromeos: { install: 'Install', open: 'Open', remove: 'Uninstall', kicker: 'Explore apps' },
   tui: { install: '[ install ]', open: '[ open ]', remove: '[ remove ]', kicker: 'featured' },
 };
@@ -72,11 +59,6 @@ function StoreDetail({ app, onBack }) {
         <div>
           <h2>{app.name}</h2>
           <span className="dim">{app.developer} · v{app.version}</span>
-          <div className="sd-rating">
-            <Stars rating={app.rating} size={16} />
-            <span>{rate(app)}</span>
-            <span className="dim">({app.reviews} reviews)</span>
-          </div>
         </div>
         <span className="flex1" />
         {installed
@@ -104,12 +86,14 @@ export default function AppStore() {
   const os = useOS();
   const [cat, setCat] = useState('All');
   const [q, setQ] = useState('');
+  const [installedOnly, setInstalledOnly] = useState(false);
   const [detail, setDetail] = useState(null);
 
   if (detail) return <StoreDetail app={detail} onBack={() => setDetail(null)} />;
 
   const needle = q.trim().toLowerCase();
   const list = STORE_APPS.filter((a) => {
+    if (installedOnly && !os.installed.includes(a.id)) return false;
     if (cat !== 'All' && a.category !== cat) return false;
     if (!needle) return true;
     return [a.name, a.tagline, a.description, a.developer, a.category].join(' ').toLowerCase().includes(needle);
@@ -129,12 +113,17 @@ export default function AppStore() {
           aria-label="Search the App Store"
         />
         <div className="store-cats">
+          <button
+            className={`chip ${installedOnly ? 'on' : ''}`}
+            aria-pressed={installedOnly}
+            onClick={() => setInstalledOnly((active) => !active)}
+          >Installed</button>
           {CATS.map((c) => (
-            <button key={c} className={`chip ${cat === c ? 'on' : ''}`} onClick={() => setCat(c)}>{c}</button>
+            <button key={c} className={`chip ${cat === c ? 'on' : ''}`} aria-pressed={cat === c} onClick={() => setCat(c)}>{c}</button>
           ))}
         </div>
       </header>
-      {cat === 'All' && !needle && (
+      {!installedOnly && cat === 'All' && !needle && (
         <section className="store-hero" style={{ '--win-accent': FEATURED.accent }}>
           <button className="hero-icon" onClick={() => setDetail(FEATURED)} title={`${FEATURED.name} details`}>
             <img src={FEATURED.icon} alt="" />
@@ -143,9 +132,8 @@ export default function AppStore() {
             <span className="hero-kicker">{L.kicker}</span>
             <h3>{FEATURED.name}</h3>
             <p>{FEATURED.description}</p>
-            <div className="hero-meta">
-              <Stars rating={FEATURED.rating} />
-              <span>{rate(FEATURED)} · {FEATURED.reviews} reviews · {FEATURED.developer}</span>
+          <div className="hero-meta">
+            <span>{FEATURED.category} · {FEATURED.developer}</span>
             </div>
           </div>
           <div className="hero-action">
@@ -153,8 +141,8 @@ export default function AppStore() {
           </div>
         </section>
       )}
-      {cat === 'All' && !needle && (
-        <section className="store-banners" aria-label="Also top rated">
+      {!installedOnly && cat === 'All' && !needle && (
+        <section className="store-banners" aria-label="Featured apps">
           {BANNERS.map((app) => (
             <button
               key={app.id}
@@ -165,7 +153,7 @@ export default function AppStore() {
             >
               <img src={app.icon} alt="" />
               <span className="banner-name">{app.name}</span>
-              <span className="banner-rating">{rate(app)} ★ · {app.category}</span>
+              <span className="banner-category">{app.category}</span>
             </button>
           ))}
         </section>
@@ -178,9 +166,6 @@ export default function AppStore() {
             </button>
             <div className="store-meta">
               <strong>{app.name}</strong>
-              <span className="store-rating">
-                <Stars rating={app.rating} /> <span className="dim">{rate(app)} · {app.reviews} reviews</span>
-              </span>
               <span className="dim">{app.tagline}</span>
               <span className="store-tags">
                 <em>{app.category}</em>
@@ -191,7 +176,9 @@ export default function AppStore() {
             <InstallActions app={app} />
           </article>
         ))}
-        {!list.length && <p className="dim">No apps match “{q}” in {cat}.</p>}
+        {!list.length && (installedOnly
+          ? <p className="dim">No apps installed yet.</p>
+          : <p className="dim">No apps match “{q}” in {cat}.</p>)}
       </div>
       <p className="dim store-note">Installed apps appear on the desktop and in the Start menu. Selection persists in this browser — nothing is uploaded anywhere.</p>
     </div>

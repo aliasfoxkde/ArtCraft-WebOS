@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   DEFAULT_APPS, STORE_APPS, APP_INDEX, CATEGORIES, PLUGIN_IDS, VIRTUAL_APPS,
+  FEATURED_STORE_APP_IDS,
   allApps, findApp,
 } from '../src/os/registry.js';
 
@@ -15,9 +16,9 @@ import {
 const PUB = join(process.cwd(), 'public');
 
 const SHEET_FIELDS = ['id', 'name', 'tagline', 'version', 'url', 'icon', 'accent',
-  'developer', 'category', 'rating', 'reviews', 'description'];
+  'developer', 'category', 'description'];
 // Plugin apps render in-window from src/apps/<id>/ — leaner data-only
-// manifests, no store sheet (rating/reviews/description/url/embed).
+// manifests, no store sheet (description/url/embed).
 const PLUGIN_FIELDS = ['id', 'name', 'tagline', 'version', 'icon', 'accent', 'category'];
 
 describe('registry data integrity', () => {
@@ -27,8 +28,6 @@ describe('registry data integrity', () => {
         expect(a[f], `${a.id}.${f}`).toBeDefined();
       }
       expect(a.description.length, `${a.id} description`).toBeGreaterThan(20);
-      expect(a.rating === null || (a.rating >= 0 && a.rating <= 5), `${a.id} rating range`).toBe(true);
-      expect(a.reviews, `${a.id} reviews`).toBeGreaterThanOrEqual(0);
       expect(a.url, `${a.id} url`).toMatch(/^(https?:\/\/|bridge-demo\.html|\/apps\/blender-web\/)/);
       expect(typeof a.embed, `${a.id} embed`).toBe('boolean');
     }
@@ -80,6 +79,21 @@ describe('registry data integrity', () => {
     expect(PLUGIN_IDS.size).toBeGreaterThan(0);
     for (const id of PLUGIN_IDS) {
       expect(DEFAULT_APPS.some((a) => a.id === id), id).toBe(true);
+    }
+  });
+
+  it('does not publish unsourced ratings or review counts for any catalog entry', () => {
+    for (const app of APP_INDEX) {
+      expect(app, `${app.id} rating`).not.toHaveProperty('rating');
+      expect(app, `${app.id} reviews`).not.toHaveProperty('reviews');
+    }
+  });
+
+  it('keeps editorial store picks unique and resolvable', () => {
+    expect(new Set(FEATURED_STORE_APP_IDS).size).toBe(FEATURED_STORE_APP_IDS.length);
+    expect(FEATURED_STORE_APP_IDS.length).toBeGreaterThan(1);
+    for (const id of FEATURED_STORE_APP_IDS) {
+      expect(STORE_APPS.some((app) => app.id === id), id).toBe(true);
     }
   });
 

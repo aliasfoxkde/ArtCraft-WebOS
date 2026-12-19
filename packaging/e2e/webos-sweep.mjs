@@ -36,7 +36,7 @@ const PHASE_NAMES = [
   'settings-sections', 'settings-appearance-live', 'store-install',
   ...EMBED_PHASES.map(([id]) => `embed-${id}`),
   'firecraft-launch-ready', 'firecraft-open-with', 'state-assertions', 'backup-restore-profile',
-  'mobile-layout', 'window-tiling', 'taskbar-groups', 'offline-reconnect', 'persistence',
+  'mobile-layout', 'notification-center', 'window-tiling', 'taskbar-groups', 'offline-reconnect', 'persistence',
 ];
 let selection;
 try {
@@ -938,13 +938,18 @@ await phase('store-install', async () => {
   await wait(700); // re-render assigns the fresh api to window.__os
   const installed = await evalJs(`__os.apps.some(a => a.id === 'globe')`);
   const onDesktop = await evalJs(`[...document.querySelectorAll('#icon-grid .desk-icon')].some(i => /globe/i.test(i.textContent || i.title || ''))`);
-  await shot('store-installed-globe');
   if (!installed) throw new Error('install(globe) did not land in apps');
+  if (!onDesktop) throw new Error('installed Globe did not appear on the desktop');
+  await shot('store-installed-globe');
+  await evalJs(`([...document.querySelectorAll('.store-cats .chip')].find(button => button.textContent.trim() === 'Installed'))?.click()`);
+  await assertPoll(`document.querySelectorAll('.store-card').length === 1 && document.querySelector('.store-card strong')?.textContent === 'Globe'`, 'Installed filter did not show the installed Globe listing');
+  await shot('store-installed-filter');
   // uninstall to prove the reverse path
   await evalJs(`__os.uninstall('globe')`);
   await wait(400);
   const gone = await evalJs(`!__os.apps.some(a => a.id === 'globe')`);
   if (!gone) throw new Error('uninstall(globe) failed');
+  await assertPoll(`document.querySelectorAll('.store-card').length === 0 && document.querySelector('.store-grid')?.textContent.includes('No apps installed yet')`, 'Installed filter did not empty after uninstall');
   await evalJs(`(() => { [...document.querySelectorAll('.win')].forEach(w => __os.close(w.dataset.id)); return true; })()`);
 });
 
@@ -1512,6 +1517,31 @@ await phase('mobile-layout', async () => {
   await send('Emulation.setDeviceMetricsOverride', {
     width: 1440, height: 900, deviceScaleFactor: 1, mobile: false,
   });
+});
+
+await phase('notification-center', async () => {
+  await evalJs(`(() => {
+    __os.clearNotifications();
+    __os.setUiMode('mobile');
+    __os.notify({ title: 'Sweep notification', body: 'Notification center acceptance' });
+    return true;
+  })()`);
+  await assertPoll(
+    `document.querySelector('.sb-bell')?.getAttribute('aria-label') === 'Notifications (1 pending)'`,
+    'notifications: pending count did not reflect the new item',
+  );
+  await evalJs(`document.querySelector('.sb-bell').click(); true`);
+  await assertPoll(`!!document.querySelector('.np[role="dialog"] .np-item')`, 'notifications: panel did not show the new item');
+  await evalJs(`document.querySelector('.np-item .np-x[aria-label="Dismiss"]').click(); true`);
+  await assertPoll(
+    `document.querySelector('.np-empty')?.textContent === 'No notifications.'`,
+    'notifications: dismiss did not leave the empty state',
+  );
+  await assertPoll(
+    `document.querySelector('.sb-bell')?.getAttribute('aria-label') === 'Notifications'`,
+    'notifications: pending count did not clear after dismissal',
+  );
+  await evalJs(`(() => { document.querySelector('.np-done').click(); __os.setUiMode('auto'); return true; })()`);
 });
 
 await phase('window-tiling', async () => {

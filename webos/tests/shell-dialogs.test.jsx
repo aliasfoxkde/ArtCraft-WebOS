@@ -10,14 +10,13 @@ import { VERSION } from '../src/version.js';
 import StartMenu from '../src/shell/StartMenu.jsx';
 import Welcome from '../src/shell/Welcome.jsx';
 import AddApp from '../src/shell/AddApp.jsx';
-import Properties, { Stars } from '../src/shell/Properties.jsx';
+import Properties from '../src/shell/Properties.jsx';
 import MobileDrawer from '../src/shell/MobileDrawer.jsx';
 import AppStore from '../src/shell/AppStore.jsx';
 
-/* The hero pick is deterministic: highest rating, name tiebreak. */
-const FEATURED_NAME = [...STORE_APPS]
-  .filter((a) => a.rating != null)
-  .sort((a, b) => (b.rating - a.rating) || a.name.localeCompare(b.name))[0].name;
+/* Store discovery is an explicit editorial selection, not a fake popularity ranking. */
+const FEATURED_NAMES = ['Blender Web', 'Excalidraw', 'Squoosh', 'Online Python', 'SQLite Viewer'];
+const FEATURED_NAME = FEATURED_NAMES[0];
 
 let cur;
 const Probe = () => {
@@ -296,11 +295,12 @@ describe('AddApp', () => {
 });
 
 describe('Properties', () => {
-  it('plugin apps show system kind, rating, and launch/none-uninstall actions', () => {
+  it('plugin apps show system kind and launch/none-uninstall actions without invented ratings', () => {
     const onClose = vi.fn();
     const c = mount(<Properties appId="calc" onClose={onClose} />);
     expect(c.container.querySelector('h3').textContent).toBe('Calculator');
     expect(c.container.textContent).toContain('System plugin');
+    expect(c.container.textContent).not.toMatch(/rating|reviews|stars/i);
     expect([...c.container.querySelectorAll('.props-actions .btn')].map((b) => b.textContent))
       .toEqual(['Open', 'Close']);
     fireEvent.click(c.container.querySelector('.props-actions .btn.accent'));
@@ -311,7 +311,7 @@ describe('Properties', () => {
   it('installed store apps show the installed kind with Open/Uninstall', () => {
     // Properties only ever opens for VISIBLE apps (desktop/taskbar/titlebar),
     // and uninstalled store apps are not on the desktop — install first.
-    const storeId = STORE_APPS.find((a) => a.rating != null && !cur.installed.includes(a.id)).id;
+    const storeId = STORE_APPS.find((a) => !cur.installed.includes(a.id)).id;
     // mount first, then install in the SAME tree (a fresh provider reads
     // localStorage, and the install only persists from a mounted tree)
     const c = mount(<Properties appId={storeId} onClose={noop} />);
@@ -373,14 +373,6 @@ describe('Properties', () => {
   });
 });
 
-describe('Stars', () => {
-  it('rounds the rating and labels it for assistive tech', () => {
-    const c = render(<Stars rating={3.6} />);
-    expect(c.container.querySelectorAll('.on')).toHaveLength(4);
-    expect(c.container.firstChild.getAttribute('aria-label')).toBe('3.6 out of 5 stars');
-  });
-});
-
 describe('MobileDrawer', () => {
   it('lists every app; search filters; launch closes and opens', () => {
     const onClose = vi.fn();
@@ -414,11 +406,13 @@ describe('MobileDrawer', () => {
 });
 
 describe('AppStore', () => {
-  it('lists all store apps with ratings and the featured hero', () => {
+  it('lists store apps without unsourced scores and shows the explicit editorial hero', () => {
     const c = mount(<AppStore />);
     expect(c.container.querySelectorAll('.store-card')).toHaveLength(STORE_APPS.length);
     expect(c.container.querySelector('.store-hero')).toBeTruthy();
-    expect(c.container.querySelector('.store-hero h3').textContent).toBeTruthy();
+    expect(c.container.querySelector('.store-hero h3').textContent).toBe(FEATURED_NAME);
+    expect(c.container.textContent).not.toMatch(/reviews|out of 5 stars/i);
+    expect(c.container.querySelector('.stars')).toBeNull();
     expect(c.container.querySelectorAll('.store-cats .chip').length).toBeGreaterThan(2);
   });
 
@@ -438,17 +432,14 @@ describe('AppStore', () => {
     expect(c.container.querySelector('.store-detail').textContent).not.toContain('GitHub releases');
   });
 
-  it('shows a curated banner strip of top-rated runners-up under the hero', () => {
+  it('shows the explicitly curated featured apps under the hero', () => {
     const c = mount(<AppStore />);
     const banners = [...c.container.querySelectorAll('.store-banner')];
     expect(banners.length).toBe(4);
-    // Every banner is a rated listing, none duplicates the hero, and each
-    // names a real catalog entry.
+    expect(c.container.querySelector('.store-banners').getAttribute('aria-label')).toBe('Featured apps');
     const heroName = c.container.querySelector('.store-hero h3').textContent;
-    const rated = STORE_APPS.filter((a) => a.rating != null)
-      .sort((a, b) => (b.rating - a.rating) || a.name.localeCompare(b.name));
     banners.forEach((b, i) => {
-      expect(rated[i + 1].name).toBe(b.querySelector('.banner-name').textContent);
+      expect(FEATURED_NAMES[i + 1]).toBe(b.querySelector('.banner-name').textContent);
       expect(b.querySelector('.banner-name').textContent).not.toBe(heroName);
     });
     // A banner click opens its detail sheet.
@@ -475,6 +466,26 @@ describe('AppStore', () => {
       .find((b) => b.textContent === 'All'));
     fireEvent.change(input, { target: { value: STORE_APPS[0].name.toLowerCase() } });
     expect(c.container.querySelectorAll('.store-card')).toHaveLength(1);
+  });
+
+  it('filters the catalog to installed apps and explains an empty installed list', () => {
+    const c = mount(<AppStore />);
+    const installedFilter = c.getByRole('button', { name: 'Installed' });
+    expect(installedFilter.getAttribute('aria-pressed')).toBe('false');
+
+    fireEvent.click(installedFilter);
+    expect(installedFilter.getAttribute('aria-pressed')).toBe('true');
+    expect(c.container.querySelectorAll('.store-card')).toHaveLength(0);
+    expect(c.container.textContent).toContain('No apps installed yet');
+
+    const target = STORE_APPS[0];
+    act(() => cur.install(target.id));
+    expect(c.container.querySelectorAll('.store-card')).toHaveLength(1);
+    expect(c.container.querySelector('.store-card strong').textContent).toBe(target.name);
+
+    fireEvent.click(installedFilter);
+    expect(installedFilter.getAttribute('aria-pressed')).toBe('false');
+    expect(c.container.querySelectorAll('.store-card')).toHaveLength(STORE_APPS.length);
   });
 
   it('an installed listing opens from its card; the detail sheet opens and uninstalls', () => {
@@ -535,7 +546,7 @@ describe('AppStore', () => {
     expect(d).toBeTruthy();
     expect(d.querySelector('h2').textContent).toBe(FEATURED_NAME);
     expect(d.querySelector('dl.props-grid')).toBeTruthy();
-    expect(d.textContent).toMatch(/reviews/i);
+    expect(d.textContent).not.toMatch(/rating|reviews|stars/i);
     fireEvent.click(d.querySelector('button.back'));
     expect(c.container.querySelector('.store-grid')).toBeTruthy();
   });

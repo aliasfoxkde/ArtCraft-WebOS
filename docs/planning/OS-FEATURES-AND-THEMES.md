@@ -1,10 +1,11 @@
 # OS features and theme modernization plan
 
 Status: active; initial research complete<br>
-Last reviewed: 2026-12-14<br>
+Last reviewed: 2026-12-18<br>
 Owner: WebOS maintainers<br>
 Research: [OS features and theme fidelity research](../research/OS-FEATURES-AND-THEMES-2026-12-14.md)<br>
 Execution ledger: [active OS features and themes task](../tasks/active/OS-FEATURES-THEMES.md)<br>
+Workflow evidence: [OS workflow and capability matrix](OS-WORKFLOW-CAPABILITY-MATRIX.md)<br>
 Product gate: [MVP issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37); broader product direction: [platform issue #13](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/13)
 
 ## Purpose and product boundary
@@ -28,7 +29,7 @@ The current source already contains a broad set of shell and app components. Thi
 ### Phase 0 — Baseline, ownership and measurements
 
 1. Refresh main, branches, PRs, issues, required checks, release and deployment. Inventory source modules, public workflows, permissions, PWA behavior and existing end-to-end assertions.
-2. Create a capability matrix with `Implemented`, `Verified`, `Limited`, `Planned` or `Unsupported` for the browser/PWA runtime. For each row record a real user task, platform limitation, persisted result, error/recovery behavior and evidence.
+2. Maintain a capability matrix with `Implemented`, `Verified`, `Limited`, `Planned` or `Unsupported` for the browser/PWA runtime. Its initial source/test audit is in [OS-WORKFLOW-CAPABILITY-MATRIX.md](OS-WORKFLOW-CAPABILITY-MATRIX.md); complete the remaining acceptance work from its prioritized list.
 3. Capture baseline tests, coverage, lint, Aegis, CodeQL, docs navigation, E2E screenshots and release asset hashes. Preserve unrelated worktrees and browser artifacts.
 
 **Exit:** every product claim has a source and a test/evidence status; unverified launch-only features are labeled Limited, not complete.
@@ -105,7 +106,7 @@ The current source already contains a broad set of shell and app components. Thi
 
 ## Prioritization
 
-1. **P0:** accurate current capability matrix; theme/persona corrections; complete Files/backup/recovery workflows; browser E2E and current release/deploy verification.
+1. **P0:** clear the FireCraft exact-head gate through verified upstream provenance; complete Files/backup/recovery workflows; browser E2E and current release/deploy verification. The initial source-backed capability matrix is published; its unresolved acceptance items remain P1/P2 below.
 2. **P1:** task/workspace management, notifications/quick settings using real state, accessible system search, responsive device input and offline reliability.
 3. **P2:** additional utilities and app ecosystem only when they close a measured workflow gap.
 4. **Separate roadmap:** SSO/OIDC and optional sync, native host, Linux guest/ISO, arbitrary WASM/WASI and general AI-agent platform. These require separate threat models and release gates.

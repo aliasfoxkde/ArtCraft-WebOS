@@ -1,3 +1,92 @@
+## 2026-12-18 — Installed App Store filter slice
+
+- Continued on isolated `plan/webos-feature-completion-2026-12`. Added an
+  Installed filter to the App Store, exposed its toggle state through
+  `aria-pressed`, hid editorial sections while active, and added an explicit
+  empty state. The filter follows installed-state changes. Red/green coverage
+  passed in `shell-dialogs.test.jsx` (42/42).
+- Extended `store-install` browser coverage to assert the installed listing,
+  capture `store-installed-filter`, and confirm the list empties after
+  uninstall. Local Chromium connected to CDP but `Page.captureScreenshot`
+  timed out in `boot-welcome`; 0 screenshots were produced. This is a local
+  E2E failure, not a pass. Full hosted exact-head CI/E2E must provide the
+  feature screenshot and acceptance evidence.
+- Full local `npm run ci` passed: 106 files / 1,733 tests, 98.79% statements,
+  94.87% branches, 99.03% functions, 99.86% lines, and production build.
+  `actionlint`, `node --check` for the edited sweep, `git diff --check`, and
+  12 packaging helper tests passed.
+- Aegis v0.6.7 initially reported 11 existing AppStore fingerprints moved by
+  source line shifts. The generated candidate retained 1,468 findings with
+  zero semantic additions/removals; installed it through
+  `packaging/aegis-baseline.sh` and verified both baseline and scan pass.
+  No baseline was hand-edited.
+- Standards and behavior/spec review subagents independently approved the
+  implementation; no actionable findings. The review scope was the new
+  Installed filter, not a full product acceptance review.
+- Pushed `3a293e715b7d2faa990bb385fd6473ef408df6fc` to PR #114. Exact-head
+  CodeQL `50323403844` and dependency review `50323404008` passed. CI/E2E
+  `50323404348` passed 35/37 phases; the Installed filter phase passed and
+  only `firecraft-launch-ready` / `firecraft-open-with` failed because live
+  FireCraft reports 0.4.5 while the verified WebOS pin is 0.4.0. Downloaded
+  screenshot artifact `17237019798` (66 sweep images) and inspected
+  `48-store-installed-filter.png`; the expected single installed listing is
+  visible. PR #114 remains draft because the required CI context is red.
+- Live GitHub refresh: two open PRs (#96, #114), six open issues
+  (#13/#16/#18/#19/#21/#37), zero open CodeQL/Dependabot/secret-scanning
+  alerts, nine non-main remote branches preserved, and Safeguards ruleset
+  `26216868` active with strict CI/CodeQL contexts and no bypass actors.
+  Production/release remain v3.25.0; no release or deployment occurred.
+- Updated the OS feature task, progress checkpoint and system plan. Remaining
+  program work includes coverage targets, GitForge authentication, full
+  accessibility/AAA review, phase-ledger execution, FireCraft release
+  provenance, deployment and release verification.
+
+## 2026-12-17 — feature completion continuation and catalog metadata audit
+
+- Refreshed `main` at `2a9a53864492303a312af35342ec115994705251`; exact-main
+  CI/E2E `49392346403` and CodeQL `49393907158` pass. Authenticated alert
+  APIs report zero open CodeQL, Dependabot and secret-scanning alerts. Draft
+  PR #96 and issues #13/#16/#18/#19/#21/#37 remain open. Production and
+  release remain at v3.25.0; the Wiki HEAD is
+  `a3ef3024ec734fc68036ac48fe3e891b242953de`.
+- On isolated `plan/webos-feature-completion-2026-12`, TDD removed fabricated
+  external app ratings/review counts and replaced rating sort with explicit
+  editorial featured order. Focused coverage: 108 tests across registry,
+  store/properties and OS-state files. Clean install and npm audit report no
+  vulnerabilities after updating transitive `semver` to 6.3.2.
+- Full local `npm run ci`: 106 files / 1,732 tests; 98.79% statements,
+  94.86% branches, 99.03% functions, 99.86% lines; build passed. Docs gates
+  pass (4/4); `actionlint` passes all workflows. Aegis v0.6.7's generated
+  candidate showed seven source-resolved findings removed, zero semantic
+  additions and 120 line-shifted fingerprints. After installing only the
+  generated candidate, Aegis scan and baseline check pass (1,468 findings,
+  zero moved fingerprints); no baseline was hand-edited.
+- Local full Chromium sweep booted the app and progressed through app/store
+  flows but ran for 11 minutes without writing screenshots or returning a
+  phase report. Stopped the owned run and its preview server; local E2E and
+  screenshot review remain unverified. GitForge health endpoints 42780–42782
+  return HTTP 200, but `gitforge auth --status` reports unauthenticated, so no
+  pipeline/runner validation is claimed. The branch is not merged or deployed.
+- Pushed commit `e4eeac7a32cc459c5b8dc2cd471184e05543bbc8` and opened draft
+  PR #114. Exact-head dependency review `49991854375` and CodeQL `49991854295`
+  passed. CI/E2E `49991854303` passed 35/37 phases; only the FireCraft release
+  phases failed because its live Pages site serves v0.4.5 from source
+  `1849bcf`, while the verified WebOS pin is v0.4.0. Upstream's v0.4.5 tag
+  points to an older commit; there is no published v0.4.5 release archive and
+  the deployed source commit's upstream CI/coverage workflows failed. Kept
+  PR #114 draft and did not alter the pin or bypass required CI. Downloaded
+  and inspected hosted screenshots; the App Store image shows the Featured
+  editorial section and no ratings. This external release drift blocks merge.
+- Updated the canonical upstream-adoption, progress, system-improvement and
+  branch-reconciliation records with the FireCraft provenance blocker and the
+  new branch/PR state. Follow-up docs commit `80bd912e49ed03c55c7de79237ea689edd168fc5`
+  passed dependency review `49993499487` and CodeQL `49993499438`; CI/E2E
+  `49993499239` again passed 35/37 with the same two FireCraft release
+  failures. PR #114 remains draft and branch protection remains intact.
+- The [system improvement plan](SYSTEM-IMPROVEMENT-PLAN.md) is refreshed and
+  the [OS feature task](../tasks/active/OS-FEATURES-THEMES.md) adds OS-007 for
+  a full visible-feature/option inventory and evidence-driven implementation.
+
 ## 2026-12-08 — release and upstream app continuation
 
 - Exact PR #93 head `dd6a249ccc3240bc9bdab3606f05d588217f60a1`: CodeQL `48193267621` passed; CI `48193267636` failed only `firecraft-launch-ready` and `firecraft-open-with` (35/37 E2E phases passed). Screenshot review confirmed the FireCraft v0.3.18 UI/canvas renders. The deployed JS, WASM, and service-worker hashes match the official upstream Web ZIP. CDP saw `ping` arrive in the iframe but no reply reach the parent. Filed upstream [FireCraft issue #248](https://github.com/aliasfoxkde/FireCraft/issues/248) with the reproduction and exact-release request. PR #93 stays open, auto-merge disabled; no merge, WebOS release tag, or production deploy. Cloudflare project verification for `artcraft-webos` failed with the available shell credential.
@@ -1650,3 +1739,62 @@ protection as `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`. Post-merge CodeQL
 coverage/reference tests passed 4/4 after
 syncing the documentation PR branch with current main; PR #108's new exact-head
 checks and independent diff reviews remain pending.
+## 2026-12-18 — OS capability matrix and notification semantics
+
+- Continued on isolated `plan/webos-feature-completion-2026-12` from
+  `bad20c15ef9c249abe7d7e3d031edbe9a1f91547`. Published and indexed the
+  source-backed workflow matrix for desktop, launcher/search, windows,
+  screens, notifications, Store, Files/backup, capture, Calculator, Browser,
+  permissions and offline PWA behavior. It records current test seams and
+  acceptance limitations; it does not claim all features or settings are
+  complete.
+- Found a user-facing semantic defect while auditing the notification tray:
+  the status button said “unread,” but the model has no read state. Added a
+  public UI regression test, observed it fail on the old label, and changed
+  the label to “pending.” Focused `app-shell2.test.jsx` passed 42/42.
+- Full `npm run ci` passed 106 files / 1,734 tests, lint and production build.
+  Coverage: 98.79% statements, 94.87% branches, 99.03% functions and 99.86%
+  lines; statement and branch goals remain below 99%. The first docs-reference
+  run found two inaccurate source paths in the new matrix; both were fixed,
+  and the full run passed. `git diff --check` passed.
+- Aegis v0.6.7 scan passed with 1,468 findings and no finding drift. Its
+  generated baseline initially differed only in `bytes_scanned` by one byte;
+  installed it through `packaging/aegis-baseline.sh` and verified a fresh
+  `--check` with 1,468 findings and zero moved fingerprints. No finding was
+  hand-edited or suppressed. Separate Standards and Spec reviews found no
+  actionable issues.
+- These edits are newer than current hosted checks on PR #114, so they have
+  no exact-head Actions receipt yet. PR #114 remains blocked by the existing
+  FireCraft v0.4.5 deployed / v0.4.0 verified-pin mismatch. Local E2E still
+  times out in Chromium screenshot capture before application assertions; no
+  local E2E pass is claimed. No merge, release or deployment occurred.
+- Next: push this reviewed slice, wait for exact-head required checks, then
+  continue OS-202/205 workspace recovery, OS-204 notification browser/accessibility
+  coverage, and OS-405 service-worker lifecycle acceptance. Keep GitForge
+  local validation blocked until authenticated supported access is available.
+
+## 2026-12-18 — Notification center E2E
+
+- Added the `notification-center` browser-sweep phase for the mobile shell:
+  clear prior test state, create an OS notification, assert the pending label,
+  open and inspect the panel, dismiss the item, and assert both the empty state
+  and cleared count. `node --check packaging/e2e/webos-sweep.mjs` passed.
+- The isolated local target phase passed all notification assertions. The
+  run's required `boot-welcome` setup failed at Chromium CDP screenshot capture
+  (`Page.captureScreenshot` timeout); 0 screenshots were produced. This is not
+  a full local E2E pass. CI must provide exact-head hosted evidence.
+- Updated the quality gate and OS capability/task records. Exact-head hosted
+  CI/E2E for this new phase remains pending. The preceding commit's CodeQL run
+  passed; its CI/E2E and dependency-review jobs were still queued when checked.
+
+## 2026-12-18 — Hosted notification E2E receipt
+
+- Refreshed exact-head PR #114 checks after CI completed at 2026-12-19 05:05
+  UTC. Candidate `6b6ae9227747edd4a7cb3c6d69b98e25a5291316` passed CodeQL
+  run `50444678269` and dependency review `50444678286`. CI/E2E run
+  `50444678273` passed 36/38 phases, including `notification-center`; the only
+  failures were `firecraft-launch-ready` and `firecraft-open-with` because
+  live FireCraft is v0.4.5 while the verified WebOS pin is v0.4.0.
+- Updated the matrix and OS-204.1 task receipt. PR #114 remains draft and
+  blocked by the required full CI check. No version pin was changed, and no
+  merge, release or deployment occurred.

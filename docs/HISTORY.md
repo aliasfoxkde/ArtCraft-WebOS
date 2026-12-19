@@ -1,12 +1,14 @@
 # History index
 
 Status: active index<br>
-Last reviewed: 2026-12-14
+Last reviewed: 2026-12-18
 
 History is append-only and records completed work with dated evidence. Do not edit a past record to make it look current; add a correction or a new entry with a link to the old one.
 
 ## Historical sources
 
+- [2026-12-18 OS capability audit and notification label fix](planning/SESSIONS.md#2026-12-18--os-capability-matrix-and-notification-semantics) and [notification E2E follow-up](planning/SESSIONS.md#2026-12-18--notification-center-e2e) — source-backed workflow matrix, label correction, test/Aegis receipts, and remaining acceptance work.
+- [Hosted notification E2E receipt](planning/SESSIONS.md#2026-12-18--hosted-notification-e2e-receipt) — exact-head E2E passed the notification phase; FireCraft version mismatch remains the only full-sweep failure.
 - [Planning/release history](planning/HISTORY.md) — historical release and milestone log.
 - [Session log](planning/SESSIONS.md) — dated work-session notes. Older operational details may be stale.
 - [2026-12-14 PR #112 closeout](planning/SESSIONS.md#2026-12-14--pr-112-offline-note-focus-assertion-and-post-merge-gate) — offline Notepad timing assertion, exact-head and post-merge receipts, branch/alert/deployment refresh.

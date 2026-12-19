@@ -1,6 +1,6 @@
 # Upstream app adoption and Web/WASM support
 
-**Status:** FireCraft v0.4.0 alignment is in progress on PR #107 after production release drift; broader app adoption and issue #37 handoff acceptance remain active<br>
+**Status:** FireCraft v0.4.0 alignment merged in PR #107; the upstream Pages deployment has since moved to v0.4.5 without a published matching release archive, so WebOS exact-head E2E is blocked on two FireCraft release/bridge phases. Broader app adoption and issue #37 handoff acceptance remain active.<br>
 **Owner:** WebOS maintainers<br>
 **Source:** user request to audit OpenPlayground and `artcraft-candidates`, use upstream repositories, add Paint.RS, and track apps without Web/WASM releases.<br>
 **Canonical list and policy:** [Upstream app candidates](../../reference/upstream-app-candidates.md)
@@ -143,3 +143,26 @@ service-worker bytes match that release. Registry, fetch, PWA cache and the
 live-release regression test now align at 0.4.0. The focused test failed
 before the pin updates and passes afterward. Fresh full CI/E2E is required
 before merge; historical 0.3.22 evidence above remains unchanged.
+
+### Upstream Pages drift — 2026-12-17
+
+WebOS PR #114 exact head `e4eeac7a32cc459c5b8dc2cd471184e05543bbc8`
+passed dependency review `49991854375` and CodeQL `49991854295`; CI/E2E
+`49991854303` passed 35/37 phases and failed only `firecraft-launch-ready`
+and `firecraft-open-with`. The deployed page reports FireCraft 0.4.5 from
+source commit `1849bcffdd2dfb89d0b1c3c4ead411c587f735c7`; that source commit's
+upstream CI and coverage workflows are failed. The v0.4.5 Git tag points to
+`0273c2c2a604bfdf0695eba625c2b52d4d159560`, three commits behind the deployed
+source, while the GitHub Releases API has no published v0.4.5 release/archive
+(latest published stable is v0.4.2; v0.4.4 is draft). Do not relabel the
+pin, accept an unverified build, or weaken the live-release test. Next action:
+align the upstream deployment with a published, checksum-verified Web/WASM
+release and verify its `BUILD-INFO.txt`, JS/WASM and service-worker bytes,
+then rerun exact-head WebOS CI/E2E. WebOS PR #114 remains draft and blocked;
+no protected check was bypassed.
+
+The docs-only PR #114 follow-up head `80bd912e49ed03c55c7de79237ea689edd168fc5`
+passed dependency review `49993499487` and CodeQL `49993499438`; CI/E2E
+`49993499239` independently repeated the same 35/37 result and the same two
+release-mismatch failures. This confirms the blocker persists independently
+of the application diff.

@@ -1,6 +1,47 @@
 # Progress — ArtCraft WebOS
 
-## Current verified state (2026-12-14)
+## Current verified state (2026-12-18)
+
+Main is `2a9a53864492303a312af35342ec115994705251`. Main CI/E2E
+`49392346403` and CodeQL `49393907158` pass on that exact SHA. Authenticated
+GitHub APIs report zero open CodeQL, Dependabot and secret-scanning alerts;
+draft PRs #96/#114 and issues #13/#16/#18/#19/#21/#37 remain open. Safeguards
+ruleset `26216868` is active. Production still serves v3.25.0 assets
+`index-Dngo8Y6x.js` and `index-DFkpqkYJ.css`; the latest release is v3.25.0.
+Wiki HEAD is `a3ef3024ec734fc68036ac48fe3e891b242953de`.
+
+On isolated `plan/webos-feature-completion-2026-12`, the latest runtime/E2E
+candidate is `6b6ae9227747edd4a7cb3c6d69b98e25a5291316`; this documentation
+follow-up records its receipts without changing runtime code. Exact-head hosted CI/E2E
+`50444678273` passed 36/38 phases, including Store install/filter and the new
+`notification-center` notify/open/dismiss/count-clear flow. The only failures
+are the FireCraft checks: live v0.4.5 versus verified WebOS pin v0.4.0. CodeQL
+`50444678269` and dependency review `50444678286` passed. PR #114 remains draft
+and blocked; no merge, release or deployment occurred.
+
+The current working diff adds a source-backed [OS workflow/capability
+matrix](OS-WORKFLOW-CAPABILITY-MATRIX.md), corrects the mobile notification
+button's misleading “unread” label to “pending,” and adds E2E coverage for
+notify/open/dismiss/count-clear. The public UI regression test first reproduced
+the mismatch. Local `npm run ci` passes 106 files / 1,734
+tests and build at 98.79% statements, 94.87% branches, 99.03% functions and
+99.86% lines; the 99% statement/branch goal remains unmet. The initial docs
+reference run caught two inaccurate source paths; the full rerun passed.
+Aegis v0.6.7 scan passes at 1,468 findings with no semantic changes; the
+generated baseline and fresh `--check` pass with zero moved fingerprints.
+The selected local `notification-center` phase passed; its required
+`boot-welcome` setup failed on Chromium's `Page.captureScreenshot` timeout.
+The current exact-head hosted run passed the notification phase. The detailed
+remaining phase ledger is in the [system improvement plan](SYSTEM-IMPROVEMENT-PLAN.md), while this
+workstream's acceptance items are in the [OS feature task](../tasks/active/OS-FEATURES-THEMES.md).
+
+GitForge health endpoints 42780–42782 return HTTP 200, but `gitforge auth
+--status` reports unauthenticated; no local pipeline or runner result is
+claimed. Safeguards ruleset `26216868` is active, strict and has no bypass
+actor. Refresh GitHub, security, release and deployment state before any
+merge or promotion.
+
+## Previous verified state (2026-12-14)
 
 Main is `815083e611a1d9ecce7aa76eba398424498b627b`, protected squash merge of
 PR #112. PRs #108–#112 passed exact-head CI/E2E and CodeQL. Post-merge CodeQL
