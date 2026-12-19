@@ -1674,3 +1674,18 @@ progress. Authenticated GitForge pipeline execution is blocked because the
 local CLI has no token; no hosted PR checks or deployment have run for this
 branch. Tarahi upstream release/demo evidence is recorded in the research
 report. Current baseline main is `2a9a53864492303a312af35342ec115994705251`.
+
+### 2026-12-19 — audit review correction
+
+Independent Spec review correctly flagged that a unique URL cannot prove the
+upstream source revision. Changed Tarahi’s catalog label from “Upstream
+current” to “Refresh on launch” and renamed the URL helper to
+`buildAppLaunchUrl`. A live check of both the canonical URL and a unique-query
+URL returned HTTP 200 and `X-Proxy-Cache: MISS`; both had the same ETag and
+`Last-Modified` metadata. This verifies the current GitHub Pages edge treated
+the query request as a miss, but does not establish a deployed source SHA.
+Focused tests passed (2 files / 8 tests). The full local browser sweep remained
+stalled before its first screenshot and was stopped after approximately seven
+minutes; visual/browser E2E remains unverified. Independent review also
+confirmed that the general update manifest, scheduled PR updater, and hosting
+consolidation remain planned phases rather than completed implementation.

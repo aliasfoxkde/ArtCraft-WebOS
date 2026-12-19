@@ -11,7 +11,7 @@ describe('Tarahi store listing', () => {
       embed: true,
       bridge: false,
       updatePolicy: 'upstream-launch',
-      versionLabel: 'Upstream current',
+      versionLabel: 'Refresh on launch',
       rating: null,
     });
   });

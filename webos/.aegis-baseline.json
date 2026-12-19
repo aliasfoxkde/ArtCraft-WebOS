@@ -11693,7 +11693,7 @@
       "reference": "https://chartjs.org/docs/latest/general/accessibility.html",
       "tags": [],
       "kind": "pattern",
-      "fingerprint": "chart-accessibility:src/os/registry.js:92:54cf3dd7b40adfd1d92d6ea5495098422a01a8df98df07f7b3a78e6a485b0285",
+      "fingerprint": "chart-accessibility:src/os/registry.js:92:57d5a015a500db49218d1b6ed297738b9ff4a88cc0441d77f7e848edcd9ff179",
       "stable_id": "aegis-47ca60a55bd654821671d5e6d9a673ea5b4897348c705ad0e142e29161192359"
     },
     {
@@ -23752,7 +23752,7 @@
     "files_scanned": 148,
     "files_skipped": 0,
     "files_failed": 0,
-    "bytes_scanned": 928968,
+    "bytes_scanned": 928984,
     "finding_count": 1464,
     "suppressed_count": 0,
     "baseline_suppressed_count": 0,

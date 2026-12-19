@@ -13,9 +13,9 @@ Make application update behavior explicit and low-maintenance without running un
 ## Current decisions and shipped slice
 
 - [x] Add Tarahi as an optional Store app on its documented upstream GitHub Pages build.
-- [x] Bypass cached Tarahi entry HTML for each new app window while preserving content-hashed static asset caching.
+- [x] Add a unique Tarahi entry-document URL for each new app window while preserving content-hashed static asset caching; live GitHub Pages returned HTTP 200 / `X-Proxy-Cache: MISS` for both canonical and unique-query requests.
 - [x] Keep Tarahi on a separate cross-origin iframe with WebOS messaging/file bridge disabled and fullscreen as its only delegated browser feature.
-- [x] Show “Upstream current” rather than presenting a stale pinned version; disclose reload, download-save and persistence limits.
+- [x] Show “Refresh on launch” rather than claiming an unverified upstream version; disclose reload, download-save and persistence limits.
 - [x] Remove 51 app rating/review pairs with no source evidence and remove “top rated” storefront ranking.
 - [x] Replace 38 unverified `1.0`/`1.1` service version claims with “Version not verified.”
 - [x] Default embedded apps to fullscreen only; retain explicit clipboard/camera/microphone/autoplay permissions on Blender Web and microphone/autoplay on SoundCraft.
@@ -92,4 +92,4 @@ Make application update behavior explicit and low-maintenance without running un
 
 ## Current evidence and next action
 
-Tarahi release `v0.2.24`, hosted demo HTTP 200, ZIP size/digest and upstream docs were refreshed on 2026-12-19. The initial implementation slice and focused tests are complete on the working branch. Local `npm run ci` passed (108 files / 1,741 tests; 98.79% statements, 94.86% branches, 99.03% functions, 99.86% lines); Aegis v0.6.7 passed at 1,464 findings with no new semantic findings; moderate npm audit is clean. The full browser sweep and independent diff reviews remain pending. GitForge pipeline execution is blocked by missing local authentication. Next: finish the sweep, inspect UI screenshots, review the diff against standards and the Tarahi/product spec, then refresh PR/branch state and continue Phase 1 inventory. Do not claim all apps auto-update until Phases 2–5 are implemented and verified.
+Tarahi release `v0.2.24`, hosted demo HTTP 200, ZIP size/digest and upstream docs were refreshed on 2026-12-19. Both the canonical entry URL and a unique-query URL returned HTTP 200 with `X-Proxy-Cache: MISS`, `Cache-Control: max-age=600`, and the same ETag/last-modified metadata. This supports a fresh request for each unique URL but does not prove which source revision is deployed; the UI therefore says “Refresh on launch,” not “Upstream current.” Focused tests passed after review feedback. Initial local `npm run ci` passed (108 files / 1,741 tests; 98.79% statements, 94.86% branches, 99.03% functions, 99.86% lines); Aegis v0.6.7 passed at 1,464 findings with no new semantic findings; moderate npm audit is clean. The full browser sweep stalled before producing screenshots and was stopped after about seven minutes; screenshot/UI browser verification remains pending. GitForge pipeline execution is blocked by missing local authentication. Next: rerun the full sweep in a supported browser environment, inspect UI screenshots, then refresh PR/branch state and continue Phase 1 inventory. Do not claim all apps auto-update until Phases 2–5 are implemented and verified.

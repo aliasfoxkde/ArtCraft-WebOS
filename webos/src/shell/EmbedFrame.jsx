@@ -5,7 +5,7 @@ import {
   handleBridge, postToApp, resetPostToAppState,
 } from '../os/bridge.js';
 import { useOS } from '../os/state.jsx';
-import { appLaunchUrl } from '../os/app-launch-url.js';
+import { buildAppLaunchUrl } from '../os/app-launch-url.js';
 
 /* FireCraft autosave: after each 'applied' reply, debounce and save the
    document bytes to /Apps/firecraft/autosave.fw.png via the Files disk.
@@ -64,7 +64,7 @@ export default function EmbedFrame({ app, onLoaded, onMessage, args, onExportReq
   const embed = Boolean(app.embed && app.url);
   const appUrl = app.url;
   const { updatePolicy } = app;
-  const launchUrl = useMemo(() => appLaunchUrl({ url: appUrl, updatePolicy }), [appUrl, updatePolicy]);
+  const launchUrl = useMemo(() => buildAppLaunchUrl({ url: appUrl, updatePolicy }), [appUrl, updatePolicy]);
   const bridgeEnabled = app.bridge !== false;
   const expectedSource = appSource(app);
   const pingLoadedFireCraft = useCallback(() => {

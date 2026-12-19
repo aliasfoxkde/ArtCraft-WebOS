@@ -381,7 +381,7 @@ export const STORE_APPS = [
     description: 'Paint.NET style image editor with layers, brushes and filters. Upstream release v0.8.0 includes a browser build.',
   },
   {
-    id: 'tarahi', name: 'Tarahi', tagline: 'Diagram editor', version: 'upstream', versionLabel: 'Upstream current',
+    id: 'tarahi', name: 'Tarahi', tagline: 'Diagram editor', version: 'upstream', versionLabel: 'Refresh on launch',
     url: 'https://baradhili.github.io/Tarahi/', releasesUrl: 'https://github.com/baradhili/Tarahi/releases',
     icon: 'icons/diagrams.svg', accent: '#7c83ff', embed: true, bridge: false,
     updatePolicy: 'upstream-launch', permissionsPolicy: 'fullscreen',
