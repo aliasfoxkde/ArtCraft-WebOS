@@ -27,7 +27,7 @@ pre-1.0 version line; earlier `v3.x` identifiers remain historical.
 
 | Version | Published | Highlights |
 |---|---|---|
-| v0.1.0 | Pending | Candidate: reset the WebOS pre-1.0 version sequence; shell version labels show only the version. Not released or deployed. |
+| v0.1.0 | 2026-12-28 | First 0.x release of the browser-first local productivity beta, with the current shell, Files workspace and encrypted backup/restore. Experimental beta; the supported workflow matrix remains tracked by issue #37. |
 
 ## 2026-12-05 — App experience candidate and hosting audit
 
