@@ -8,12 +8,13 @@ Last reviewed: 2026-12-28
 Current WebOS release work is recorded in the latest entry of
 [planning/SESSIONS.md](planning/SESSIONS.md) and
 [planning/PROGRESS.md](planning/PROGRESS.md). Main is
-`65c45084732fa902a5c643d58669f0145b43ef44`. The v0.1.0 release workflow
-`52209601613` failed before deployment in the Node PWA asset validator;
-production remains v3.25.0. Continue the v0.1.1 branch through local CI,
-independent Standards/Spec reviews, protected PR checks and the tagged release
-workflow. Do not retag v0.1.0. Issue #37 and production acceptance remain open
-until the complete workflow matrix, clean-profile recovery, accessibility and
+`3c81aba6f4eba661a66d92727615ef112957282f`; v0.1.0 and v0.1.1 are immutable
+failed tags. Release run `52213384448` passed PWA validation, CodeQL, and tag
+CI, then failed before the WebOS deploy because Blender Web was sent to a
+preview branch. Continue the v0.1.2 branch through full checks, protected PR
+merge, and the tag workflow; the Blender deploy must query its configured
+production branch. Production remains v3.25.0. Issue #37 and production
+acceptance remain open until workflow-matrix, recovery, accessibility and
 pilot evidence are recorded.
 
 The current feature/theme task is [OS-FEATURES-THEMES.md](tasks/active/OS-FEATURES-THEMES.md),

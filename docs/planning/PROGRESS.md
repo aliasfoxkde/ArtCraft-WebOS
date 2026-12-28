@@ -2,28 +2,31 @@
 
 ## Current verified state (2026-12-28)
 
-Main is `65c45084732fa902a5c643d58669f0145b43ef44` after protected PR #120.
-The exact v0.1.0 tag workflow `52209601613` passed CI/E2E and CodeQL, then
-failed before deployment because the release-time plain-Node PWA validator
-could not import `src/os/registry.js` (`import.meta.env` was undefined).
-Production was verified unchanged at v3.25.0. The immutable v0.1.0 tag is
-preserved. A v0.1.1 candidate makes the env read Node-safe and adds a direct
-Node import regression test; it also removes shell evaluation from the
-checksum test after CodeQL alert #15 flagged its `bash -c` invocation. The
-candidate passed full local `npm run ci`: 108 files / 1,735 tests, 98.79%
-statements, 94.88% branches, 99.03% functions and 99.86% lines; lint and
-production build passed. `npm audit --audit-level=moderate` reported zero
-vulnerabilities, packaging ShellCheck passed, and 12 packaging helper tests
-passed. PR #121's first hosted CI run failed Aegis because an existing
-`chart-accessibility` baseline fingerprint changed with the FireCraft
-description update from PR #120. Regenerating with pinned Aegis v0.6.7
-produced 1,475 findings before and after, zero semantic changes, and a passing
-scan/check. The updated generated baseline is now part of the candidate. The
-local browser sweep reached Chromium/FireCraft reachability but
-produced no phase receipt and was interrupted; hosted exact-PR E2E remains the
-browser acceptance gate. The latest official WebOS
-release remains v3.25.0 until the exact v0.1.1 tag
-workflow succeeds and the served assets are verified.
+Main is `3c81aba6f4eba661a66d92727615ef112957282f`, merged through PR #121.
+Its exact PR checks passed CI/E2E, CodeQL and dependency review; post-merge
+main CI `52212789610` and CodeQL `52212789461` also passed. The release tag
+v0.1.1 points to this commit, but release run `52213384448` failed before
+deploying the WebOS shell: its integrated Blender project deploy went to the
+`main` preview branch while Cloudflare says the production branch is `master`.
+That deployment created preview alias `main.blender-wasm.pages.dev`; the
+registered production alias and WebOS shell stayed unchanged at v3.25.0.
+Tag v0.1.1 is immutable.
+
+The v0.1.2 candidate resolves the Blender Pages `production_branch` from the
+Cloudflare project API before deployment, and tests that release gate. The
+existing v0.1.1 repair remains on main: Node-safe PWA registry import,
+regression test, direct checksum verifier invocation for CodeQL alert #15,
+and scanner-generated Aegis baseline refresh with 1,475 findings and zero
+semantic changes. The failed release's PWA validation, SBOM generation and
+other tag CI gates passed; Blender asset verification correctly stopped the
+shell deploy. Issue #37 remains open for workflow-matrix, recovery,
+accessibility and pilot acceptance.
+
+The v0.1.2 candidate passed local `npm ci` with zero vulnerabilities and
+`npm run ci` with 109 test files / 1,740 tests; coverage remains 98.79%
+statements, 94.88% branches, 99.03% functions, and 99.86% lines. Packaging
+ShellCheck, Aegis v0.6.7 baseline check/scan, and `npm audit
+--audit-level=moderate` passed. Hosted exact-head checks are still required.
 
 PR #120 also synchronized WebOS FireCraft pins to the live v0.4.8 metadata;
 its exact hosted sweep passed 37/37 phases. FireCraft upstream archive digest
