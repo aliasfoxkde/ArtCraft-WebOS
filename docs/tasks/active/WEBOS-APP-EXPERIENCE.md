@@ -1,6 +1,6 @@
 # WebOS app experience
 
-Status: PRs #121 and #122 fixed Node PWA validation, CodeQL, and Blender's configured Pages production branch. v0.1.2 deployed Blender to production and its static/range bytes were manually verified; the release checker then stopped on an un-followed 308 index redirect before WebOS shell deployment. The v0.1.3 candidate has redirect-aware verification; production shell remains v3.25.0<br>
+Status: PR #123 and tag v0.1.3 are complete. Release run 52222049864 deployed Blender Web and WebOS, verified deployed assets, and passed production Editor and backup/restore smokes. The release remains a draft until issue #37 workflow-matrix, recovery, accessibility and pilot evidence are complete; production serves webos-v0.1.3.<br>
 Owner: repository maintainers<br>
 Started: 2026-12-05<br>
 Source: user request to improve ArtCraft WebOS apps, desktop organization, Files, browser, mobile UX and documentation<br>

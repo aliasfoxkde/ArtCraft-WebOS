@@ -1,7 +1,7 @@
 # Agent handoff — repository hygiene and remediation
 
 Status: continuation handoff; see the current PR, branch, and release gates below<br>
-Audit snapshot: 2026-12-14<br>
+Audit snapshot: 2026-12-28<br>
 Target: aliasfoxkde/ArtCraft-WebOS<br>
 Primary plan: REMEDIATION-HILLCLIMB.md
 
@@ -9,7 +9,7 @@ Primary plan: REMEDIATION-HILLCLIMB.md
 
 Systematically resolve the current open PR backlog, open issues and GitHub Security/Quality work; recover useful unique branch changes; merge safe changes; close superseded work; delete only branches proven redundant; and leave a compact, navigable documentation system.
 
-Continuation after PR #112: current main is `815083e611a1d9ecce7aa76eba398424498b627b`. PRs #108–#112 merged through protection after exact-head checks. Post-merge main CI/E2E `49388618187` and CodeQL `49388618115` passed. PR #112 hardens the offline-note readiness assertion after main `aac0f86` exposed a timing-sensitive focus failure on its first E2E attempt; the hosted rerun passed 37/37 phases. Aegis v0.6.7 remains pinned at 1,475 findings; PR #111 made no semantic baseline change. Only draft PR #96 and issues #13/#16/#18/#19/#21/#37 remain open. Eight non-main refs are preserved for semantic review. Production still serves v3.25.0; Cloudflare Pages/R2 write scope is unverified, and GitForge CLI authentication is unavailable. See the live [PR/branch inventory](PR-AND-BRANCH-RECONCILIATION.md).
+Continuation after PR #123: current main is `833f1a34e43dda6c71b86aeb54d28b34e9fd6642`; v0.1.3 is deployed to production and held as a draft release. PR #123 and post-merge CodeQL passed. Main CI/E2E run `52220709234` passed on rerun after a first-run offline Notepad edit assertion failure. Release run `52222049864` passed deployment, served-byte verification, Editor and backup/restore smokes, SBOM and checksums. Production serves `webos-v0.1.3`. The latest live inventory has PRs #119, #116, #115, #114 and #96 open, issues #13/#16/#18/#19/#21/#37 open, and zero open CodeQL, Dependabot and secret-scanning alerts. Issue #37 is the near-term product acceptance authority for workflow coverage, recovery, accessibility and pilot evidence; keep the release draft until those criteria are met. Refresh GitHub state before acting on remaining PRs. See the live [PR/branch inventory](PR-AND-BRANCH-RECONCILIATION.md).
 
 PR #103 is not documentation-only: it includes checkout-credential hardening, a GitForge Shellcheck working-directory correction, a Files download-lifecycle regression test, and FireCraft v0.3.22 registry/fetch/PWA pin alignment. No production release/deployment or issue closure has been made from this branch.
 

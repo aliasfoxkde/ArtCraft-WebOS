@@ -1746,3 +1746,29 @@ lines). Packaging ShellCheck, `npm audit --audit-level=moderate`, Aegis v0.6.7
 check/scan, actionlint and `git diff --check` pass. The verifier's two
 redirect/range integration cases are included. Hosted exact-head checks remain
 required before tagging.
+
+### 2026-12-28 — WebOS v0.1.3 production deployment and acceptance receipt
+
+PR #123 merged through protected squash to
+`833f1a34e43dda6c71b86aeb54d28b34e9fd6642`. Exact PR CI/E2E, CodeQL and
+dependency review passed. Post-merge CodeQL run `52220709254` passed. Main CI
+run `52220709234` first failed only the offline Notepad edit assertion (36/37
+phases, zero page errors); its hosted rerun passed all 37 phases on the same
+SHA. Tag v0.1.3 was created only on that reviewed main commit.
+
+Release workflow `52222049864` passed tag CI/E2E and CodeQL, version/PWA
+validation, checksum generation and SPDX SBOM generation. Blender Web deployed
+to its Cloudflare production branch `master`; the new redirect-aware verifier
+passed exact static-file comparison and both R2 ranged-asset checks. WebOS
+deployed to its production Pages branch `main`; the workflow verified the
+service worker and exact JavaScript/CSS bundle bytes. Production Editor file
+round-trip and backup/restore recovery smokes passed. Production smoke
+screenshots were uploaded as artifact `18019968914`. GitHub release v0.1.3 is
+a draft with `artcraft-webos-v0.1.3-SHA256SUMS` and
+`artcraft-webos-v0.1.3-sbom.spdx.json` attached. A direct public fetch
+confirmed the served worker declares `webos-v0.1.3`.
+
+Issue #37 stays open: its workflow matrix, additional recovery cases,
+accessibility acceptance and opt-in pilot evidence remain before broad
+availability. The release/deployment goal is complete; next work is to close
+these explicit beta acceptance items without publishing the draft.
