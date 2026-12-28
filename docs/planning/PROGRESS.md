@@ -2,48 +2,26 @@
 
 ## Current verified state (2026-12-28)
 
-Main is `833f1a34e43dda6c71b86aeb54d28b34e9fd6642`, merged through PR #123.
-PR #123 exact-head CI/E2E, CodeQL and dependency review passed. Post-merge
-CodeQL run `52220709254` passed. Main CI run `52220709234` initially failed
-only the offline Notepad edit assertion (36/37 phases), then passed on the
-same SHA after rerun (37/37 phases).
+Main is `ca1eceb3fac43717615a9fc8b70bd5158e58362f` after protected merges of
+PRs #116 and #119. PR #119 exact-head CI/E2E `52244746885`, CodeQL
+`52244746896`, and dependency review passed. Post-merge main CI/E2E
+`52245421135` and CodeQL `52245421123` passed on this SHA.
 
-Tag v0.1.3 points to this main commit. Release run `52222049864` passed its
-tag CI/E2E, CodeQL, PWA validation, checksum generation and SBOM. The Blender
-Web production deployment and redirect-aware exact static-byte/range checks
-passed. The WebOS shell deployment passed service-worker and JavaScript/CSS
-byte verification. Production Editor file round trip and backup/restore
-smokes passed; smoke screenshots were uploaded. GitHub release v0.1.3 is a
-draft with the SPDX SBOM and SHA256SUMS attached. A direct production fetch
-confirmed `webos-v0.1.3` in the served service worker. Production v0.1.3
-deployment is complete; broad availability remains gated on issue #37's
-workflow matrix, recovery, accessibility and opt-in pilot evidence.
+WebOS v0.1.4 is deployed; its GitHub release remains a draft. Current
+production serves `index-COq2simP.js` and `index-B1opHdGi.css` with
+`webos-v0.1.4`. The exact current-main CI artifact after PR #119 references
+`index-BUGyzrg3.js` and the same CSS. Because the JavaScript bytes differ, a
+v0.1.5 release candidate updates all version stamps and will deploy only from
+the exact reviewed main commit through the tagged release workflow. The v0.1.4
+tag remains immutable.
 
-The follow-up recovery audit found that Screen Capture writes relative IndexedDB
-file paths (`Pictures/<capture>`) while backup export accepted only absolute
-paths. A v0.1.4 candidate canonicalizes safe relative paths to `/Pictures/…`
-in exported backups, rejects collisions with existing absolute records, and
-continues to reject relative paths in imported schema-v1 archives. Its focused
-backup suite passes 26/26 tests; full local CI passes 110 files / 1,745 tests
-with 98.79% statements, 94.88% branches, 99.03% functions and 99.86% lines.
-The first hosted PR attempt exposed Aegis baseline metadata drift only: 1,475
-findings before and after with zero fingerprint shifts or semantic changes.
-Regenerated the scanner-owned baseline with Aegis v0.6.7; baseline check and
-scan pass. Hosted exact-head CI/E2E, CodeQL and release checks remain required.
-
-Local `npm ci` and `npm run ci` passed on the v0.1.3 candidate (110 test
-files / 1,742 tests; coverage 98.79% statements, 94.88% branches, 99.03%
-functions, 99.86% lines). The redirect/range verifier integration test is
-included. Packaging ShellCheck, `npm audit --audit-level=moderate`, Aegis
-v0.6.7 check/scan, and actionlint passed. Hosted PR and tagged-release checks
-also passed as recorded above.
-
-PR #120 also synchronized WebOS FireCraft pins to the live v0.4.8 metadata;
-its exact hosted sweep passed 37/37 phases. FireCraft upstream archive digest
-was verified, but its release source SHA differs from live production's
-reported build SHA; WebOS records this provenance gap without claiming
-equivalence. Issue #37 remains open: broader workflow acceptance, clean-profile
-release recovery, accessibility and pilot evidence are outstanding.
+Issue #37 remains open. Existing backup/restore and production smoke evidence
+covers supported WebOS data and a clean-profile round trip, but the broader
+document/spreadsheet/PDF handoff matrix, quota/corruption/interrupted-import/
+migration/conflict recovery matrix, accessibility/browser matrix, and opt-in
+pilot evidence still need completion. PRs #115 (optional Tarahi adoption),
+#114 (draft ratings cleanup), and #96 (long-range platform plan) remain open;
+none is a prerequisite for the WebOS v0.1.5 deployment.
 
 ## Historical verified state (2026-12-14)
 

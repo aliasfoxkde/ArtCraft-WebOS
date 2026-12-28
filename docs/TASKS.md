@@ -7,7 +7,7 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 
 ## Active repository remediation
 
-- [WebOS production and MVP acceptance](tasks/active/WEBOS-APP-EXPERIENCE.md) — v0.1.3 is deployed and verified; v0.1.4 repairs backup handling for Screen Capture's relative file paths. Issue #37's broader workflow, recovery, accessibility and pilot acceptance remain open.
+- [WebOS production and MVP acceptance](tasks/active/WEBOS-APP-EXPERIENCE.md) — v0.1.4 is deployed; v0.1.5 updates the production bundle after PR #119 changed the Vite output. Issue #37's broader workflow, recovery, accessibility and pilot acceptance remain open.
 
 - [REPOSITORY-REMEDIATION.md](tasks/active/REPOSITORY-REMEDIATION.md) — remediation receipts and remaining deployment/branch follow-ups.
 - [Remediation hill climb](planning/REMEDIATION-HILLCLIMB.md) — dependency order, gates, stop conditions and completion criteria.

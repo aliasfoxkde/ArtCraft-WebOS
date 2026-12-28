@@ -1790,3 +1790,23 @@ Aegis v0.6.7 command; the candidate now records 932,596 scanned bytes, and
 baseline check plus scan pass. Candidate version metadata is v0.1.4. Hosted
 exact-head CI/E2E, CodeQL, protected merge and a new tag workflow are still
 required.
+
+## 2026-12-28 — WebOS v0.1.5 production-bundle refresh
+
+- Refreshed current main after protected PR #119 (Vite 8.4.6, React plugin
+  6.4.0, globals 17.15.1) and PR #116. Main `ca1eceb3fac43717615a9fc8b70bd5158e58362f`
+  passed CI/E2E `52245421135` and CodeQL `52245421123`; PR #119's exact-head
+  CI/E2E `52244746885`, CodeQL `52244746896`, and dependency review passed.
+- Compared the current-main CI artifact with `https://artcraft-webos.pages.dev/`.
+  Production serves `index-COq2simP.js` and `index-B1opHdGi.css` with
+  `webos-v0.1.4`; current main references `index-BUGyzrg3.js` and the same
+  CSS. The changed JavaScript requires a new WebOS deployment.
+- Prepared the v0.1.5 candidate with synchronized package, lockfile, shell and
+  service-worker versions, and updated release history/current handoff. Local
+  `npm run ci` passed 110 test files / 1,745 tests with 98.79% statement,
+  94.88% branch, 99.03% function and 99.86% line coverage. Hosted PR and
+  release gates are still required; no v0.1.5 production deployment is claimed.
+- Issue #37 remains open for the supported document/spreadsheet/PDF workflow
+  matrix, recovery cases, accessibility/browser matrix and opt-in pilot.
+  Optional Tarahi adoption and long-range platform planning are not release
+  dependencies for this WebOS bundle.
