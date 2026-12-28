@@ -29,13 +29,12 @@ runs for PRs that change WebOS manifests. Current exact-main receipts and
 candidate enforcement status are tracked in the
 [current system improvement checkpoint](../planning/SYSTEM-IMPROVEMENT-PLAN.md#current-checkpoint--2026-12-14-after-pr-112).
 
-Latest verified main receipts (`833f1a34e43dda6c71b86aeb54d28b34e9fd6642`; checked 2026-12-28):
+Latest verified main receipts (`c98e33b2a2c4286c86f7c2d306d1ce101daa15d6`; checked 2026-12-28):
 
-- PR #123 exact-head CI/E2E, CodeQL and dependency review passed. Post-merge
-  CodeQL run `52220709254` passed. Main CI run `52220709234` passed its
-  same-SHA rerun with 37/37 phases after an initial offline Notepad edit
-  assertion failure (36/37).
-- Tag v0.1.3 release run `52222049864` passed tag CI/E2E, CodeQL, Blender and
+- PR #125 exact-head CI/E2E run `52239903889`, CodeQL run `52239903939`, and
+  dependency review `52239903909` passed. Post-merge main CI/E2E `52240697391`
+  and CodeQL `52240697413` passed on the exact merge SHA.
+- Tag v0.1.4 release run `52241381597` passed tag CI/E2E, CodeQL, Blender and
   WebOS production deployment, deployed-byte verification, Editor and
   backup/restore production smokes, SBOM and checksum attachment.
 
