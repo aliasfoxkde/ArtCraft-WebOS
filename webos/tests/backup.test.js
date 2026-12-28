@@ -47,6 +47,27 @@ const reSign = async (archive) => {
 };
 
 describe('WebOS data backup', () => {
+  it('roundtrips valid relative Files paths created by screen capture', async () => {
+    const capture = blob('png-bytes', 'image/png');
+    await db.filePut('Pictures/capture.png', capture, 'image/png');
+
+    const exported = await backup.createBackupBlob();
+    const decoded = await backup.readBackupFile(exported);
+    expect(decoded.files[0].path).toBe('/Pictures/capture.png');
+    await db.dbApplyState({ files: [] });
+    await backup.restoreBackup(decoded);
+
+    expect((await db.fileGet('/Pictures/capture.png')).path).toBe('/Pictures/capture.png');
+    expect(await (await db.fileGet('/Pictures/capture.png')).blob.text()).toBe('png-bytes');
+  });
+
+  it('rejects stored paths that collide after canonicalization', async () => {
+    await db.filePut('Pictures/capture.png', blob('relative'));
+    await db.filePut('/Pictures/capture.png', blob('absolute'));
+
+    await expect(backup.createBackupBlob()).rejects.toThrow('duplicate file path after normalization');
+  });
+
   it('reads multi-megabyte file payloads from a valid archive', async () => {
     const bytes = new Uint8Array(4 * 1024 * 1024);
     for (let index = 0; index < bytes.length; index += 1) bytes[index] = index % 251;
@@ -267,6 +288,14 @@ describe('WebOS data backup', () => {
     archive.storage.files.find((item) => !item.dir).path = '/Home/../escape.txt';
     const altered = await reSign(archive);
     await expect(backup.readBackupFile(altered)).rejects.toThrow('unsafe file path');
+  });
+
+  it('rejects non-canonical relative paths in imported backups', async () => {
+    await db.filePut('/Pictures/capture.png', blob('png-bytes', 'image/png'));
+    const archive = JSON.parse(await (await archiveOf()).text());
+    archive.storage.files[0].path = 'Pictures/capture.png';
+
+    await expect(backup.readBackupFile(await reSign(archive))).rejects.toThrow('duplicate or unsafe file path');
   });
 
   it('rejects control characters in stored paths even when the archive checksum is valid', async () => {

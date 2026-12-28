@@ -172,11 +172,14 @@ function hasControlCharacter(value) {
 }
 
 function safePath(path) {
-  if (typeof path !== 'string' || !path.startsWith('/') || path === '/'
+  if (typeof path !== 'string' || !path || path === '/'
     || path.includes(String.fromCharCode(92)) || hasControlCharacter(path)
     || path.endsWith('/') || path.length > 2048) return false;
-  const parts = path.slice(1).split('/');
+  const parts = (path.startsWith('/') ? path.slice(1) : path).split('/');
   return parts.every((part) => part.length > 0 && part !== '.' && part !== '..');
+}
+function canonicalFilePath(path) {
+  return path.startsWith('/') ? path : `/${path}`;
 }
 function countStorage(storage) {
   return {
@@ -215,15 +218,20 @@ export async function createBackupBlob() {
   }
 
   const files = [];
+  const seenFilePaths = new Set();
   for (const record of storageState.files) {
-    ensure(safePath(record.path), 'A stored file path cannot be represented safely in a backup');
+    ensure(safePath(record.path) && safePath(canonicalFilePath(record.path)),
+      'A stored file path cannot be represented safely in a backup');
+    const path = canonicalFilePath(record.path);
+    ensure(!seenFilePaths.has(path), 'Stored files contain a duplicate file path after normalization');
+    seenFilePaths.add(path);
     if (record.dir) {
-      files.push({ path: record.path, dir: true, mtime: Number(record.mtime) || 0 });
+      files.push({ path, dir: true, mtime: Number(record.mtime) || 0 });
     } else {
       ensure(record.blob instanceof Blob, 'A stored file is missing its binary payload');
       totalPayloadBytes += record.blob.size;
       files.push({
-        path: record.path,
+        path,
         dir: false,
         type: record.type || record.blob.type || 'application/octet-stream',
         size: record.blob.size,
@@ -319,7 +327,8 @@ export async function readBackupFile(file) {
   const seenPaths = new Set();
   const files = [];
   for (const entry of storage.files) {
-    ensure(entry && safePath(entry.path) && !seenPaths.has(entry.path), 'Backup contains a duplicate or unsafe file path');
+    ensure(entry && typeof entry.path === 'string' && entry.path.startsWith('/')
+      && safePath(entry.path) && !seenPaths.has(entry.path), 'Backup contains a duplicate or unsafe file path');
     ensure(Number.isFinite(entry.mtime) && entry.mtime >= 0, 'Backup contains an invalid file timestamp');
     seenPaths.add(entry.path);
     const mtime = entry.mtime;
