@@ -7,7 +7,7 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 
 ## Active repository remediation
 
-- [WebOS v0.1.3 release repair](tasks/active/WEBOS-APP-EXPERIENCE.md) — v0.1.2 deployed Blender Web to production, but shell promotion stopped because its verifier did not follow the index redirect. The candidate has redirect-aware static-byte and runtime-range verification. Production shell and issue #37 acceptance remain open.
+- [WebOS v0.1.3 release repair](tasks/active/WEBOS-APP-EXPERIENCE.md) — deployed to production and verified by release workflow 52222049864. The release remains a draft while issue #37's workflow, recovery, accessibility and pilot acceptance are completed.
 
 - [REPOSITORY-REMEDIATION.md](tasks/active/REPOSITORY-REMEDIATION.md) — remediation receipts and remaining deployment/branch follow-ups.
 - [Remediation hill climb](planning/REMEDIATION-HILLCLIMB.md) — dependency order, gates, stop conditions and completion criteria.

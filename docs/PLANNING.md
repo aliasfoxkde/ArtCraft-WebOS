@@ -5,10 +5,11 @@ Last reviewed: 2026-12-28
 
 ## Plan of record
 
-The latest release checkpoint is WebOS v0.1.3: v0.1.0 failed Node PWA
-validation, v0.1.1 targeted Blender's preview branch, and v0.1.2's verifier
-did not follow a canonical redirect after Blender production deployment.
-Production WebOS remains v3.25.0.
+The latest release is WebOS v0.1.3, deployed and held as a draft release
+pending issue #37 pilot acceptance. v0.1.0 failed Node PWA validation, v0.1.1
+targeted Blender's preview branch, and v0.1.2's verifier did not follow a
+canonical redirect after Blender production deployment. Production serves
+`webos-v0.1.3`.
 See the current [progress receipt](planning/PROGRESS.md),
 [release procedure](development/release.md), and
 [WebOS app experience task](tasks/active/WEBOS-APP-EXPERIENCE.md).

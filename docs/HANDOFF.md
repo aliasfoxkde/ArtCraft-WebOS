@@ -8,48 +8,37 @@ Last reviewed: 2026-12-28
 Current WebOS release work is recorded in the latest entry of
 [planning/SESSIONS.md](planning/SESSIONS.md) and
 [planning/PROGRESS.md](planning/PROGRESS.md). Main is
-`f0244a66ecf2c8cc053c8b3dcbe6e76b6b418dac`; tags v0.1.0, v0.1.1 and v0.1.2
-are immutable failed attempts. v0.1.2 deployed Blender Web to production and
-manual byte/range checks passed, but release run `52217902373` stopped because
-the checker did not follow `/index.html`'s 308 canonical redirect. Continue
-v0.1.3 through the tested redirect-aware verifier, protected PR checks and tag
-workflow. Production WebOS remains v3.25.0. Issue #37 acceptance remains open
-for workflow-matrix, recovery, accessibility and pilot evidence.
+`833f1a34e43dda6c71b86aeb54d28b34e9fd6642`, merged through PR #123.
+Protected PR and post-merge checks passed; main CI's first E2E attempt failed
+the offline Notepad edit phase and its hosted rerun passed on the same SHA.
+Tag v0.1.3 release run `52222049864` passed tag CI/E2E and CodeQL, deployed
+Blender Web and WebOS to production, verified deployed asset bytes and service
+worker, and passed the production Editor and backup/restore smokes. A draft
+release includes the checksum manifest and SBOM. Production serves WebOS
+`webos-v0.1.3`; issue #37 remains open for workflow-matrix, recovery,
+accessibility and pilot evidence before broad availability.
 
 The current feature/theme task is [OS-FEATURES-THEMES.md](tasks/active/OS-FEATURES-THEMES.md),
 with its [phased plan](planning/OS-FEATURES-AND-THEMES.md) and dated
 [research receipt](research/OS-FEATURES-AND-THEMES-2026-12-14.md).
 
-Main is `815083e611a1d9ecce7aa76eba398424498b627b` (refreshed 2026-12-14).
-PRs #108–#112 have merged through protection after exact-head CI/E2E and CodeQL.
-On previous main `aac0f86`, CodeQL passed and CI/E2E passed on hosted rerun
-(37/37 phases) after an initial timing-sensitive offline Notepad focus failure
-(36/37). PR #112 hardened that readiness assertion and its exact-head full
-CI/E2E passed. Post-merge CodeQL and CI/E2E on `815083e` both passed. CI also
-passed Aegis and baseline verification, Shellcheck,
-docs coverage, WCAG contrast, unit tests and build. PR #111 fixed nested Files
-action buttons, blank Recent Apps image sources and narrow-window toolbar
-overlap. Screenshot review showed no overlaps; its Aegis semantic finding set
-was unchanged (1,475 findings).
+The live GitHub inventory refreshed 2026-12-28 has open PRs #119 (dev
+dependencies), #116 (CodeQL actions), #115 (Tarahi app adoption), and draft
+PRs #114 and #96 (planning). Open issues are #13, #16, #18, #19, #21 and #37.
+Authenticated alert APIs reported zero open CodeQL, Dependabot and
+secret-scanning alerts. PR #123 is merged. Review and sequence the remaining
+PRs from live checks and unique-work evidence; do not infer completion from
+their titles. The [system improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md),
+[remediation handoff](planning/AGENT-HANDOFF.md), and
+[session log](planning/SESSIONS.md) carry the next work.
 
-Only draft PR #96 remains open. Open issues are #13, #16, #18, #19, #21 and #37.
-Authenticated GitHub APIs report zero open CodeQL, Dependabot and
-secret-scanning alerts. Eight non-main remote branches remain; all have unique
-commits relative to current main and are preserved for review. See the
-[current system improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md),
-[remediation handoff](planning/AGENT-HANDOFF.md), and [session log](planning/SESSIONS.md).
-
-Authenticated GitHub APIs on 2026-12-14 report 0 open CodeQL, Dependabot and
-secret-scanning alerts. The open draft PR and issue list above is current as of
-`aac0f86`. Safeguards requires CI and CodeQL, in addition to PRs, linear history
-and deletion/non-fast-forward protection.
-
-Production is reachable (HTTP 200) but still serves `index-Dngo8Y6x.js`,
-`index-DFkpqkYJ.css`, and service-worker version `webos-v3.25.0`; current-main
-deployment is not established. Cloudflare token verification returned HTTP
-401 (error 1000), and production write access remains unverified. No release
-or production deployment has been made. See the [upstream adoption task](tasks/active/UPSTREAM-APP-ADOPTION.md)
-and [current handoff](planning/AGENT-HANDOFF.md).
+Safeguards protects main with required CI and CodeQL, linear history and
+deletion/non-fast-forward protection. Production is reachable and the current
+tag v0.1.3 is deployed, but issue #37's supported-workflow, recovery,
+accessibility and pilot acceptance still gate broad availability. The
+deployment credential and Pages production branch were verified before the
+release; follow the [release procedure](development/release.md) for the next
+tag.
 
 1. Read repository root AGENTS.md.
 2. Read [the agent handoff](planning/AGENT-HANDOFF.md) for the current remediation branch/task.

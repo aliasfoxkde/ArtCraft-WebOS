@@ -29,7 +29,18 @@ runs for PRs that change WebOS manifests. Current exact-main receipts and
 candidate enforcement status are tracked in the
 [current system improvement checkpoint](../planning/SYSTEM-IMPROVEMENT-PLAN.md#current-checkpoint--2026-12-14-after-pr-112).
 
-Latest verified main receipts (`815083e611a1d9ecce7aa76eba398424498b627b`; checked 2026-12-14):
+Latest verified main receipts (`833f1a34e43dda6c71b86aeb54d28b34e9fd6642`; checked 2026-12-28):
+
+- PR #123 exact-head CI/E2E, CodeQL and dependency review passed. Post-merge
+  CodeQL run `52220709254` passed. Main CI run `52220709234` passed its
+  same-SHA rerun with 37/37 phases after an initial offline Notepad edit
+  assertion failure (36/37).
+- Tag v0.1.3 release run `52222049864` passed tag CI/E2E, CodeQL, Blender and
+  WebOS production deployment, deployed-byte verification, Editor and
+  backup/restore production smokes, SBOM and checksum attachment.
+
+Earlier receipts below are retained as history; they do not describe current
+main or production state.
 
 - PR #112 offline-note readiness test exact-head CI/E2E:
   [run 49387633096](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/49387633096)
