@@ -15,7 +15,7 @@ function verify(checksum, target) {
     const targetFile = join(dir, 'firecraft-web-0.4.8.zip');
     writeFileSync(checksumFile, checksum);
     writeFileSync(targetFile, target);
-    return spawnSync('bash', ['-c', 'source "$1" && verify_release_checksum "$2" "$3"', 'bash', verifier, checksumFile, targetFile], {
+    return spawnSync('bash', [verifier, checksumFile, targetFile], {
       encoding: 'utf8',
     });
   } finally {

@@ -113,7 +113,7 @@ deploys the tested shell artifact and the checksum-verified Blender Web build.
 
 ## Release checklist (short form)
 
-WebOS remains on the `0.x` pre-1.0 version line; the next release starts at `v0.1.0`. Earlier `v3.x` identifiers are historical and are not reused or retagged.
+WebOS remains on the `0.x` pre-1.0 version line. The `v0.1.0` tag failed before production deployment and is not rewritten; the next candidate is `v0.1.1`. Earlier `v3.x` identifiers are historical and are not reused or retagged.
 
 1. Version bump ×3: `package.json`, `src/version.js`, `public/sw.js`.
 2. `npm run ci` green; `node packaging/e2e/webos-sweep.mjs` PASS.

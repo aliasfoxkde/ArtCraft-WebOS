@@ -1,9 +1,15 @@
 # Planning index
 
 Status: active index<br>
-Last reviewed: 2026-12-14
+Last reviewed: 2026-12-28
 
 ## Plan of record
+
+The latest release checkpoint is WebOS v0.1.1: v0.1.0 failed before
+deployment in release-time PWA validation, and production remains v3.25.0.
+See the current [progress receipt](planning/PROGRESS.md),
+[release procedure](development/release.md), and
+[WebOS app experience task](tasks/active/WEBOS-APP-EXPERIENCE.md).
 
 - [OS features and theme modernization](planning/OS-FEATURES-AND-THEMES.md) — current phased shell feature and persona/theme plan, supported by a linked research report and task ledger.
 

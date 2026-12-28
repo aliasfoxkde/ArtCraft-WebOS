@@ -1,6 +1,6 @@
 # Upstream app adoption and Web/WASM support
 
-**Status:** WebOS FireCraft v0.4.8 version and checksum alignment is under exact-head validation in PR #120; the upstream release archive and deployed `BUILD-INFO.txt` report different source SHAs, so artifact equivalence remains unverified. Broader app adoption and issue #37 acceptance remain active<br>
+**Status:** PR #120 merged the WebOS FireCraft v0.4.8 version/checksum alignment after its full 37-phase E2E passed; the upstream archive and deployed `BUILD-INFO.txt` report different source SHAs, so artifact equivalence remains unverified. Broader app adoption and issue #37 acceptance remain active<br>
 **Owner:** WebOS maintainers<br>
 **Source:** user request to audit OpenPlayground and `artcraft-candidates`, use upstream repositories, add Paint.RS, and track apps without Web/WASM releases.<br>
 **Canonical list and policy:** [Upstream app candidates](../../reference/upstream-app-candidates.md)
@@ -159,5 +159,6 @@ This candidate aligns WebOS's version pins and adds exact-filename support for
 both `RELEASE_SHA256.txt` and `SHA256SUMS.txt`; focused verifier tests cover a
 valid row, a substring-only decoy, and changed archive bytes. Matching version
 strings do not prove that the upstream release artifact and deployed app bytes
-are identical. PR #120's latest full E2E result remains required before merge;
-no upstream app deployment is part of this WebOS change.
+are identical. PR #120 merged after its exact-head 37-phase sweep passed,
+including both FireCraft launch phases. No upstream app deployment is part of
+that WebOS change.
