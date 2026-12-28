@@ -28,7 +28,7 @@ printf '%s  %s\n' "$SHA256" "$TMP/blender8.tar.gz" | sha256sum --check --status 
 }
 mkdir -p "$TMP/stage"
 tar -xzf "$TMP/blender8.tar.gz" -C "$TMP/stage"
-curl --fail --location --silent --show-error "https://raw.githubusercontent.com/HeyPuter/blender-wasm/$LICENSE_COMMIT/LICENSE" --output "$TMP/stage/LICENSE"
+curl --fail --location --retry 3 --retry-delay 1 --silent --show-error "https://raw.githubusercontent.com/HeyPuter/blender-wasm/$LICENSE_COMMIT/LICENSE" --output "$TMP/stage/LICENSE"
 printf '%s  %s\n' "$LICENSE_SHA256" "$TMP/stage/LICENSE" | sha256sum --check --status || {
   echo "error: pinned upstream Blender Web license SHA-256 mismatch" >&2
   exit 1

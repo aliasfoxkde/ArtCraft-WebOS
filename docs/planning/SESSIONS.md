@@ -1713,3 +1713,36 @@ passed (109 files / 1,740 tests; 98.79% statements, 94.88% branches,
 `npm audit --audit-level=moderate`, and `git diff --check` passed. Hosted exact-
 head checks remain required. Production
 deployment, issue #37 acceptance and pilot evidence remain open.
+
+### 2026-12-28 — WebOS v0.1.2 release verification follow-up
+
+PR #122 merged through protected squash as
+`f0244a66ecf2c8cc053c8b3dcbe6e76b6b418dac`; exact PR and post-merge CI/E2E,
+CodeQL and dependency review passed. Tag v0.1.2 release run `52217902373`
+passed tag CI, CodeQL, PWA validation and SBOM generation. It resolved
+Blender project's production branch `master`, deployed the pinned Blender Web
+app there, then the static verifier failed because `/index.html` returned a
+308 redirect to `/` and the curl call did not follow redirects. The WebOS
+shell deploy and GitHub release creation did not run.
+
+After the failed run, queried the registered production alias: `/index.html`
+returned the canonical redirect and the index at `/` matched the pinned
+artifact. Followed redirects and byte-compared all static Blender files; the
+`assets.tar.zst` and `blender.wasm.zst` production endpoints each returned
+HTTP 206, `application/zstd`, correct `Content-Range`, and 1,024 bytes for a
+0–1,023 range request. Blender production is verified at v1.0.0; the WebOS
+shell remains v3.25.0.
+
+Started `codex/webos-v0.1.3-release-verification` from current main. TDD's
+first redirect/range integration test failed because the verifier helper did
+not exist. Added `verify-blender-web-deployment.sh`, switched release workflow
+verification to the helper, and the test now passes for 308 redirect, exact
+static bytes and runtime ranges; a changed static file is rejected. Added
+three retries to the transiently failing upstream license fetch (one v0.1.2
+attempt received HTTP 503; an exact-tag rerun later fetched it successfully).
+Local `npm ci` and full `npm run ci` pass on the candidate (110 test files /
+1,742 tests; 98.79% statements, 94.88% branches, 99.03% functions, 99.86%
+lines). Packaging ShellCheck, `npm audit --audit-level=moderate`, Aegis v0.6.7
+check/scan, actionlint and `git diff --check` pass. The verifier's two
+redirect/range integration cases are included. Hosted exact-head checks remain
+required before tagging.

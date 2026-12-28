@@ -113,7 +113,7 @@ deploys the tested shell artifact and the checksum-verified Blender Web build.
 
 ## Release checklist (short form)
 
-WebOS remains on the `0.x` pre-1.0 version line. Tags `v0.1.0` and `v0.1.1` are immutable failed attempts and are not rewritten; the next candidate is `v0.1.2`. Earlier `v3.x` identifiers are historical and are not reused or retagged.
+WebOS remains on the `0.x` pre-1.0 version line. Tags `v0.1.0`, `v0.1.1`, and `v0.1.2` are immutable failed attempts and are not rewritten; the next candidate is `v0.1.3`. Earlier `v3.x` identifiers are historical and are not reused or retagged.
 
 1. Version bump ×3: `package.json`, `src/version.js`, `public/sw.js`.
 2. `npm run ci` green; `node packaging/e2e/webos-sweep.mjs` PASS.
@@ -130,6 +130,9 @@ WebOS remains on the `0.x` pre-1.0 version line. Tags `v0.1.0` and `v0.1.1` are 
    The Blender Web deploy queries its Pages project for `production_branch`
    and deploys to that returned branch; do not assume the branch named `main`
    is the production branch. The WebOS shell project currently uses `main`.
+   Blender's static-file verifier follows canonical redirects before comparing
+   bytes; the service-worker and JavaScript/CSS shell checks also compare the
+   exact deployed build.
 5. Inspect the release workflow's CI, CodeQL, deployment, smoke, checksum, and
    SBOM receipts. A green PR check alone does not prove that a tagged build was
    deployed or passed the production workflow smoke.
