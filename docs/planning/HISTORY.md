@@ -25,9 +25,10 @@ Commits and tags are the primary record; the notes below are one-line
 summaries (full notes live on each release page). WebOS now uses the `v0.x`
 pre-1.0 version line; earlier `v3.x` identifiers remain historical.
 
-| Version | Published | Highlights |
+| Version | Release status/date | Highlights |
 |---|---|---|
-| v0.1.0 | Pending | First 0.x release candidate for the browser-first beta, with the current shell, Files workspace and versioned data-only backup/restore. Experimental beta; the supported workflow matrix remains tracked by issue #37. |
+| v0.1.0 | Failed before deployment — 2026-12-28 | The tag workflow passed CI/E2E and CodeQL, but release-time PWA validation failed before any production deployment because the registry accessed Vite-only environment data in plain Node. The tag remains immutable; see v0.1.1. |
+| v0.1.1 | Pending | First deployable 0.x candidate for the browser-first beta, with the current shell, Files workspace and versioned data-only backup/restore. Experimental beta; the supported workflow matrix remains tracked by issue #37. |
 
 ## 2026-12-05 — App experience candidate and hosting audit
 

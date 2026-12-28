@@ -25,3 +25,11 @@ verify_release_checksum() {
     return 1
   fi
 }
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+  if [ "$#" -ne 2 ]; then
+    echo "usage: verify-release-checksum.sh CHECKSUM_FILE TARGET_FILE" >&2
+    exit 2
+  fi
+  verify_release_checksum "$1" "$2"
+fi

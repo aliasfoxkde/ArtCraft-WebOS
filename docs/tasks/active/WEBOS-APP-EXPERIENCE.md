@@ -1,6 +1,6 @@
 # WebOS app experience
 
-Status: WebOS release candidate PR #120 aligns its FireCraft version/cache pins to deployed v0.4.8 and verifies the upstream archive checksum; exact-head E2E is pending. The archive manifest source and deployed `BUILD-INFO.txt` source differ; see [upstream adoption evidence](UPSTREAM-APP-ADOPTION.md). The WebOS release/deployment is not yet complete<br>
+Status: PR #120 aligned FireCraft version/cache pins to deployed v0.4.8 and passed its exact-head browser sweep. Tag v0.1.0 passed CI/E2E and CodeQL but failed before deployment in the release-time Node PWA validator. The validator fix and v0.1.1 candidate are in progress; production remains v3.25.0<br>
 Owner: repository maintainers<br>
 Started: 2026-12-05<br>
 Source: user request to improve ArtCraft WebOS apps, desktop organization, Files, browser, mobile UX and documentation<br>

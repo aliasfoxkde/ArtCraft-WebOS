@@ -1650,3 +1650,39 @@ protection as `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`. Post-merge CodeQL
 coverage/reference tests passed 4/4 after
 syncing the documentation PR branch with current main; PR #108's new exact-head
 checks and independent diff reviews remain pending.
+### 2026-12-28 — WebOS v0.1.0 release failure and v0.1.1 repair
+
+Protected PR #120 merged as `65c45084732fa902a5c643d58669f0145b43ef44`.
+Its exact CI/E2E and CodeQL checks passed; the browser sweep covered 37/37
+phases. The v0.1.0 tag workflow `52209601613` passed those same gates, then
+failed during release-time Node PWA asset validation because
+`webos/src/os/registry.js` accessed `import.meta.env` outside Vite. The job
+failed before Pages deployment. Production remained on v3.25.0; v0.1.0 is
+preserved and will not be retagged.
+
+The v0.1.1 candidate on `codex/webos-v0.1.1-release` uses optional access for
+the build-time Vite environment and adds a plain-Node import regression test.
+Its checksum test calls the verifier directly instead of passing a command
+string to `bash -c`, addressing newly opened CodeQL alert #15. Version,
+service-worker cache, release instructions and task receipts are updated.
+`npm ci` completed with zero dependency vulnerabilities. Full local `npm run
+ci` passed (108 files / 1,735 tests; 98.79% statements, 94.88% branches,
+99.03% functions, 99.86% lines; lint and build passed). `npm audit
+--audit-level=moderate` found zero vulnerabilities; packaging ShellCheck and
+12 packaging helper tests passed. The first hosted PR #121 CI run failed Aegis
+on the changed fingerprint of an existing `chart-accessibility` finding at the
+FireCraft registry description. A candidate generated with pinned Aegis v0.6.7
+has 1,475 findings before and after with zero semantic changes. Only that
+generated candidate was installed; `aegis-baseline.sh --check` and
+`aegis-scan.sh` passed. No finding was suppressed or removed. The local browser
+sweep built the current app and confirmed FireCraft reachability, then
+stalled before emitting a phase receipt; it was interrupted and is not counted
+as a pass. Focused docs coverage/reference tests passed 4/4. Independent
+Standards and Spec reviews found no actionable issues. The
+repository's latest production deployment is still v3.25.0 until the new
+tagged workflow and served-asset checks pass.
+
+Issue #37 remains open for the broader local-first workflow matrix,
+clean-profile release recovery and accessibility/pilot acceptance. The
+FireCraft WebOS pin now matches deployed v0.4.8, but archive source SHA and
+live build SHA differ; no provenance equivalence is claimed.

@@ -1,11 +1,13 @@
 # Task index
 
 Status: active index<br>
-Last reviewed: 2026-12-14
+Last reviewed: 2026-12-28
 
 Use this page to route to actionable work. Detailed acceptance criteria live with each task; GitHub issues remain authoritative for issue state and discussion.
 
 ## Active repository remediation
+
+- [WebOS v0.1.1 release repair](tasks/active/WEBOS-APP-EXPERIENCE.md) — v0.1.0 failed before deployment in the release-time Node validator; the candidate fix is on `codex/webos-v0.1.1-release`. Production verification and issue #37 acceptance remain open.
 
 - [REPOSITORY-REMEDIATION.md](tasks/active/REPOSITORY-REMEDIATION.md) — remediation receipts and remaining deployment/branch follow-ups.
 - [Remediation hill climb](planning/REMEDIATION-HILLCLIMB.md) — dependency order, gates, stop conditions and completion criteria.

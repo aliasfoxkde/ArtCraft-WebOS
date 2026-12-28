@@ -1,6 +1,38 @@
 # Progress — ArtCraft WebOS
 
-## Current verified state (2026-12-14)
+## Current verified state (2026-12-28)
+
+Main is `65c45084732fa902a5c643d58669f0145b43ef44` after protected PR #120.
+The exact v0.1.0 tag workflow `52209601613` passed CI/E2E and CodeQL, then
+failed before deployment because the release-time plain-Node PWA validator
+could not import `src/os/registry.js` (`import.meta.env` was undefined).
+Production was verified unchanged at v3.25.0. The immutable v0.1.0 tag is
+preserved. A v0.1.1 candidate makes the env read Node-safe and adds a direct
+Node import regression test; it also removes shell evaluation from the
+checksum test after CodeQL alert #15 flagged its `bash -c` invocation. The
+candidate passed full local `npm run ci`: 108 files / 1,735 tests, 98.79%
+statements, 94.88% branches, 99.03% functions and 99.86% lines; lint and
+production build passed. `npm audit --audit-level=moderate` reported zero
+vulnerabilities, packaging ShellCheck passed, and 12 packaging helper tests
+passed. PR #121's first hosted CI run failed Aegis because an existing
+`chart-accessibility` baseline fingerprint changed with the FireCraft
+description update from PR #120. Regenerating with pinned Aegis v0.6.7
+produced 1,475 findings before and after, zero semantic changes, and a passing
+scan/check. The updated generated baseline is now part of the candidate. The
+local browser sweep reached Chromium/FireCraft reachability but
+produced no phase receipt and was interrupted; hosted exact-PR E2E remains the
+browser acceptance gate. The latest official WebOS
+release remains v3.25.0 until the exact v0.1.1 tag
+workflow succeeds and the served assets are verified.
+
+PR #120 also synchronized WebOS FireCraft pins to the live v0.4.8 metadata;
+its exact hosted sweep passed 37/37 phases. FireCraft upstream archive digest
+was verified, but its release source SHA differs from live production's
+reported build SHA; WebOS records this provenance gap without claiming
+equivalence. Issue #37 remains open: broader workflow acceptance, clean-profile
+release recovery, accessibility and pilot evidence are outstanding.
+
+## Historical verified state (2026-12-14)
 
 Main is `815083e611a1d9ecce7aa76eba398424498b627b`, protected squash merge of
 PR #112. PRs #108–#112 passed exact-head CI/E2E and CodeQL. Post-merge CodeQL
