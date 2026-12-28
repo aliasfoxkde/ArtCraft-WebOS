@@ -5,16 +5,16 @@ Last reviewed: 2026-12-28
 
 ## Start or resume work
 
-Current WebOS release work is recorded in the latest entry of
+Current WebOS acceptance work is recorded in the latest entry of
 [planning/SESSIONS.md](planning/SESSIONS.md) and
 [planning/PROGRESS.md](planning/PROGRESS.md). Main is
-`ca1eceb3fac43717615a9fc8b70bd5158e58362f`; PRs #116 and #119 and the
-post-merge main CI/E2E and CodeQL checks passed. WebOS v0.1.4 is deployed,
-but the current-main JavaScript bundle differs from production after PR #119's
-Vite update. The v0.1.5 release candidate updates package, lockfile, shell and
-service-worker stamps. Its exact tagged workflow must pass before v0.1.5
-deployment is claimed. Issue #37 remains open for workflow, recovery,
-accessibility and pilot acceptance.
+`74f0542f2d3bf6ab991a8fbf7a8c09abec2abd39`; PR #128 and post-merge main
+CI/E2E and CodeQL checks passed. WebOS v0.1.5 is deployed and its tagged
+release workflow passed on attempt 2. The GitHub release remains a draft
+pending issue #37's wider acceptance and opt-in pilot. Continue from
+[the MVP plan](planning/MVP-EXECUTION-PLAN.md); the physical-device file
+picker, selected Craft-app file handoffs, migration/conflict behavior,
+screen-reader/zoom/reduced-motion and cross-browser matrix remain unverified.
 
 The current feature/theme task is [OS-FEATURES-THEMES.md](tasks/active/OS-FEATURES-THEMES.md),
 with its [phased plan](planning/OS-FEATURES-AND-THEMES.md) and dated
@@ -27,9 +27,9 @@ adoption a WebOS release blocker. Issue #37 acceptance and release receipts
 carry the next work.
 
 Safeguards protects main with required CI and CodeQL, linear history and
-deletion/non-fast-forward protection. Production serves WebOS v0.1.4. Follow
-the [release procedure](development/release.md) for v0.1.5; do not claim broad
-availability before issue #37's acceptance and pilot evidence exists.
+deletion/non-fast-forward protection. Production serves WebOS v0.1.5. Follow
+the [release procedure](development/release.md) for future releases; do not
+claim broad availability before issue #37's acceptance and pilot evidence.
 
 1. Read repository root AGENTS.md.
 2. Read [the agent handoff](planning/AGENT-HANDOFF.md) for the current remediation branch/task.

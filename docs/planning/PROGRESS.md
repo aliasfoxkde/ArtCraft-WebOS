@@ -2,24 +2,30 @@
 
 ## Current verified state (2026-12-28)
 
-Main is `ca1eceb3fac43717615a9fc8b70bd5158e58362f` after protected merges of
-PRs #116 and #119. PR #119 exact-head CI/E2E `52244746885`, CodeQL
-`52244746896`, and dependency review passed. Post-merge main CI/E2E
-`52245421135` and CodeQL `52245421123` passed on this SHA.
+Main is `74f0542f2d3bf6ab991a8fbf7a8c09abec2abd39` after PR #128 merged
+through Safeguards. PR #128 exact-head CI/E2E `52248357300`, CodeQL
+`52248356158`, and dependency review passed. Post-merge main CI/E2E
+`52249123268` and CodeQL `52249123292` passed.
 
-WebOS v0.1.4 is deployed; its GitHub release remains a draft. Production
-serves `index-COq2simP.js` and `index-B1opHdGi.css` with `webos-v0.1.4`. The
-current-main CI artifact references `index-BUGyzrg3.js` and the same CSS. The
-JavaScript bundle differs after PR #119's Vite update, so v0.1.5 is the
-release candidate. Its exact tag workflow must pass before deployment is
-claimed; the v0.1.4 tag remains immutable.
+WebOS v0.1.5 is deployed from that exact main commit. Release workflow
+`52249822402` attempt 2 passed tag CI/E2E, CodeQL, PWA/checksum/SBOM
+validation, Blender Web deployment and static/range checks, WebOS service
+worker and JS/CSS byte comparison, production Editor file round trip, and
+production backup/restore recovery. Attempt 1 hit a stale `Files-CXOfqcdF.js`
+request after deployment; retrying the same immutable tag redeployed and
+passed both production smokes. The GitHub v0.1.5 release is a draft with SPDX
+SBOM and SHA256SUMS.
 
-Issue #37 remains open. Production Editor and backup/restore smokes passed on
-v0.1.4, but broader document/spreadsheet/PDF handoff, quota/corruption/
-interrupted-import/migration/conflict recovery, accessibility/browser matrix,
-and opt-in pilot evidence remain. PRs #115 (optional Tarahi adoption), #114
-(draft ratings cleanup), and #96 (long-range platform plan) are not
-prerequisites for the v0.1.5 WebOS deployment.
+Issue #37 remains open. The tagged release E2E suite includes Notepad
+behavior, Editor and Photos byte round trips, browser download-to-Files,
+keyboard Files workflow, mobile layout, backup tamper rejection,
+quota/interrupted-restore rollback, and reload persistence. These automated
+checks do not replace user acceptance. Physical-device file picker workflows, WordCraft /
+GridCraft / PdfCraft handoff, screen-reader/zoom/reduced-motion and
+cross-browser coverage, schema migration, conflict behavior, and opt-in pilot
+evidence remain. See [the active MVP acceptance plan](MVP-EXECUTION-PLAN.md).
+PRs #115 (optional Tarahi adoption), #114 (draft ratings cleanup), and #96
+(long-range platform plan) are not prerequisites for the v0.1.5 deployment.
 
 ## Historical verified state (2026-12-14)
 

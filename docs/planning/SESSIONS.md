@@ -1819,3 +1819,10 @@ remains open.
 - Issue #37's broader handoff, recovery, accessibility/browser and pilot
   acceptance remains open. Optional Tarahi and long-range platform work are
   not prerequisites for the WebOS deployment.
+
+## 2026-12-28 — WebOS v0.1.5 deployment and MVP acceptance refresh
+
+- PR #128 merged through Safeguards at `74f0542f2d3bf6ab991a8fbf7a8c09abec2abd39`; exact-head CI/E2E `52248357300`, CodeQL `52248356158`, dependency review, post-merge CI/E2E `52249123268`, and post-merge CodeQL `52249123292` passed.
+- Tag `v0.1.5` was created on that SHA. Release workflow `52249822402` attempt 1 had a transient stale `Files-CXOfqcdF.js` Editor smoke failure after deployment. Attempt 2 reran the failed jobs on the same immutable tag and passed the production Editor round trip, backup/restore recovery, served JS/CSS byte checks, PWA/checksum/SBOM validation, Blender checks, CI and CodeQL. The GitHub release is a draft with SBOM and SHA256SUMS.
+- Production directly reports `webos-v0.1.5`; `assets/Files-C2nnHfGt.js` matches the tagged artifact byte-for-byte (SHA-256 `22cfd421a8c177187e1baccf1b4cb7e70de90261baf3b52ed3fe2a4da168f34b`).
+- Issue #37 remains open. Exact-release evidence covers Notepad, Editor/Files and Photos/Files round trips, browser download-to-Files, keyboard Files, mobile layout and backup tamper/quota/interrupted-restore/reload behavior. Device picker workflows, WordCraft/GridCraft/PdfCraft file handoff, schema migration, conflict UX, screen-reader/zoom/reduced-motion and cross-browser coverage, and an opt-in pilot remain unverified. Updated the active MVP plan and indexes; do not publish the draft before acceptance.

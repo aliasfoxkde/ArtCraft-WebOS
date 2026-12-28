@@ -32,7 +32,7 @@ pre-1.0 version line; earlier `v3.x` identifiers remain historical.
 | v0.1.2 | Failed before WebOS shell deployment — 2026-12-28 | Cloudflare deployed Blender Web to production branch `master`; static assets and both R2 range endpoints were later verified against the pinned artifact. The release checker did not follow the production alias's 308 redirect from `/index.html` to `/`, so the shell deployment stopped. Tag is immutable; see v0.1.3. |
 | v0.1.3 | Deployed; draft release — 2026-12-28 | Release run `52222049864` deployed Blender Web and WebOS, verified Blender static/R2-range bytes and WebOS service-worker/JS/CSS bytes, and passed production Editor and backup/restore smokes. SPDX SBOM and SHA256SUMS are attached to the draft release. Issue #37 workflow, recovery, accessibility and pilot acceptance remain open before broad availability. |
 | v0.1.4 | Deployed; draft release — 2026-12-28 | PR #125 fixed backup export for Screen Capture's safe relative Files records. Release run `52241381597` deployed and byte-verified WebOS v0.1.4; issue #37 workflow, recovery, accessibility and pilot acceptance remain open. |
-| v0.1.5 | Candidate — 2026-12-28 | Refresh the production bundle after PR #119's Vite toolchain update. The exact tag workflow must verify bundle, service-worker stamp, production deployment and recovery smoke before publication. |
+| v0.1.5 | Deployed; draft release — 2026-12-28 | PR #128 merged at `74f0542`; tagged release workflow `52249822402` attempt 2 passed deployment, served-byte checks and production Editor/backup recovery smokes. Draft awaits issue #37 acceptance and pilot. |
 
 ## 2026-12-05 — App experience candidate and hosting audit
 
