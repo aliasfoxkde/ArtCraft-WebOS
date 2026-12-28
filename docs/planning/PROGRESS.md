@@ -14,7 +14,12 @@ candidate passed full local `npm run ci`: 108 files / 1,735 tests, 98.79%
 statements, 94.88% branches, 99.03% functions and 99.86% lines; lint and
 production build passed. `npm audit --audit-level=moderate` reported zero
 vulnerabilities, packaging ShellCheck passed, and 12 packaging helper tests
-passed. The local browser sweep reached Chromium/FireCraft reachability but
+passed. PR #121's first hosted CI run failed Aegis because an existing
+`chart-accessibility` baseline fingerprint changed with the FireCraft
+description update from PR #120. Regenerating with pinned Aegis v0.6.7
+produced 1,475 findings before and after, zero semantic changes, and a passing
+scan/check. The updated generated baseline is now part of the candidate. The
+local browser sweep reached Chromium/FireCraft reachability but
 produced no phase receipt and was interrupted; hosted exact-PR E2E remains the
 browser acceptance gate. The latest official WebOS
 release remains v3.25.0 until the exact v0.1.1 tag

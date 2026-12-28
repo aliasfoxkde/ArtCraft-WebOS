@@ -1669,8 +1669,13 @@ service-worker cache, release instructions and task receipts are updated.
 ci` passed (108 files / 1,735 tests; 98.79% statements, 94.88% branches,
 99.03% functions, 99.86% lines; lint and build passed). `npm audit
 --audit-level=moderate` found zero vulnerabilities; packaging ShellCheck and
-12 packaging helper tests passed. The local browser sweep is still running.
-The sweep built the current app and confirmed FireCraft reachability, then
+12 packaging helper tests passed. The first hosted PR #121 CI run failed Aegis
+on the changed fingerprint of an existing `chart-accessibility` finding at the
+FireCraft registry description. A candidate generated with pinned Aegis v0.6.7
+has 1,475 findings before and after with zero semantic changes. Only that
+generated candidate was installed; `aegis-baseline.sh --check` and
+`aegis-scan.sh` passed. No finding was suppressed or removed. The local browser
+sweep built the current app and confirmed FireCraft reachability, then
 stalled before emitting a phase receipt; it was interrupted and is not counted
 as a pass. Focused docs coverage/reference tests passed 4/4. Independent
 Standards and Spec reviews found no actionable issues. The
