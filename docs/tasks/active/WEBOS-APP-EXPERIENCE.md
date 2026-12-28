@@ -1,6 +1,6 @@
 # WebOS app experience
 
-Status: PR #125 and tag v0.1.4 are deployed; release run `52241381597` verified the production bundle and backup/restore smoke. PRs #116 and #119 are merged, and main `ca1eceb3fac43717615a9fc8b70bd5158e58362f` passed CI/E2E and CodeQL. The Vite update changed the built JavaScript bytes, so v0.1.5 is the active release candidate. Issue #37's broader workflow, recovery, accessibility and pilot acceptance remains open.<br>
+Status: WebOS v0.1.5 is deployed from main `74f0542`; release run `52249822402` attempt 2 verified production. The GitHub release remains a draft pending issue #37 workflow, recovery, accessibility and pilot acceptance.<br>
 Owner: repository maintainers<br>
 Started: 2026-12-05<br>
 Source: user request to improve ArtCraft WebOS apps, desktop organization, Files, browser, mobile UX and documentation<br>

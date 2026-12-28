@@ -5,11 +5,10 @@ Last reviewed: 2026-12-28
 
 ## Plan of record
 
-The latest deployment is WebOS v0.1.4, whose GitHub release remains a draft.
-Current main CI and CodeQL passed after PR #119, but its JavaScript bundle
-differs from production. A v0.1.5 version candidate is being validated for
-deployment through the exact tagged release workflow. Issue #37 remains open
-for workflow, recovery, accessibility and pilot acceptance. v0.1.0 failed
+The latest deployment is WebOS v0.1.5 from main `74f0542`. Its exact-tag
+release workflow passed on attempt 2, and the GitHub release remains a draft
+pending pilot and issue #37 acceptance. Issue #37 remains open for workflow,
+recovery, accessibility and pilot acceptance. v0.1.0 failed
 Node PWA validation, v0.1.1 targeted Blender's preview branch, and v0.1.2's
 verifier did not follow a canonical redirect after Blender production
 deployment.
@@ -30,7 +29,7 @@ See the current [progress receipt](planning/PROGRESS.md),
 - [Phases](planning/PHASES.md) — prior delivery plan.
 - [Product vision](planning/product-vision.md) — scope and product principles.
 - [Platform roadmap issue #13](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/13) — longer-range platform direction, not the current P0.
-- [MVP issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37) and [MVP execution plan](planning/MVP-EXECUTION-PLAN.md) — local-first productivity requirements; backup/restore implementation is in merged PRs #36 and #57. Issue #37 remains open for broader product acceptance.
+- [MVP issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37) and [MVP execution plan](planning/MVP-EXECUTION-PLAN.md) — local-first productivity requirements; v0.1.5 is deployed, while app handoff, migration/conflict, accessibility/browser and pilot acceptance remain open.
 - [Quality program](planning/QUALITY-PROGRAM.md) — scanner/coverage history and accepted residuals; reconcile stale tool versions against current workflows.
 - [Security and Quality runbook](planning/SECURITY-QUALITY-RUNBOOK.md) — GitHub alerts and required checks.
 - [Pull request and branch reconciliation](planning/PR-AND-BRANCH-RECONCILIATION.md) — dated PR/branch inventory and safe cleanup rules.

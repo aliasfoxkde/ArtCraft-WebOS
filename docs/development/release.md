@@ -1,5 +1,13 @@
 # Packaging & Release
 
+Current receipt (2026-12-28): WebOS v0.1.5 is deployed from main
+`74f0542f2d3bf6ab991a8fbf7a8c09abec2abd39`. Release workflow
+[52249822402](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/52249822402)
+passed on attempt 2, including exact-tag quality gates, artifact validation,
+production deployment, served-byte checks and Editor/backup recovery smokes.
+The GitHub release is still a draft pending issue #37's broader acceptance
+and opt-in pilot. The next WebOS release candidate is v0.1.6.
+
 The active product target and acceptance gates are in
 [planning/MVP-EXECUTION-PLAN.md](../planning/MVP-EXECUTION-PLAN.md).
 The current maintainer handoff is
@@ -113,7 +121,7 @@ deploys the tested shell artifact and the checksum-verified Blender Web build.
 
 ## Release checklist (short form)
 
-WebOS remains on the `0.x` pre-1.0 version line. Tags `v0.1.0`, `v0.1.1`, and `v0.1.2` are immutable failed attempts; v0.1.3 and v0.1.4 are deployed as draft releases. None are rewritten or retagged. The next candidate is `v0.1.5`. Earlier `v3.x` identifiers are historical and are not reused or retagged.
+WebOS remains on the `0.x` pre-1.0 version line. Tags `v0.1.0`, `v0.1.1`, and `v0.1.2` are immutable failed attempts; v0.1.3, v0.1.4 and v0.1.5 are deployed as draft releases. None are rewritten or retagged. The next candidate is `v0.1.6`. Earlier `v3.x` identifiers are historical and are not reused or retagged.
 
 1. Version bump ×3: `package.json`, `src/version.js`, `public/sw.js`.
 2. `npm run ci` green; `node packaging/e2e/webos-sweep.mjs` PASS.

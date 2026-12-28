@@ -1,12 +1,65 @@
 # ArtCraft WebOS — Productivity MVP Execution Plan
 
-> **Status:** active delivery plan, reviewed 2026-12-01.
+> **Status:** active delivery plan; current release and acceptance status refreshed 2026-12-28.
 > **Near-term milestone:** dependable local-first productivity beta for real users.
 > **Tracking:** [GitHub issue #37](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/37).
 > **Long-term direction:** [Product vision](product-vision.md) and [platform architecture roadmap](PLATFORM-ARCHITECTURE-ROADMAP.md).
 > **Current status board:** [PROGRESS.md](PROGRESS.md). This file is the product execution authority; the status board records evidence, not another roadmap.
 
 This plan deliberately separates the first supportable browser productivity beta from the larger operating-system goal. **The current WebOS is not a daily driver.** Its strongest current use is demonstrating and launching the ArtCraft/Craft application catalogue. The shell and app demos are a useful foundation, but the product still lacks the integrated storage lifecycle, mature file management, reliable app-to-app workflows, account continuity, breadth of full-featured apps, and system refinement expected of a general-purpose computer. We are not reducing the long-term vision; we are building toward it in testable stages.
+
+## 0. Current release and acceptance state (2026-12-28)
+
+WebOS v0.1.5 is deployed from main commit
+`74f0542f2d3bf6ab991a8fbf7a8c09abec2abd39`. Release workflow
+[52249822402](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/52249822402)
+passed on retry attempt 2, including exact-tag CI/E2E, CodeQL, artifact
+validation, production deployment, served JS/CSS byte verification, Editor
+file round trip, and backup/restore recovery. The GitHub release is a draft
+pending the issue #37 pilot and broader acceptance; deployment does not close
+the MVP.
+
+The tagged release workflow reports success for the release E2E suite and its
+Editor/backup production smokes. The E2E sweep includes Notepad,
+Editor↔Files and Photos↔Files byte round trips, browser download-to-Files,
+keyboard Files operations, mobile layout, and disposable-profile
+backup/restore with tamper rejection, retained prior data, quota rollback,
+interrupted-transaction rollback and reload persistence. These are automated
+release checks, not independent pilot/user acceptance or a full issue #37
+matrix. See the [release receipt](PROGRESS.md) and
+[`webos-sweep.mjs`](../../packaging/e2e/webos-sweep.mjs).
+
+### Phase status and next actions
+
+| Phase | Status | Evidence / remaining work | Next action |
+|---|---|---|---|
+| MVP-00 baseline | Partial | Main SHA, v0.1.5 tag/deployment hashes, current checks and release receipt are recorded. The repository has 13 first-party plugin and 13 external Craft registry entries, but a fresh source/version/deployment reconciliation is not recorded here. The release sweep provides an automated Chromium baseline; physical-device and cross-browser support matrix is not established. | Reconcile each registry entry with its source and deployed version; name supported browser/OS combinations and test pilot workflows. |
+| MVP-01 portability/recovery | Partial | The implementation uses explicit settings/database allowlists, explains exclusions, and shows a confirmation summary before replace-style restore; release E2E covers clean-profile recovery and rollback paths. Unsupported schema versions fail closed, but no previous-release migration fixtures or user-visible duplicate/conflict decisions are evidenced; restore replaces state rather than merging. The detailed storage inventory is dated 2026-11-11. | Re-audit the allowlist against current settings/app state and confirm the preview is understandable; decide whether schema v1 backups need migration or documented rejection, then add fixtures and conflict/failure acceptance tests. |
+| MVP-02 productivity loop | Partial | Notepad, Editor/Files, Photos/Files and browser-download workflows are in E2E. Notes search/Markdown and folder import coverage, physical-device file picker behavior, and selected document/spreadsheet/PDF app save-back are not proven here. | Choose pilot apps/file types and complete open/edit/save-back plus error/retry flows against the exact release. |
+| MVP-03 usability/accessibility | Partial | Automated keyboard Files and mobile layout phases pass. No manual screen-reader, zoom/reflow, reduced-motion or physical-device checklist receipt is recorded. | Run and record the manual checklist on the supported browser/device matrix; fix failures before pilot sign-off. |
+| MVP-04 release/pilot | Partial | v0.1.5 deployment, served-byte verification, release artifact checks and production Editor/backup smokes passed; release remains a draft. No opt-in pilot outcome is recorded. | Publish pilot instructions/support route, recruit an opt-in cohort, record task/recovery outcomes, then decide whether to promote the draft. |
+
+Issue #37 remains the authority for P0 scope. Do not claim MVP acceptance or
+promote the draft to broad availability until these items have evidence and
+the issue's acceptance criteria are met.
+
+The following open work is ordered by dependency:
+
+1. **Freeze the supported workflow denominator.** Record exact browser/OS
+   versions, file types, user actions and expected persistence for core
+   workflows. The release E2E matrix currently does not prove physical-device
+   file picker import/export or save-back through WordCraft, GridCraft and
+   PdfCraft.
+2. **Close selected app handoffs.** For each app included in the pilot, prove
+   open-with, save-back/export, byte persistence and failure behavior against
+   the exact release. A catalog entry or iframe launch is not completion.
+3. **Close recovery and accessibility gaps.** Add migration behavior and
+   tests for older backup schemas, define duplicate/conflict behavior, and
+   verify screen-reader, zoom/reflow, reduced-motion and supported browser
+   engine behavior. Current restore replaces state; it does not merge.
+4. **Run the opt-in pilot.** Recruit only after the supported workflow set,
+   support route, backup guidance and rollback path are ready. Record user
+   task completion and recovery outcomes before promoting the draft release.
 
 ## 1. Product decision
 
