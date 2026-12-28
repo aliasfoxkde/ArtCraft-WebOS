@@ -48,17 +48,18 @@ const reSign = async (archive) => {
 
 describe('WebOS data backup', () => {
   it('roundtrips valid relative Files paths created by screen capture', async () => {
-    const capture = blob('png-bytes', 'image/png');
-    await db.filePut('Pictures/capture.png', capture, 'image/png');
+    const { saveSnippet } = await import('../src/apps/snippet/CaptureOverlay.jsx');
+    const capturePath = await saveSnippet(blob('png-bytes', 'image/png'));
 
     const exported = await backup.createBackupBlob();
     const decoded = await backup.readBackupFile(exported);
-    expect(decoded.files[0].path).toBe('/Pictures/capture.png');
+    expect(decoded.files[0].path).toBe(`/${capturePath}`);
     await db.dbApplyState({ files: [] });
     await backup.restoreBackup(decoded);
 
-    expect((await db.fileGet('/Pictures/capture.png')).path).toBe('/Pictures/capture.png');
-    expect(await (await db.fileGet('/Pictures/capture.png')).blob.text()).toBe('png-bytes');
+    const restored = await db.fileGet(`/${capturePath}`);
+    expect(restored.path).toBe(`/${capturePath}`);
+    expect(await restored.blob.text()).toBe('png-bytes');
   });
 
   it('rejects stored paths that collide after canonicalization', async () => {

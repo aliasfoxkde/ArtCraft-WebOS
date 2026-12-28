@@ -1782,6 +1782,11 @@ that failed before the fix. Backup export now validates safe relative paths,
 canonicalizes them to `/Pictures/<capture>`, rejects relative/absolute records
 that collide after normalization, and keeps imported schema-v1 paths absolute.
 The focused backup test passed (26 tests); full local `npm run ci` passed (110
-files / 1,745 tests; 98.79% statements, 94.89% branches, 99.03% functions,
-99.86% lines). Candidate version metadata is v0.1.4. Hosted exact-head E2E,
-CodeQL, protected merge and a new tag workflow are still required.
+files / 1,745 tests; 98.79% statements, 94.88% branches, 99.03% functions,
+99.86% lines). The first hosted PR run found only stale Aegis `bytes_scanned`
+metadata: the scanner reported 1,475 findings before and after, zero moved
+fingerprints, and no semantic change. Regenerated the baseline with the pinned
+Aegis v0.6.7 command; the candidate now records 932,596 scanned bytes, and
+baseline check plus scan pass. Candidate version metadata is v0.1.4. Hosted
+exact-head CI/E2E, CodeQL, protected merge and a new tag workflow are still
+required.

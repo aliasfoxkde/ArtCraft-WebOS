@@ -25,8 +25,11 @@ paths. A v0.1.4 candidate canonicalizes safe relative paths to `/Pictures/…`
 in exported backups, rejects collisions with existing absolute records, and
 continues to reject relative paths in imported schema-v1 archives. Its focused
 backup suite passes 26/26 tests; full local CI passes 110 files / 1,745 tests
-with 98.79% statements, 94.89% branches, 99.03% functions and 99.86% lines.
-Hosted PR and release checks remain required.
+with 98.79% statements, 94.88% branches, 99.03% functions and 99.86% lines.
+The first hosted PR attempt exposed Aegis baseline metadata drift only: 1,475
+findings before and after with zero fingerprint shifts or semantic changes.
+Regenerated the scanner-owned baseline with Aegis v0.6.7; baseline check and
+scan pass. Hosted exact-head CI/E2E, CodeQL and release checks remain required.
 
 Local `npm ci` and `npm run ci` passed on the v0.1.3 candidate (110 test
 files / 1,742 tests; coverage 98.79% statements, 94.88% branches, 99.03%

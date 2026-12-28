@@ -220,9 +220,9 @@ export async function createBackupBlob() {
   const files = [];
   const seenFilePaths = new Set();
   for (const record of storageState.files) {
-    ensure(safePath(record.path) && safePath(canonicalFilePath(record.path)),
-      'A stored file path cannot be represented safely in a backup');
+    ensure(safePath(record.path), 'A stored file path cannot be represented safely in a backup');
     const path = canonicalFilePath(record.path);
+    ensure(safePath(path), 'A stored file path cannot be represented safely in a backup');
     ensure(!seenFilePaths.has(path), 'Stored files contain a duplicate file path after normalization');
     seenFilePaths.add(path);
     if (record.dir) {
