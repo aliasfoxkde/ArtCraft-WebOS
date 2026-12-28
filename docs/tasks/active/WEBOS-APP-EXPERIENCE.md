@@ -1,6 +1,6 @@
 # WebOS app experience
 
-Status: PR #123 and tag v0.1.3 are complete. Release run 52222049864 deployed Blender Web and WebOS, verified deployed assets, and passed production Editor and backup/restore smokes. The release remains a draft until issue #37 workflow-matrix, recovery, accessibility and pilot evidence are complete; production serves webos-v0.1.3.<br>
+Status: PR #123 and tag v0.1.3 are complete. Release run 52222049864 deployed Blender Web and WebOS, verified deployed assets, and passed production Editor and backup/restore smokes. A follow-up audit found Screen Capture writes relative file paths that backup export rejected. The v0.1.4 candidate canonicalizes safe relative paths and rejects normalized collisions; the release remains a draft until issue #37 workflow, recovery, accessibility and pilot acceptance is complete. Production serves webos-v0.1.3.<br>
 Owner: repository maintainers<br>
 Started: 2026-12-05<br>
 Source: user request to improve ArtCraft WebOS apps, desktop organization, Files, browser, mobile UX and documentation<br>

@@ -15,9 +15,21 @@ passed. The WebOS shell deployment passed service-worker and JavaScript/CSS
 byte verification. Production Editor file round trip and backup/restore
 smokes passed; smoke screenshots were uploaded. GitHub release v0.1.3 is a
 draft with the SPDX SBOM and SHA256SUMS attached. A direct production fetch
-confirmed `webos-v0.1.3` in the served service worker. Production deployment
-is complete; broad availability remains gated on issue #37's workflow matrix,
-recovery, accessibility and opt-in pilot evidence.
+confirmed `webos-v0.1.3` in the served service worker. Production v0.1.3
+deployment is complete; broad availability remains gated on issue #37's
+workflow matrix, recovery, accessibility and opt-in pilot evidence.
+
+The follow-up recovery audit found that Screen Capture writes relative IndexedDB
+file paths (`Pictures/<capture>`) while backup export accepted only absolute
+paths. A v0.1.4 candidate canonicalizes safe relative paths to `/Pictures/…`
+in exported backups, rejects collisions with existing absolute records, and
+continues to reject relative paths in imported schema-v1 archives. Its focused
+backup suite passes 26/26 tests; full local CI passes 110 files / 1,745 tests
+with 98.79% statements, 94.88% branches, 99.03% functions and 99.86% lines.
+The first hosted PR attempt exposed Aegis baseline metadata drift only: 1,475
+findings before and after with zero fingerprint shifts or semantic changes.
+Regenerated the scanner-owned baseline with Aegis v0.6.7; baseline check and
+scan pass. Hosted exact-head CI/E2E, CodeQL and release checks remain required.
 
 Local `npm ci` and `npm run ci` passed on the v0.1.3 candidate (110 test
 files / 1,742 tests; coverage 98.79% statements, 94.88% branches, 99.03%

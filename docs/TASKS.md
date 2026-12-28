@@ -7,7 +7,7 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 
 ## Active repository remediation
 
-- [WebOS v0.1.3 release repair](tasks/active/WEBOS-APP-EXPERIENCE.md) — deployed to production and verified by release workflow 52222049864. The release remains a draft while issue #37's workflow, recovery, accessibility and pilot acceptance are completed.
+- [WebOS production and MVP acceptance](tasks/active/WEBOS-APP-EXPERIENCE.md) — v0.1.3 is deployed and verified; v0.1.4 repairs backup handling for Screen Capture's relative file paths. Issue #37's broader workflow, recovery, accessibility and pilot acceptance remain open.
 
 - [REPOSITORY-REMEDIATION.md](tasks/active/REPOSITORY-REMEDIATION.md) — remediation receipts and remaining deployment/branch follow-ups.
 - [Remediation hill climb](planning/REMEDIATION-HILLCLIMB.md) — dependency order, gates, stop conditions and completion criteria.

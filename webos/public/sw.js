@@ -1,6 +1,6 @@
 /* ArtCraft WebOS service worker: app-shell cache-first, everything else
    network-first. Version bump invalidates the previous shell. */
-const VERSION = 'webos-v0.1.3';
+const VERSION = 'webos-v0.1.4';
 const SHELL = [
   './',
   './index.html',

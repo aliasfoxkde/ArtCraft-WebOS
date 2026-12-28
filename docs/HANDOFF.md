@@ -15,8 +15,10 @@ Tag v0.1.3 release run `52222049864` passed tag CI/E2E and CodeQL, deployed
 Blender Web and WebOS to production, verified deployed asset bytes and service
 worker, and passed the production Editor and backup/restore smokes. A draft
 release includes the checksum manifest and SBOM. Production serves WebOS
-`webos-v0.1.3`; issue #37 remains open for workflow-matrix, recovery,
-accessibility and pilot evidence before broad availability.
+`webos-v0.1.3`. A v0.1.4 candidate repairs backup/restore for relative Screen
+Capture paths; its regression and full local CI pass. Issue #37 remains open
+for workflow, recovery, accessibility and pilot evidence before broad
+availability.
 
 The current feature/theme task is [OS-FEATURES-THEMES.md](tasks/active/OS-FEATURES-THEMES.md),
 with its [phased plan](planning/OS-FEATURES-AND-THEMES.md) and dated
