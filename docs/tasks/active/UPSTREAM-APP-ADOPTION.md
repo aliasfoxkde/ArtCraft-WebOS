@@ -1,6 +1,6 @@
 # Upstream app adoption and Web/WASM support
 
-**Status:** FireCraft v0.4.0 alignment is in progress on PR #107 after production release drift; broader app adoption and issue #37 handoff acceptance remain active<br>
+**Status:** WebOS FireCraft v0.4.8 version and checksum alignment is under exact-head validation in PR #120; the upstream release archive and deployed `BUILD-INFO.txt` report different source SHAs, so artifact equivalence remains unverified. Broader app adoption and issue #37 acceptance remain active<br>
 **Owner:** WebOS maintainers<br>
 **Source:** user request to audit OpenPlayground and `artcraft-candidates`, use upstream repositories, add Paint.RS, and track apps without Web/WASM releases.<br>
 **Canonical list and policy:** [Upstream app candidates](../../reference/upstream-app-candidates.md)
@@ -143,3 +143,21 @@ service-worker bytes match that release. Registry, fetch, PWA cache and the
 live-release regression test now align at 0.4.0. The focused test failed
 before the pin updates and passes afterward. Fresh full CI/E2E is required
 before merge; historical 0.3.22 evidence above remains unchanged.
+
+### FireCraft v0.4.8 WebOS pin — 2026-12-28
+
+The current-main exact-head browser sweep initially passed 35/37 phases and
+failed both FireCraft launch phases because production reported v0.4.8 while
+the WebOS registry, fetch list, and injected service-worker cache still
+expected v0.4.0. The canonical upstream [v0.4.8 release](https://github.com/aliasfoxkde/FireCraft/releases/tag/v0.4.8)
+publishes `firecraft-web-0.4.8.zip`; its `RELEASE_SHA256.txt` digest
+`0d7c909c2ee18981573a652cb348525d9da45a29d7f37d0b9eb4325647028dc0` matches
+the downloaded archive. The release manifest source SHA is
+`21827c83297153a5cdbed7dfb1d13a68f607a620`, while production
+`BUILD-INFO.txt` reports `242974f79c8919b031b4333bd447b0f91b3413e6`.
+This candidate aligns WebOS's version pins and adds exact-filename support for
+both `RELEASE_SHA256.txt` and `SHA256SUMS.txt`; focused verifier tests cover a
+valid row, a substring-only decoy, and changed archive bytes. Matching version
+strings do not prove that the upstream release artifact and deployed app bytes
+are identical. PR #120's latest full E2E result remains required before merge;
+no upstream app deployment is part of this WebOS change.

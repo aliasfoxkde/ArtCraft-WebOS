@@ -27,6 +27,11 @@ packaging/fetch-apps.sh --app firecraft # one app
   alone.
 - Adopting new upstream versions = registry rows + `fetch-apps.sh` list +
   `sw.js` cache-name bump, verified by `tests/registry-versions.test.js`.
+- `fetch-apps.sh` verifies the exact archive filename and bytes when upstream
+  publishes `RELEASE_SHA256.txt` or `SHA256SUMS.txt`. If neither file exists,
+  it warns and cannot prove archive integrity; the release record must then
+  cite another reviewed provenance source before the app is adopted or
+  updated.
 
 ## Blender Web WASM app
 

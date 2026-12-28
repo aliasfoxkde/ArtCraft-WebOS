@@ -80,7 +80,7 @@ describe('craft app version rows stay in sync across the pipeline', () => {
   });
 
   it('pins FireCraft to the bridge release verified by the live deployment', () => {
-    expect(fetchVersions.firecraft).toBe('0.4.0');
+    expect(fetchVersions.firecraft).toBe('0.4.8');
   });
 
   it('every craft app has a registry row', () => {
