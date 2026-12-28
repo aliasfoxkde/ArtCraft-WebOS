@@ -1802,3 +1802,20 @@ backup/restore recovery smoke, checksum/SBOM creation and attachment. Release
 v0.1.4 is a draft; production service worker declares `webos-v0.1.4`. Smoke
 screenshots are artifact `18027498326`. Issue #37's wider beta acceptance
 remains open.
+
+## 2026-12-28 — WebOS v0.1.5 production-bundle refresh
+
+- Refreshed current main after protected PR #119 (Vite 8.4.6, React plugin
+  6.4.0, globals 17.15.1) and PR #116. Main `ca1eceb3fac43717615a9fc8b70bd5158e58362f`
+  passed CI/E2E `52245421135` and CodeQL `52245421123`; PR #119's exact-head
+  CI/E2E `52244746885`, CodeQL `52244746896`, and dependency review passed.
+- Production serves `index-COq2simP.js` and `index-B1opHdGi.css` with
+  `webos-v0.1.4`; current main references `index-BUGyzrg3.js` and the same
+  CSS. The changed JavaScript requires a new deployment.
+- Prepared synchronized v0.1.5 package, lockfile, shell and service-worker
+  versions. Local `npm run ci` passed 110 test files / 1,745 tests with
+  98.79% statement, 94.88% branch, 99.03% function and 99.86% line coverage.
+  Hosted PR and tag gates are required; no v0.1.5 deployment is claimed.
+- Issue #37's broader handoff, recovery, accessibility/browser and pilot
+  acceptance remains open. Optional Tarahi and long-range platform work are
+  not prerequisites for the WebOS deployment.

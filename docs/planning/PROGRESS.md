@@ -2,41 +2,24 @@
 
 ## Current verified state (2026-12-28)
 
-Main is `c98e33b2a2c4286c86f7c2d306d1ce101daa15d6`, merged through PR #125.
-PR #125 exact-head CI/E2E `52239903889`, CodeQL `52239903939` and dependency
-review `52239903909` passed. Post-merge main CI/E2E `52240697391` and CodeQL
-`52240697413` passed.
+Main is `ca1eceb3fac43717615a9fc8b70bd5158e58362f` after protected merges of
+PRs #116 and #119. PR #119 exact-head CI/E2E `52244746885`, CodeQL
+`52244746896`, and dependency review passed. Post-merge main CI/E2E
+`52245421135` and CodeQL `52245421123` passed on this SHA.
 
-Tag v0.1.4 points to this main commit. Release run `52241381597` passed tag
-CI/E2E, CodeQL, PWA validation, checksum generation and SBOM. Blender Web
-production deployment and redirect-aware static-byte/range checks passed. The
-WebOS shell deployment passed service-worker and JavaScript/CSS byte
-verification. Production Editor round trip and backup/restore smokes passed.
-The release is a draft with SPDX SBOM and SHA256SUMS attached. A direct public
-fetch confirmed the production service worker declares `webos-v0.1.4`.
+WebOS v0.1.4 is deployed; its GitHub release remains a draft. Production
+serves `index-COq2simP.js` and `index-B1opHdGi.css` with `webos-v0.1.4`. The
+current-main CI artifact references `index-BUGyzrg3.js` and the same CSS. The
+JavaScript bundle differs after PR #119's Vite update, so v0.1.5 is the
+release candidate. Its exact tag workflow must pass before deployment is
+claimed; the v0.1.4 tag remains immutable.
 
-PR #125 fixed Screen Capture's relative IndexedDB paths: export canonicalizes
-safe relative paths, rejects normalized collisions, and continues to reject
-relative paths in imported schema-v1 archives. Full local CI passed 110 files /
-1,745 tests with 98.79% statements, 94.88% branches, 99.03% functions and
-99.86% lines. Aegis v0.6.7 reported 1,475 findings before and after with zero
-fingerprint moves or semantic changes; its generated baseline check and scan
-pass. Issue #37 workflow matrix, additional recovery, accessibility and opt-in
-pilot evidence still gate broad availability.
-
-Local `npm ci` and `npm run ci` passed on the v0.1.3 candidate (110 test
-files / 1,742 tests; coverage 98.79% statements, 94.88% branches, 99.03%
-functions, 99.86% lines). The redirect/range verifier integration test is
-included. Packaging ShellCheck, `npm audit --audit-level=moderate`, Aegis
-v0.6.7 check/scan, and actionlint passed. Hosted PR and tagged-release checks
-also passed as recorded above.
-
-PR #120 also synchronized WebOS FireCraft pins to the live v0.4.8 metadata;
-its exact hosted sweep passed 37/37 phases. FireCraft upstream archive digest
-was verified, but its release source SHA differs from live production's
-reported build SHA; WebOS records this provenance gap without claiming
-equivalence. Issue #37 remains open: broader workflow acceptance, clean-profile
-release recovery, accessibility and pilot evidence are outstanding.
+Issue #37 remains open. Production Editor and backup/restore smokes passed on
+v0.1.4, but broader document/spreadsheet/PDF handoff, quota/corruption/
+interrupted-import/migration/conflict recovery, accessibility/browser matrix,
+and opt-in pilot evidence remain. PRs #115 (optional Tarahi adoption), #114
+(draft ratings cleanup), and #96 (long-range platform plan) are not
+prerequisites for the v0.1.5 WebOS deployment.
 
 ## Historical verified state (2026-12-14)
 

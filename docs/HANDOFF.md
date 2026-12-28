@@ -8,37 +8,28 @@ Last reviewed: 2026-12-28
 Current WebOS release work is recorded in the latest entry of
 [planning/SESSIONS.md](planning/SESSIONS.md) and
 [planning/PROGRESS.md](planning/PROGRESS.md). Main is
-`833f1a34e43dda6c71b86aeb54d28b34e9fd6642`, merged through PR #123.
-Protected PR and post-merge checks passed; main CI's first E2E attempt failed
-the offline Notepad edit phase and its hosted rerun passed on the same SHA.
-Tag v0.1.4 release run `52241381597` passed tag CI/E2E and CodeQL, deployed
-Blender Web and WebOS to production, verified deployed asset bytes and service
-worker, and passed production Editor and backup/restore smokes. Its draft
-release includes the checksum manifest and SBOM. Production serves WebOS
-`webos-v0.1.4`. Issue #37 remains open for workflow, recovery, accessibility
-and pilot evidence before broad availability.
+`ca1eceb3fac43717615a9fc8b70bd5158e58362f`; PRs #116 and #119 and the
+post-merge main CI/E2E and CodeQL checks passed. WebOS v0.1.4 is deployed,
+but the current-main JavaScript bundle differs from production after PR #119's
+Vite update. The v0.1.5 release candidate updates package, lockfile, shell and
+service-worker stamps. Its exact tagged workflow must pass before v0.1.5
+deployment is claimed. Issue #37 remains open for workflow, recovery,
+accessibility and pilot acceptance.
 
 The current feature/theme task is [OS-FEATURES-THEMES.md](tasks/active/OS-FEATURES-THEMES.md),
 with its [phased plan](planning/OS-FEATURES-AND-THEMES.md) and dated
 [research receipt](research/OS-FEATURES-AND-THEMES-2026-12-14.md).
 
-The live GitHub inventory refreshed 2026-12-28 has open PRs #119 (dev
-dependencies), #116 (CodeQL actions), #115 (Tarahi app adoption), and draft
-PRs #114 and #96 (planning). Open issues are #13, #16, #18, #19, #21 and #37.
-Authenticated alert APIs reported zero open CodeQL, Dependabot and
-secret-scanning alerts. PR #123 is merged. Review and sequence the remaining
-PRs from live checks and unique-work evidence; do not infer completion from
-their titles. The [system improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md),
-[remediation handoff](planning/AGENT-HANDOFF.md), and
-[session log](planning/SESSIONS.md) carry the next work.
+The live GitHub inventory refreshed 2026-12-28 has open PR #115 (optional
+Tarahi adoption) and draft PRs #114 (ratings cleanup) and #96 (long-range
+platform plan). PRs #116 and #119 are merged. Do not make optional app
+adoption a WebOS release blocker. Issue #37 acceptance and release receipts
+carry the next work.
 
 Safeguards protects main with required CI and CodeQL, linear history and
-deletion/non-fast-forward protection. Production is reachable and the current
-tag v0.1.3 is deployed, but issue #37's supported-workflow, recovery,
-accessibility and pilot acceptance still gate broad availability. The
-deployment credential and Pages production branch were verified before the
-release; follow the [release procedure](development/release.md) for the next
-tag.
+deletion/non-fast-forward protection. Production serves WebOS v0.1.4. Follow
+the [release procedure](development/release.md) for v0.1.5; do not claim broad
+availability before issue #37's acceptance and pilot evidence exists.
 
 1. Read repository root AGENTS.md.
 2. Read [the agent handoff](planning/AGENT-HANDOFF.md) for the current remediation branch/task.
