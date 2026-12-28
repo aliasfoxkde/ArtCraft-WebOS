@@ -1,6 +1,6 @@
 # WebOS app experience
 
-Status: FireCraft v0.3.19 registry/fetch/cache pins merged at `32651402`; post-merge CI/E2E `49143660530` and CodeQL `49143660357` pass. Deployment access remains unverified; no release was made<br>
+Status: WebOS release candidate PR #120 aligns its FireCraft version/cache pins to deployed v0.4.8 and verifies the upstream archive checksum; exact-head E2E is pending. The archive manifest source and deployed `BUILD-INFO.txt` source differ; see [upstream adoption evidence](UPSTREAM-APP-ADOPTION.md). The WebOS release/deployment is not yet complete<br>
 Owner: repository maintainers<br>
 Started: 2026-12-05<br>
 Source: user request to improve ArtCraft WebOS apps, desktop organization, Files, browser, mobile UX and documentation<br>

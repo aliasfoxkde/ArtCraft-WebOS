@@ -11,6 +11,8 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
+# shellcheck source=packaging/verify-release-checksum.sh
+source "$HERE/verify-release-checksum.sh"
 ZIPS="$ROOT/zips"
 APPS="$ROOT/apps"
 ORG="storytold"          # releases live under the storytold org
@@ -33,7 +35,7 @@ APPS_LIST=(
   "deckcraft 0.11.1"
   "designcraft 0.13.0"
   "effectcraft 0.17.0"
-  "firecraft 0.4.0 aliasfoxkde"
+  "firecraft 0.4.8 aliasfoxkde"
   "gridcraft 0.12.1"
   "lightcraft 0.14.0"
   "pdfcraft 0.14.0"
@@ -61,12 +63,12 @@ fetch_one() { # name version [org]
     echo "== $name $ver: downloading release zip"
     gh release download "v$ver" -R "$org/$name" -p "$name-web-$ver.zip" -D "$ZIPS" --clobber
   fi
-  # verify against the release's checksums when published
-  if gh release download "v$ver" -R "$org/$name" -p 'SHA256SUMS.txt' -O "$zip.sums" --clobber 2>/dev/null; then
-    (cd "$ZIPS" && grep "$name-web-$ver.zip" "$zip.sums" | sed 's|  \*|  |' | sha256sum -c -) \
-      || { echo "checksum mismatch for $zip" >&2; exit 1; }
+  # verify against either supported upstream checksum asset when published
+  if gh release download "v$ver" -R "$org/$name" -p 'RELEASE_SHA256.txt' -O "$zip.sums" --clobber 2>/dev/null \
+    || gh release download "v$ver" -R "$org/$name" -p 'SHA256SUMS.txt' -O "$zip.sums" --clobber 2>/dev/null; then
+    verify_release_checksum "$zip.sums" "$zip"
   else
-    echo "   (no SHA256SUMS.txt published for $name v$ver — skipping verify)"
+    echo "   (no supported SHA-256 file published for $name v$ver — skipping verify)"
   fi
   echo "== $name: unpacking to apps/$name"
   rm -rf "$dest" && mkdir -p "$dest"
