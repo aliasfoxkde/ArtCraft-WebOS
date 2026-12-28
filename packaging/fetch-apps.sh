@@ -11,7 +11,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
-# shellcheck source=packaging/verify-release-checksum.sh
+# shellcheck source=../packaging/verify-release-checksum.sh
 source "$HERE/verify-release-checksum.sh"
 ZIPS="$ROOT/zips"
 APPS="$ROOT/apps"
