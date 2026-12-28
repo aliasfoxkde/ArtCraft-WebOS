@@ -29,7 +29,8 @@ pre-1.0 version line; earlier `v3.x` identifiers remain historical.
 |---|---|---|
 | v0.1.0 | Failed before deployment — 2026-12-28 | The tag workflow passed CI/E2E and CodeQL, but release-time PWA validation failed before any production deployment because the registry accessed Vite-only environment data in plain Node. The tag remains immutable; see v0.1.1. |
 | v0.1.1 | Failed before WebOS production deployment — 2026-12-28 | PWA validation passed, but the integrated Blender deploy targeted its `main` preview branch while the project's production branch is `master`; verification stopped before deploying the WebOS shell. The preview is available at `main.blender-wasm.pages.dev`; the configured production URL and shell remained unchanged. Tag is immutable; see v0.1.2. |
-| v0.1.2 | Pending | WebOS production candidate resolves Blender Web's Pages production branch from Cloudflare project metadata before deployment. Experimental beta; the supported workflow matrix remains tracked by issue #37. |
+| v0.1.2 | Failed before WebOS shell deployment — 2026-12-28 | Cloudflare deployed Blender Web to production branch `master`; static assets and both R2 range endpoints were later verified against the pinned artifact. The release checker did not follow the production alias's 308 redirect from `/index.html` to `/`, so the shell deployment stopped. Tag is immutable; see v0.1.3. |
+| v0.1.3 | Pending | WebOS production candidate moves Blender deployment verification into a tested helper that follows canonical redirects and byte-checks static and ranged assets. Experimental beta; the supported workflow matrix remains tracked by issue #37. |
 
 ## 2026-12-05 — App experience candidate and hosting audit
 
