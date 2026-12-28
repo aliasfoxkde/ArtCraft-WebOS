@@ -5,11 +5,14 @@ Last reviewed: 2026-12-28
 
 ## Plan of record
 
-The latest deployment is WebOS v0.1.4, held as a draft release pending issue
-#37 pilot acceptance. v0.1.0 failed Node PWA validation, v0.1.1 targeted
-Blender's preview branch, and v0.1.2's verifier did not follow a canonical
-redirect after Blender production deployment. Production serves
-`webos-v0.1.4`.
+The latest deployment is WebOS v0.1.4, whose GitHub release remains a draft.
+Current main CI and CodeQL passed after PR #119, but its JavaScript bundle
+differs from production. A v0.1.5 version candidate is being validated for
+deployment through the exact tagged release workflow. Issue #37 remains open
+for workflow, recovery, accessibility and pilot acceptance. v0.1.0 failed
+Node PWA validation, v0.1.1 targeted Blender's preview branch, and v0.1.2's
+verifier did not follow a canonical redirect after Blender production
+deployment.
 See the current [progress receipt](planning/PROGRESS.md),
 [release procedure](development/release.md), and
 [WebOS app experience task](tasks/active/WEBOS-APP-EXPERIENCE.md).
