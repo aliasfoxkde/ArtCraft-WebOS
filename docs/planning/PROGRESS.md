@@ -2,34 +2,27 @@
 
 ## Current verified state (2026-12-28)
 
-Main is `833f1a34e43dda6c71b86aeb54d28b34e9fd6642`, merged through PR #123.
-PR #123 exact-head CI/E2E, CodeQL and dependency review passed. Post-merge
-CodeQL run `52220709254` passed. Main CI run `52220709234` initially failed
-only the offline Notepad edit assertion (36/37 phases), then passed on the
-same SHA after rerun (37/37 phases).
+Main is `c98e33b2a2c4286c86f7c2d306d1ce101daa15d6`, merged through PR #125.
+PR #125 exact-head CI/E2E `52239903889`, CodeQL `52239903939` and dependency
+review `52239903909` passed. Post-merge main CI/E2E `52240697391` and CodeQL
+`52240697413` passed.
 
-Tag v0.1.3 points to this main commit. Release run `52222049864` passed its
-tag CI/E2E, CodeQL, PWA validation, checksum generation and SBOM. The Blender
-Web production deployment and redirect-aware exact static-byte/range checks
-passed. The WebOS shell deployment passed service-worker and JavaScript/CSS
-byte verification. Production Editor file round trip and backup/restore
-smokes passed; smoke screenshots were uploaded. GitHub release v0.1.3 is a
-draft with the SPDX SBOM and SHA256SUMS attached. A direct production fetch
-confirmed `webos-v0.1.3` in the served service worker. Production v0.1.3
-deployment is complete; broad availability remains gated on issue #37's
-workflow matrix, recovery, accessibility and opt-in pilot evidence.
+Tag v0.1.4 points to this main commit. Release run `52241381597` passed tag
+CI/E2E, CodeQL, PWA validation, checksum generation and SBOM. Blender Web
+production deployment and redirect-aware static-byte/range checks passed. The
+WebOS shell deployment passed service-worker and JavaScript/CSS byte
+verification. Production Editor round trip and backup/restore smokes passed.
+The release is a draft with SPDX SBOM and SHA256SUMS attached. A direct public
+fetch confirmed the production service worker declares `webos-v0.1.4`.
 
-The follow-up recovery audit found that Screen Capture writes relative IndexedDB
-file paths (`Pictures/<capture>`) while backup export accepted only absolute
-paths. A v0.1.4 candidate canonicalizes safe relative paths to `/Pictures/…`
-in exported backups, rejects collisions with existing absolute records, and
-continues to reject relative paths in imported schema-v1 archives. Its focused
-backup suite passes 26/26 tests; full local CI passes 110 files / 1,745 tests
-with 98.79% statements, 94.88% branches, 99.03% functions and 99.86% lines.
-The first hosted PR attempt exposed Aegis baseline metadata drift only: 1,475
-findings before and after with zero fingerprint shifts or semantic changes.
-Regenerated the scanner-owned baseline with Aegis v0.6.7; baseline check and
-scan pass. Hosted exact-head CI/E2E, CodeQL and release checks remain required.
+PR #125 fixed Screen Capture's relative IndexedDB paths: export canonicalizes
+safe relative paths, rejects normalized collisions, and continues to reject
+relative paths in imported schema-v1 archives. Full local CI passed 110 files /
+1,745 tests with 98.79% statements, 94.88% branches, 99.03% functions and
+99.86% lines. Aegis v0.6.7 reported 1,475 findings before and after with zero
+fingerprint moves or semantic changes; its generated baseline check and scan
+pass. Issue #37 workflow matrix, additional recovery, accessibility and opt-in
+pilot evidence still gate broad availability.
 
 Local `npm ci` and `npm run ci` passed on the v0.1.3 candidate (110 test
 files / 1,742 tests; coverage 98.79% statements, 94.88% branches, 99.03%

@@ -11,14 +11,12 @@ Current WebOS release work is recorded in the latest entry of
 `833f1a34e43dda6c71b86aeb54d28b34e9fd6642`, merged through PR #123.
 Protected PR and post-merge checks passed; main CI's first E2E attempt failed
 the offline Notepad edit phase and its hosted rerun passed on the same SHA.
-Tag v0.1.3 release run `52222049864` passed tag CI/E2E and CodeQL, deployed
+Tag v0.1.4 release run `52241381597` passed tag CI/E2E and CodeQL, deployed
 Blender Web and WebOS to production, verified deployed asset bytes and service
-worker, and passed the production Editor and backup/restore smokes. A draft
+worker, and passed production Editor and backup/restore smokes. Its draft
 release includes the checksum manifest and SBOM. Production serves WebOS
-`webos-v0.1.3`. A v0.1.4 candidate repairs backup/restore for relative Screen
-Capture paths; its regression and full local CI pass. Issue #37 remains open
-for workflow, recovery, accessibility and pilot evidence before broad
-availability.
+`webos-v0.1.4`. Issue #37 remains open for workflow, recovery, accessibility
+and pilot evidence before broad availability.
 
 The current feature/theme task is [OS-FEATURES-THEMES.md](tasks/active/OS-FEATURES-THEMES.md),
 with its [phased plan](planning/OS-FEATURES-AND-THEMES.md) and dated
