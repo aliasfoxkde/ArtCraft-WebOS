@@ -1790,3 +1790,15 @@ Aegis v0.6.7 command; the candidate now records 932,596 scanned bytes, and
 baseline check plus scan pass. Candidate version metadata is v0.1.4. Hosted
 exact-head CI/E2E, CodeQL, protected merge and a new tag workflow are still
 required.
+
+PR #125 merged through protected squash as
+`c98e33b2a2c4286c86f7c2d306d1ce101daa15d6`. Exact PR CI/E2E `52239903889`,
+CodeQL `52239903939` and dependency review `52239903909` passed. Post-merge
+main CI/E2E `52240697391` and CodeQL `52240697413` passed. Tag v0.1.4 was
+created only on this reviewed main SHA. Release run `52241381597` passed tag
+CI/E2E and CodeQL, Blender deployment and redirect-aware byte/range checks,
+WebOS deployment and exact served-byte checks, production Editor round trip,
+backup/restore recovery smoke, checksum/SBOM creation and attachment. Release
+v0.1.4 is a draft; production service worker declares `webos-v0.1.4`. Smoke
+screenshots are artifact `18027498326`. Issue #37's wider beta acceptance
+remains open.
