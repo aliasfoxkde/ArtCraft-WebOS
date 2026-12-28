@@ -1686,3 +1686,30 @@ Issue #37 remains open for the broader local-first workflow matrix,
 clean-profile release recovery and accessibility/pilot acceptance. The
 FireCraft WebOS pin now matches deployed v0.4.8, but archive source SHA and
 live build SHA differ; no provenance equivalence is claimed.
+
+### 2026-12-28 — WebOS v0.1.1 deployment target repair
+
+PR #121 merged through protected squash as
+`3c81aba6f4eba661a66d92727615ef112957282f`. Exact PR CI/E2E, CodeQL and
+dependency review passed; post-merge main CI `52212789610` and CodeQL
+`52212789461` passed. The v0.1.1 tag workflow `52213384448` passed tag CI,
+CodeQL, PWA validation and SBOM generation. It deployed the integrated Blender
+app to Pages branch `main`, then failed because the registered
+`blender-wasm.pages.dev` alias serves the Cloudflare project's production
+branch. Authenticated project metadata confirmed `artcraft-webos` uses
+production branch `main`, while `blender-wasm` uses `master`. The successful
+deployment was therefore a preview at `main.blender-wasm.pages.dev`; production
+Blender and the WebOS shell remained unchanged at the registered aliases. No
+v0.1.1 GitHub release was created.
+
+Started `codex/webos-v0.1.2-production-branch` from current main. TDD added a
+shell integration test that runs the publisher with fixture files and stubbed
+Cloudflare API/Wrangler commands. It confirms the returned production branch
+reaches Wrangler and invalid, missing, or wrong-project responses fail before
+any R2 upload. The regression failed against hard-coded `--branch main`, then
+passed with branch resolution before remote writes. Final local `npm run ci`
+passed (109 files / 1,740 tests; 98.79% statements, 94.88% branches,
+99.03% functions, 99.86% lines). ShellCheck, Aegis v0.6.7 baseline check/scan,
+`npm audit --audit-level=moderate`, and `git diff --check` passed. Hosted exact-
+head checks remain required. Production
+deployment, issue #37 acceptance and pilot evidence remain open.

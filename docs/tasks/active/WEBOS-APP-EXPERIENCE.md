@@ -1,6 +1,6 @@
 # WebOS app experience
 
-Status: PR #120 aligned FireCraft version/cache pins to deployed v0.4.8 and passed its exact-head browser sweep. Tag v0.1.0 passed CI/E2E and CodeQL but failed before deployment in the release-time Node PWA validator. The validator fix and v0.1.1 candidate are in progress; production remains v3.25.0<br>
+Status: PR #120 aligned WebOS FireCraft pins to deployed v0.4.8; PR #121 fixed the Node PWA validator and CodeQL finding. v0.1.1 passed CI/CodeQL but its release stopped before WebOS deployment because Blender Web was deployed to the wrong Pages branch. The v0.1.2 candidate resolves the Cloudflare production branch dynamically; production remains v3.25.0<br>
 Owner: repository maintainers<br>
 Started: 2026-12-05<br>
 Source: user request to improve ArtCraft WebOS apps, desktop organization, Files, browser, mobile UX and documentation<br>
@@ -26,7 +26,7 @@ Improve the everyday app experience while preserving local-first behavior, cross
 
 ## Issue #37 slice — Notepad autosave and close recovery
 
-Status: implemented and browser-accepted at 8+/10; full PR acceptance remains blocked by the external FireCraft deployment checks. No cloud persistence is implied; notes remain browser-profile data until exported or backed up.
+Status: implemented and browser-accepted at 8+/10; full PR acceptance remains blocked on exact release verification and broader issue #37 acceptance. No cloud persistence is implied; notes remain browser-profile data until exported or backed up.
 
 ### Public behavior and acceptance
 
