@@ -1,10 +1,11 @@
 # Quality index
 
 Status: active index<br>
-Last reviewed: 2026-12-14
+Last reviewed: 2026-12-31
 
 ## Required engineering quality
 
+- [MVP success metrics](planning/SUCCESS-METRICS.md) — independent product, validation, release and AAK scorecard with evidence and promotion thresholds.
 - [OS feature/theme quality targets](planning/OS-FEATURES-AND-THEMES.md) — 99% measured source coverage goal, theme contrast, browser matrix, accessibility and preview gates.
 
 - [Working quality gates](development/quality.md) — current commands, tests and merge gates.

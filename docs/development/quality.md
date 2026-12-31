@@ -5,6 +5,8 @@ The full program record lives in
 the executable summary. Historical audit details remain in the linked
 program record; current product acceptance is in
 [the MVP execution plan](../planning/MVP-EXECUTION-PLAN.md).
+The numerical workflow, security, accessibility and release thresholds are in
+the [success metrics scorecard](../planning/SUCCESS-METRICS.md).
 
 ## The gates
 

@@ -1,10 +1,11 @@
 # Planning workspace
 
 Status: active index<br>
-Last reviewed: 2026-12-14 (main, PR, issue, alert, ruleset, release, and OS feature/theme research refreshed)
+Last reviewed: 2026-12-31 (main and MVP success metrics refreshed)
 
 ## Current plan and evidence
 
+- [MVP success metrics](SUCCESS-METRICS.md) — independent workflow, quality, security, release and pilot scores with current evidence and next climbs.
 - [Repository remediation handoff](AGENT-HANDOFF.md) — remaining branch and production follow-ups after the PR, alert and Wiki closeout.
 - [Remediation hill climb](REMEDIATION-HILLCLIMB.md) — original dependency-ordered execution plan; completed phases and receipts are recorded in the closeout audit.
 - [PR and branch reconciliation](PR-AND-BRANCH-RECONCILIATION.md) — dated inventory and safe branch disposition rules.
