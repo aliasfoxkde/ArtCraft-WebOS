@@ -24,6 +24,10 @@ checks do not replace user acceptance. Physical-device file picker workflows, Wo
 GridCraft / PdfCraft handoff, screen-reader/zoom/reduced-motion and
 cross-browser coverage, schema migration, conflict behavior, and opt-in pilot
 evidence remain. See [the active MVP acceptance plan](MVP-EXECUTION-PLAN.md).
+The dated [success metrics scorecard](SUCCESS-METRICS.md) sets the requirement
+that every workflow and cross-cutting metric reach 9/10; the latest AAK hill
+climb is 10/100 (1/10) with 18 medium findings remaining, accessibility is
+4/10, and the undeclared browser matrix is 0/10.
 PRs #115 (optional Tarahi adoption), #114 (draft ratings cleanup), and #96
 (long-range platform plan) are not prerequisites for the v0.1.5 deployment.
 

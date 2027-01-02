@@ -209,6 +209,11 @@ For external Craft products, record two independent results: (1) **upstream appl
 
 The product-quality gate should track task completion and data integrity, not only coverage: critical workflow pass rate, restore success on a clean profile, failed/partial import containment, escaped defects, accessibility blockers, browser-specific failures and pilot-reported data-loss incidents. Keep existing lint, coverage and security ratchets as regression controls.
 
+The numerical scale, evidence thresholds, current baseline and promotion rule
+for these workflows are maintained in the
+[success metrics scorecard](SUCCESS-METRICS.md). Every metric must reach 9/10;
+do not average away a workflow or cross-cutting blocker.
+
 ### 4.2 Current host handoff evidence (2026-12-02 UTC; 2026-12-01 America/Chicago)
 
 This is a source-and-test audit of `main` at `6ae9ee1220ef3df8462c7acea8ed6e41d998ee1d`. The latest application-code receipts are main CI/E2E run `46814997191` and CodeQL run `46814997215`; both passed on this exact SHA. The Photos handoff slice is covered by E2E phase `files-photos-roundtrip`, which seeds a PNG, opens it through Files in Photos, verifies decoded dimensions, saves the original, downloads it through Files and compares the exact bytes. The CI workflow also uploads its screenshot artifact. The release workflow did not deploy v3.26.0 and production still serves v3.25.0. Therefore none of these rows is release/deployment acceptance for #37.

@@ -13,6 +13,7 @@ Node PWA validation, v0.1.1 targeted Blender's preview branch, and v0.1.2's
 verifier did not follow a canonical redirect after Blender production
 deployment.
 See the current [progress receipt](planning/PROGRESS.md),
+[success metrics scorecard](planning/SUCCESS-METRICS.md),
 [release procedure](development/release.md), and
 [WebOS app experience task](tasks/active/WEBOS-APP-EXPERIENCE.md).
 

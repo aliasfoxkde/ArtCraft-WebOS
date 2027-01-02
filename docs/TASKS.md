@@ -7,7 +7,7 @@ Use this page to route to actionable work. Detailed acceptance criteria live wit
 
 ## Active repository remediation
 
-- [WebOS production and MVP acceptance](tasks/active/WEBOS-APP-EXPERIENCE.md) — v0.1.5 is deployed and its release remains a draft pending issue #37's workflow, recovery, accessibility and pilot acceptance.
+- [WebOS production and MVP acceptance](tasks/active/WEBOS-APP-EXPERIENCE.md) — v0.1.5 is deployed and its release remains a draft pending issue #37's workflow, recovery, accessibility and pilot acceptance. The [success metrics scorecard](planning/SUCCESS-METRICS.md) holds the 9/10-per-metric target and current baseline.
 
 - [REPOSITORY-REMEDIATION.md](tasks/active/REPOSITORY-REMEDIATION.md) — remediation receipts and remaining deployment/branch follow-ups.
 - [Remediation hill climb](planning/REMEDIATION-HILLCLIMB.md) — dependency order, gates, stop conditions and completion criteria.
