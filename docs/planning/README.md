@@ -1,7 +1,7 @@
 # Planning workspace
 
 Status: active index<br>
-Last reviewed: 2026-12-31 (main and MVP success metrics refreshed)
+Last reviewed: 2027-01-02 (9/10 success thresholds and AAK hill climb refreshed)
 
 ## Current plan and evidence
 

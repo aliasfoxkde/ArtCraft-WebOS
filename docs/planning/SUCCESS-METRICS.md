@@ -9,7 +9,7 @@ Index route: [planning](README.md) and [repository planning index](../PLANNING.m
 
 ## Goal and scoring rules
 
-Every listed metric must score **8/10 or higher** before issue #37 is accepted
+Every listed metric must score **9/10 or higher** before issue #37 is accepted
 or the v0.1.5 draft is promoted. Scores are independent; a high release or
 coverage score cannot compensate for a low workflow, security, accessibility,
 or pilot score. This scorecard covers the browser-first local productivity MVP
@@ -25,7 +25,8 @@ For workflow features, score the evidence level reached:
 | 4 | Focused automated behavior tests pass. |
 | 6 | Browser E2E proves the primary user outcome and persisted data on a current candidate; required failure paths or the exact deployed release are still missing. |
 | 8 | The exact deployed release proves the user-visible outcome, persisted/exported data, and its relevant error, permission or recovery path. |
-| 10 | Score 8 is met, every declared supported browser/device target passes, and an opt-in pilot achieves at least 80% unaided task completion with no unresolved P0 data-loss, security or accessibility blocker. |
+| 9 | Every defined acceptance criterion and every declared supported browser/device target passes on the exact deployed release, with no unresolved P0 data-loss, security or accessibility blocker. |
+| 10 | Score 9 is met and an opt-in pilot achieves at least 90% unaided task completion with no P0 incidents. |
 
 For count-based metrics, `score = 10 × passed / required`, capped at 10.
 For coverage, `score = coverage percentage / 10`. Preserve the repository's
@@ -62,7 +63,7 @@ and gaps are based on the v0.1.5 exact-tag run and current source/tests.
 | Recovery | 8.3 | Five of six scenarios have evidence: clean restore, tampered input, quota rollback, interrupted transaction rollback, and duplicate/unsafe-path rejection. Prior-schema migration has no fixture. | Add a prior-release schema fixture and verify migration or explicit safe rejection. |
 | Accessibility | 4 | Two of five checks have current evidence: keyboard Files workflow and automated contrast gate. Screen-reader/live announcements, zoom/reflow and reduced-motion review are missing. | Complete the three manual/accessibility checks on the supported matrix. |
 
-The score 8 is not the claim that every workflow is finished. Rows below 8
+The score 8 is not the claim that every workflow is finished. Rows below 9
 remain blockers; the next-climb column is the ordered work queue.
 
 ## Cross-cutting metrics
@@ -71,16 +72,16 @@ remain blockers; the next-climb column is the ordered work queue.
 |---|---|---:|---:|
 | Required main checks | Passed required CI and CodeQL contexts ÷ 2 × 10; use current main SHA | 2/2 = 10 on `f069e7773bab0e4305e2e5a9a8694efc5a208ed6`; [CI/E2E 52255157252](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/52255157252), [CodeQL 52255157069](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/52255157069) | 10 |
 | Exact-release E2E | Passed phases ÷ 37 × 10; v0.1.5 release workflow attempt 2 | 37/37 = 10; [release run 52249822402](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/52249822402), tag SHA `74f0542f2d3bf6ab991a8fbf7a8c09abec2abd39` | 10 |
-| Statement coverage | `npm run coverage`; percentage ÷ 10 | 98.80% = 9.88; [main CI 52255157252](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/52255157252), SHA `f069e7773bab0e4305e2e5a9a8694efc5a208ed6` | ≥ 8 and never below repo floor |
-| Branch coverage | `npm run coverage`; percentage ÷ 10 | 94.88% = 9.49; [main CI 52255157252](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/52255157252), SHA `f069e7773bab0e4305e2e5a9a8694efc5a208ed6` | ≥ 8 and never below repo floor |
-| Function coverage | `npm run coverage`; percentage ÷ 10 | 99.03% = 9.90; [main CI 52255157252](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/52255157252), SHA `f069e7773bab0e4305e2e5a9a8694efc5a208ed6` | ≥ 8 and never below repo floor |
-| Line coverage | `npm run coverage`; percentage ÷ 10 | 99.86% = 9.99; [main CI 52255157252](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/52255157252), SHA `f069e7773bab0e4305e2e5a9a8694efc5a208ed6` | ≥ 8 and never below repo floor |
-| AAK security posture | `aak score .` score ÷ 10; also require zero critical/high and owned, expiring waivers only | 0/100 = 0; 27 medium, zero high/critical | ≥ 80/100 = 8/10 |
-| Recovery scenarios | Passed scenarios ÷ 6 × 10; list is the Recovery row above | 5/6 = 8.3 | ≥ 8 |
-| Accessibility coverage | Passed checks ÷ 5 × 10: keyboard, contrast, screen reader/live announcements, zoom/reflow, reduced motion | 2/5 = 4 | ≥ 8 |
-| Browser/device matrix | Tested supported targets ÷ declared targets × 10 | 0: no support matrix is published; Chromium CI and responsive emulation are not physical/browser-engine certification | ≥ 8, with matrix declared first |
+| Statement coverage | `npm run coverage`; percentage ÷ 10 | 98.80% = 9.88; [main CI 52255157252](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/52255157252), SHA `f069e7773bab0e4305e2e5a9a8694efc5a208ed6` | ≥ 9 and never below repo floor |
+| Branch coverage | `npm run coverage`; percentage ÷ 10 | 94.88% = 9.49; [main CI 52255157252](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/52255157252), SHA `f069e7773bab0e4305e2e5a9a8694efc5a208ed6` | ≥ 9 and never below repo floor |
+| Function coverage | `npm run coverage`; percentage ÷ 10 | 99.03% = 9.90; [main CI 52255157252](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/52255157252), SHA `f069e7773bab0e4305e2e5a9a8694efc5a208ed6` | ≥ 9 and never below repo floor |
+| Line coverage | `npm run coverage`; percentage ÷ 10 | 99.86% = 9.99; [main CI 52255157252](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/52255157252), SHA `f069e7773bab0e4305e2e5a9a8694efc5a208ed6` | ≥ 9 and never below repo floor |
+| AAK security posture | `aak score .` score ÷ 10; also require zero critical/high and owned, expiring waivers only | Baseline 0/100 = 0 (27 medium); after first two climbs, 10/100 = 1 (18 medium), zero high/critical | ≥ 90/100 = 9/10 |
+| Recovery scenarios | Passed scenarios ÷ 6 × 10; list is the Recovery row above | 5/6 = 8.3 | ≥ 9 |
+| Accessibility coverage | Passed checks ÷ 5 × 10: keyboard, contrast, screen reader/live announcements, zoom/reflow, reduced motion | 2/5 = 4 | ≥ 9 |
+| Browser/device matrix | Tested supported targets ÷ declared targets × 10 | 0: no support matrix is published; Chromium CI and responsive emulation are not physical/browser-engine certification | ≥ 9, with matrix declared first |
 | Release integrity | Passed controls ÷ 5 × 10: reviewed main tag, exact-tag gates, SBOM/checksums, served-byte match, production Editor/restore smoke | 5/5 = 10 for v0.1.5; [release run 52249822402](https://github.com/aliasfoxkde/ArtCraft-WebOS/actions/runs/52249822402), tag SHA `74f0542f2d3bf6ab991a8fbf7a8c09abec2abd39` | 10 per release |
-| Pilot readiness | Unaided completed pilot tasks ÷ assigned pilot tasks × 10; a data-loss/security/accessibility P0 blocks promotion regardless of score | 0: no opt-in pilot receipt | ≥ 8 and zero P0 incidents |
+| Pilot readiness | Unaided completed pilot tasks ÷ assigned pilot tasks × 10; a data-loss/security/accessibility P0 blocks promotion regardless of score | 0: no opt-in pilot receipt | ≥ 9 and zero P0 incidents |
 
 ## AAK baseline and hill-climb policy
 
@@ -90,7 +91,7 @@ findings and no high or critical findings. `aak score .` returned 0/100 (F).
 AAK's installed scoring rule subtracts 5 per medium finding, 10 per high and
 20 per critical, clamped to 0–100.
 
-Source review separates actionable findings from detector mismatches:
+Source review separates actionable findings from candidate detector mismatches:
 
 - Actionable: `webos/package.json` omits the MIT license declared by the root
   `LICENSE` (issue [#130](https://github.com/aliasfoxkde/ArtCraft-WebOS/issues/130));
@@ -100,9 +101,9 @@ Source review separates actionable findings from detector mismatches:
   tasks; documentation mentions of engineering “diagnosis”/“symptoms” reported
   as healthcare-agent surfaces; and a general architecture skill reported as
   public-interest AI content. Keep these findings visible until each path is
-  source-reviewed. Use only narrow AAK waivers with a reason, owner and expiry
-  for confirmed false positives; never suppress a real product risk to lift
-  the score.
+  source-reviewed, then prove the rule's positive and negative cases before
+  fixing the scanner or considering a narrow waiver with reason, owner and
+  expiry. Do not suppress a real product risk to lift the score.
 
 Hill climbs are one change at a time. Each ticket records one command, one
 numeric baseline and target, and the exact files. Keep a change only when its
@@ -119,16 +120,34 @@ repository skill. The targeted AAK scan for `AAK-LEGAL-002` and
 `AAK-SKILL-INSTALL-UNPINNED-002` fell from nine medium findings (one license
 plus eight unpinned uses) to zero. `aak score .` rose from 0/100 to 5/100;
 the full scan fell from 27 to 19 medium findings, with zero high or critical.
-This is an improvement, but it is not the 80/100 target. Remaining findings
+This is an improvement, but it is not the 90/100 target. Remaining findings
 are one architecture-skill composition report, nine healthcare-context
 documentation reports, and eight Task Manager/MCP-task reports. Review these
 rules and source paths before deciding whether to fix the detector signal or
 add narrow expiring waivers. Package JSON parsing and `git diff --check`
 passed; full WebOS CI and exact-head GitHub checks remain pending.
 
+### 2027-01-02 climb receipt
+
+AAK 0.7.19 reports 19 medium findings and 5/100 before this climb. Added a
+package-scoped `allowed-tools` declaration to
+`.agents/skills/modern-web-guidance/SKILL.md`, matching the exact pinned npm
+command the skill runs. `aak scan . --rules AAK-COMPOSE-003 --format compact`
+fell from one finding to zero; `aak score .` rose from 5/100 to 10/100, and
+the full scan fell from 19 to 18 medium findings with zero high/critical.
+The resulting AAK score is 1/10, far below the required 9/10. The remaining
+18 are candidate false positives after source inspection: Task Manager (8),
+engineering documentation (9), and an internal architecture skill (1). The
+rules' positive and negative cases have not been proven. Repository policy
+requires scanner correction and that proof before false-positive disposition;
+no waiver or baseline suppression was added. The original PR #132
+is still blocked by required E2E, which reports deployed FireCraft 0.4.10
+against this repo's 0.4.8 registry expectation. Validation: targeted and full
+AAK scan completed with version 0.7.19; local WebOS tests were not rerun.
+
 ## Promotion gate
 
 Issue #37 may close and the draft may be promoted only when every workflow and
-cross-cutting metric above is at least 8, the latest exact main/release checks
+cross-cutting metric above is at least 9, the latest exact main/release checks
 pass, no critical/high AAK findings or P0 product defects remain, and pilot
 evidence is recorded. A metric without current evidence remains below target.

@@ -1,3 +1,9 @@
+## 2027-01-02 — success threshold raised to 9/10 and AAK composition climb
+
+- Updated the success scorecard to require every product and cross-cutting metric to score 9/10, defining the 9-point acceptance level separately from the 10-point pilot outcome. Coverage and count-based targets now use 90% minimums; the AAK threshold is 90/100.
+- Refreshed AAK to installed version 0.7.19. Baseline on this branch was 19 medium, zero high/critical and 5/100. Added a package-scoped `allowed-tools` declaration for the exact `modern-web-guidance@1.0.5` npx command. The targeted AAK-COMPOSE-003 finding fell from one to zero; full findings fell 19 to 18 and score rose 5 to 10/100 (1/10). The remaining 18 are candidate false positives after source inspection: eight Task Manager files, nine engineering-doc paths, and one internal architecture skill. Positive and negative rule cases have not yet been proved; no waiver or baseline suppression was added.
+- PR #132 (`fa53b1490d935b6b53712b40b88ccc5d24a1dd52`) remains open and blocked: dependency review `52976248201`, CodeQL `52976248197`, docs checks, lint, unit tests/coverage, contrast and build passed; hosted browser E2E `52976248251` failed 35/37 because deployed FireCraft v0.4.10 differs from the repo registry's v0.4.8 expectation. No unrelated app release change, merge or deployment was made. The 9/10 all-metrics target remains unmet; issue #37's product, accessibility, browser-matrix and pilot gaps remain active.
+
 ## 2026-12-31 — success metrics and AAK first climb
 
 - Added `docs/planning/SUCCESS-METRICS.md` with independent 0–10 scores for every issue #37 MVP workflow, coverage dimensions, required CI/CodeQL, exact-release E2E, recovery, accessibility, browser/device matrix, release integrity, pilot readiness, and AAK. Every metric must independently reach 8; pilot remains a human-dependent gate.

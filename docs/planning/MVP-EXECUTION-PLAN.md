@@ -211,7 +211,7 @@ The product-quality gate should track task completion and data integrity, not on
 
 The numerical scale, evidence thresholds, current baseline and promotion rule
 for these workflows are maintained in the
-[success metrics scorecard](SUCCESS-METRICS.md). Every metric must reach 8/10;
+[success metrics scorecard](SUCCESS-METRICS.md). Every metric must reach 9/10;
 do not average away a workflow or cross-cutting blocker.
 
 ### 4.2 Current host handoff evidence (2026-12-02 UTC; 2026-12-01 America/Chicago)
